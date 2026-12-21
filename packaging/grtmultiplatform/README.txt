@@ -61,6 +61,12 @@ The Loads folder is for your load files: Open and Save start there for a load th
 saved. Double-click the path line above a load's inputs to show the file in its folder.
 The very first start opens a new, empty load; after that the app reopens the loads you had open
 when you quit.
+The very first start also copies your own entries (calibers, projectiles, powders and guns) from
+Gordon's Reloading Tool on this computer; its files are only read, never changed. To start
+without them, rename %AppData%\GordonsReloadingTool (for example to GordonsReloadingTool-off)
+before the first start. You don't need to rename it back, and nothing is lost in Gordon's
+Reloading Tool: the next time you add to your user data there, it writes a fresh set of these
+files. (This app copies only while it has no entries of its own.)
 
 Portable (USB stick)
   On the very first start the app asks Local or Portable. Local keeps your user database,

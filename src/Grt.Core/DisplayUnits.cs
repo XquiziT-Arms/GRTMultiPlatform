@@ -224,9 +224,11 @@ public sealed class UnitSet
     /// <summary>Change Units ▸: the next unit for <paramref name="q"/>'s result key.</summary>
     public UnitSet CycleResult(Quantity q) => ResultKeys.TryGetValue(q, out var key) ? Cycle(key, q) : this;
 
-    /// <summary>True when every key shows <paramref name="system"/>'s unit or its own default (the View menu's tick).</summary>
+    /// <summary>True when every key shows <paramref name="system"/>'s unit or its own default (the View menu's tick).
+    /// Two "mixed" sets (<see cref="PerQuantity"/>) are the same system only when every quantity has the same unit.</summary>
     public bool Is(UnitSet system) =>
         _systemName == system._systemName
+        && (ReferenceEquals(_system, system._system) || _system.All(p => system._system.TryGetValue(p.Key, out var u) && u == p.Value))
         && _keys.All(k => UnitCatalog.Find(k.Value) is not { } u || u == KeyDefault(k.Key, u.Quantity));
 
     public string ToCfg() => string.Join(";",
@@ -269,6 +271,28 @@ public sealed class UnitSet
     /// <summary>GRT's "default" set: each key its own default (GrtDefaults); a key GRT has none for shows the
     /// stored, metric unit.</summary>
     public static UnitSet Default { get; } = new(DefaultName, MetricSystem, NoKeys);
+
+    const string MixedName = "mixed";
+
+    /// <summary>A system with each quantity's unit chosen on its own (Gordon's Reloading Tool lets every unit be
+    /// picked separately): <paramref name="imperial"/> says, for each quantity, whether it shows <see cref="Imperial"/>'s
+    /// unit or <see cref="Metric"/>'s. When every quantity agrees the result is that set itself; otherwise its system is
+    /// "mixed", with no keys (add them with <see cref="With"/>). GMP itself does not use it. A mixed set's
+    /// <see cref="ToCfg"/> says "system=mixed", which <see cref="Parse"/> reads as metric: the cfg has no per-quantity
+    /// system.</summary>
+    public static UnitSet PerQuantity(Func<Quantity, bool> imperial)
+    {
+        var system = new Dictionary<Quantity, UnitDef>();
+        bool allImperial = true, allMetric = true;
+        foreach (var q in Enum.GetValues<Quantity>())
+        {
+            bool imp = imperial(q);
+            system[q] = (imp ? Imperial : Metric)._system[q];
+            allImperial &= imp;
+            allMetric &= !imp;
+        }
+        return allImperial ? Imperial : allMetric ? Metric : new(MixedName, system, NoKeys);
+    }
 
     public static UnitSet Imperial { get; } = new("imperial", new Dictionary<Quantity, UnitDef>
     {

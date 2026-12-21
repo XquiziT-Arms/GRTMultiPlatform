@@ -110,6 +110,11 @@ public sealed class PluginHost : IDisposable
 
     static string S(int v) => v.ToString(CultureInfo.InvariantCulture);
 
+    /// <summary>Plugin folders older zips shipped that GMP no longer offers (check_zip.py RETIRED_PLUGINS keeps them
+    /// out of the zips). Unzipping a new version over an old folder leaves them behind, so they are skipped quietly
+    /// (FREESHOTER's Reloading Toolkit, no longer shipped).</summary>
+    public static readonly IReadOnlySet<string> RetiredFolders = new HashSet<string>(StringComparer.OrdinalIgnoreCase) { "ReloadingToolkit" };
+
     /// <summary>Opens the tool port, reads every <c>&lt;folder&gt;/com.grt.plugin.xml</c> in pluginsDir
     /// and starts the continuous plugins.</summary>
     public void Start(string pluginsDir)
@@ -143,6 +148,7 @@ public sealed class PluginHost : IDisposable
 
         foreach (var dir in dirs.Order(StringComparer.Ordinal))
         {
+            if (RetiredFolders.Contains(Path.GetFileName(dir))) continue;   // left by an older zip unpacked over this one
             var path = Path.Combine(dir, "com.grt.plugin.xml");
             if (!File.Exists(path)) continue;
             PluginManifest m;

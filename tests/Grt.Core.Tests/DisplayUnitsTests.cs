@@ -330,4 +330,29 @@ public class DisplayUnitsTests
         Assert.True(UnitSet.Parse("system=default").Is(UnitSet.Default));
         Assert.Same(Gram, UnitSet.Parse("system=default;mc=g")["mc", Quantity.Mass]);
     }
+    [Fact]
+    public void PerQuantity_PicksEachQuantitysUnit()   // a sister app's per-unit switches; GMP itself never calls it
+    {
+        Assert.Same(UnitSet.Imperial, UnitSet.PerQuantity(_ => true));
+        Assert.Same(UnitSet.Metric, UnitSet.PerQuantity(_ => false));
+
+        var u = UnitSet.PerQuantity(q => q != Quantity.Length);
+        Assert.Same(Millimetre, u[Quantity.Length]);
+        Assert.Same(Grain, u[Quantity.Mass]);
+        Assert.Same(FootPerSecond, u[Quantity.Velocity]);
+        Assert.Same(Psi, u[Quantity.Pressure]);
+        Assert.Same(Millimetre, u.Result(Quantity.Length));
+        Assert.Same(Psi, u.Result(Quantity.Pressure));
+        Assert.Same(GrainH2O, u["casevol", Quantity.Volume]);   // the fixed key defaults still hold
+        Assert.Same(Gram, u.With("mc", Gram)["mc", Quantity.Mass]);
+
+        Assert.False(u.Is(UnitSet.Imperial));
+        Assert.False(u.Is(UnitSet.Metric));
+        Assert.True(u.Is(UnitSet.PerQuantity(q => q != Quantity.Length)));
+        Assert.False(u.Is(UnitSet.PerQuantity(q => q != Quantity.Mass)));
+        Assert.True(UnitSet.Metric.Is(UnitSet.Metric));
+        Assert.True(UnitSet.Imperial.Is(UnitSet.Imperial));
+        Assert.Equal("system=mixed", u.ToCfg());
+        Assert.True(UnitSet.Parse(u.ToCfg()).Is(UnitSet.Metric));   // the cfg has no per-quantity system
+    }
 }

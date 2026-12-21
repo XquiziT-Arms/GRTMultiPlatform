@@ -601,6 +601,19 @@ public class PluginHostTests
     }
 
     [Fact]
+    public void RetiredFolder_LeftByAnOlderZip_IsSkippedQuietly()
+    {
+        // 1.0.0 unzipped over an October folder still listed Reloading Toolkit.
+        using var r = new Rig();
+        r.Add("ReloadingToolkit", "com.t.kit", "launch-type=\"ondemand\"", """<menu><menuitem id="go" label="Kit"/></menu>""");
+        r.Add("ShotMarker", "com.t.sm", "launch-type=\"ondemand\"", """<menu><menuitem id="go" label="Go"/></menu>""");
+        r.Start();
+        var p = Assert.Single(r.Host.Plugins);
+        Assert.Equal("Go", p.MenuItems[0].Label);
+        Assert.Empty(r.Errors);
+    }
+
+    [Fact]
     public void DuplicateId_SecondFolderIsSkipped_AndReported()
     {
         // SeatingDepth and SeatingDepth-old would both show and both launch the first.
