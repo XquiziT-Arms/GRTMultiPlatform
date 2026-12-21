@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\Grt.Core\Grt.Core.csproj" />
+    <ProjectReference Include="..\Grt.Engine\Grt.Engine.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Grt.PluginHost.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="ColorPresets.cfg" LogicalName="Grt.PluginHost.ColorPresets.cfg" />
+    <EmbeddedResource Include="ColorPresetLabels.txt" LogicalName="Grt.PluginHost.ColorPresetLabels.txt" />
+  </ItemGroup>
+
+</Project>

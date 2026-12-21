@@ -1,0 +1,165 @@
+<!-- Copyright © 2026 XquiziT Arms. Licensed under the GNU General Public License v3.0; see LICENSE and NOTICE. -->
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:l="using:Grt.App"
+        xmlns:v="using:Grt.App.Views"
+        xmlns:vm="using:Grt.App.ViewModels"
+        x:Class="Grt.App.Views.BurnRateChartWindow"
+        x:DataType="vm:BurnRateChartViewModel"
+        Title="{l:Str BurnRate_Title}" Width="{l:Scaled 1240}" Height="{l:Scaled 900}" MinWidth="{l:Scaled 740}" MinHeight="{l:Scaled 300}"
+        WindowStartupLocation="CenterOwner">
+  <Window.Styles>
+    <!-- GRT (burnratiochart.png): three full-width sort buttons, the chosen one lit -->
+    <Style Selector="UniformGrid#SortButtons > Button">
+      <Setter Property="HorizontalAlignment" Value="Stretch" />
+      <Setter Property="HorizontalContentAlignment" Value="Center" />
+      <Setter Property="VerticalAlignment" Value="Stretch" />
+      <Setter Property="VerticalContentAlignment" Value="Center" />
+      <Setter Property="Margin" Value="2,0" />
+      <Setter Property="CornerRadius" Value="0" />
+      <Setter Property="Background" Value="#28323c" />
+      <Setter Property="Foreground" Value="#e8edf4" />
+    </Style>
+    <Style Selector="UniformGrid#SortButtons > Button.on">
+      <Setter Property="Background" Value="#7387a2" />
+      <Setter Property="Foreground" Value="#ffffff" />
+    </Style>
+    <Style Selector="Grid.line > TextBlock">
+      <Setter Property="Margin" Value="0,2,10,2" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+      <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+    </Style>
+    <Style Selector="Grid.line.header > TextBlock">
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="VerticalAlignment" Value="Bottom" />
+    </Style>
+    <Style Selector="Grid.line.inload > TextBlock">
+      <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+    <!-- a narrow window puts the search on its own line and leaves out the lot, then the positions: the values stay in view -->
+    <Style Selector="Grid#Tools > DockPanel.find"><Setter Property="Grid.Column" Value="1" /></Style>
+    <Style Selector="Grid#Tools.narrow > DockPanel.find">
+      <Setter Property="Grid.Row" Value="1" />
+      <Setter Property="Grid.Column" Value="0" />
+      <Setter Property="Grid.ColumnSpan" Value="3" />
+      <Setter Property="Margin" Value="0,6,0,0" />
+    </Style>
+    <Style Selector="DockPanel#ListPanel.narrow TextBlock.lot"><Setter Property="IsVisible" Value="False" /></Style>
+    <Style Selector="DockPanel#ListPanel.slim :is(Control).position"><Setter Property="IsVisible" Value="False" /></Style>
+    <Style Selector="ListBox#List > ListBoxItem" x:DataType="vm:BurnRateLineViewModel">
+      <Setter Property="AutomationProperties.Name" Value="{Binding AccessibleName}" />
+      <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+      <Setter Property="Padding" Value="4,0" />
+    </Style>
+  </Window.Styles>
+  <DockPanel Margin="6">
+    <UniformGrid x:Name="SortButtons" DockPanel.Dock="Top" Columns="3" Margin="0,0,0,6">
+      <Button x:Name="CombinedButton" Command="{Binding SortByCombinedCommand}" AutomationProperties.Name="{l:Str BurnRate_Combined}"
+              Classes.on="{Binding IsCombined}">
+        <TextBlock Text="{l:Str BurnRate_Combined}" TextWrapping="Wrap" TextAlignment="Center" />
+      </Button>
+      <Button x:Name="ProgressivityButton" Command="{Binding SortByProgressivityCommand}" AutomationProperties.Name="{l:Str BurnRate_Progressivity}"
+              Classes.on="{Binding IsProgressivity}">
+        <TextBlock Text="{l:Str BurnRate_Progressivity}" TextWrapping="Wrap" TextAlignment="Center" />
+      </Button>
+      <Button x:Name="BrisanceButton" Command="{Binding SortByBrisanceCommand}" AutomationProperties.Name="{l:Str BurnRate_Brisance}"
+              Classes.on="{Binding IsBrisance}">
+        <TextBlock Text="{l:Str BurnRate_Brisance}" TextWrapping="Wrap" TextAlignment="Center" />
+      </Button>
+    </UniformGrid>
+    <!-- The two views, the search and the maker filter, which apply to both -->
+    <Grid x:Name="Tools" DockPanel.Dock="Top" Margin="2,0,2,6" ColumnDefinitions="Auto,*,Auto" RowDefinitions="Auto,Auto">
+      <StackPanel Orientation="Horizontal" Spacing="4" Margin="0,0,12,0">
+        <RadioButton x:Name="ListButton" GroupName="View" Theme="{StaticResource {x:Type ToggleButton}}" Content="{l:Str BurnRate_List}" IsChecked="{Binding IsList, Mode=OneWay}" Command="{Binding ShowListCommand}" />
+        <RadioButton x:Name="ByMakerButton" GroupName="View" Theme="{StaticResource {x:Type ToggleButton}}" Content="{l:Str BurnRate_ByMaker}" IsChecked="{Binding ByMaker, Mode=OneWay}" Command="{Binding ShowByMakerCommand}" />
+      </StackPanel>
+      <Button x:Name="LoadButton" Grid.Column="2" Margin="12,0,0,0" Command="{Binding GoToLoadCommand}" IsVisible="{Binding HasLoad}"
+              AutomationProperties.Name="{Binding LoadText}">
+        <TextBlock Text="{Binding LoadText}" MaxWidth="{l:Scaled 260}" TextTrimming="CharacterEllipsis" />
+      </Button>
+      <DockPanel Classes="find">
+        <TextBlock x:Name="ListedLabel" DockPanel.Dock="Right" Margin="12,0,0,0" VerticalAlignment="Center" Text="{Binding ListedText}" />
+        <Button x:Name="MakerButton" DockPanel.Dock="Right" Margin="6,0,0,0" DataContext="{Binding MakerFilter}" x:DataType="vm:ColumnFilterViewModel"
+                Classes.accent="{Binding IsActive}" AutomationProperties.Name="{Binding ButtonText}">
+          <TextBlock Text="{Binding ButtonText, StringFormat={}{0} ▾}" MaxWidth="{l:Scaled 220}" TextTrimming="CharacterEllipsis" />
+          <Button.Flyout>
+            <Flyout Placement="BottomEdgeAlignedLeft">
+              <DockPanel MaxHeight="{l:Scaled 420}">
+                <CheckBox DockPanel.Dock="Top" Content="{l:Str Db_FilterAll}" FontWeight="SemiBold" IsChecked="{Binding All}" />
+                <ScrollViewer>
+                  <ItemsControl ItemsSource="{Binding Choices}" Margin="0,0,16,0">
+                    <ItemsControl.ItemTemplate>
+                      <DataTemplate x:DataType="vm:FilterChoice">
+                        <CheckBox IsChecked="{Binding IsOn}">
+                          <TextBlock Text="{Binding Text}" />
+                        </CheckBox>
+                      </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                  </ItemsControl>
+                </ScrollViewer>
+              </DockPanel>
+            </Flyout>
+          </Button.Flyout>
+        </Button>
+        <TextBox x:Name="SearchBox" Text="{Binding Search}" PlaceholderText="{l:Str BurnRate_Search}" AutomationProperties.Name="{l:Str BurnRate_Search}" />
+      </DockPanel>
+    </Grid>
+    <!-- Columns as wide as their names; when they need more than the window, the rows scroll sideways and
+         the header follows them (code-behind). The rows' scroll bars get their own strip, so none covers the last column. -->
+    <Panel>
+      <!-- the ranked list: one line per powder -->
+      <DockPanel x:Name="ListPanel" IsVisible="{Binding IsList}">
+        <Grid x:Name="ListHeader" DockPanel.Dock="Top" Classes="line header" ColumnDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,*" Margin="4,0,4,4">
+          <TextBlock Grid.Column="0" Width="{l:Scaled 40}" Text="#" TextAlignment="Right" ToolTip.Tip="{l:Str BurnRate_PlaceTip}" />
+          <Panel Grid.Column="1" Width="{l:Scaled 18}" />
+          <Panel Grid.Column="2" Width="4" Margin="0,0,6,0" />
+          <TextBlock Grid.Column="3" Width="{l:Scaled 210}" Text="{l:Str BringBack_Powder}" />
+          <TextBlock Grid.Column="4" Width="{l:Scaled 160}" Text="{l:Str Bnp1List_Maker}" />
+          <TextBlock Grid.Column="5" Classes="lot" Width="{l:Scaled 100}" Text="{l:Str BurnRate_Lot}" />
+          <TextBlock Grid.Column="6" Width="{l:Scaled 60}" Text="{Binding ValueHeader}" TextAlignment="Center" />
+          <TextBlock Grid.Column="7" x:Name="AgainstHeader" Width="{l:Scaled 120}" Text="{Binding DifferenceHeader}" TextAlignment="Right"
+                     ToolTip.Tip="{Binding DifferenceHeader}" />
+          <DockPanel Grid.Column="8" x:Name="PositionHeader" Classes="position" Margin="8,0,20,2" VerticalAlignment="Bottom">
+            <TextBlock DockPanel.Dock="Right" Text="{l:Str BurnRate_Faster}" FontWeight="SemiBold" />
+            <TextBlock Text="{l:Str BurnRate_Slower}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+          </DockPanel>
+        </Grid>
+        <ListBox x:Name="List" ItemsSource="{Binding Listed}" SelectedItem="{Binding Selected}" ScrollViewer.AllowAutoHide="False"
+                   AutomationProperties.Name="{l:Str BurnRate_List}">
+            <ListBox.ItemTemplate>
+              <DataTemplate x:DataType="vm:BurnRateLineViewModel">
+                <Grid Classes="line" Classes.inload="{Binding IsInLoad}" ColumnDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,*">
+                  <TextBlock Grid.Column="0" Width="{l:Scaled 40}" Text="{Binding Place}" TextAlignment="Right" />
+                  <Panel Grid.Column="1" Width="{l:Scaled 18}" Background="Transparent" ToolTip.Tip="{l:Str BurnRate_InLoad}" IsHitTestVisible="{Binding IsInLoad}">
+                    <Ellipse Width="{l:Scaled 8}" Height="{l:Scaled 8}" Fill="{Binding $parent[ListBoxItem].Foreground}"
+                             HorizontalAlignment="Left" VerticalAlignment="Center" IsVisible="{Binding IsInLoad}" />
+                  </Panel>
+                  <Panel Grid.Column="2" Width="4" Margin="0,0,6,0">
+                    <Border Background="{DynamicResource GrtUserFile}" IsVisible="{Binding IsOwn}" />
+                  </Panel>
+                  <TextBlock Grid.Column="3" Width="{l:Scaled 210}" Text="{Binding Name}" />
+                  <TextBlock Grid.Column="4" Width="{l:Scaled 160}" Text="{Binding Maker}" />
+                  <TextBlock Grid.Column="5" Classes="lot" Width="{l:Scaled 100}" Text="{Binding Lot}" />
+                  <v:BurnRateValue Grid.Column="6" Width="{l:Scaled 60}" Margin="0,0,10,0" Line="{Binding}" />
+                  <TextBlock Grid.Column="7" Width="{l:Scaled 120}" Text="{Binding Difference}" TextAlignment="Right" />
+                  <v:BurnRatePosition Grid.Column="8" Classes="position" Line="{Binding}" Reference="{Binding Reference}" Margin="8,0,4,0" />
+                </Grid>
+              </DataTemplate>
+            </ListBox.ItemTemplate>
+          </ListBox>
+      </DockPanel>
+      <!-- Gordon's table: a column per maker -->
+      <DockPanel x:Name="TablePanel" IsVisible="{Binding ByMaker}">
+        <ScrollViewer x:Name="HeaderScroll" DockPanel.Dock="Top" HorizontalScrollBarVisibility="Hidden"
+                      VerticalScrollBarVisibility="Disabled">
+          <v:BurnRateChartView x:Name="Header" IsHeader="True" Table="{Binding Table}" HorizontalAlignment="Left" />
+        </ScrollViewer>
+        <ScrollViewer x:Name="RowsScroll" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto"
+                      AllowAutoHide="False">
+          <v:BurnRateChartView x:Name="Rows" VerticalAlignment="Top" Table="{Binding Table}" />
+        </ScrollViewer>
+      </DockPanel>
+      <TextBlock x:Name="EmptyText" HorizontalAlignment="Center" VerticalAlignment="Center" Text="{l:Str Bnp1List_Empty}" IsVisible="{Binding IsEmpty}" />
+    </Panel>
+  </DockPanel>
+</Window>

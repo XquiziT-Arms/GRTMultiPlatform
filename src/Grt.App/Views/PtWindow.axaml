@@ -1,0 +1,113 @@
+<!-- Copyright © 2026 XquiziT Arms. Licensed under the GNU General Public License v3.0; see LICENSE and NOTICE. -->
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:l="using:Grt.App"
+        xmlns:vm="using:Grt.App.ViewModels"
+        x:Class="Grt.App.Views.PtWindow"
+        x:DataType="vm:PtViewModel"
+        Title="{l:Str Assist_Pt_Title}" Width="{l:Scaled 620}" SizeToContent="Height" WindowStartupLocation="CenterOwner">
+  <Window.Styles>
+    <Style Selector="TextBox.invalid">
+      <Setter Property="BorderBrush" Value="{DynamicResource GrtDanger}" />
+      <Setter Property="BorderThickness" Value="2" />
+    </Style>
+    <Style Selector="Grid.inputs > :is(Control)">
+      <Setter Property="Margin" Value="4,3" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    <!-- GRT: slate input boxes, large white Cancel/OK buttons (as the Aeff assistant) -->
+    <Style Selector="Grid.inputs > TextBox">
+      <Setter Property="Background" Value="#3D485A" />
+      <Setter Property="BorderBrush" Value="#576578" />
+      <Setter Property="Foreground" Value="White" />
+      <Setter Property="CaretBrush" Value="White" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="0" />
+      <Setter Property="HorizontalContentAlignment" Value="Right" />
+    </Style>
+    <Style Selector="Grid.inputs > TextBox:pointerover, Grid.inputs > TextBox:focus">
+      <Setter Property="Foreground" Value="White" />
+    </Style>
+    <Style Selector="Grid.inputs > TextBox:pointerover /template/ Border#PART_BorderElement">
+      <Setter Property="Background" Value="#46526A" />
+    </Style>
+    <Style Selector="Grid.inputs > TextBox:focus /template/ Border#PART_BorderElement">
+      <Setter Property="Background" Value="#3D485A" />
+    </Style>
+    <Style Selector="Grid.inputs > TextBlock.derived">
+      <Setter Property="HorizontalAlignment" Value="Right" />
+      <Setter Property="Foreground" Value="{DynamicResource GrtDerived}" />
+    </Style>
+    <Style Selector="Button.dialog">
+      <Setter Property="Width" Value="{l:Scaled 146}" />
+      <Setter Property="Height" Value="{l:Scaled 30}" />
+      <Setter Property="Background" Value="White" />
+      <Setter Property="Foreground" Value="#1E1E1E" />
+      <Setter Property="CornerRadius" Value="2" />
+      <Setter Property="HorizontalContentAlignment" Value="Center" />
+      <Setter Property="VerticalContentAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Button.dialog:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="#E5EEF8" />
+      <Setter Property="Foreground" Value="#1E1E1E" />
+    </Style>
+    <Style Selector="Button.dialog:pressed /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="#CCDDEE" />
+      <Setter Property="Foreground" Value="#1E1E1E" />
+    </Style>
+    <Style Selector="Button.dialog:disabled /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="#B0B4BA" />
+      <Setter Property="Foreground" Value="#5A5A5A" />
+    </Style>
+  </Window.Styles>
+  <DockPanel Margin="10">
+    <TextBlock x:Name="ModelLabel" DockPanel.Dock="Top" Text="{Binding ModelLabel}" IsVisible="{Binding HasModelLabel}"
+               FontWeight="SemiBold" Margin="0,0,0,6" />
+    <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="20" Margin="0,14,0,0">
+      <Button Classes="dialog" Content="{l:Str Cancel}" IsCancel="True" Click="OnCancel" />
+      <Button Classes="dialog" Content="{l:Str Ok}" IsDefault="True" IsEnabled="{Binding CanApply}" Click="OnOk" />
+    </StackPanel>
+    <!-- GRT's framed group, headed "★ Propellant Temperature Coefficients" -->
+    <Border x:Name="Frame" BorderBrush="{DynamicResource GrtDerived}" BorderThickness="1" CornerRadius="3" Padding="12,8,12,12">
+      <StackPanel Spacing="8">
+        <StackPanel Orientation="Horizontal" Spacing="6">
+          <PathIcon Data="{StaticResource IconStar}" Width="14" Height="14" Foreground="{DynamicResource GrtInfo}" />
+          <TextBlock Text="{l:Str Assist_Pt_Title}" VerticalAlignment="Center" />
+        </StackPanel>
+        <TextBlock Text="{l:Str Assist_Pt_Descr}" TextWrapping="Wrap" />
+        <Grid Classes="inputs" ColumnDefinitions="Auto,110,Auto,130,Auto" RowDefinitions="Auto,Auto,Auto,Auto" Margin="0,8,0,0">
+          <TextBlock Grid.Row="0" Grid.Column="1" Text="{l:Str Assist_Pt_Temperature}" />
+          <TextBlock Grid.Row="0" Grid.Column="3" Text="{l:Str Assist_Pt_Velocity}" />
+          <TextBlock Grid.Row="1" Text="{l:Str Assist_Pt_Cold}" />
+          <TextBox AutomationProperties.Name="{l:Str Assist_Pt_Cold}" AutomationProperties.HelpText="{l:Str Assist_Pt_Temperature}" Grid.Row="1" Grid.Column="1" Text="{Binding ColdTempText}" Classes.invalid="{Binding !ColdTempValid}" />
+          <TextBlock Grid.Row="1" Grid.Column="2" Text="{Binding TempUnit}" />
+          <TextBox AutomationProperties.Name="{l:Str Assist_Pt_Cold}" AutomationProperties.HelpText="{l:Str Assist_Pt_Velocity}" x:Name="ColdV" Grid.Row="1" Grid.Column="3" Text="{Binding ColdVText}" Classes.invalid="{Binding !ColdVValid}" />
+          <TextBlock Grid.Row="1" Grid.Column="4" Text="{Binding VelocityUnit}" />
+          <TextBlock Grid.Row="2" Text="{l:Str Assist_Pt_Normal}" />
+          <TextBlock Grid.Row="2" Grid.Column="1" Classes="derived" Text="{Binding NormalTempText}" />
+          <TextBlock Grid.Row="2" Grid.Column="2" Text="{Binding TempUnit}" />
+          <TextBox AutomationProperties.Name="{l:Str Assist_Pt_Normal}" AutomationProperties.HelpText="{l:Str Assist_Pt_Velocity}" Grid.Row="2" Grid.Column="3" Text="{Binding NormalVText}" Classes.invalid="{Binding !NormalVValid}" />
+          <TextBlock Grid.Row="2" Grid.Column="4" Text="{Binding VelocityUnit}" />
+          <TextBlock Grid.Row="3" Text="{l:Str Assist_Pt_Hot}" />
+          <TextBox AutomationProperties.Name="{l:Str Assist_Pt_Hot}" AutomationProperties.HelpText="{l:Str Assist_Pt_Temperature}" Grid.Row="3" Grid.Column="1" Text="{Binding HotTempText}" Classes.invalid="{Binding !HotTempValid}" />
+          <TextBlock Grid.Row="3" Grid.Column="2" Text="{Binding TempUnit}" />
+          <TextBox AutomationProperties.Name="{l:Str Assist_Pt_Hot}" AutomationProperties.HelpText="{l:Str Assist_Pt_Velocity}" Grid.Row="3" Grid.Column="3" Text="{Binding HotVText}" Classes.invalid="{Binding !HotVValid}" />
+          <TextBlock Grid.Row="3" Grid.Column="4" Text="{Binding VelocityUnit}" />
+        </Grid>
+        <Button Content="{l:Str Assist_Pt_Calculate}" Command="{Binding CalculateCommand}" HorizontalAlignment="Left" Margin="4,4,0,0"
+                ToolTip.Tip="{Binding CalcHint}" />
+        <TextBlock Text="{Binding CalcHint}" TextWrapping="Wrap" Margin="4,0,0,0" Opacity="0.75"
+                   IsVisible="{Binding CalcHint, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+        <TextBlock Text="{l:Str Assist_Pt_New}" Margin="0,8,0,0" />
+        <Grid Classes="inputs" ColumnDefinitions="Auto,130" RowDefinitions="Auto,Auto">
+          <TextBlock Grid.Row="0" Text="{l:Str Assist_Pt_Tcc}" />
+          <TextBox AutomationProperties.Name="{l:Str Assist_Pt_Tcc}" Grid.Row="0" Grid.Column="1" Text="{Binding TccText}" Classes.invalid="{Binding !TccValid}" />
+          <TextBlock Grid.Row="1" Text="{l:Str Assist_Pt_Tch}" />
+          <TextBox AutomationProperties.Name="{l:Str Assist_Pt_Tch}" Grid.Row="1" Grid.Column="1" Text="{Binding TchText}" Classes.invalid="{Binding !TchValid}" />
+        </Grid>
+        <TextBlock Text="{Binding Error}" Foreground="{DynamicResource GrtDanger}" TextWrapping="Wrap"
+                   IsVisible="{Binding Error, Converter={x:Static ObjectConverters.IsNotNull}}" />
+      </StackPanel>
+    </Border>
+  </DockPanel>
+</Window>

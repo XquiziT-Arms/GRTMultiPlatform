@@ -1,0 +1,48 @@
+# Powders that are NOT in Table A4.1 of Geoffrey Kolbe's book (bnp1-book-powders.csv) but whose maker publishes load data.
+# Their vivacity is fitted to that load data only; nothing here is Kolbe's own value.
+# base = the base table (kolbe-powder-base.csv); vivacity = only where the fit's search starts, never shipped.
+maker,powder,base,vivacity,page,grt_maker,grt_names
+ADI,AR 2205,Single,60.0,,ADI,AR 2205
+Accurate,1680,Double,60.0,,Accurate,1680
+Accurate,2015,Single,60.0,,Accurate,2015
+Accurate,2230,Double,60.0,,Accurate,2230
+Accurate,2460,Double,60.0,,Accurate,2460
+Accurate,2520,Double,60.0,,Accurate,2520
+Accurate,4064,Single,60.0,,Accurate,4064
+Accurate,4350,Single,60.0,,Accurate,4350
+Accurate,5744,Single,60.0,,Accurate,5744
+Accurate,High Country Preliminary,Double,60.0,,Accurate,High Country Preliminary
+Accurate,LT-30,Single,60.0,,Accurate,LT-30
+Accurate,LT-32,Single,60.0,,Accurate,LT-32
+Accurate,No 9,Double,60.0,,Accurate,No 9
+Alliant,1200-R,Double,60.0,,Alliant,1200-R
+Alliant,2400,Double,60.0,,Alliant,2400
+Hodgdon,H110,Double,60.0,,Hodgdon,H110
+Hodgdon,H4227,Single,60.0,,Hodgdon,H4227
+Hodgdon,Hybrid 100V,Double,60.0,,Hodgdon,Hybrid 100V
+Hodgdon,LeverEvolution,Double,60.0,,Hodgdon,LeverEvolution
+Hodgdon,Lil Gun,Double,60.0,,Hodgdon,Lil Gun
+Hodgdon,Superformance,Double,60.0,,Hodgdon,Superformance
+IMR,4166,Double,60.0,,IMR,4166
+IMR,4451,Double,60.0,,IMR,4451
+IMR,7977,Double,60.0,,IMR,7977
+Lovex,S040-01,Single,60.0,,Lovex,S040-01
+RWS-Rottweil,R901,Single,60.0,,RWS-Rottweil,R901
+RWS-Rottweil,R902,Single,60.0,,RWS-Rottweil,R902
+RWS-Rottweil,R903,Single,60.0,,RWS-Rottweil,R903
+RWS-Rottweil,R904,Single,60.0,,RWS-Rottweil,R904
+RWS-Rottweil,R905,Single,60.0,,RWS-Rottweil,R905
+RWS-Rottweil,R907,Single,60.0,,RWS-Rottweil,R907
+Shooters World,AR Plus (D073-04),Double,60.0,,Shooters World,AR Plus (D073-04)
+Shooters World,Blackout (D063-02),Double,60.0,,Shooters World,Blackout (D063-02)
+Shooters World,Buffalo Rifle (D060-01),Double,60.0,,Shooters World,Buffalo Rifle (D060-01)
+Shooters World,Long Rifle (S065-01),Single,60.0,,Shooters World,Long Rifle (S065-01)
+Shooters World,Match Rifle (D073-06),Double,60.0,,Shooters World,Match Rifle (D073-06)
+Shooters World,Precision (S062-02),Single,60.0,,Shooters World,Precision (S062-02)
+Shooters World,SW4350 (S070-02),Single,60.0,,Shooters World,SW4350 (S070-02)
+Shooters World,Tactical Rifle (D073-08),Double,60.0,,Shooters World,Tactical Rifle (D073-08)
+Somchem,S265,Single,60.0,,Somchem,S265
+Somchem,S355,Single,60.0,,Somchem,S355
+Somchem,S361,Double,60.0,,Somchem,S361
+Vihtavuori,N565,Double,60.0,,Vihtavuori,N565
+Winchester,296,Double,60.0,,Winchester,296

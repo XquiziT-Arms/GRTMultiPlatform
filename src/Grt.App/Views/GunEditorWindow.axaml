@@ -1,0 +1,26 @@
+<!-- Copyright © 2026 XquiziT Arms. Licensed under the GNU General Public License v3.0; see LICENSE and NOTICE. -->
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:l="using:Grt.App"
+        xmlns:v="using:Grt.App.Views"
+        xmlns:vm="using:Grt.App.ViewModels"
+        x:Class="Grt.App.Views.GunEditorWindow"
+        x:DataType="vm:GunEditorViewModel"
+        Title="{Binding Title}" Width="{l:Scaled 820}" Height="{l:Scaled 560}" WindowStartupLocation="CenterOwner">
+  <DockPanel Margin="8">
+    <TextBlock DockPanel.Dock="Top" Text="{l:Str GunDb_Info}" TextWrapping="Wrap" Margin="0,0,0,6" />
+    <TextBox AutomationProperties.Name="{l:Str GunDb_Name}" DockPanel.Dock="Top" Text="{Binding Name}" PlaceholderText="{l:Str GunDb_Name}" />
+    <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="6" Margin="0,8,0,0">
+      <Button Content="{l:Str Cancel}" IsCancel="True" Click="OnCancel" />
+      <Button Content="{l:Str Ok}" IsDefault="True" IsEnabled="{Binding CanSave}" Click="OnOk" />
+    </StackPanel>
+    <Grid ColumnDefinitions="*,8,*" Margin="0,8,0,0">
+      <v:PropertyGrid Rows="{Binding LeftRows}" />
+      <DockPanel Grid.Column="2">
+        <TextBox AutomationProperties.Name="{l:Str GunDb_Description}" DockPanel.Dock="Bottom" Height="{l:Scaled 120}" Margin="0,8,0,0" AcceptsReturn="True" TextWrapping="Wrap"
+                 Text="{Binding Description}" PlaceholderText="{l:Str GunDb_Description}" />
+        <v:PropertyGrid Rows="{Binding RightRows}" />
+      </DockPanel>
+    </Grid>
+  </DockPanel>
+</Window>

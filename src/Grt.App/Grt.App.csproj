@@ -1,0 +1,60 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <AssemblyName>GRTMultiPlatform</AssemblyName>
+    <RootNamespace>Grt.App</RootNamespace>
+    <BuiltInComInteropSupport>true</BuiltInComInteropSupport>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+    <Version>1.0.0</Version>
+    <Product>GRTMultiPlatform</Product>
+    <ApplicationIcon>Assets\GRTMultiPlatform.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="12.1.4" />
+    <PackageReference Include="Avalonia.AvaloniaEdit" Version="12.0.0" />
+    <PackageReference Include="Avalonia.Controls.ColorPicker" Version="12.1.4" />
+    <PackageReference Include="Avalonia.Desktop" Version="12.1.4" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="12.1.4" />
+    <PackageReference Include="Avalonia.Fonts.Inter" Version="12.1.4" />
+    <PackageReference Include="Avalonia.Headless" Version="12.1.4" />
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.3.2" />
+    <PackageReference Include="ScottPlot.Avalonia" Version="5.1.59" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Grt.Core\Grt.Core.csproj" />
+    <ProjectReference Include="..\Grt.PluginHost\Grt.PluginHost.csproj" />
+    <ProjectReference Include="..\Grt.Engine\Grt.Engine.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <AvaloniaResource Include="Assets\**" Exclude="Assets\PowderSearch\**" />
+    <EmbeddedResource Include="Assets\PowderSearch\*" LogicalName="GRTMultiPlatform.PowderSearch.%(Filename)%(Extension)" />
+  </ItemGroup>
+  <!-- GMP's report pages (reports/<lang>/report/*.txt), shipped next to the exe as doku/<lang>/report (the folder the user's saved copies use) -->
+  <ItemGroup>
+    <Content Include="..\..\reports\*\report\**" LinkBase="doku" CopyToOutputDirectory="PreserveNewest" />
+    <!-- View ▸ Change GUI language..: the first translations of our texts (GmpTexts), gmp.<code>.locale -->
+    <Content Include="Translations\gmp.*.locale" Link="locales\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+  <!-- The English handbook (help/en: DokuWiki-style pages, opened by the Help window), shipped next to the exe -->
+  <ItemGroup>
+    <Content Include="..\..\help\**" LinkBase="help" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+  <!-- Our licence and notice: shown by Help ▸ About (embedded), and shipped next to the app by package.sh -->
+  <ItemGroup>
+    <EmbeddedResource Include="..\..\LICENSE" LogicalName="GRTMultiPlatform.LICENSE" />
+    <EmbeddedResource Include="..\..\NOTICE" LogicalName="GRTMultiPlatform.NOTICE" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Grt.App.Tests" />
+  </ItemGroup>
+  <!-- Build number = git commit count, shown in the title bar; left out when git isn't available. -->
+  <Target Name="StampBuildNumber" BeforeTargets="GetAssemblyAttributes">
+    <Exec Command="git rev-list --count HEAD" ConsoleToMSBuild="true" StandardOutputImportance="low" IgnoreExitCode="true" WorkingDirectory="$(MSBuildProjectDirectory)">
+      <Output TaskParameter="ConsoleOutput" PropertyName="GrtBuildNumber" />
+      <Output TaskParameter="ExitCode" PropertyName="GrtGitExit" />
+    </Exec>
+    <ItemGroup Condition="'$(GrtGitExit)' == '0'">
+      <AssemblyMetadata Include="BuildNumber" Value="$(GrtBuildNumber)" />
+    </ItemGroup>
+  </Target>
+</Project>

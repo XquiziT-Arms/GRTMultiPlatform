@@ -1,0 +1,58 @@
+<!-- Copyright © 2026 XquiziT Arms. Licensed under the GNU General Public License v3.0; see LICENSE and NOTICE. -->
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:l="using:Grt.App"
+        xmlns:vm="using:Grt.App.ViewModels"
+        x:Class="Grt.App.Views.TranslateSearchWindow"
+        x:DataType="vm:TranslateSearchViewModel"
+        Title="{Binding Title}" Width="{l:Scaled 830}" Height="{l:Scaled 560}" MinWidth="{l:Scaled 560}" MinHeight="{l:Scaled 380}"
+        WindowStartupLocation="CenterOwner">
+  <!-- GRT's EditTranslationSearchWin: grp_find (search in, regex, case, find, Search all, regex help), rlist,
+       tf_repl, Replace all, Undo -->
+  <DockPanel Margin="10">
+    <HeaderedContentControl DockPanel.Dock="Top" Header="{l:Str Find_Find}">
+      <StackPanel Spacing="6">
+        <WrapPanel>
+          <TextBlock Text="{l:Str Tr_SearchIn}" VerticalAlignment="Center" Margin="0,0,8,0" />
+          <RadioButton x:Name="SourceButton" GroupName="searchIn" Content="{Binding SourceLabel}"
+                       IsChecked="{Binding InSource}" Margin="0,0,12,0" />
+          <RadioButton x:Name="DestinationButton" GroupName="searchIn" Content="{Binding DestinationLabel}"
+                       IsChecked="{Binding InDestination}" IsEnabled="{Binding HasDestination}" Margin="0,0,24,0" />
+          <CheckBox x:Name="RegExBox" Content="{l:Str Tr_RegEx}" IsChecked="{Binding UseRegex}" Margin="0,0,12,0" />
+          <CheckBox x:Name="CaseBox" Content="{l:Str Tr_CaseSensitive}" IsChecked="{Binding CaseSensitive}" />
+        </WrapPanel>
+        <TextBox AutomationProperties.Name="{l:Str Find_Find}" x:Name="FindBox" Text="{Binding FindText}">
+          <TextBox.KeyBindings>
+            <KeyBinding Gesture="Enter" Command="{Binding SearchAllCommand}" />
+          </TextBox.KeyBindings>
+        </TextBox>
+        <DockPanel>
+          <Button x:Name="SearchAllButton" DockPanel.Dock="Left" Content="{Binding SearchCaption}"
+                  Command="{Binding SearchAllCommand}" MinWidth="160" />
+          <TextBlock Text="{l:Str Tr_RegExHelp}" VerticalAlignment="Center" HorizontalAlignment="Right" />
+        </DockPanel>
+      </StackPanel>
+    </HeaderedContentControl>
+    <StackPanel DockPanel.Dock="Bottom" Spacing="6" Margin="0,8,0,0">
+      <TextBlock Text="{l:Str Find_DoReplace}" />
+      <TextBox AutomationProperties.Name="{l:Str Find_DoReplace}" x:Name="ReplaceBox" Text="{Binding ReplaceText}" />
+      <StackPanel Orientation="Horizontal" Spacing="6">
+        <Button x:Name="ReplaceAllButton" Content="{l:Str Find_ReplaceAll}" Command="{Binding ReplaceAllCommand}" />
+        <Button x:Name="UndoButton" Content="{l:Str Cmd_Undo}" Command="{Binding UndoCommand}" />
+      </StackPanel>
+    </StackPanel>
+    <DockPanel Margin="0,8,0,0">
+      <TextBlock DockPanel.Dock="Top" Text="{l:Str Tr_SearchResults}" Margin="0,0,0,4" />
+      <ListBox x:Name="ResultList" ItemsSource="{Binding Results}" SelectedItem="{Binding SelectedResult}">
+        <ListBox.ItemTemplate>
+          <DataTemplate DataType="vm:TranslateSearchResult">
+            <Grid ColumnDefinitions="260,*">
+              <TextBlock Text="{Binding Id}" FontWeight="Bold" TextTrimming="CharacterEllipsis" Margin="0,0,8,0" />
+              <TextBlock Grid.Column="1" Text="{Binding Line}" TextTrimming="CharacterEllipsis" />
+            </Grid>
+          </DataTemplate>
+        </ListBox.ItemTemplate>
+      </ListBox>
+    </DockPanel>
+  </DockPanel>
+</Window>

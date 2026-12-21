@@ -1,0 +1,20 @@
+# Vivacity of Accurate's powders from the Western Powders Handloading Guide, edition 8.0 (2020), published online;
+# rifle loads only; fitted, per powder, to the muzzle speeds of ten max loads, fewer where the maker publishes fewer,
+# in BNP1 mode at GMP's defaults (pressure exponent 0.9, British pressure ratio): least squares on the relative speed
+# misses. The loads: case 95 to 105 % full and at least 95 % burnt at the muzzle, one load per cartridge first; where
+# there are too few, the loads that miss these limits least. Not from the book, which does not list these powders: the
+# base and the GRT names come from their rows in bnp1-extra-powders.csv. vivacity is per second per 100 bar (book
+# units); ref_bar is the burn law's reference pressure it was fitted at (Bnp1Book rescales it to
+# Bnp1Model.ReferencePressure).
+maker,powder,vivacity,ref_bar
+Accurate,1680,66.22,2500
+Accurate,2015,65.54,2500
+Accurate,2230,52.24,2500
+Accurate,2460,51.32,2500
+Accurate,2520,50.21,2500
+Accurate,4064,57.18,2500
+Accurate,4350,46.38,2500
+Accurate,5744,89.77,2500
+Accurate,LT-30,70.99,2500
+Accurate,LT-32,68.98,2500
+Accurate,No 9,108.79,2500

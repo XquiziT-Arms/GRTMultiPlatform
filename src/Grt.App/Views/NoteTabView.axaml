@@ -1,0 +1,32 @@
+<!-- Copyright © 2026 XquiziT Arms. Licensed under the GNU General Public License v3.0; see LICENSE and NOTICE. -->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:l="using:Grt.App"
+             xmlns:vm="using:Grt.App.ViewModels"
+             xmlns:ae="using:AvaloniaEdit"
+             x:Class="Grt.App.Views.NoteTabView"
+             x:DataType="vm:NoteTabViewModel">
+  <DockPanel>
+    <Border DockPanel.Dock="Top" Background="{DynamicResource GrtHeaderBg}" Padding="6,3">
+      <DockPanel>
+        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Spacing="12" Margin="12,0,0,0">
+          <CheckBox Content="{l:Str Appendix_ShowInReport}" IsChecked="{Binding ShowInReport}" />
+          <Button x:Name="ShowAsDoku" Content="{l:Str Appendix_ShowAsDoku}" Click="OnShowAsDoku" />
+        </StackPanel>
+        <TextBox AutomationProperties.Name="{l:Str Picker_Col_Name}" x:Name="TitleBox" FontWeight="Bold" MinWidth="160"
+                 HorizontalAlignment="Left" VerticalAlignment="Center" />
+      </DockPanel>
+    </Border>
+    <!-- AvaloniaEdit's editor, so the numbers stay colored while typing. Focusable: Focus goes on
+         to its text area, the one tab stop. -->
+    <ae:TextEditor x:Name="Body" Focusable="True" IsTabStop="False" WordWrap="True" HorizontalScrollBarVisibility="Disabled"
+                   FontFamily="Consolas,Menlo,DejaVu Sans Mono,monospace" Margin="6" Padding="6,4"
+                   Background="{DynamicResource TextControlBackground}" Foreground="{DynamicResource TextControlForeground}"
+                   BorderBrush="{DynamicResource TextControlBorderBrush}" BorderThickness="1"
+                   VerticalAlignment="Stretch" DragDrop.AllowDrop="True">
+      <ae:TextEditor.ContextMenu>
+        <ContextMenu x:Name="BodyMenu" />
+      </ae:TextEditor.ContextMenu>
+    </ae:TextEditor>
+  </DockPanel>
+</UserControl>

@@ -1,0 +1,9 @@
+# Vivacity of Vihtavuori N565, which Kolbe's book does not list, from Vihtavuori's 2026 Reloading Guide, published
+# online; fitted, per powder, to the muzzle speeds of ten max loads, fewer where the maker publishes fewer, in BNP1
+# mode at GMP's defaults (pressure exponent 0.9, British pressure ratio): least squares on the relative speed misses.
+# The loads: case 95 to 105 % full and at least 95 % burnt at the muzzle, one load per cartridge first; where there
+# are too few, the loads that miss these limits least. Not from the book, which does not list these powders: the base
+# and the GRT names come from their rows in bnp1-extra-powders.csv. vivacity is per second per 100 bar (book units);
+# ref_bar is the burn law's reference pressure it was fitted at (Bnp1Book rescales it to Bnp1Model.ReferencePressure).
+maker,powder,vivacity,ref_bar
+Vihtavuori,N565,34.26,2500

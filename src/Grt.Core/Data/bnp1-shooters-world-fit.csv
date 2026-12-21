@@ -1,0 +1,18 @@
+# Vivacity of Shooters World's rifle powders from its Reload Guide (2023), published online; the guide gives no barrel
+# lengths, so a 24-inch SAAMI test barrel is assumed (16 inches for .300 AAC Blackout) except where it prints one;
+# fitted, per powder, to the muzzle speeds of ten max loads, fewer where the maker
+# publishes fewer, in BNP1 mode at GMP's defaults (pressure exponent 0.9, British pressure ratio): least squares on
+# the relative speed misses. The loads: case 95 to 105 % full and at least 95 % burnt at the muzzle, one load per
+# cartridge first; where there are too few, the loads that miss these limits least. Not from the book, which does not
+# list these powders: the base and the GRT names come from their rows in bnp1-extra-powders.csv. vivacity is per
+# second per 100 bar (book units); ref_bar is the burn law's reference pressure it was fitted at (Bnp1Book rescales it
+# to Bnp1Model.ReferencePressure).
+maker,powder,vivacity,ref_bar
+Shooters World,AR Plus (D073-04),57.09,2500
+Shooters World,Blackout (D063-02),72.42,2500
+Shooters World,Buffalo Rifle (D060-01),72.75,2500
+Shooters World,Long Rifle (S065-01),50.04,2500
+Shooters World,Match Rifle (D073-06),50.98,2500
+Shooters World,Precision (S062-02),57.08,2500
+Shooters World,SW4350 (S070-02),46.33,2500
+Shooters World,Tactical Rifle (D073-08),51.03,2500

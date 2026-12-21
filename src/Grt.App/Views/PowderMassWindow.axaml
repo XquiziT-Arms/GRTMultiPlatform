@@ -1,0 +1,104 @@
+<!-- Copyright © 2026 XquiziT Arms. Licensed under the GNU General Public License v3.0; see LICENSE and NOTICE. -->
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:l="using:Grt.App"
+        xmlns:vm="using:Grt.App.ViewModels"
+        x:Class="Grt.App.Views.PowderMassWindow"
+        x:DataType="vm:PowderMassViewModel"
+        Title="{l:Str Assist_Mc_Title}" Width="{l:Scaled 620}" SizeToContent="Height" WindowStartupLocation="CenterOwner">
+  <Window.Styles>
+    <!-- GRT outlines a reached target in green -->
+    <Style Selector="TextBox.reached">
+      <Setter Property="BorderBrush" Value="{DynamicResource GrtGood}" />
+      <Setter Property="BorderThickness" Value="2" />
+    </Style>
+    <Style Selector="TextBox.invalid">
+      <Setter Property="BorderBrush" Value="{DynamicResource GrtDanger}" />
+      <Setter Property="BorderThickness" Value="2" />
+    </Style>
+    <Style Selector="Button.dialog">
+      <Setter Property="Width" Value="{l:Scaled 146}" />
+      <Setter Property="Height" Value="{l:Scaled 30}" />
+      <Setter Property="Background" Value="White" />
+      <Setter Property="Foreground" Value="#1E1E1E" />
+      <Setter Property="CornerRadius" Value="2" />
+      <Setter Property="HorizontalContentAlignment" Value="Center" />
+      <Setter Property="VerticalContentAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Button.dialog:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="#E5EEF8" />
+      <Setter Property="Foreground" Value="#1E1E1E" />
+    </Style>
+    <Style Selector="Button.dialog:pressed /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="#CCDDEE" />
+      <Setter Property="Foreground" Value="#1E1E1E" />
+    </Style>
+    <Style Selector="Button.dialog:disabled /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="#B0B4BA" />
+      <Setter Property="Foreground" Value="#5A5A5A" />
+    </Style>
+  </Window.Styles>
+  <DockPanel Margin="10">
+    <TextBlock x:Name="ModelLabel" DockPanel.Dock="Top" Text="{Binding ModelLabel}" IsVisible="{Binding HasModelLabel}"
+               FontWeight="SemiBold" Margin="0,0,0,6" />
+    <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="20" Margin="0,10,0,0">
+      <Button Classes="dialog" Content="{l:Str Cancel}" IsCancel="True" Click="OnCancel" />
+      <Button Classes="dialog" Content="{l:Str Assist_Mc_Apply}" IsDefault="True" IsEnabled="{Binding HasResult}" Click="OnApply" />
+    </StackPanel>
+    <HeaderedContentControl Header="{l:Str Assist_Mc_Title}">
+      <StackPanel Spacing="8" Margin="0,4,0,0">
+        <TextBlock TextWrapping="Wrap" Foreground="{DynamicResource GrtInfo}">
+          <Run Text="{l:Str Assist_Mc_Intro}" /><Run FontWeight="Bold" Text="{l:Str Assist_Mc_Warning}" />
+        </TextBlock>
+        <TextBlock TextWrapping="Wrap" Foreground="{DynamicResource GrtInfo}" Text="{l:Str Assist_Mc_Method}" />
+        <StackPanel Spacing="8" Grid.IsSharedSizeScope="True">
+        <ItemsControl ItemsSource="{Binding Rows}" IsEnabled="{Binding !CalculateCommand.IsRunning}">
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="vm:ChargeTargetRow">
+              <Grid Margin="0,2">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="Auto" /><ColumnDefinition Width="Auto" />
+                  <ColumnDefinition Width="Auto" SharedSizeGroup="label" />
+                  <ColumnDefinition Width="110" /><ColumnDefinition Width="50" /><ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <!-- named by their tooltips and grown with the text size -->
+                <Button Grid.Column="0" Classes="icon" Width="{l:Scaled 22}" Height="{l:Scaled 22}" Padding="3" Margin="0,0,4,0"
+                        Background="Transparent" Command="{Binding ClearCommand}" ToolTip.Tip="{l:Str Assist_Mc_Clear}">
+                  <PathIcon Data="{StaticResource IconTrash}" Width="{l:Scaled 12}" Height="{l:Scaled 12}" />
+                </Button>
+                <Button Grid.Column="1" Classes="icon" Width="{l:Scaled 22}" Height="{l:Scaled 22}" Padding="3" Margin="0,0,4,0"
+                        Background="Transparent" Command="{Binding TakeCurrentCommand}" ToolTip.Tip="{l:Str Assist_Mc_TakeCurrent}">
+                  <PathIcon Data="{StaticResource IconTakeCurrent}" Width="{l:Scaled 12}" Height="{l:Scaled 12}" Foreground="{DynamicResource GrtGood}" />
+                </Button>
+                <TextBlock Grid.Column="2" Text="{Binding Label}" VerticalAlignment="Center" Margin="4,0" />
+                <TextBox AutomationProperties.Name="{Binding Label}" Grid.Column="3" Text="{Binding Text}" HorizontalContentAlignment="Right" VerticalAlignment="Center"
+                         Classes.reached="{Binding IsReached}" Classes.invalid="{Binding IsInvalid}" />
+                <TextBlock Grid.Column="4" Text="{Binding Unit}" VerticalAlignment="Center" Margin="6,0" />
+                <!-- natural slider is 50 tall, the boxes 32: overhang 9 each side so the row stays 32 -->
+                <Slider Grid.Column="5" Margin="0,-9" VerticalAlignment="Center" Minimum="0" Maximum="150" Value="{Binding SliderValue}" IsVisible="{Binding HasSlider}" />
+              </Grid>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+        <Grid IsEnabled="{Binding !CalculateCommand.IsRunning}">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="52" /><ColumnDefinition Width="Auto" SharedSizeGroup="label" /><ColumnDefinition Width="*" />
+          </Grid.ColumnDefinitions>
+          <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="6">
+          <Button Content="{l:Str Assist_Mc_Pmax15}" Command="{Binding PmaxMinus15Command}" />
+          <Button Content="{l:Str Assist_Mc_Pmax25}" Command="{Binding PmaxMinus25Command}" />
+          </StackPanel>
+        </Grid>
+        </StackPanel>
+        <StackPanel Orientation="Horizontal" Spacing="8">
+          <Button Content="{l:Str Assist_Mc_Calculate}" Command="{Binding CalculateCommand}" />
+          <TextBlock Text="{l:Str Assist_Mc_Busy}" VerticalAlignment="Center" IsVisible="{Binding CalculateCommand.IsRunning}" />
+          <TextBlock Text="{l:Str Assist_Mc_Result}" VerticalAlignment="Center" Margin="16,0,0,0" />
+          <TextBox AutomationProperties.Name="{l:Str Assist_Mc_Result}" Width="110" IsReadOnly="True" Text="{Binding ResultText}" HorizontalContentAlignment="Right" />
+        </StackPanel>
+        <TextBlock Text="{Binding Error}" Foreground="{DynamicResource GrtDanger}" TextWrapping="Wrap"
+                   IsVisible="{Binding Error, Converter={x:Static ObjectConverters.IsNotNull}}" />
+      </StackPanel>
+    </HeaderedContentControl>
+  </DockPanel>
+</Window>

@@ -1,0 +1,122 @@
+<!-- Copyright © 2026 XquiziT Arms. Licensed under the GNU General Public License v3.0; see LICENSE and NOTICE. -->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:l="using:Grt.App"
+             xmlns:v="using:Grt.App.Views"
+             xmlns:vm="using:Grt.App.ViewModels"
+             x:Class="Grt.App.Views.ShotGroupPanel"
+             x:DataType="vm:ShotGroupViewModel">
+  <UserControl.Styles>
+    <Style Selector="StackPanel#Panel > :is(Control)">
+      <Setter Property="Margin" Value="0,2" />
+    </Style>
+    <Style Selector="TextBlock.head">
+      <Setter Property="FontWeight" Value="Bold" />
+      <Setter Property="Margin" Value="0,10,0,2" />
+    </Style>
+  </UserControl.Styles>
+  <Grid x:Name="Columns">
+    <!-- The limits are on the columns: the splitter stops at them (the list readable, the picture on screen). -->
+    <Grid.ColumnDefinitions>
+      <ColumnDefinition Width="330" MinWidth="250" MaxWidth="1200" />
+      <ColumnDefinition Width="5" />
+      <ColumnDefinition Width="*" MinWidth="{l:Scaled 100}" />
+    </Grid.ColumnDefinitions>
+    <!-- The scroll bar takes its own room; an auto-hiding one lay over the right edge of the list (the
+         Delete and − buttons, the statistics' MIL column) in the Results pane -->
+    <ScrollViewer x:Name="PanelScroll" MinWidth="250" HorizontalScrollBarVisibility="Disabled" AllowAutoHide="False">
+      <StackPanel x:Name="Panel" Margin="8">
+        <ComboBox AutomationProperties.Name="{l:Str Sg_NewSheet}" x:Name="SheetBox" ItemsSource="{Binding SheetNames}" SelectedIndex="{Binding SheetSelection}"
+                  IsVisible="{Binding HasSheets}" HorizontalAlignment="Stretch" />
+        <Grid v:ScaledGrid.Columns="*,90,32" RowDefinitions="Auto,Auto,Auto">
+          <TextBlock Text="{l:Str Sg_ShootDistance}" VerticalAlignment="Center" />
+          <TextBox AutomationProperties.Name="{l:Str Sg_ShootDistance}" x:Name="ShootDistanceBox" Grid.Column="1" HorizontalContentAlignment="Right"
+                   Text="{Binding ShootDistanceText, UpdateSourceTrigger=LostFocus}" />
+          <TextBlock Grid.Column="2" Text="{Binding DistanceUnit}" VerticalAlignment="Center" Margin="4,0" />
+          <Button x:Name="ReferenceButton" Grid.Row="1" Content="{l:Str Sg_ReferenceDistance}" Command="{Binding StartReferenceCommand}"
+                  IsEnabled="{Binding HasPicture}" Margin="0,4,4,0" HorizontalAlignment="Stretch" />
+          <TextBox AutomationProperties.Name="{l:Str Sg_ReferenceDistance}" x:Name="RefDistanceBox" Grid.Row="1" Grid.Column="1" HorizontalContentAlignment="Right" Margin="0,4,0,0"
+                   Text="{Binding RefDistanceText, UpdateSourceTrigger=LostFocus}" />
+          <TextBlock Grid.Row="1" Grid.Column="2" Text="{Binding LengthUnit}" VerticalAlignment="Center" Margin="4,0" />
+          <TextBlock Grid.Row="2" Text="{l:Str Sg_Darken}" VerticalAlignment="Center" />
+          <ComboBox AutomationProperties.Name="{l:Str Sg_Darken}" x:Name="DarkenBox" Grid.Row="2" Grid.Column="1" Margin="0,4,0,0" HorizontalAlignment="Stretch"
+                    ItemsSource="{x:Static vm:ShotGroupViewModel.DarkenSteps}" SelectedIndex="{Binding DarkenIndex}" />
+        </Grid>
+
+        <TextBlock Classes="head" Text="{l:Str Sg_Groups}" />
+        <DockPanel>
+          <Button x:Name="DeleteGroupButton" DockPanel.Dock="Right" Content="−" Classes="icon" Command="{Binding DeleteGroupCommand}"
+                  ToolTip.Tip="{l:Str Sg_DeleteGroup}" Margin="4,0,0,0" />
+          <Button x:Name="AddGroupButton" DockPanel.Dock="Right" Content="{l:Str Sg_AddGroup}" Command="{Binding AddGroupCommand}"
+                  Margin="4,0,0,0" />
+          <ComboBox AutomationProperties.Name="{l:Str Sg_Groups}" x:Name="GroupBox" ItemsSource="{Binding GroupNames}" SelectedIndex="{Binding GroupSelection}"
+                    HorizontalAlignment="Stretch" />
+        </DockPanel>
+        <TextBox AutomationProperties.Name="{l:Str Picker_Col_Name}" x:Name="GroupNameBox" Text="{Binding GroupName, UpdateSourceTrigger=LostFocus}" />
+        <StackPanel Orientation="Horizontal" Spacing="4">
+          <RadioButton x:Name="ShotsMode" GroupName="SgMode" Content="{l:Str Sg_ModeShots}" IsChecked="{Binding IsShotsMode}" />
+          <RadioButton x:Name="PoaMode" GroupName="SgMode" Content="{l:Str Sg_ModePoa}" IsChecked="{Binding IsPoaMode}" />
+          <RadioButton x:Name="RefMode" GroupName="SgMode" Content="{l:Str Sg_ModeRef}" IsChecked="{Binding IsReferenceMode}" />
+        </StackPanel>
+
+        <Expander Header="{l:Str Sg_Options}" HorizontalAlignment="Stretch">
+          <StackPanel>
+            <CheckBox x:Name="PoaCheck" Content="{l:Str Sg_OptPoa}" IsChecked="{Binding ShowPoa}" />
+            <CheckBox x:Name="Sd1Check" Content="{l:Str Sg_OptSd1}" IsChecked="{Binding ShowSd1}" />
+            <CheckBox x:Name="Sd2Check" Content="{l:Str Sg_OptSd2}" IsChecked="{Binding ShowSd2}" />
+            <CheckBox x:Name="Sd3Check" Content="{l:Str Sg_OptSd3}" IsChecked="{Binding ShowSd3}" />
+            <CheckBox x:Name="EsCheck" Content="{l:Str Sg_OptEs}" IsChecked="{Binding ShowEs}" />
+            <CheckBox x:Name="SizeCheck" Content="{l:Str Sg_OptSize}" IsChecked="{Binding ShowSizeRect}" />
+            <CheckBox x:Name="FlyerCheck" Content="{l:Str Sg_OptFlyer}" IsChecked="{Binding ShowFlyerTendency}" />
+            <CheckBox x:Name="CaptionCheck" Content="{l:Str Sg_OptCaption}" IsChecked="{Binding ShowPointCaption}" />
+            <CheckBox x:Name="StatsCheck" Content="{l:Str Sg_OptStats}" IsChecked="{Binding ShowStatsText}" />
+          </StackPanel>
+        </Expander>
+
+        <TextBlock Classes="head" Text="{l:Str Sg_Shots}" />
+        <ListBox x:Name="PointList" ItemsSource="{Binding PointRows}" SelectedIndex="{Binding PointSelection}" MaxHeight="180">
+          <ListBox.ItemTemplate>
+            <DataTemplate x:DataType="vm:ShotGroupPointRow">
+              <TextBlock Text="{Binding Text}" />
+            </DataTemplate>
+          </ListBox.ItemTemplate>
+        </ListBox>
+        <DockPanel IsEnabled="{Binding HasPoint}">
+          <Button x:Name="DeletePointButton" DockPanel.Dock="Right" Content="{l:Str Sg_Delete}" Command="{Binding DeletePointCommand}" />
+          <ComboBox AutomationProperties.Name="{l:Str Sg_Score}" x:Name="ScoreBox" DockPanel.Dock="Right" Margin="4,0" ItemsSource="{x:Static vm:ShotGroupViewModel.ScoreNames}"
+                    SelectedIndex="{Binding PointScoreIndex}" MinWidth="{l:Scaled 100}" />
+          <CheckBox x:Name="PointFlyerCheck" Content="{l:Str Sg_Flyer}" IsChecked="{Binding PointFlyer}" />
+        </DockPanel>
+        <StackPanel Orientation="Horizontal" Spacing="6">
+          <TextBlock Text="{l:Str Sg_Scoring}" />
+          <TextBlock x:Name="ScoreText" Text="{Binding ScoreText}" />
+        </StackPanel>
+
+        <TextBlock Classes="head" Text="{l:Str Sg_Notes}" />
+        <ListBox x:Name="NoteList" ItemsSource="{Binding NoteRows}" SelectedIndex="{Binding NoteSelection}" MaxHeight="120" />
+        <StackPanel Orientation="Horizontal" Spacing="4">
+          <Button x:Name="AddNoteButton" Content="{l:Str Sg_AddNote}" Command="{Binding AddNoteCommand}" />
+          <Button x:Name="EditNoteButton" Content="{l:Str Sg_EditNoteButton}" Command="{Binding EditNoteCommand}" />
+          <Button x:Name="DeleteNoteButton" Content="{l:Str Sg_Delete}" Command="{Binding DeleteNoteCommand}" />
+        </StackPanel>
+
+        <TextBlock Classes="head" Text="{l:Str Sg_Statistics}" />
+        <ItemsControl x:Name="StatList" ItemsSource="{Binding StatRows}">
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="vm:ShotGroupStatRow">
+              <Grid v:ScaledGrid.Columns="104,*,78,64">
+                <TextBlock Text="{Binding Caption}" />
+                <TextBlock Grid.Column="1" Text="{Binding Length}" HorizontalAlignment="Right" />
+                <TextBlock Grid.Column="2" Text="{Binding Moa}" HorizontalAlignment="Right" />
+                <TextBlock Grid.Column="3" Text="{Binding Mil}" HorizontalAlignment="Right" />
+              </Grid>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </StackPanel>
+    </ScrollViewer>
+    <!-- GRT's ShotGroupMover: the list and statistics widen apart from the picture. -->
+    <GridSplitter x:Name="PanelSplit" Grid.Column="1" ResizeDirection="Columns" />
+    <v:ShotGroupView x:Name="Field" Grid.Column="2" MinWidth="{l:Scaled 100}" DragDrop.AllowDrop="True" />
+  </Grid>
+</UserControl>

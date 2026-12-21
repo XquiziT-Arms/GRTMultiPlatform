@@ -1,0 +1,85 @@
+<!-- Copyright © 2026 XquiziT Arms. Licensed under the GNU General Public License v3.0; see LICENSE and NOTICE. -->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:l="using:Grt.App"
+             xmlns:vm="using:Grt.App.ViewModels"
+             xmlns:v="using:Grt.App.Views"
+             x:Class="Grt.App.Views.GalleryTabView"
+             x:DataType="vm:GalleryTabViewModel"
+             Focusable="True">
+  <UserControl.Styles>
+    <Style Selector="Border.card.selected">
+      <Setter Property="BorderBrush" Value="{DynamicResource GrtAccent}" />
+      <Setter Property="BorderThickness" Value="3" />
+    </Style>
+  </UserControl.Styles>
+  <DockPanel>
+    <Border DockPanel.Dock="Top" Background="{DynamicResource GrtHeaderBg}" Padding="6,3">
+      <!-- the title is renamable as GRT's. Show in report: GRT's own report pages never print picture tabs;
+           a GMP report design's "Tabs marked Show in report" does -->
+      <!-- the item count sits just after the title and moves right as it grows -->
+      <DockPanel>
+      <CheckBox x:Name="ShowInReportBox" DockPanel.Dock="Right" Margin="12,0,0,0" Content="{l:Str Appendix_ShowInReport}"
+                IsChecked="{Binding ShowInReport}" />
+      <StackPanel Orientation="Horizontal" Spacing="6" HorizontalAlignment="Left">
+        <TextBox AutomationProperties.Name="{l:Str Picker_Col_Name}" x:Name="TitleBox" FontWeight="Bold" MinWidth="160" VerticalAlignment="Center" />
+        <Border BorderBrush="{DynamicResource TextControlBorderBrush}" BorderThickness="1" CornerRadius="3"
+                MinWidth="32" Padding="8,0" VerticalAlignment="Stretch">
+          <TextBlock x:Name="CountBox" Text="{Binding ItemCount}" FontWeight="Bold"
+                     HorizontalAlignment="Center" VerticalAlignment="Center" />
+        </Border>
+      </StackPanel>
+      </DockPanel>
+    </Border>
+    <!-- one card per row, as wide as the pane; a picture grows until it fills the width or the visible height -->
+    <ScrollViewer x:Name="Pictures" Background="Transparent" DragDrop.AllowDrop="True">
+      <ScrollViewer.ContextMenu>
+        <!-- GRT's rdiaGallery menu -->
+        <ContextMenu x:Name="Menu">
+          <MenuItem Header="{l:Str Gallery_Show}" Command="{Binding ShowCommand}" />
+          <MenuItem Header="{l:Str Gallery_Rename}" Command="{Binding RenameCommand}" />
+          <Separator />
+          <MenuItem Header="{l:Str Gallery_AddShotGroup}" Command="{Binding AddShotGroupCommand}" />
+          <Separator />
+          <MenuItem Header="{l:Str Gallery_RotateLeft}" Command="{Binding RotateLeftCommand}" />
+          <MenuItem Header="{l:Str Gallery_RotateRight}" Command="{Binding RotateRightCommand}" />
+          <Separator />
+          <MenuItem Header="{l:Str Gallery_Add}" Command="{Binding AddCommand}" />
+          <MenuItem Header="{l:Str Gallery_SaveAs}" Command="{Binding SaveAsCommand}" />
+          <Separator />
+          <MenuItem Header="{l:Str Gallery_Cut}" Command="{Binding CutCommand}" InputGesture="{x:Static v:GalleryTabView.CutGesture}" />
+          <MenuItem Header="{l:Str Gallery_Copy}" Command="{Binding CopyCommand}" InputGesture="{x:Static v:GalleryTabView.CopyGesture}" />
+          <MenuItem Header="{l:Str Gallery_Paste}" Command="{Binding PasteCommand}" InputGesture="{x:Static v:GalleryTabView.PasteGesture}" />
+          <Separator />
+          <MenuItem Header="{l:Str Gallery_Delete}" Command="{Binding DeleteCommand}" InputGesture="Delete" />
+          <Separator />
+          <MenuItem Header="{l:Str Gallery_SelectAll}" Command="{Binding SelectAllCommand}" InputGesture="{x:Static v:GalleryTabView.SelectAllGesture}" />
+        </ContextMenu>
+      </ScrollViewer.ContextMenu>
+      <Panel>
+        <TextBlock x:Name="EmptyHint" Text="{l:Str Gallery_Empty}" IsVisible="{Binding IsEmpty}" TextWrapping="Wrap"
+                   HorizontalAlignment="Center" VerticalAlignment="Center" Margin="24" Opacity="0.7" />
+        <ItemsControl x:Name="CardList" ItemsSource="{Binding Cards}" Margin="4">
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="vm:GalleryCardViewModel">
+              <Border Classes="card" Classes.selected="{Binding IsSelected}" Margin="4" BorderThickness="1"
+                      BorderBrush="{DynamicResource GrtHeaderBg}" Background="Transparent">
+                <DockPanel>
+                  <TextBlock DockPanel.Dock="Top" Text="{Binding Header}" Margin="4,2" TextTrimming="CharacterEllipsis" />
+                  <Panel>
+                    <Image Source="{Binding Image}" Stretch="Uniform" StretchDirection="Both" HorizontalAlignment="Center"
+                           MaxHeight="{Binding $parent[v:GalleryTabView].PictureMaxHeight}" IsVisible="{Binding HasImage}" />
+                    <StackPanel IsVisible="{Binding !HasImage}" Height="200" HorizontalAlignment="Center" Spacing="4">
+                      <PathIcon Data="{StaticResource IconFile}" Width="48" Height="48" Margin="0,60,0,0" />
+                      <TextBlock Text="{Binding Extension}" HorizontalAlignment="Center" />
+                    </StackPanel>
+                  </Panel>
+                </DockPanel>
+              </Border>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </Panel>
+    </ScrollViewer>
+  </DockPanel>
+</UserControl>

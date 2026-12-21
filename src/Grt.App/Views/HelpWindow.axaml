@@ -1,0 +1,51 @@
+<!-- Copyright © 2026 XquiziT Arms. Licensed under the GNU General Public License v3.0; see LICENSE and NOTICE. -->
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:v="using:Grt.App.Views"
+        xmlns:vm="using:Grt.App.ViewModels"
+        xmlns:l="using:Grt.App"
+        x:Class="Grt.App.Views.HelpWindow"
+        x:DataType="vm:HelpViewModel"
+        Title="{Binding Title}"
+        Width="{l:Scaled 980}" Height="{l:Scaled 900}" MinWidth="{l:Scaled 300}" MinHeight="{l:Scaled 200}" Background="{DynamicResource GrtPaperBg}">
+  <Window.KeyBindings>
+    <KeyBinding Gesture="{OnPlatform Default=Ctrl+P, macOS=Cmd+P}" Command="{Binding PrintCommand}" />
+  </Window.KeyBindings>
+  <DockPanel>
+    <DockPanel DockPanel.Dock="Top" Margin="4">
+      <!-- Search every help page; Ctrl+F focuses the box, Enter opens the first hit -->
+      <TextBox x:Name="SearchBox" DockPanel.Dock="Right" Width="{l:Scaled 260}" VerticalAlignment="Center"
+               AutomationProperties.Name="{l:Str Help_Search}" PlaceholderText="{l:Str Help_Search}"
+               Text="{Binding SearchText}" />
+      <StackPanel Orientation="Horizontal" Classes="toolbar text" Spacing="2">
+        <Button Tag="arrow_left" Content="{l:Str Report_Back}" Command="{Binding BackCommand}" IsEnabled="{Binding CanGoBack}" />
+        <Button Tag="arrow_right" Content="{l:Str Report_Forward}" Command="{Binding ForwardCommand}" IsEnabled="{Binding CanGoForward}" />
+        <Button Tag="home" Content="{l:Str Report_Home}" Command="{Binding HomeCommand}" />
+        <Button Tag="printer" Content="{l:Str Report_Print}" Command="{Binding PrintCommand}" />
+        <Button x:Name="CopyPageButton" Content="{l:Str Help_CopyPage}" Command="{Binding CopyPageCommand}" />
+      </StackPanel>
+    </DockPanel>
+    <!-- the hits: page name, then the passage with the search word marked; choosing one opens it there -->
+    <DockPanel x:Name="HitPanel" DockPanel.Dock="Left" Width="{l:Scaled 320}" IsVisible="{Binding IsSearching}" Margin="4,0,0,4">
+      <TextBlock x:Name="NothingFound" DockPanel.Dock="Top" Text="{l:Str Help_SearchNone}" IsVisible="{Binding NothingFound}"
+                 Margin="8" TextWrapping="Wrap" />
+      <ListBox x:Name="HitList" ItemsSource="{Binding Hits}" AutomationProperties.Name="{l:Str Help_Search}"
+               ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+        <ListBox.ItemTemplate>
+          <DataTemplate x:DataType="vm:HelpHit">
+            <StackPanel Spacing="2">
+              <TextBlock Text="{Binding PageTitle}" FontWeight="SemiBold" TextWrapping="Wrap" />
+              <TextBlock TextWrapping="Wrap" FontSize="{l:FontSize 12}"><Run Text="{Binding Before}" /><Run Text="{Binding Match}" FontWeight="Bold" Background="#66FFC107" /><Run Text="{Binding After}" /></TextBlock>
+            </StackPanel>
+          </DataTemplate>
+        </ListBox.ItemTemplate>
+      </ListBox>
+    </DockPanel>
+    <!-- GRT's pages are GRC's: credited under every page -->
+    <TextBlock x:Name="Credit" DockPanel.Dock="Bottom" Text="{l:Str Help_Credit}" FontSize="{l:FontSize 11}" Opacity="0.7"
+               Margin="8,2,8,4" HorizontalAlignment="Center" TextWrapping="Wrap" />
+    <ScrollViewer x:Name="Scroller" HorizontalScrollBarVisibility="Disabled">
+      <v:DokuPageView x:Name="Page" Margin="16" />
+    </ScrollViewer>
+  </DockPanel>
+</Window>

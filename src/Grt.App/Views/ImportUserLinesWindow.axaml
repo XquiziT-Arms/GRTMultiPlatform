@@ -1,0 +1,49 @@
+<!-- Copyright © 2026 XquiziT Arms. Licensed under the GNU General Public License v3.0; see LICENSE and NOTICE. -->
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:l="using:Grt.App"
+        xmlns:vm="using:Grt.App.ViewModels"
+        x:Class="Grt.App.Views.ImportUserLinesWindow"
+        x:DataType="vm:ImportUserLinesViewModel"
+        Title="{l:Str Bnp1List_ImportUserTitle}" Width="{l:Scaled 860}" Height="{l:Scaled 520}" WindowStartupLocation="CenterOwner">
+  <DockPanel Margin="10">
+    <TextBlock DockPanel.Dock="Top" Text="{Binding From}" TextWrapping="Wrap" FontWeight="SemiBold" />
+    <TextBlock DockPanel.Dock="Top" Text="{l:Str Bnp1List_ImportUserDescr}" TextWrapping="Wrap" Margin="0,6,0,8" />
+    <DockPanel DockPanel.Dock="Bottom" Margin="0,10,0,0">
+      <StackPanel Orientation="Horizontal" Spacing="8">
+        <Button Content="{l:Str BringBack_All}" Command="{Binding AllCommand}" />
+        <Button Content="{l:Str BringBack_None}" Command="{Binding NoneCommand}" />
+      </StackPanel>
+      <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="12">
+        <Button Content="{l:Str Cancel}" IsCancel="True" Click="OnCancel" MinWidth="{l:Scaled 110}" HorizontalContentAlignment="Center" />
+        <Button x:Name="ImportButton" Content="{l:Str Meas_Import}" IsDefault="True" IsEnabled="{Binding CanImport}" Click="OnImport"
+                MinWidth="{l:Scaled 110}" HorizontalContentAlignment="Center" />
+      </StackPanel>
+    </DockPanel>
+    <Grid DockPanel.Dock="Top" ColumnDefinitions="32,3*,3*,2*,3*" Margin="0,0,0,2">
+      <TextBlock Grid.Column="1" Text="{l:Str BringBack_Powder}" FontWeight="SemiBold" />
+      <TextBlock Grid.Column="2" Text="{l:Str BringBack_Name}" FontWeight="SemiBold" />
+      <TextBlock Grid.Column="3" Text="Ba" FontWeight="SemiBold" />
+      <TextBlock Grid.Column="4" Text="{l:Str BringBack_Change}" FontWeight="SemiBold" />
+    </Grid>
+    <Border BorderBrush="{DynamicResource GrtBorder}" BorderThickness="1">
+      <ScrollViewer HorizontalScrollBarVisibility="Disabled">
+        <ItemsControl ItemsSource="{Binding Rows}">
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="vm:ImportUserLineRow">
+              <Grid ColumnDefinitions="32,3*,3*,2*,3*" Margin="0,1">
+                <CheckBox IsChecked="{Binding Bring}" Margin="6,0,0,0" AutomationProperties.Name="{Binding Spoken}" />
+                <TextBlock Grid.Column="1" Text="{Binding Powder}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"
+                           ToolTip.Tip="{Binding Powder}" Margin="0,0,8,0" />
+                <TextBlock Grid.Column="2" Text="{Binding Name}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"
+                           ToolTip.Tip="{Binding Name}" Margin="0,0,8,0" />
+                <TextBlock Grid.Column="3" Text="{Binding Value}" VerticalAlignment="Center" TextWrapping="Wrap" Margin="0,0,8,0" />
+                <TextBlock Grid.Column="4" Text="{Binding Change}" VerticalAlignment="Center" TextWrapping="Wrap" />
+              </Grid>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </ScrollViewer>
+    </Border>
+  </DockPanel>
+</Window>

@@ -1,0 +1,106 @@
+<!-- Copyright © 2026 XquiziT Arms. Licensed under the GNU General Public License v3.0; see LICENSE and NOTICE. -->
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:l="using:Grt.App"
+        xmlns:v="using:Grt.App.Views"
+        xmlns:vm="using:Grt.App.ViewModels"
+        x:Class="Grt.App.Views.ChronoVsSimWindow"
+        x:DataType="vm:ChronoVsSimViewModel"
+        Title="{Binding WindowTitle}" Width="{l:Scaled 820}" Height="{l:Scaled 680}" WindowStartupLocation="CenterOwner">
+  <Window.Styles>
+    <Style Selector="Grid.row > TextBlock">
+      <Setter Property="Margin" Value="6,2" />
+      <Setter Property="HorizontalAlignment" Value="Right" />
+    </Style>
+    <Style Selector="Grid.row > TextBlock:nth-child(1)">
+      <Setter Property="HorizontalAlignment" Value="Left" />
+    </Style>
+    <Style Selector="Grid.head > TextBlock">
+      <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+    <Style Selector="Grid.best > TextBlock">
+      <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+  </Window.Styles>
+  <DockPanel>
+    <DockPanel DockPanel.Dock="Bottom" Margin="10,0,10,10">
+      <Button x:Name="CloseButton" DockPanel.Dock="Right" MinWidth="100" Margin="8,0,0,0"
+              HorizontalContentAlignment="Center" Content="{l:Str ChronoVsSim_Close}" IsCancel="True" Click="OnClose" />
+      <Button x:Name="SaveButton" DockPanel.Dock="Right" MinWidth="100" HorizontalContentAlignment="Center"
+              Content="{l:Str ChronoVsSim_Save}" IsVisible="{Binding CanSave}" IsEnabled="{Binding !Busy}" Click="OnSave" />
+      <!-- The saved picture on white, so a printed Pictures/Files tab takes little toner -->
+      <CheckBox x:Name="LightPictureBox" DockPanel.Dock="Right" Margin="0,0,10,0" Content="{l:Str ChronoVsSim_LightPicture}"
+                IsChecked="{Binding LightPicture}" IsVisible="{Binding CanSave}" />
+      <TextBlock x:Name="SaveStatus" Text="{Binding SaveStatus}" VerticalAlignment="Center" TextWrapping="Wrap" />
+    </DockPanel>
+    <!-- what Save to Pictures/Files draws: everything but the buttons, on the window's background, at the size the
+         window shows it: it fills a bigger window (the chart grows) and keeps its full size in a smaller one
+         (scroll bars), so the picture always holds every column and row -->
+    <ScrollViewer x:Name="PictureScroll" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
+    <ThemeVariantScope x:Name="PictureTheme">
+    <Border x:Name="Picture" Padding="10" Background="{Binding $parent[Window].Background}">
+      <DockPanel>
+        <SelectableTextBlock x:Name="SummaryText" DockPanel.Dock="Bottom" Margin="0,8,0,0" Text="{Binding Summary}" TextWrapping="Wrap" />
+        <StackPanel DockPanel.Dock="Top" Margin="0,0,0,6">
+          <TextBlock Text="{l:Str ChronoVsSim_Title}" FontWeight="SemiBold" FontSize="{l:FontSize 15}" />
+          <TextBlock Text="{l:Str ChronoVsSim_Subtitle}" Opacity="0.75" />
+          <TextBlock x:Name="ModelLabel" Text="{Binding ModelLabel}" IsVisible="{Binding HasModelLabel}" FontWeight="SemiBold" Margin="0,4,0,0" />
+          <TextBlock Text="{l:Str ChronoVsSim_Busy}" IsVisible="{Binding Busy}" Margin="0,4,0,0" />
+        </StackPanel>
+        <!-- the number columns are as wide as their widest text (header or row), shared by the header and every row -->
+        <Grid RowDefinitions="*,Auto,Auto" Grid.IsSharedSizeScope="True">
+          <v:ChronoVsSimChart x:Name="Chart" MinHeight="260" MinWidth="{l:Scaled 480}" Points="{Binding Points}"
+                              ChargeUnit="{Binding ChargeUnit}" VelocityUnit="{Binding VelocityUnit}" />
+          <Grid Grid.Row="1" Classes="row head" Margin="0,8,0,0">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*" MinWidth="{l:Scaled 120}" />
+              <ColumnDefinition Width="Auto" MinWidth="{l:Scaled 70}" SharedSizeGroup="c1" />
+              <ColumnDefinition Width="Auto" MinWidth="{l:Scaled 70}" SharedSizeGroup="c2" />
+              <ColumnDefinition Width="Auto" MinWidth="{l:Scaled 70}" SharedSizeGroup="c3" />
+              <ColumnDefinition Width="Auto" MinWidth="{l:Scaled 70}" SharedSizeGroup="c4" />
+              <ColumnDefinition Width="Auto" MinWidth="{l:Scaled 70}" SharedSizeGroup="c5" />
+              <ColumnDefinition Width="Auto" MinWidth="{l:Scaled 70}" SharedSizeGroup="c6" />
+              <ColumnDefinition Width="Auto" MinWidth="{l:Scaled 70}" SharedSizeGroup="c7" />
+            </Grid.ColumnDefinitions>
+            <TextBlock Text="{l:Str ChronoVsSim_Name}" />
+            <TextBlock Grid.Column="1" Text="{Binding ChargeHeader}" />
+            <TextBlock Grid.Column="2" Text="{l:Str ChronoVsSim_Shots}" />
+            <TextBlock Grid.Column="3" Text="{Binding MeasuredHeader}" />
+            <TextBlock Grid.Column="4" Text="{Binding SimHeader}" />
+            <TextBlock Grid.Column="5" Text="{l:Str ChronoVsSim_Diff}" />
+            <TextBlock Grid.Column="6" Text="{l:Str ChronoVsSim_Sd}" />
+            <TextBlock Grid.Column="7" x:Name="EsHeader" Text="{l:Str ChronoVsSim_Es}" />
+          </Grid>
+          <ItemsControl Grid.Row="2" x:Name="RowList" ItemsSource="{Binding Rows}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="vm:ChronoVsSimRowView">
+                <Grid Classes="row" Classes.best="{Binding IsBest}">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" MinWidth="{l:Scaled 120}" />
+                    <ColumnDefinition Width="Auto" MinWidth="{l:Scaled 70}" SharedSizeGroup="c1" />
+                    <ColumnDefinition Width="Auto" MinWidth="{l:Scaled 70}" SharedSizeGroup="c2" />
+                    <ColumnDefinition Width="Auto" MinWidth="{l:Scaled 70}" SharedSizeGroup="c3" />
+                    <ColumnDefinition Width="Auto" MinWidth="{l:Scaled 70}" SharedSizeGroup="c4" />
+                    <ColumnDefinition Width="Auto" MinWidth="{l:Scaled 70}" SharedSizeGroup="c5" />
+                    <ColumnDefinition Width="Auto" MinWidth="{l:Scaled 70}" SharedSizeGroup="c6" />
+                    <ColumnDefinition Width="Auto" MinWidth="{l:Scaled 70}" SharedSizeGroup="c7" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis" ToolTip.Tip="{Binding Name}" />
+                  <TextBlock Grid.Column="1" Text="{Binding Charge}" />
+                  <TextBlock Grid.Column="2" Text="{Binding Shots}" />
+                  <TextBlock Grid.Column="3" Text="{Binding Measured}" />
+                  <TextBlock Grid.Column="4" Text="{Binding Sim}" />
+                  <TextBlock Grid.Column="5" Text="{Binding Diff}" />
+                  <TextBlock Grid.Column="6" Text="{Binding Sd}" />
+                  <TextBlock Grid.Column="7" Text="{Binding Es}" />
+                </Grid>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </Grid>
+      </DockPanel>
+    </Border>
+    </ThemeVariantScope>
+    </ScrollViewer>
+  </DockPanel>
+</Window>

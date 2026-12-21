@@ -1,0 +1,20 @@
+# Vivacity of ADI's powders, its versions of Hodgdon's included, from the ADI Powders Handloaders' Guide, 6th edition
+# (2013), published online; rifle loads only (not the guide's pistol-barrel section); fitted, per powder, to the
+# muzzle speeds of ten max loads, fewer where the maker publishes fewer, in BNP1 mode at GMP's defaults (pressure
+# exponent 0.9, British pressure ratio): least squares on the relative speed misses. The loads: case 95 to 105 % full
+# and at least 95 % burnt at the muzzle, one load per cartridge first; where there are too few, the loads that miss
+# these limits least. Not from the book: bnp1-book-powders.csv keeps Table A4.1, and the base and the GRT names come
+# from its row with the same maker and powder. vivacity is per second per 100 bar (book units); ref_bar is the burn
+# law's reference pressure it was fitted at (Bnp1Book rescales it to Bnp1Model.ReferencePressure).
+# AR 2205 is not in the book; base and names from bnp1-extra-powders.csv.
+# H4227, IMR 4227 and AR 2205 are one powder under three names: they share ten loads and one
+# value.
+maker,powder,vivacity,ref_bar
+ADI,AR 2205,88.94,2500
+ADI,AR2206H,59.56,2500
+ADI,AR2208,57.91,2500
+ADI,AR2209,46.24,2500
+ADI,AR2213 SC,41.26,2500
+ADI,AR2217,36.58,2500
+ADI,AR2219,63.98,2500
+ADI,Benchmark 2,61.16,2500

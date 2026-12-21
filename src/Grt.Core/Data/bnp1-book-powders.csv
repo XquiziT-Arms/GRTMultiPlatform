@@ -1,0 +1,132 @@
+# Vivacity of commercial rifle powders, Appendix 4 (Table A4.1, pp. 232-234) of Geoffrey Kolbe,
+# "Classical Internal Ballistics", used with the author's permission.
+# vivacity is per second per 100 bar (book units); base agrees with kolbe-powder-base.csv: the book itself has
+# CFE-223 (on purpose), S321 and S341 as single base and Reload Swiss RS 50 and RS 62 as double base; Charlie's check of every
+# row makes the first three double and the two Reload Swiss powders single. grt_maker/grt_names: the same powder in
+# GRT's database (names separated by |), blank when it has none. H4831SC is Hodgdon's H4831 in shorter grains ("exact
+# ballistic copy", Hodgdon), so it takes H4831's value.
+maker,powder,base,vivacity,page,grt_maker,grt_names
+ADI,AR2207,Single,91.2,232,,
+ADI,AR2219,Single,81.3,232,ADI,AR 2219
+ADI,Benchmark 2,Single,70.8,232,ADI,BM 2
+ADI,AR2206H,Single,69.5,232,ADI,AR 2206H
+ADI,AR2208,Single,63.5,232,ADI,AR 2208
+ADI,AR2209,Single,51.9,232,ADI,AR 2209
+ADI,AR2213 SC,Single,45.5,232,ADI,AR 2213SC
+ADI,AR2217,Single,39.9,232,ADI,AR 2217
+ADI,AR2225,Single,36.5,232,,
+Alliant,RL7,Double,73.0,232,Alliant,Reloder 7
+Alliant,RL10X,Double,66.9,232,Alliant,Reloder 10x
+Alliant,AR Comp,Double,62.5,232,Alliant,AR-Comp
+Alliant,RL 15.5,Double,58.4,232,Alliant,Reloder TS 15.5
+Alliant,RL 15,Double,51.9,232,Alliant,Reloder 15
+Alliant,2000-MR,Double,51.1,232,Alliant,2000-MR
+Alliant,RL 17,Double,48.9,232,Alliant,Reloder 17
+Alliant,RL 16,Double,46.3,232,Alliant,Reloder 16
+Alliant,RL 23,Double,42.0,232,Alliant,Reloder 23
+Alliant,RL 19,Double,41.2,232,Alliant,Reloder 19
+Alliant,RL 22,Double,40.3,232,Alliant,Reloder 22
+Alliant,RL 26,Double,39.5,232,Alliant,Reloder 26
+Alliant,RL 33,Double,31.8,232,Alliant,Reloder 33
+Chemie Swiss,RS 30,Single,105,232,ReloadSwiss,RS 30
+Chemie Swiss,RS 36,Single,95.2,232,ReloadSwiss,RS 36
+Chemie Swiss,RS 40,Double,60.5,232,ReloadSwiss,RS 40
+Chemie Swiss,RS 50,Single,58.3,232,ReloadSwiss,RS 50
+Chemie Swiss,RS 52,Double,54.1,232,ReloadSwiss,RS 52
+Chemie Swiss,RS 60,Double,48.9,232,ReloadSwiss,RS 60
+Chemie Swiss,RS 62,Single,48.1,232,ReloadSwiss,RS 62
+Chemie Swiss,RS 70,Double,42.5,232,ReloadSwiss,RS 70
+Chemie Swiss,RS 76,Double,34.4,232,ReloadSwiss,RS 76
+Chemie Swiss,RS 80,Double,30.2,232,ReloadSwiss,RS 80
+Hodgdon,H4198,Single,91.2,232,Hodgdon,H4198
+Hodgdon,H322,Single,81.3,232,Hodgdon,H322
+Hodgdon,Benchmark,Single,70.8,232,Hodgdon,Benchmark
+Hodgdon,H4895,Single,69.5,232,Hodgdon,H4895
+Hodgdon,Varget,Single,63.5,232,Hodgdon,Varget
+Hodgdon,CFE-223,Double,61.8,232,Hodgdon,CFE-223|CFE-223 (approx.)
+Hodgdon,H4350,Single,51.9,232,Hodgdon,H4350
+Hodgdon,H4831,Single,45.5,232,Hodgdon,H4831|H4831SC
+Hodgdon,H1000,Single,39.9,232,Hodgdon,H1000
+Hodgdon,Retumbo,Single,36.5,232,Hodgdon,Retumbo
+Hodgdon,CFE-BLK,Double,83.2,232,Hodgdon,CFE-BLK
+Hodgdon,H335,Double,58.3,232,Hodgdon,H335
+Hodgdon,BL-C(2),Double,55.8,232,Hodgdon,BL-C2
+Hodgdon,H380,Double,49.8,232,,
+Hodgdon,US869,Double,29.5,232,,
+IMR,4227,Single,123,233,IMR,4227
+IMR,4198,Single,89.6,233,IMR,4198
+IMR,3031,Single,72.9,233,IMR,3031
+IMR,8208,Single,72.9,233,IMR,8208 XBR
+IMR,4064,Single,67.8,233,IMR,4064
+IMR,4320,Single,66.9,233,,
+IMR,4895,Single,60.9,233,IMR,4895
+IMR,4350,Single,51.1,233,IMR,4350
+IMR,4831,Single,48.9,233,IMR,4831
+IMR,7828,Single,43.8,233,IMR,7828 SSC
+Lovex,S053,Single,123,233,Lovex,S053-01
+Lovex,S060,Single,71.2,233,Lovex,S060-02
+Lovex,S062,Single,58.3,233,Lovex,S062-02
+Lovex,S065,Single,53.6,233,Lovex,S065-01
+Lovex,S070,Single,47.2,233,Lovex,S070-02
+Lovex,S071,Single,45.5,233,Lovex,S071-01
+Lovex,D063,Double,93.6,233,Lovex,D063-02
+Lovex,D060,Double,72.9,233,Lovex,D060-01
+Lovex,D073.4,Double,55.8,233,Lovex,D073-04
+Lovex,D073.5,Double,55.3,233,Lovex,D073-05
+Lovex,D073.6,Double,51.5,233,Lovex,D073-06
+Lovex,D100,Double,31.0,233,,
+Norma,200,Double,72.9,233,Norma,200
+Norma,201,Double,63.0,233,Norma,201
+Norma,202,Double,58.3,233,Norma,202
+Norma,203B,Double,54.1,233,Norma,203B
+Norma,URP,Double,47.2,233,Norma,URP
+Norma,204,Double,46.3,233,Norma,204
+Norma,MRP,Double,42.0,233,Norma,MRP
+Norma,217,Double,36.1,233,Norma,217
+Ramshot,X-Terminator,Double,62.5,233,Ramshot,X-Terminator
+Ramshot,TAC,Double,57.1,233,Ramshot,TAC
+Ramshot,Wild Boar,Double,54.9,233,Ramshot,Wild Boar
+Ramshot,Big Game,Double,48.1,233,Ramshot,Big Game
+Ramshot,Hunter,Double,45.5,233,Ramshot,Hunter
+Ramshot,Magnum,Double,34.0,233,Ramshot,Magnum
+Ramshot,LRT,Double,31.0,233,,
+Somchem,S321,Double,72.9,234,Somchem,S321
+Somchem,S335,Single,66.1,234,Somchem,S335
+Somchem,S341,Double,58.3,234,Somchem,S341
+Somchem,S365,Single,49.8,234,Somchem,S365
+Somchem,S385,Single,42.9,234,Somchem,S385
+Vectan,TU3000,Single,74.6,234,Vectan,Tubal 3000
+Vectan,TU5000,Single,60.9,234,Vectan,Tubal 5000
+Vectan,TU7000,Single,53.2,234,Vectan,Tubal 7000
+Vectan,TU8000,Single,44.6,234,Vectan,Tubal 8000
+Vectan,SP3,Double,120,234,Vectan,SP 3
+Vectan,SP10,Double,67.8,234,,
+Vectan,SP9,Double,65.2,234,Vectan,SP 9
+Vectan,SP11,Double,57.5,234,Vectan,SP 11|SP11
+Vectan,SP7,Double,53.2,234,,
+Vectan,SP12,Double,41.2,234,Vectan,SP12
+Vectan,SP13,Double,34.3,234,,
+Vihtavuori,N110,Single,122,234,Vihtavuori,N110
+Vihtavuori,N120,Single,98.0,234,Vihtavuori,N120
+Vihtavuori,N130,Single,81.3,234,Vihtavuori,N130
+Vihtavuori,N133,Single,76.5,234,Vihtavuori,N133
+Vihtavuori,N135,Single,67.8,234,Vihtavuori,N135
+Vihtavuori,N140,Single,61.8,234,Vihtavuori,N140
+Vihtavuori,N150,Single,59.2,234,Vihtavuori,N150
+Vihtavuori,N555,Single,49.3,234,Vihtavuori,N555
+Vihtavuori,N160,Single,48.1,234,Vihtavuori,N160
+Vihtavuori,N165,Single,43.8,234,Vihtavuori,N165
+Vihtavuori,N170,Single,37.8,234,Vihtavuori,N170
+Vihtavuori,24N41,Single,33.5,234,Vihtavuori,24N41
+Vihtavuori,20N29,Single,28.8,234,Vihtavuori,20N29
+Vihtavuori,N530,Double,67.8,234,Vihtavuori,N530
+Vihtavuori,N540,Double,54.0,234,Vihtavuori,N540
+Vihtavuori,N550,Double,48.1,234,Vihtavuori,N550
+Vihtavuori,N560,Double,39.5,234,Vihtavuori,N560
+Vihtavuori,N570,Double,34.4,234,Vihtavuori,N570
+Vihtavuori,N568,Double,33.5,234,Vihtavuori,N568
+Winchester,Staball Match,Double,50.6,234,Winchester,StaBALL Match
+Winchester,748,Double,48.9,234,Winchester,748
+Winchester,Staball 6.5,Double,45.5,234,Winchester,StaBall 6.5
+Winchester,760,Double,43.8,234,Winchester,760
+Winchester,Staball HD,Double,34.0,234,Winchester,StaBall HD

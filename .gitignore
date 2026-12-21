@@ -1,0 +1,31 @@
+# Build output
+bin/
+obj/
+dist/
+TestResults/
+__pycache__/
+*.pyc
+
+# Gordon's Reloading Tool: its program, database and folders belong to its rights holders
+/GordonsReloadingTool.*
+/grt-db.secret
+/datasheet/
+/doku/
+/libs/
+/locales/
+*.db-journal
+
+# Your own loads and plugins
+*.grtload
+*.grtrace
+/loads/
+/plugins/
+/bundled-plugins/
+
+# Signing certificates and private keys
+*.cer
+*.key
+*.pfx
+*.priv
+
+.DS_Store

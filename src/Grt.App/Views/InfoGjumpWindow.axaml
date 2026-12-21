@@ -1,0 +1,30 @@
+<!-- Copyright © 2026 XquiziT Arms. Licensed under the GNU General Public License v3.0; see LICENSE and NOTICE. -->
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:v="using:Grt.App.Views"
+        xmlns:l="using:Grt.App"
+        x:Class="Grt.App.Views.InfoGjumpWindow"
+        Title="{l:Str InfoGjump_Title}" Width="{l:Scaled 820}" Height="{l:Scaled 560}" MinWidth="{l:Scaled 400}" MinHeight="{l:Scaled 300}" WindowStartupLocation="CenterOwner">
+  <!-- GRT's InfoGjumpWin: the framed warning, "Read & understood", Unlock (only once ticked) and Close -->
+  <DockPanel Margin="10">
+    <DockPanel DockPanel.Dock="Bottom" Margin="0,10,0,0">
+      <CheckBox x:Name="Understood" DockPanel.Dock="Left" Content="{l:Str InfoGjump_Understood}" VerticalAlignment="Center" />
+      <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8">
+        <Button x:Name="UnlockButton" MinWidth="140" HorizontalContentAlignment="Center" Content="{l:Str InfoGjump_Unlock}"
+                IsEnabled="{Binding #Understood.IsChecked}" Click="OnUnlock" />
+        <Button MinWidth="140" HorizontalContentAlignment="Center" Content="{l:Str Info_Close}" IsCancel="True" IsDefault="True" Click="OnClose" />
+      </StackPanel>
+    </DockPanel>
+    <Border BorderBrush="{DynamicResource GrtDerived}" BorderThickness="1" CornerRadius="3" Padding="12,8,12,12">
+      <DockPanel>
+        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Spacing="6">
+          <Image Source="/Assets/Icons/icn_info_rhombus_32x32.png" Width="20" Height="20" />
+          <TextBlock Text="{l:Str InfoGjump_Title}" VerticalAlignment="Center" />
+        </StackPanel>
+        <ScrollViewer HorizontalScrollBarVisibility="Disabled">
+          <v:DokuPageView x:Name="Page" Margin="0,6,0,0" />
+        </ScrollViewer>
+      </DockPanel>
+    </Border>
+  </DockPanel>
+</Window>

@@ -1,0 +1,24 @@
+# Vivacity of Hodgdon's rifle powders from Hodgdon's Annual Manuals (2024, and 2017 for what the 2024 one leaves out),
+# fitted, per powder, to the muzzle speeds of ten max loads, fewer where the maker publishes fewer, in BNP1 mode at
+# GMP's defaults (pressure exponent 0.9, British pressure ratio): least squares on the relative speed misses. The
+# loads: case 95 to 105 % full and at least 95 % burnt at the muzzle, one load per cartridge first; where there are
+# too few, the loads that miss these limits least. Not from the book: bnp1-book-powders.csv keeps Table A4.1, and the
+# base and the GRT names come from its row with the same maker and powder. vivacity is per second per 100 bar (book
+# units); ref_bar is the burn law's reference pressure it was fitted at (Bnp1Book rescales it to
+# Bnp1Model.ReferencePressure).
+maker,powder,vivacity,ref_bar
+Hodgdon,BL-C(2),45.99,2500
+Hodgdon,Benchmark,64.64,2500
+Hodgdon,CFE-223,47.93,2500
+Hodgdon,CFE-BLK,65.39,2500
+Hodgdon,H1000,37.09,2500
+Hodgdon,H322,64.62,2500
+Hodgdon,H335,50.53,2500
+Hodgdon,H380,41.97,2500
+Hodgdon,H4198,79.17,2500
+Hodgdon,H4350,46.92,2500
+Hodgdon,H4831,41.56,2500
+Hodgdon,H4895,57.41,2500
+Hodgdon,Retumbo,36.13,2500
+Hodgdon,US869,27.51,2500
+Hodgdon,Varget,57.75,2500

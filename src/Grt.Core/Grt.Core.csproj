@@ -1,0 +1,40 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\Grt.Engine\Grt.Engine.csproj" />
+    <ProjectReference Include="..\Grt.DbCodec\Grt.DbCodec.csproj" />
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="10.0.9" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Grt.Core.Tests" />
+    <InternalsVisibleTo Include="Grt.App.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Data\bnp1-book-powders.csv" LogicalName="Grt.Core.Data.bnp1-book-powders.csv" />
+    <EmbeddedResource Include="Data\bnp1-hodgdon-fit.csv" LogicalName="Grt.Core.Data.bnp1-hodgdon-fit.csv" />
+    <EmbeddedResource Include="Data\bnp1-vihtavuori-fit.csv" LogicalName="Grt.Core.Data.bnp1-vihtavuori-fit.csv" />
+    <EmbeddedResource Include="Data\bnp1-imr-winchester-fit.csv" LogicalName="Grt.Core.Data.bnp1-imr-winchester-fit.csv" />
+    <EmbeddedResource Include="Data\bnp1-lyman-fit.csv" LogicalName="Grt.Core.Data.bnp1-lyman-fit.csv" />
+    <EmbeddedResource Include="Data\bnp1-alliant-fit.csv" LogicalName="Grt.Core.Data.bnp1-alliant-fit.csv" />
+    <EmbeddedResource Include="Data\bnp1-western-fit.csv" LogicalName="Grt.Core.Data.bnp1-western-fit.csv" />
+    <EmbeddedResource Include="Data\bnp1-explosia-fit.csv" LogicalName="Grt.Core.Data.bnp1-explosia-fit.csv" />
+    <EmbeddedResource Include="Data\bnp1-adi-fit.csv" LogicalName="Grt.Core.Data.bnp1-adi-fit.csv" />
+    <EmbeddedResource Include="Data\bnp1-reload-swiss-fit.csv" LogicalName="Grt.Core.Data.bnp1-reload-swiss-fit.csv" />
+    <EmbeddedResource Include="Data\bnp1-vectan-fit.csv" LogicalName="Grt.Core.Data.bnp1-vectan-fit.csv" />
+    <EmbeddedResource Include="Data\bnp1-somchem-fit.csv" LogicalName="Grt.Core.Data.bnp1-somchem-fit.csv" />
+    <EmbeddedResource Include="Data\bnp1-accurate-fit.csv" LogicalName="Grt.Core.Data.bnp1-accurate-fit.csv" />
+    <EmbeddedResource Include="Data\bnp1-hodgdon-manual-fit.csv" LogicalName="Grt.Core.Data.bnp1-hodgdon-manual-fit.csv" />
+    <EmbeddedResource Include="Data\bnp1-vihtavuori-guide-fit.csv" LogicalName="Grt.Core.Data.bnp1-vihtavuori-guide-fit.csv" />
+    <EmbeddedResource Include="Data\bnp1-rws-fit.csv" LogicalName="Grt.Core.Data.bnp1-rws-fit.csv" />
+    <EmbeddedResource Include="Data\bnp1-shooters-world-fit.csv" LogicalName="Grt.Core.Data.bnp1-shooters-world-fit.csv" />
+    <EmbeddedResource Include="Data\bnp1-extra-powders.csv" LogicalName="Grt.Core.Data.bnp1-extra-powders.csv" />
+    <EmbeddedResource Include="Data\kolbe-powder-base.csv" LogicalName="Grt.Core.Data.kolbe-powder-base.csv" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Include="..\Shared\SqliteImage.cs" Link="SqliteImage.cs" />
+  </ItemGroup>
+
+</Project>

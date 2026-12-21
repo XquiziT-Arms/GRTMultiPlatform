@@ -1,0 +1,63 @@
+<!-- Copyright © 2026 XquiziT Arms. Licensed under the GNU General Public License v3.0; see LICENSE and NOTICE. -->
+<!-- GRT's ExportDrawingWin: page format and direction, width/height, colors and effects, dimensioning, values
+     table, pen size, "Show exported file", Save image / Close -->
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:l="using:Grt.App"
+        xmlns:vm="using:Grt.App.ViewModels"
+        x:Class="Grt.App.Views.ExportDrawingWindow"
+        x:DataType="vm:ExportDrawingViewModel"
+        Title="{l:Str ExpDrw_Title}" SizeToContent="WidthAndHeight" MinWidth="{l:Scaled 400}" CanResize="True"
+        WindowStartupLocation="CenterOwner">
+  <Window.Styles>
+    <Style Selector="StackPanel.box > :is(Control)">
+      <Setter Property="Margin" Value="0,3" />
+    </Style>
+    <Style Selector="TextBox">
+      <Setter Property="HorizontalContentAlignment" Value="Right" />
+    </Style>
+  </Window.Styles>
+  <!-- GRT's layout: a "Format" frame (size list, direction, width/height, colors and effects, dimensioning,
+       table, pen size), then "Show exported file" and Close / Save image below it -->
+  <DockPanel Margin="12">
+    <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Center" Spacing="12" Margin="0,14,0,0">
+      <Button x:Name="CloseButton" Content="{l:Str ExpDrw_Close}" MinWidth="90" HorizontalContentAlignment="Center"
+              IsCancel="True" Click="OnClose" />
+      <Button x:Name="SaveButton" Content="{l:Str ExpDrw_Save}" MinWidth="90" HorizontalContentAlignment="Center"
+              IsDefault="True" Command="{Binding SaveCommand}" />
+    </StackPanel>
+    <CheckBox DockPanel.Dock="Bottom" Content="{l:Str ExpDrw_ShowAfter}" IsChecked="{Binding ShowAfter}" Margin="0,10,0,0" />
+    <Border BorderBrush="{DynamicResource SystemControlForegroundBaseMediumLowBrush}" BorderThickness="1"
+            CornerRadius="3" Padding="10,6,10,8">
+      <StackPanel Classes="box">
+        <TextBlock Text="{l:Str ExpDrw_Format}" FontWeight="SemiBold" />
+        <Grid ColumnDefinitions="Auto,12,*">
+          <TextBlock Text="{l:Str ExpDrw_Size}" VerticalAlignment="Center" />
+          <ComboBox AutomationProperties.Name="{l:Str ExpDrw_Size}" x:Name="FormatBox" Grid.Column="2" HorizontalAlignment="Stretch" ItemsSource="{Binding Formats}"
+                    SelectedItem="{Binding Format}" />
+        </Grid>
+        <Grid ColumnDefinitions="*,12,*">
+          <RadioButton x:Name="PortraitRadio" Content="{l:Str ExpDrw_Portrait}" GroupName="direction"
+                       IsChecked="{Binding Portrait}" IsEnabled="{Binding DirectionEnabled}" />
+          <RadioButton x:Name="LandscapeRadio" Grid.Column="2" Content="{l:Str ExpDrw_Landscape}" GroupName="direction"
+                       IsChecked="{Binding Landscape}" IsEnabled="{Binding DirectionEnabled}" />
+        </Grid>
+        <Grid ColumnDefinitions="*,12,*" RowDefinitions="Auto,Auto">
+          <TextBlock Text="{l:Str ExpDrw_Width}" />
+          <TextBlock Grid.Column="2" Text="{l:Str ExpDrw_Height}" />
+          <TextBox AutomationProperties.Name="{l:Str ExpDrw_Width}" x:Name="WidthBox" Grid.Row="1" Text="{Binding WidthText}" />
+          <TextBox AutomationProperties.Name="{l:Str ExpDrw_Height}" x:Name="HeightBox" Grid.Row="1" Grid.Column="2" Text="{Binding HeightText}" />
+        </Grid>
+        <CheckBox x:Name="ColorsBox" Content="{l:Str ExpDrw_Colors}" IsChecked="{Binding Colors}" Margin="0,8,0,3" />
+        <CheckBox Content="{l:Str ExpDrw_Effect3D}" IsChecked="{Binding Effect3D}" IsEnabled="{Binding Effect3DEnabled}" />
+        <CheckBox Content="{l:Str ExpDrw_Glow}" IsChecked="{Binding Shadow}" IsEnabled="{Binding ShadowEnabled}" />
+        <CheckBox Content="{l:Str ExpDrw_Dimensioning}" IsChecked="{Binding Dimensioning}" />
+        <CheckBox Content="{l:Str ExpDrw_DimensionsTable}" IsChecked="{Binding DimensionsTable}" />
+        <Grid ColumnDefinitions="*,12,*" Margin="0,8,0,3">
+          <TextBlock Text="{l:Str ExpDrw_PenSize}" VerticalAlignment="Center" />
+          <TextBox AutomationProperties.Name="{l:Str ExpDrw_PenSize}" x:Name="PenBox" Grid.Column="2" Text="{Binding PenText}" />
+        </Grid>
+      </StackPanel>
+    </Border>
+  </DockPanel>
+</Window>

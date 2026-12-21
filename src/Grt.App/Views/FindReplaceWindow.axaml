@@ -1,0 +1,31 @@
+<!-- Copyright © 2026 XquiziT Arms. Licensed under the GNU General Public License v3.0; see LICENSE and NOTICE. -->
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:l="using:Grt.App"
+        xmlns:vm="using:Grt.App.ViewModels"
+        x:Class="Grt.App.Views.FindReplaceWindow"
+        x:DataType="vm:FindReplaceViewModel"
+        Title="{l:Str Find_Title}" Width="{l:Scaled 460}" SizeToContent="Height" WindowStartupLocation="CenterOwner">
+  <!-- GRT's UniversalSyntaxFieldFindReplaceWin: tf_find, doReplace + tf_repl, inSelection, findregex, buttons -->
+  <StackPanel Margin="10" Spacing="6">
+    <TextBlock x:Name="FindLabel" Text="{l:Str Find_Find}" />
+    <TextBox x:Name="FindBox" Text="{Binding FindText}" AutomationProperties.LabeledBy="{Binding #FindLabel}" />
+    <CheckBox x:Name="DoReplaceBox" Content="{l:Str Find_DoReplace}" IsChecked="{Binding DoReplace}" />
+    <TextBox x:Name="ReplaceBox" Text="{Binding ReplaceText}" IsEnabled="{Binding DoReplace}"
+             AutomationProperties.Name="{l:Str Find_DoReplace}" />
+    <CheckBox Content="{l:Str Find_InSelection}" IsChecked="{Binding InSelection}" IsEnabled="{Binding CanInSelection}" />
+    <CheckBox Content="{l:Str Find_RegEx}" IsChecked="{Binding UseRegex}" />
+    <CheckBox Content="{l:Str Find_FromCursor}" IsChecked="{Binding FromCursor}" />
+    <!-- the status on its own row, so a long translation of the buttons never squeezes it; Close for Escape's
+         visible twin -->
+    <TextBlock x:Name="StatusText" Text="{Binding Status}" TextWrapping="Wrap" Margin="0,6,0,0" />
+    <WrapPanel HorizontalAlignment="Right" Margin="0,6,0,0" ItemSpacing="6" LineSpacing="6">
+      <Button x:Name="ReplaceAllButton" Content="{l:Str Find_ReplaceAll}" Command="{Binding ReplaceAllCommand}"
+              IsEnabled="{Binding CanReplace}" />
+      <Button x:Name="ReplaceButton" Content="{l:Str Find_Replace}" Command="{Binding ReplaceCommand}"
+              IsEnabled="{Binding CanReplace}" />
+      <Button x:Name="NextButton" Content="{l:Str Find_Next}" Command="{Binding FindNextCommand}" IsDefault="True" />
+      <Button x:Name="CloseButton" Content="{l:Str Cmd_CloseWindow}" IsCancel="True" Click="OnClose" />
+    </WrapPanel>
+  </StackPanel>
+</Window>

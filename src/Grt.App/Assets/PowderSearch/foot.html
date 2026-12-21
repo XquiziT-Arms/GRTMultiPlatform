@@ -1,0 +1,55 @@
+</tbody>
+</table>
+</section>
+</main>
+
+<script>
+(function () {
+  // Click a column heading to sort by it; click again to reverse.
+  var table = document.getElementById('results');
+  var body = table.tBodies[0];
+  var heads = table.tHead.rows[0].cells;
+  function sortKey(row, col, numeric) {
+    var text = row.cells[col].textContent.trim();
+    if (!numeric) return text.toLowerCase();
+    var m = text.match(/-?\d+(?:\.\d+)?/);
+    return m ? parseFloat(m[0]) : null;
+  }
+  table.tHead.addEventListener('click', function (ev) {
+    var th = ev.target.closest('th[data-sort]');
+    if (!th) return;
+    var col = th.cellIndex;
+    var numeric = th.dataset.sort === 'num';
+    var up = th.getAttribute('aria-sort') !== 'ascending';
+    for (var i = 0; i < heads.length; i++) heads[i].removeAttribute('aria-sort');
+    th.setAttribute('aria-sort', up ? 'ascending' : 'descending');
+    var rows = Array.prototype.slice.call(body.rows);
+    rows.sort(function (a, b) {
+      var x = sortKey(a, col, numeric), y = sortKey(b, col, numeric);
+      if (x === y) return 0;
+      if (x === null) return 1;
+      if (y === null) return -1;
+      return (x < y ? -1 : 1) * (up ? 1 : -1);
+    });
+    rows.forEach(function (r) { body.appendChild(r); });
+  });
+})();
+
+(function () {
+  // Click a thumbnail to enlarge it; click it again, or another one, to close.
+  var shown = null;
+  function toggle(fig) {
+    if (shown && shown !== fig) shown.classList.remove('open');
+    fig.classList.toggle('open');
+    shown = fig.classList.contains('open') ? fig : null;
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('figure.thumb'), function (fig) {
+    fig.addEventListener('click', function () { toggle(fig); });
+    fig.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); toggle(fig); }
+    });
+  });
+})();
+</script>
+</body>
+</html>

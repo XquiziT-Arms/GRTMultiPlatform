@@ -1,0 +1,77 @@
+<!-- Copyright © 2026 XquiziT Arms. Licensed under the GNU General Public License v3.0; see LICENSE and NOTICE. -->
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:l="using:Grt.App"
+        xmlns:vm="using:Grt.App.ViewModels"
+        x:Class="Grt.App.Views.GunDbWindow"
+        x:DataType="vm:GunDbViewModel"
+        Title="{l:Str GunDb_Title}" Width="{l:Scaled 560}" Height="{l:Scaled 460}" WindowStartupLocation="CenterOwner">
+  <Window.KeyBindings>
+    <KeyBinding Gesture="{OnPlatform Default=Ctrl+N, macOS=Cmd+N}" Command="{Binding NewCommand}" />
+    <KeyBinding Gesture="{OnPlatform Default=Ctrl+Shift+N, macOS=Cmd+Shift+N}" Command="{Binding CopyCommand}" />
+    <KeyBinding Gesture="{OnPlatform Default=Ctrl+Shift+E, macOS=Cmd+Shift+E}" Command="{Binding EditCommand}" />
+    <KeyBinding Gesture="{OnPlatform Default=Ctrl+I, macOS=Cmd+I}" Command="{Binding ImportCommand}" />
+    <KeyBinding Gesture="{OnPlatform Default=Ctrl+E, macOS=Cmd+E}" Command="{Binding ExportCommand}" />
+    <KeyBinding Gesture="{OnPlatform Default=Ctrl+S, macOS=Cmd+S}" Command="{Binding SaveCommand}" />
+  </Window.KeyBindings>
+  <DockPanel Margin="8">
+    <!-- GRT's File menu (New, New with a copy, Save changes, Edit, Import, Export, Close) and Edit menu -->
+    <Menu DockPanel.Dock="Top" Margin="0,0,0,4">
+      <MenuItem Header="{l:Str GunDb_File}">
+        <MenuItem Header="{l:Str GunDb_New}" Command="{Binding NewCommand}" InputGesture="{OnPlatform Default=Ctrl+N, macOS=Cmd+N}" />
+        <MenuItem Header="{l:Str GunDb_Copy}" Command="{Binding CopyCommand}" InputGesture="{OnPlatform Default=Ctrl+Shift+N, macOS=Cmd+Shift+N}" />
+        <Separator />
+        <MenuItem Header="{l:Str GunDb_Save}" Command="{Binding SaveCommand}" InputGesture="{OnPlatform Default=Ctrl+S, macOS=Cmd+S}" />
+        <Separator />
+        <MenuItem Header="{l:Str GunDb_Edit}" Command="{Binding EditCommand}" InputGesture="{OnPlatform Default=Ctrl+Shift+E, macOS=Cmd+Shift+E}" />
+        <Separator />
+        <MenuItem Header="{l:Str GunDb_Import}" Command="{Binding ImportCommand}" InputGesture="{OnPlatform Default=Ctrl+I, macOS=Cmd+I}" />
+        <MenuItem Header="{l:Str GunDb_Export}" Command="{Binding ExportCommand}" InputGesture="{OnPlatform Default=Ctrl+E, macOS=Cmd+E}" />
+        <Separator />
+        <MenuItem Header="{l:Str GunDb_Close}" Click="OnCancel" />
+      </MenuItem>
+      <MenuItem Header="{l:Str Menu_Edit}">
+        <MenuItem Header="{l:Str GunDb_Edit}" Command="{Binding EditCommand}" />
+        <MenuItem Header="{l:Str GunDb_Delete}" Command="{Binding DeleteCommand}" />
+      </MenuItem>
+    </Menu>
+    <TextBlock DockPanel.Dock="Top" Text="{Binding UserError}" Foreground="{DynamicResource GrtDanger}" TextWrapping="Wrap"
+               IsVisible="{Binding UserError, Converter={x:Static ObjectConverters.IsNotNull}}" Margin="0,0,0,6" />
+    <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="6" Margin="0,8,0,0">
+      <!-- Apply, then Cancel, as in the caliber, projectile and propellant pickers (DbWindow) -->
+      <Button x:Name="ApplyButton" Content="{l:Str GunDb_Apply}" IsDefault="True" IsEnabled="{Binding CanApply}" Click="OnApply"
+              IsVisible="{Binding !IsStandalone}" ToolTip.Tip="{Binding ApplyTip}" ToolTip.ShowOnDisabled="True" />
+      <Button x:Name="CancelButton" Content="{l:Str Cancel}" IsCancel="{Binding !IsStandalone}" Click="OnCancel"
+              IsVisible="{Binding !IsStandalone}" />
+      <!-- opened with no load: GRT's stand-alone window, Close only -->
+      <Button x:Name="CloseButton" Content="{l:Str GunDb_Close}" IsCancel="{Binding IsStandalone}" Click="OnCancel"
+              IsVisible="{Binding IsStandalone}" MinWidth="{l:Scaled 120}" HorizontalContentAlignment="Center" />
+    </StackPanel>
+    <Grid DockPanel.Dock="Top" ColumnDefinitions="28,*,100" Margin="0,0,0,2">
+      <TextBlock Grid.Column="1" Text="{l:Str GunDb_Name}" FontWeight="SemiBold" />
+      <TextBlock Grid.Column="2" Text="{l:Str GunDb_Date}" FontWeight="SemiBold" />
+    </Grid>
+    <TextBlock DockPanel.Dock="Top" Text="{l:Str GunDb_Empty}" Opacity="0.7" TextWrapping="Wrap" Margin="28,6,0,6"
+               IsVisible="{Binding IsEmpty}" />
+    <ListBox ItemsSource="{Binding Rows}" SelectedItem="{Binding Selected}" DoubleTapped="OnEdit">
+      <ListBox.ContextMenu>
+        <ContextMenu>
+          <MenuItem Header="{l:Str GunDb_New}" Command="{Binding NewCommand}" />
+          <MenuItem Header="{l:Str GunDb_Copy}" Command="{Binding CopyCommand}" />
+          <MenuItem Header="{l:Str GunDb_Edit}" Command="{Binding EditCommand}" />
+          <MenuItem Header="{l:Str GunDb_Export}" Command="{Binding ExportCommand}" />
+          <MenuItem Header="{l:Str GunDb_Delete}" Command="{Binding DeleteCommand}" />
+        </ContextMenu>
+      </ListBox.ContextMenu>
+      <ListBox.ItemTemplate>
+        <DataTemplate x:DataType="vm:GunRow">
+          <Grid ColumnDefinitions="28,*,100">
+            <PathIcon Data="{StaticResource IconRifle}" Width="18" Height="12" Foreground="{DynamicResource GrtAccent}" />
+            <TextBlock Grid.Column="1" Text="{Binding Name}" TextTrimming="CharacterEllipsis" />
+            <TextBlock Grid.Column="2" Text="{Binding Date}" />
+          </Grid>
+        </DataTemplate>
+      </ListBox.ItemTemplate>
+    </ListBox>
+  </DockPanel>
+</Window>

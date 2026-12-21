@@ -1,0 +1,246 @@
+# Single or double base of each propellant for Kolbe's model. maker and powder are Gordon's
+# Reloading Tool's database names; base is single or double; source says where the base comes from; note says more
+# (Charlie's grain type; "book: single" = Kolbe's Table A4.1 says otherwise).
+# Charlie checked every row: each base and grain type here comes from that check.
+# Order of use (Bnp1BaseTable): the user's own base, this table, the rules for Lovex's D/S codes (Shooters World's Lovex code
+# in brackets) and Vihtavuori's N500 series, a user's copy "<powder> (...)" takes its parent's base, the Qex guess last.
+# Charlie's corrections win over everything else. bnp1-book-powders.csv's base column must agree with this table.
+maker,powder,base,source,note
+Accurate,1680,double,Charlie,Ball type
+Accurate,2015,single,Charlie,Extruded type
+Accurate,2230,double,Charlie,Ball type
+Accurate,2460,double,Charlie,Ball type
+Accurate,2520,double,Charlie,Ball type
+Accurate,3100,single,Charlie,Extruded type
+Accurate,4064,single,Charlie,Extruded type
+Accurate,4350,single,Charlie,Extruded type
+Accurate,5744,single,Charlie,Extruded type
+Accurate,High Country,double,Charlie,Ball type
+Accurate,High Country Preliminary,double,Charlie,Ball type
+Accurate,LT-30,single,Charlie,Extruded type
+Accurate,LT-32,single,Charlie,Extruded type
+Accurate,Nitro 100,double,Charlie,Ball type
+Accurate,No 2,double,Charlie,Ball type
+Accurate,No 5,double,Charlie,Ball type
+Accurate,No 7,double,Charlie,Ball type
+Accurate,No 9,double,Charlie,Ball type
+Accurate,Solo 1000,single,Charlie,Extruded type
+Accurate,Solo 1000 (approx.),single,Charlie,Extruded type
+Accurate,Solo 1250 (approx.),single,Charlie,Extruded type
+ADI,AR 2205,single,Charlie,Extruded type
+ADI,AR 2206H,single,Charlie,Extruded type
+ADI,AR 2208,single,Charlie,Extruded type
+ADI,AR 2209,single,Charlie,Extruded type
+ADI,AR 2213SC,single,Charlie,Extruded type
+ADI,AR 2217,single,Charlie,Extruded type
+ADI,AR 2219,single,Charlie,Extruded type
+ADI,BM 2,single,Charlie,Extruded type
+Alliant,1200-R,double,Charlie,Ball type
+Alliant,2000-MR,double,Charlie,Ball type
+Alliant,2400,double,Charlie,Extruded type
+Alliant,AR-Comp,double,Charlie,Extruded type
+Alliant,Blue Dot,double,Charlie,Extruded type
+Alliant,Bullseye,double,Charlie,Extruded type
+Alliant,Power Pistol,double,Charlie,Extruded type
+Alliant,Reloder 10x,double,Charlie,Extruded type
+Alliant,Reloder 15,double,Charlie,Extruded type
+Alliant,Reloder 16,double,Charlie,Extruded type
+Alliant,Reloder 17,double,Charlie,Extruded type
+Alliant,Reloder 19,double,Charlie,Extruded type
+Alliant,Reloder 22,double,Charlie,Extruded type
+Alliant,Reloder 23,double,Charlie,Extruded type
+Alliant,Reloder 26,double,Charlie,Extruded type
+Alliant,Reloder 33,double,Charlie,Extruded type
+Alliant,Reloder 7,double,Charlie,Extruded type
+Alliant,Reloder TS 15.5,double,Charlie,Extruded type
+Alliant,Unique,double,Charlie,Extruded type
+Baschieri & Pellagri,BP 100 Light Pistol,double,Charlie,Ball type
+Baschieri & Pellagri,BP 106 Light Rifle,double,Charlie,Ball type
+Baschieri & Pellagri,BP 107 Medium Rifle,double,Charlie,Ball type
+Baschieri & Pellagri,BP 109 Magnum Rifle,double,Charlie,Ball type
+Hodgdon,Benchmark,single,Charlie,Extruded type
+Hodgdon,BL-C2,double,Charlie,Ball type
+Hodgdon,CFE-223,double,Charlie,Ball type; book: single
+Hodgdon,CFE-223 (approx.),double,Charlie,Ball type; book: single
+Hodgdon,CFE-BLK,double,Charlie,Ball type
+Hodgdon,CFE-Pistol,double,Charlie,Ball type
+Hodgdon,H1000,single,Charlie,Extruded type
+Hodgdon,H110,double,Charlie,Ball type
+Hodgdon,H322,single,Charlie,Extruded type
+Hodgdon,H335,double,Charlie,Ball type
+Hodgdon,H4198,single,Charlie,Extruded type
+Hodgdon,H4227,single,Charlie,Extruded type; now sold as IMR 4227 (same powder as ADI AR 2205)
+Hodgdon,H4350,single,Charlie,Extruded type
+Hodgdon,H4831,single,Charlie,Extruded type
+Hodgdon,H4831SC,single,Charlie,Extruded type; Hodgdon SDS: no nitroglycerin
+Hodgdon,H4895,single,Charlie,Extruded type
+Hodgdon,HP-38,double,Charlie,Ball type
+Hodgdon,HS-6,double,Charlie,Ball type; flattened
+Hodgdon,Hybrid 100V,double,Charlie,Ball type; Hodgdon SDS: nitroglycerin
+Hodgdon,LeverEvolution,double,Charlie,Ball type
+Hodgdon,Lil Gun,double,Charlie,Ball type; Hodgdon SDS: nitroglycerin
+Hodgdon,Longshot,double,Charlie,Ball type
+Hodgdon,Retumbo,single,Charlie,Extruded type
+Hodgdon,Superformance,double,Charlie,Ball type
+Hodgdon,Titegroup,double,Charlie,Ball type
+Hodgdon,Universal,double,Charlie,Flake type; General Dynamics Valleyfield make (about 10% nitroglycerin) sold now; older cans made by ADI are single base with smaller flakes
+Hodgdon,Varget,single,Charlie,Extruded type
+IMR,3031,single,Charlie,Extruded type
+IMR,4064,single,Charlie,Extruded type
+IMR,4166,double,Charlie,Extruded type
+IMR,4198,single,Charlie,Extruded type
+IMR,4227,single,Charlie,Extruded type
+IMR,4350,single,Charlie,Extruded type
+IMR,4451,double,Charlie,Extruded type
+IMR,4831,single,Charlie,Extruded type
+IMR,4895,single,Charlie,Extruded type
+IMR,7828 SSC,single,Charlie,Extruded type
+IMR,7977,double,Charlie,Extruded type
+IMR,8133,double,Charlie,Extruded type
+IMR,8208 XBR,single,Charlie,Extruded type
+Kazan,Irbis 30-06 1/20K,single,Charlie,Extruded type
+Kazan,Sunar 308 - 4/17K,single,Charlie,Extruded type
+Lovex,D032-03,double,Charlie,Ball type
+Lovex,D036-03,double,Charlie,Ball type
+Lovex,D037-01,double,Charlie,Ball type
+Lovex,D037-02,double,Charlie,Ball type
+Lovex,D060-01,double,Charlie,Extruded type
+Lovex,D063-02,double,Charlie,Ball type
+Lovex,D073-04,double,Charlie,Ball type
+Lovex,D073-05,double,Charlie,Ball type
+Lovex,D073-06,double,Charlie,Ball type
+Lovex,S011-01,single,Charlie,Extruded type
+Lovex,S015-02,single,Charlie,Extruded type
+Lovex,S020-02,single,Charlie,Extruded type
+Lovex,S030-01,single,Charlie,Extruded type
+Lovex,S035-01,single,Charlie,Extruded type
+Lovex,S040-01,single,Charlie,Extruded type
+Lovex,S053-01,single,Charlie,Extruded type
+Lovex,S060-02,single,Charlie,Extruded type
+Lovex,S062-02,single,Charlie,Extruded type
+Lovex,S065-01,single,Charlie,Extruded type
+Lovex,S070-02,single,Charlie,Extruded type
+Lovex,S071-01,single,Charlie,Extruded type
+Maxam,CSB 1,single,Charlie,Extruded type
+Maxam,CSB 2,single,Charlie,Extruded type
+Maxam,CSB 3,single,Charlie,Extruded type
+Maxam,CSB 4,single,Charlie,Extruded type
+Maxam,CSB 5,single,Charlie,Extruded type
+Maxam,CSB 6,single,Charlie,Extruded type
+Maxam,PSB+3,single,Charlie,Extruded type
+Maxam,SSB+150,single,Charlie,Extruded type
+Norma,200,double,Charlie,Extruded type
+Norma,201,double,Charlie,Extruded type
+Norma,202,double,Charlie,Extruded type
+Norma,203B,double,Charlie,Extruded type
+Norma,204,double,Charlie,Extruded type
+Norma,217,double,Charlie,Extruded type
+Norma,MRP,double,Charlie,Extruded type
+Norma,MRP 2,double,Charlie,Extruded type
+Norma,R1,double,Charlie,Extruded type
+Norma,R123,double,Charlie,Extruded type
+Norma,URP,double,Charlie,Extruded type
+Ramshot,Big Game,double,Charlie,Ball type
+Ramshot,Hunter,double,Charlie,Ball type
+Ramshot,Magnum,double,Charlie,Ball type
+Ramshot,Silhouette,double,Charlie,Ball type
+Ramshot,TAC,double,Charlie,Ball type
+Ramshot,True Blue,double,Charlie,Ball type
+Ramshot,Wild Boar,double,Charlie,Ball type
+Ramshot,X-Terminator,double,Charlie,Ball type
+ReloadSwiss,RS 12,single,Charlie,Extruded type
+ReloadSwiss,RS 14,single,Charlie,Extruded type
+ReloadSwiss,RS 20,single,Charlie,Extruded type
+ReloadSwiss,RS 24,double,Charlie,Extruded type
+ReloadSwiss,RS 30,single,Charlie,Extruded type
+ReloadSwiss,RS 36,single,Charlie,Extruded type
+ReloadSwiss,RS 40,double,Charlie,Extruded type
+ReloadSwiss,RS 50,single,Charlie,Extruded type; book: double
+ReloadSwiss,RS 52,double,Charlie,Extruded type
+ReloadSwiss,RS 60,double,Charlie,Extruded type
+ReloadSwiss,RS 62,single,Charlie,Extruded type; book: double
+ReloadSwiss,RS 70,double,Charlie,Extruded type
+ReloadSwiss,RS 76,double,Charlie,Extruded type
+ReloadSwiss,RS 80,double,Charlie,Extruded type
+RWS-Rottweil,P801,double,Charlie,Flake type
+RWS-Rottweil,P803,double,Charlie,Flake type
+RWS-Rottweil,P805,double,Charlie,Flake type
+RWS-Rottweil,R901,single,Charlie,Extruded type
+RWS-Rottweil,R902,single,Charlie,Extruded type
+RWS-Rottweil,R903,single,Charlie,Extruded type
+RWS-Rottweil,R904,single,Charlie,Extruded type
+RWS-Rottweil,R905,single,Charlie,Extruded type
+RWS-Rottweil,R907,single,Charlie,Extruded type
+Shooters World,AR Plus,double,Charlie,Ball type
+Shooters World,Blackout,double,Charlie,Ball type
+Shooters World,Buffalo Rifle,double,Charlie,Ball type
+Shooters World,Clean Shot (D032-03),double,Charlie,Ball type
+Shooters World,Heavy Pistol,double,Charlie,Ball type
+Shooters World,Long Rifle (S065-01),single,Charlie,Extruded type
+Shooters World,Major Pistol (D037-01),double,Charlie,Ball type
+Shooters World,Match Rifle,double,Charlie,Ball type
+Shooters World,Precision (S062-02),single,Charlie,Extruded type
+Shooters World,SW4350 (S070-02),single,Charlie,Extruded type
+Shooters World,Tactical Rifle,double,Charlie,Ball type
+Somchem,S121,double,Charlie,Ball type
+Somchem,S265,single,Charlie,Extruded type
+Somchem,S321,double,Charlie,Ball type; book: single
+Somchem,S335,single,Charlie,Extruded type
+Somchem,S341,double,Charlie,Ball type; book: single
+Somchem,S355,single,Charlie,Extruded type
+Somchem,S361,double,Charlie,Ball type
+Somchem,S365,single,Charlie,Extruded type
+Somchem,S385,single,Charlie,Extruded type
+Vectan,A0,single,Charlie,Extruded type
+Vectan,A1,single,Charlie,Extruded type
+Vectan,AS,single,Charlie,Extruded type
+Vectan,BA 10,single,Charlie,Extruded type
+Vectan,BA 9,single,Charlie,Extruded type
+Vectan,BA 9 1/2,single,Charlie,Extruded type
+Vectan,SP 3,double,Charlie,Ball type
+Vectan,SP 9,double,Charlie,Ball type
+Vectan,SP11,double,Charlie,Ball type
+Vectan,SP12,double,Charlie,Ball type
+Vectan,Tubal 3000,single,Charlie,Extruded type
+Vectan,Tubal 5000,single,Charlie,Extruded type
+Vectan,Tubal 7000,single,Charlie,Extruded type
+Vectan,Tubal 8000,single,Charlie,Extruded type
+Vihtavuori,20N29,single,Charlie,Extruded type
+Vihtavuori,24N41,single,Charlie,Extruded type
+Vihtavuori,3N36,single,Charlie,Extruded type
+Vihtavuori,3N37,single,Charlie,Extruded type
+Vihtavuori,3N38,single,Charlie,Extruded type
+Vihtavuori,N105,single,Charlie,Extruded type
+Vihtavuori,N110,single,Charlie,Extruded type
+Vihtavuori,N120,single,Charlie,Extruded type
+Vihtavuori,N130,single,Charlie,Extruded type
+Vihtavuori,N133,single,Charlie,Extruded type
+Vihtavuori,N135,single,Charlie,Extruded type
+Vihtavuori,N140,single,Charlie,Extruded type
+Vihtavuori,N150,single,Charlie,Extruded type
+Vihtavuori,N160,single,Charlie,Extruded type
+Vihtavuori,N165,single,Charlie,Extruded type
+Vihtavuori,N170,single,Charlie,Extruded type
+Vihtavuori,N310,single,Charlie,Extruded type
+Vihtavuori,N320,single,Charlie,Extruded type
+Vihtavuori,N32C,single,Charlie,Extruded type
+Vihtavuori,N330,single,Charlie,Extruded type
+Vihtavuori,N340,single,Charlie,Extruded type
+Vihtavuori,N350,single,Charlie,Extruded type
+Vihtavuori,N530,double,Charlie,Extruded type
+Vihtavuori,N540,double,Charlie,Extruded type
+Vihtavuori,N550,double,Charlie,Extruded type
+Vihtavuori,N555,single,Charlie,"Extruded Double base, but low percentage (4%) Kolbe treats as single; PTii pressure test fits single (2026-12-11)"
+Vihtavuori,N560,double,Charlie,Extruded type
+Vihtavuori,N565,double,Charlie,Extruded type
+Vihtavuori,N568,double,Charlie,Extruded type
+Vihtavuori,N570,double,Charlie,Extruded type
+Winchester,231,double,Charlie,Ball type
+Winchester,244,double,Charlie,Ball type
+Winchester,296,double,Charlie,Ball type
+Winchester,748,double,Charlie,Ball type
+Winchester,760,double,Charlie,Ball type
+Winchester,AutoComp,double,Charlie,Ball type
+Winchester,StaBall 6.5,double,Charlie,Ball type
+Winchester,StaBall HD,double,Charlie,Ball type
+Winchester,StaBALL Match,double,Charlie,Ball type

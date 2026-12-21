@@ -1,0 +1,121 @@
+<!-- Copyright © 2026 XquiziT Arms. Licensed under the GNU General Public License v3.0; see LICENSE and NOTICE. -->
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:l="using:Grt.App"
+        xmlns:v="using:Grt.App.Views"
+        xmlns:vm="using:Grt.App.ViewModels"
+        x:Class="Grt.App.Views.LeakageWindow"
+        x:DataType="vm:LeakageViewModel"
+        Title="{l:Str Grid_Leakage}" Width="{l:Scaled 900}" Height="{l:Scaled 640}" MinWidth="{l:Scaled 640}" MinHeight="{l:Scaled 460}"
+        WindowStartupLocation="CenterOwner">
+  <Window.Styles>
+    <Style Selector="TextBox.invalid">
+      <Setter Property="BorderBrush" Value="{DynamicResource GrtDanger}" />
+      <Setter Property="BorderThickness" Value="2" />
+    </Style>
+    <!-- GRT draws leaks with errors in its disabled color -->
+    <Style Selector="StackPanel.errored > TextBlock">
+      <Setter Property="Foreground" Value="{DynamicResource GrtDerived}" />
+    </Style>
+    <Style Selector="Grid.values > :is(Control)">
+      <Setter Property="Margin" Value="4,3" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Grid.values > TextBlock.derived">
+      <Setter Property="HorizontalAlignment" Value="Right" />
+      <Setter Property="Foreground" Value="{DynamicResource GrtDerived}" />
+    </Style>
+    <Style Selector="Button.dialog">
+      <Setter Property="Width" Value="{l:Scaled 146}" />
+      <Setter Property="Height" Value="{l:Scaled 30}" />
+      <Setter Property="Background" Value="White" />
+      <Setter Property="Foreground" Value="#1E1E1E" />
+      <Setter Property="CornerRadius" Value="2" />
+      <Setter Property="HorizontalContentAlignment" Value="Center" />
+      <Setter Property="VerticalContentAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Button.dialog:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="#E5EEF8" />
+      <Setter Property="Foreground" Value="#1E1E1E" />
+    </Style>
+    <Style Selector="Button.dialog:pressed /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="#CCDDEE" />
+      <Setter Property="Foreground" Value="#1E1E1E" />
+    </Style>
+    <Style Selector="Button.dialog:disabled /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="#B0B4BA" />
+      <Setter Property="Foreground" Value="#5A5A5A" />
+    </Style>
+  </Window.Styles>
+  <DockPanel Margin="10">
+    <!-- notes page: Read & understood, Next; editor page: Show info, Apply & Close; Cancel on both -->
+    <Grid DockPanel.Dock="Bottom" ColumnDefinitions="Auto,*,Auto,Auto" Margin="0,14,0,0">
+      <CheckBox x:Name="Understood" Content="{l:Str Leak_Understood}" IsChecked="{Binding Understood}"
+                IsVisible="{Binding IsNotesPage}" VerticalAlignment="Center" />
+      <Button x:Name="ShowInfo" Classes="dialog" Content="{l:Str Leak_ShowInfo}" Command="{Binding ShowInfoCommand}"
+              IsVisible="{Binding IsEditorPage}" />
+      <TextBlock x:Name="ErrorNote" Grid.Column="1" Text="{Binding ErrorNote}" Foreground="{DynamicResource GrtDanger}"
+                 TextWrapping="Wrap" VerticalAlignment="Center" Margin="12,0"
+                 IsVisible="{Binding ErrorNote, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+      <Button x:Name="Next" Grid.Column="2" Classes="dialog" Content="{l:Str Leak_Next}" Command="{Binding NextCommand}"
+              IsVisible="{Binding IsNotesPage}" Margin="0,0,20,0" />
+      <Button x:Name="Apply" Grid.Column="2" Classes="dialog" Content="{l:Str Leak_Apply}" Click="OnApply"
+              IsVisible="{Binding IsEditorPage}" Margin="0,0,20,0" />
+      <Button x:Name="Cancel" Grid.Column="3" Classes="dialog" Content="{l:Str Cancel}" IsCancel="True" Click="OnCancel" />
+    </Grid>
+    <Panel>
+      <ScrollViewer IsVisible="{Binding IsNotesPage}">
+        <TextBlock x:Name="Notes" TextWrapping="Wrap" Margin="4" />
+      </ScrollViewer>
+      <Grid IsVisible="{Binding IsEditorPage}" v:ScaledGrid.Rows="*,170">
+        <Grid v:ScaledGrid.Columns="260,*">
+          <DockPanel>
+            <Button x:Name="AddButton" DockPanel.Dock="Bottom" Content="{l:Str Leak_Add}" Margin="0,6,0,0" />
+            <ListBox x:Name="List" ItemsSource="{Binding Items}" SelectedItem="{Binding Selected}">
+              <ListBox.ItemTemplate>
+                <DataTemplate x:DataType="vm:LeakItemViewModel">
+                  <StackPanel Classes.errored="{Binding HasError}">
+                    <TextBlock Text="{Binding Name}" FontWeight="SemiBold" />
+                    <TextBlock Text="{Binding TypeName}" FontSize="{l:FontSize 11}" />
+                  </StackPanel>
+                </DataTemplate>
+              </ListBox.ItemTemplate>
+            </ListBox>
+          </DockPanel>
+          <!-- the selected leak's values; empty with none selected -->
+          <ContentControl x:Name="Values" Grid.Column="1" Margin="12,0,0,0" Content="{Binding Selected}">
+            <ContentControl.ContentTemplate>
+              <DataTemplate x:DataType="vm:LeakItemViewModel">
+                <StackPanel Spacing="6">
+                  <TextBlock Text="{Binding TypeName}" FontWeight="SemiBold" FontSize="{l:FontSize 15}" />
+                  <Grid Classes="values" v:ScaledGrid.Columns="Auto,200,Auto" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto">
+                    <TextBlock Grid.Row="0" Text="{l:Str Leak_Row_Name}" />
+                    <TextBox AutomationProperties.Name="{l:Str Leak_Row_Name}" Grid.Row="0" Grid.Column="1" Grid.ColumnSpan="2" Text="{Binding Name}" />
+                    <TextBlock Grid.Row="1" Text="{l:Str Leak_Row_Descr}" />
+                    <TextBox AutomationProperties.Name="{l:Str Leak_Row_Descr}" Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2" Text="{Binding Descr}" />
+                    <TextBlock Grid.Row="2" Text="{l:Str Leak_Row_Position}" />
+                    <TextBox AutomationProperties.Name="{l:Str Leak_Row_Position}" Grid.Row="2" Grid.Column="1" Text="{Binding PositionText}" Classes.invalid="{Binding PositionInvalid}" />
+                    <TextBlock Grid.Row="2" Grid.Column="2" Text="{Binding LengthUnit}" />
+                    <TextBlock Grid.Row="3" Text="{l:Str Leak_Row_Width}" />
+                    <TextBox AutomationProperties.Name="{l:Str Leak_Row_Width}" Grid.Row="3" Grid.Column="1" Text="{Binding WidthText}" Classes.invalid="{Binding WidthInvalid}" />
+                    <TextBlock Grid.Row="3" Grid.Column="2" Text="{Binding LengthUnit}" />
+                    <TextBlock Grid.Row="4" Text="{l:Str Leak_Row_Height}" />
+                    <TextBox AutomationProperties.Name="{l:Str Leak_Row_Height}" Grid.Row="4" Grid.Column="1" Text="{Binding HeightText}" Classes.invalid="{Binding HeightInvalid}" />
+                    <TextBlock Grid.Row="4" Grid.Column="2" Text="{Binding LengthUnit}" />
+                    <TextBlock Grid.Row="5" Text="{l:Str Leak_Row_Area}" />
+                    <TextBlock Grid.Row="5" Grid.Column="1" Classes="derived" Text="{Binding AreaText}" />
+                    <TextBlock Grid.Row="5" Grid.Column="2" Text="{Binding AreaUnit}" />
+                  </Grid>
+                  <TextBlock Text="{Binding ErrorText}" Foreground="{DynamicResource GrtDanger}" TextWrapping="Wrap" />
+                </StackPanel>
+              </DataTemplate>
+            </ContentControl.ContentTemplate>
+          </ContentControl>
+        </Grid>
+        <ScrollViewer Grid.Row="1" Margin="0,8,0,0" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+          <v:LeakageDrawing x:Name="Drawing" Picture="{Binding Picture}" />
+        </ScrollViewer>
+      </Grid>
+    </Panel>
+  </DockPanel>
+</Window>

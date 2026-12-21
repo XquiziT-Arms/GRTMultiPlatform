@@ -1,0 +1,49 @@
+<!-- Copyright © 2026 XquiziT Arms. Licensed under the GNU General Public License v3.0; see LICENSE and NOTICE. -->
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:l="using:Grt.App"
+        xmlns:v="using:Grt.App.Views"
+        xmlns:vm="using:Grt.App.ViewModels"
+        x:Class="Grt.App.Views.ShotGroupWindow"
+        x:DataType="vm:ShotGroupViewModel"
+        Title="{Binding Title}" Width="{l:Scaled 1280}" Height="{l:Scaled 860}" MinWidth="{l:Scaled 700}" MinHeight="{l:Scaled 400}"
+        WindowStartupLocation="CenterOwner">
+  <Window.KeyBindings>
+    <KeyBinding Gesture="{OnPlatform Default=Ctrl+Z, macOS=Cmd+Z}" Command="{Binding UndoCommand}" />
+    <KeyBinding Gesture="{OnPlatform Default=Ctrl+S, macOS=Cmd+S}" Command="{Binding SaveCommand}" />
+    <KeyBinding Gesture="{OnPlatform Default=Ctrl+O, macOS=Cmd+O}" Command="{Binding OpenCommand}" />
+  </Window.KeyBindings>
+  <DockPanel>
+    <Menu x:Name="ShotMenu" DockPanel.Dock="Top">
+      <MenuItem Header="{l:Str Menu_File}">
+        <MenuItem x:Name="NewItem" Header="{l:Str Cmd_New}" Command="{Binding NewCommand}" />
+        <MenuItem x:Name="OpenItem" Header="{l:Str Cmd_Open}" Command="{Binding OpenCommand}"
+                  InputGesture="{OnPlatform Default=Ctrl+O, macOS=Cmd+O}" />
+        <MenuItem x:Name="LoadPictureItem" Header="{l:Str Sg_LoadPicture}" Command="{Binding LoadPictureCommand}" />
+        <Separator />
+        <MenuItem x:Name="SaveItem" Header="{l:Str Cmd_Save}" Command="{Binding SaveCommand}"
+                  InputGesture="{OnPlatform Default=Ctrl+S, macOS=Cmd+S}" />
+        <MenuItem x:Name="SaveAsItem" Header="{l:Str Cmd_SaveAs}" Command="{Binding SaveAsCommand}" />
+        <MenuItem x:Name="SavePictureItem" Header="{l:Str Sg_SavePicture}" Command="{Binding SavePictureCommand}"
+                  IsEnabled="{Binding HasPicture}" />
+        <Separator />
+        <MenuItem x:Name="CloseItem" Header="{l:Str Sg_Close}" Click="OnClose" />
+      </MenuItem>
+      <MenuItem Header="{l:Str Menu_Edit}">
+        <MenuItem x:Name="UndoItem" Header="{l:Str Cmd_Undo}" Command="{Binding UndoCommand}"
+                  InputGesture="{OnPlatform Default=Ctrl+Z, macOS=Cmd+Z}" />
+        <MenuItem x:Name="PasteItem" Header="{l:Str Sg_PastePicture}" Click="OnPaste"
+                  InputGesture="{OnPlatform Default=Ctrl+V, macOS=Cmd+V}" />
+        <MenuItem x:Name="DeletePointItem" Header="{l:Str Sg_DeletePoint}" Command="{Binding DeletePointCommand}"
+                  IsEnabled="{Binding HasPoint}" />
+        <Separator />
+        <MenuItem x:Name="RotateLeftItem" Header="{l:Str Sg_RotateLeft}" Command="{Binding RotateLeftCommand}"
+                  IsEnabled="{Binding HasPicture}" />
+        <MenuItem x:Name="RotateRightItem" Header="{l:Str Sg_RotateRight}" Command="{Binding RotateRightCommand}"
+                  IsEnabled="{Binding HasPicture}" />
+        <MenuItem x:Name="FitItem" Header="{l:Str Sg_Fit}" Click="OnFit" IsEnabled="{Binding HasPicture}" />
+      </MenuItem>
+    </Menu>
+    <v:ShotGroupPanel x:Name="Body" />
+  </DockPanel>
+</Window>

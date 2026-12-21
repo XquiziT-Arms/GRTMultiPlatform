@@ -1,0 +1,243 @@
+<!-- Copyright © 2026 XquiziT Arms. Licensed under the GNU General Public License v3.0; see LICENSE and NOTICE. -->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:l="using:Grt.App"
+             xmlns:vm="using:Grt.App.ViewModels"
+             xmlns:v="using:Grt.App.Views"
+             x:Class="Grt.App.Views.MeasurementTabView"
+             x:DataType="vm:MeasurementTabViewModel">
+  <UserControl.Styles>
+    <!-- GRT's list bands from the color preset: charges, shots and stats each alternate -->
+    <Style Selector="Grid.row.header"><Setter Property="Background" Value="{DynamicResource GrtListTitleBg}" /></Style>
+    <Style Selector="Grid.row.charge"><Setter Property="Background" Value="{DynamicResource GrtListChargeBg}" /></Style>
+    <Style Selector="Grid.row.charge.odd"><Setter Property="Background" Value="{DynamicResource GrtListChargeBgAlt}" /></Style>
+    <Style Selector="Grid.row.part"><Setter Property="Background" Value="{DynamicResource GrtListBg}" /></Style>
+    <Style Selector="Grid.row.part.odd"><Setter Property="Background" Value="{DynamicResource GrtListBgAlt}" /></Style>
+    <Style Selector="Grid.row.stat"><Setter Property="Background" Value="{DynamicResource GrtListStatBg}" /></Style>
+    <Style Selector="Grid.row.stat.odd"><Setter Property="Background" Value="{DynamicResource GrtListStatBgAlt}" /></Style>
+    <!-- the indent before a shot or a stats row keeps the shot color, as GRT's -->
+    <Style Selector="Border.indent"><Setter Property="Background" Value="{DynamicResource GrtListBg}" /></Style>
+    <!-- GRT's selected line: blue (listbox selected focus), gray while one of its cells is open for editing -->
+    <Style Selector="Grid.row.selected"><Setter Property="Background" Value="{DynamicResource GrtListSelectedFocus}" /></Style>
+    <Style Selector="Grid.row.selected Border.indent"><Setter Property="Background" Value="{DynamicResource GrtListSelectedFocus}" /></Style>
+    <Style Selector="Grid.row.selected.editing"><Setter Property="Background" Value="{DynamicResource GrtListSelected}" /></Style>
+    <Style Selector="Grid.row.selected.editing Border.indent"><Setter Property="Background" Value="{DynamicResource GrtListSelected}" /></Style>
+    <Style Selector="Grid.track DockPanel.name > v|CellEditor"><Setter Property="Margin" Value="20,0,0,0" /></Style>
+    <Style Selector="v|CellEditor.stat"><Setter Property="HorizontalAlignment" Value="Right" /></Style>
+    <Style Selector="v|CellEditor.stat TextBlock"><Setter Property="Foreground" Value="{DynamicResource GrtDerived}" /></Style>
+    <!-- GRT's shot mark: icn_shotpoint_mono tinted color_shotgroup_group_default, _flyer when excluded -->
+    <Style Selector="Border.shotmark"><Setter Property="Background" Value="{DynamicResource GrtShotIncluded}" /></Style>
+    <Style Selector="Grid.excluded Border.shotmark"><Setter Property="Background" Value="{DynamicResource GrtShotExcluded}" /></Style>
+    <Style Selector="Grid.excluded TextBlock">
+      <Setter Property="Foreground" Value="#8A8A8A" />
+      <Setter Property="FontStyle" Value="Italic" />
+    </Style>
+    <Style Selector="TextBox.invalid">
+      <Setter Property="BorderBrush" Value="{DynamicResource GrtDanger}" />
+      <Setter Property="BorderThickness" Value="2" />
+    </Style>
+    <Style Selector="Image.pen">
+      <Setter Property="Source" Value="/Assets/Icons/icn_pen_narrow_8x16.png" />
+      <Setter Property="Width" Value="8" />
+      <Setter Property="Height" Value="16" />
+      <Setter Property="Margin" Value="2,0" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    <!-- the ruler is for the mouse, as the property grid's -->
+    <Style Selector="Button.ruler">
+      <Setter Property="IsTabStop" Value="False" />
+      <Setter Property="Width" Value="16" />
+      <Setter Property="Height" Value="22" />
+      <Setter Property="Padding" Value="1,0" />
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="BorderThickness" Value="0" />
+      <Setter Property="CornerRadius" Value="0" />
+    </Style>
+    <Style Selector="Button.flat">
+      <Setter Property="Padding" Value="0" />
+      <Setter Property="MinWidth" Value="0" />
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="BorderThickness" Value="0" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Button.add">
+      <Setter Property="Padding" Value="3,0,8,0" />
+      <Setter Property="MinHeight" Value="0" />
+      <Setter Property="Margin" Value="1" />
+      <Setter Property="HorizontalAlignment" Value="Stretch" />
+      <Setter Property="HorizontalContentAlignment" Value="Left" />
+    </Style>
+    <Style Selector="Border.colborder">
+      <Setter Property="Width" Value="7" />
+      <Setter Property="Margin" Value="0,0,-3,0" />
+      <Setter Property="HorizontalAlignment" Value="Right" />
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="Cursor" Value="SizeWestEast" />
+    </Style>
+  </UserControl.Styles>
+  <DockPanel>
+    <Border DockPanel.Dock="Top" Background="{DynamicResource GrtHeaderBg}" Padding="6,3">
+      <StackPanel Orientation="Horizontal" Spacing="12">
+        <TextBox AutomationProperties.Name="{l:Str Picker_Col_Name}" x:Name="TitleBox" IsReadOnly="{Binding !CanEdit}" FontWeight="Bold"
+                 MinWidth="160" VerticalAlignment="Center" />
+        <CheckBox Content="{l:Str Appendix_ShowInReport}" IsChecked="{Binding ShowInReport}" />
+      </StackPanel>
+    </Border>
+    <TabControl x:Name="SubTabs" Padding="0">
+      <TabItem Header="{l:Str Appendix_Table}">
+        <!-- GRT's column borders: drag a header border to size that column in every row; wider than the view scrolls sideways -->
+        <DockPanel x:Name="TableDock">
+          <ScrollViewer x:Name="HeaderScroller" DockPanel.Dock="Top" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Disabled"
+                        Background="{DynamicResource GrtHeaderBg}">
+            <v:ColumnsGrid x:Name="TableHeader" LineBrush="{DynamicResource GrtDerived}">
+              <TextBlock Grid.Column="0" Text="{l:Str Appendix_Property}" Margin="4,2" TextTrimming="CharacterEllipsis" />
+              <TextBlock Grid.Column="1" Text="{l:Str Appendix_Value}" Margin="4,2" TextTrimming="CharacterEllipsis" />
+              <TextBlock Grid.Column="2" Text="{l:Str Appendix_Pressure}" Margin="4,2" TextTrimming="CharacterEllipsis" />
+              <TextBlock Grid.Column="3" Text="{l:Str Appendix_Note}" Margin="4,2" TextTrimming="CharacterEllipsis" />
+              <Border Grid.Column="0" Classes="colborder" />
+              <Border Grid.Column="1" Classes="colborder" />
+              <Border Grid.Column="2" Classes="colborder" />
+              <Border Grid.Column="3" Classes="colborder" />
+            </v:ColumnsGrid>
+          </ScrollViewer>
+          <ScrollViewer x:Name="Scroller" Background="Transparent" HorizontalScrollBarVisibility="Auto">
+            <ScrollViewer.ContextMenu>
+              <ContextMenu x:Name="RowMenu" />
+            </ScrollViewer.ContextMenu>
+            <ItemsControl x:Name="Table" ItemsSource="{Binding Rows}">
+              <!-- only the rows in view are built: a tab with many shots opens and redraws after an edit at once -->
+              <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate><VirtualizingStackPanel /></ItemsPanelTemplate>
+              </ItemsControl.ItemsPanel>
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="vm:MeasurementRow">
+                  <Panel>
+                  <!-- a LabRadar series' tracking diagram spans the table -->
+                  <v:TrackDiagram Picture="{Binding Diagram}" Height="300" Margin="0,2,4,2" IsVisible="{Binding IsDiagram}" />
+                  <v:ColumnsGrid MinHeight="{DynamicResource GrtRowHeight}" Classes="row" LineBrush="{DynamicResource GrtDerived}" Classes.header="{Binding IsHeader}"
+                        Classes.charge="{Binding IsCharge}" Classes.part="{Binding IsShotOrTrack}" Classes.track="{Binding IsTrack}" Classes.stat="{Binding IsStat}"
+                        Classes.odd="{Binding IsOdd}" Classes.excluded="{Binding IsExcluded}" IsVisible="{Binding !IsDiagram}"
+                        Classes.editing="{Binding #Table.((vm:MeasurementTabViewModel)DataContext).IsEditing}">
+                    <Classes.selected>
+                      <MultiBinding Converter="{x:Static v:MeasurementTabView.IsSelectedRow}">
+                        <Binding />
+                        <Binding Path="#Table.((vm:MeasurementTabViewModel)DataContext).Selection" />
+                      </MultiBinding>
+                    </Classes.selected>
+                    <!-- Property: twisty, the charge's table / the shot's mark, the edit mark, the name (clipped) -->
+                    <DockPanel Grid.Column="0" Classes="name" ClipToBounds="True">
+                      <Border DockPanel.Dock="Left" Width="22" Classes.indent="{Binding IsIndented}" IsVisible="{Binding !IsHeader}">
+                        <Button Classes="flat icon" IsVisible="{Binding HasToggle}" HorizontalAlignment="Center" ToolTip.Tip="{Binding ToggleTip}"
+                                Command="{Binding #Table.((vm:MeasurementTabViewModel)DataContext).ToggleCommand}" CommandParameter="{Binding}">
+                          <Panel Width="16" Height="16">
+                            <Image Classes="down" Source="/Assets/Icons/icnPfeilB.png" IsVisible="{Binding IsExpanded}" />
+                            <Image Classes="right" Source="/Assets/Icons/icnPfeilR.png" IsVisible="{Binding !IsExpanded}" />
+                          </Panel>
+                        </Button>
+                      </Border>
+                      <Image DockPanel.Dock="Left" Classes="table" Source="/Assets/Icons/icn_table_16x16.png" Width="16" Height="16" Margin="2,0"
+                             IsVisible="{Binding IsCharge}" />
+                      <Border DockPanel.Dock="Left" Classes="shotmark" Width="16" Height="16" Margin="2,0" IsVisible="{Binding IsShot}">
+                        <Border.OpacityMask>
+                          <ImageBrush Source="/Assets/Icons/icn_shotpoint_mono_16x16.png" />
+                        </Border.OpacityMask>
+                      </Border>
+                      <Image DockPanel.Dock="Left" Classes="pen" IsVisible="{Binding NameEditable}" />
+                      <v:CellEditor Field="Name" Text="{Binding Property}" ShowsTip="True" VerticalAlignment="Center"
+                                    Classes.stat="{Binding IsStat}" />
+                    </DockPanel>
+                    <!-- Value: edit mark, the value, GRT's ruler; the LabRadar column picker; +Charge on the title row -->
+                    <DockPanel Grid.Column="1" ClipToBounds="True">
+                      <Button DockPanel.Dock="Left" Classes="add" IsVisible="{Binding IsHeader}"
+                              Command="{Binding #Table.((vm:MeasurementTabViewModel)DataContext).AddChargeCommand}"
+                              IsEnabled="{Binding #Table.((vm:MeasurementTabViewModel)DataContext).CanEdit}">
+                        <StackPanel Orientation="Horizontal" Spacing="3">
+                          <Image Classes="plus" Source="/Assets/Icons/icn_plus_16x16.png" Width="16" Height="16" />
+                          <TextBlock Text="{l:Str Appendix_AddCharge}" VerticalAlignment="Center" />
+                        </StackPanel>
+                      </Button>
+                      <Image DockPanel.Dock="Left" Classes="pen" IsVisible="{Binding ValueEditable}" />
+                      <Button DockPanel.Dock="Right" Classes="ruler icon" IsVisible="{Binding HasValueRuler}" Click="OnRulerClick"
+                              Tag="{x:Static vm:MeasurementField.Value}" ToolTip.Tip="{l:Str Field_ChangeUnit}">
+                        <PathIcon Data="{StaticResource IconRuler}" Width="13" Height="13" Foreground="{DynamicResource GrtDerived}" />
+                      </Button>
+                      <ComboBox AutomationProperties.Name="{Binding Property}" DockPanel.Dock="Right" IsVisible="{Binding HasMenu}" ItemsSource="{Binding MenuItems}" SelectedItem="{Binding MenuValue, Mode=OneWay}"
+                                Padding="4,0" MinHeight="0" SelectionChanged="OnColumnChanged"
+                                IsEnabled="{Binding #Table.((vm:MeasurementTabViewModel)DataContext).CanEdit}" />
+                      <v:CellEditor Field="Value" Text="{Binding Value}" IsMissing="{Binding MassMissing}" VerticalAlignment="Center" />
+                    </DockPanel>
+                    <!-- Pressure: edit mark, the pressure, GRT's ruler; +Shot on a charge row -->
+                    <DockPanel Grid.Column="2" ClipToBounds="True">
+                      <Button DockPanel.Dock="Left" Classes="add" IsVisible="{Binding CanAddShot}"
+                              Command="{Binding #Table.((vm:MeasurementTabViewModel)DataContext).AddShotCommand}" CommandParameter="{Binding}"
+                              IsEnabled="{Binding #Table.((vm:MeasurementTabViewModel)DataContext).CanEdit}">
+                        <StackPanel Orientation="Horizontal" Spacing="3">
+                          <Image Classes="plus" Source="/Assets/Icons/icn_plus_16x16.png" Width="16" Height="16" />
+                          <TextBlock Text="{l:Str Appendix_AddShot}" VerticalAlignment="Center" />
+                        </StackPanel>
+                      </Button>
+                      <Image DockPanel.Dock="Left" Classes="pen" IsVisible="{Binding PressureEditable}" />
+                      <Button DockPanel.Dock="Right" Classes="ruler icon" IsVisible="{Binding HasPressureRuler}" Click="OnRulerClick"
+                              Tag="{x:Static vm:MeasurementField.Pressure}" ToolTip.Tip="{l:Str Field_ChangeUnit}">
+                        <PathIcon Data="{StaticResource IconRuler}" Width="13" Height="13" Foreground="{DynamicResource GrtDerived}" />
+                      </Button>
+                      <v:CellEditor Field="Pressure" Text="{Binding Pressure}" VerticalAlignment="Center" />
+                    </DockPanel>
+                    <!-- Note: edit mark, the note, GRT's blue "..." (the multi-line editor) -->
+                    <DockPanel Grid.Column="3" ClipToBounds="True">
+                      <Image DockPanel.Dock="Left" Classes="pen" IsVisible="{Binding NoteEditable}" />
+                      <Button DockPanel.Dock="Right" Classes="flat icon" Margin="4,0" IsVisible="{Binding HasNoteButton}"
+                              ToolTip.Tip="{l:Str Tr_EditValue}"
+                              Command="{Binding #Table.((vm:MeasurementTabViewModel)DataContext).EditNoteCommand}" CommandParameter="{Binding}"
+                              IsEnabled="{Binding #Table.((vm:MeasurementTabViewModel)DataContext).CanEdit}">
+                        <Image Classes="dots" Source="/Assets/Icons/icnEditValue.png" Width="16" Height="16" />
+                      </Button>
+                      <v:CellEditor Field="Note" Text="{Binding Note}" ShowsTip="True" VerticalAlignment="Center" Margin="0,0,4,0" />
+                    </DockPanel>
+                  </v:ColumnsGrid>
+                  </Panel>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </ScrollViewer>
+        </DockPanel>
+      </TabItem>
+      <TabItem Header="{l:Str Appendix_Chart}">
+        <DockPanel>
+          <WrapPanel DockPanel.Dock="Top" Margin="4">
+            <ItemsControl x:Name="Modes" ItemsSource="{Binding ModeButtons}" Margin="0,0,12,0">
+              <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate><StackPanel Orientation="Horizontal" Spacing="2" /></ItemsPanelTemplate>
+              </ItemsControl.ItemsPanel>
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="vm:ChartButton">
+                  <ToggleButton Content="{Binding Label}" IsChecked="{Binding IsSelected, Mode=OneWay}" Padding="6,1" MinWidth="0"
+                                Command="{Binding #Modes.((vm:MeasurementTabViewModel)DataContext).SetModeCommand}" CommandParameter="{Binding}" />
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+            <ItemsControl x:Name="Charges" ItemsSource="{Binding ChargeButtons}">
+              <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate><WrapPanel /></ItemsPanelTemplate>
+              </ItemsControl.ItemsPanel>
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="vm:ChartButton">
+                  <ToggleButton Content="{Binding Label}" IsChecked="{Binding IsSelected, Mode=OneWay}" Padding="6,1" MinWidth="0" Margin="0,0,2,2"
+                                Command="{Binding #Charges.((vm:MeasurementTabViewModel)DataContext).FocusChargeCommand}" CommandParameter="{Binding}" />
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </WrapPanel>
+          <v:MeasurementChart x:Name="Chart" Picture="{Binding Picture}">
+            <v:MeasurementChart.ContextMenu>
+              <ContextMenu>
+                <MenuItem Header="{l:Str Meas_ExportChartData}" Click="OnExportData" />
+                <MenuItem Header="{l:Str Meas_ExportChartPicture}" Click="OnExportPicture" />
+              </ContextMenu>
+            </v:MeasurementChart.ContextMenu>
+          </v:MeasurementChart>
+        </DockPanel>
+      </TabItem>
+    </TabControl>
+  </DockPanel>
+</UserControl>

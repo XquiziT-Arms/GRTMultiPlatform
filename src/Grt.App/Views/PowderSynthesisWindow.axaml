@@ -1,0 +1,281 @@
+<!-- Copyright © 2026 XquiziT Arms. Licensed under the GNU General Public License v3.0; see LICENSE and NOTICE. -->
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:l="using:Grt.App"
+        xmlns:vm="using:Grt.App.ViewModels"
+        xmlns:v="using:Grt.App.Views"
+        x:Class="Grt.App.Views.PowderSynthesisWindow"
+        x:DataType="vm:PowderSynthesisViewModel"
+        Title="{l:Str Synth_Title}" Width="{l:Scaled 799}" Height="{l:Scaled 726}" MinWidth="{l:Scaled 799}" MinHeight="{l:Scaled 600}"
+        WindowStartupLocation="CenterOwner">
+  <Window.Styles>
+    <Style Selector="Grid.inputs > :is(Control)">
+      <Setter Property="Margin" Value="4,3" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Grid.inputs > TextBox">
+      <Setter Property="HorizontalContentAlignment" Value="Right" />
+    </Style>
+    <Style Selector="TextBlock.derived">
+      <Setter Property="Foreground" Value="{DynamicResource GrtDerived}" />
+    </Style>
+    <Style Selector="TextBlock.out">
+      <Setter Property="Foreground" Value="{DynamicResource GrtDanger}" />
+    </Style>
+    <Style Selector="Button.dialog">
+      <Setter Property="MinWidth" Value="{l:Scaled 146}" />
+      <Setter Property="Height" Value="{l:Scaled 30}" />
+      <Setter Property="HorizontalContentAlignment" Value="Center" />
+      <Setter Property="VerticalContentAlignment" Value="Center" />
+    </Style>
+  </Window.Styles>
+  <DockPanel>
+    <Menu x:Name="SynthMenu" DockPanel.Dock="Top">
+      <MenuItem Header="{l:Str Menu_File}">
+        <MenuItem x:Name="OpenConfigItem" Header="{l:Str Synth_OpenConfig}" Command="{Binding OpenConfigCommand}" />
+        <MenuItem x:Name="SaveConfigItem" Header="{l:Str Synth_SaveConfig}" Command="{Binding SaveConfigCommand}" />
+        <Separator />
+        <MenuItem x:Name="ShowTextItem" Header="{l:Str Synth_ShowText}" Command="{Binding ShowResultsTextCommand}" />
+        <MenuItem x:Name="ShowHtmlItem" Header="{l:Str Synth_ShowHtml}" Command="{Binding ShowResultsHtmlCommand}" />
+        <MenuItem x:Name="ExportTextItem" Header="{l:Str Synth_ExportText}" Command="{Binding ExportResultsTextCommand}" />
+        <MenuItem x:Name="ExportHtmlItem" Header="{l:Str Synth_ExportHtml}" Command="{Binding ExportResultsHtmlCommand}" />
+        <Separator />
+        <MenuItem x:Name="ShowDiagramItem" Header="{l:Str Synth_ShowDiagramMenu}" Command="{Binding ShowDiagramCommand}" />
+        <Separator />
+        <MenuItem Header="{l:Str Cd_Close}" Click="OnClose" />
+      </MenuItem>
+    </Menu>
+    <DockPanel Margin="10">
+      <TextBlock x:Name="ModelLabel" DockPanel.Dock="Top" Text="{Binding ModelLabel}" IsVisible="{Binding HasModelLabel}"
+                 FontWeight="SemiBold" Margin="0,0,0,6" />
+      <DockPanel DockPanel.Dock="Top" Margin="0,0,0,8">
+        <StackPanel Orientation="Horizontal" Spacing="6">
+          <TextBlock Text="{l:Str Obt_File}" />
+          <TextBlock Text="{Binding FileName}" />
+        </StackPanel>
+      </DockPanel>
+      <DockPanel DockPanel.Dock="Bottom" Margin="0,10,0,0">
+        <Button x:Name="CloseButton" DockPanel.Dock="Right" Classes="dialog" Content="{l:Str Obt_Close}" IsCancel="True"
+                Click="OnClose" />
+        <TextBlock Text="{Binding ProgressText}" VerticalAlignment="Center" Classes="derived" TextWrapping="Wrap" />
+      </DockPanel>
+      <TabControl x:Name="Tabs">
+        <!-- Via powder data: powders whose Vieille factor lies near the load's -->
+        <TabItem Header="{l:Str Synth_TabData}">
+          <DockPanel Margin="0,8,0,0">
+            <Grid DockPanel.Dock="Top" Classes="inputs" ColumnDefinitions="Auto,220,Auto"
+                  RowDefinitions="Auto,Auto,Auto,Auto,Auto">
+              <TextBlock Grid.Row="0" Text="{l:Str Synth_Factor}" />
+              <ComboBox AutomationProperties.Name="{l:Str Synth_Factor}" x:Name="FactorBox" Grid.Row="0" Grid.Column="1" HorizontalAlignment="Stretch"
+                        SelectedIndex="{Binding FactorIndex}">
+                <ComboBoxItem Content="{l:Str Synth_FactorBrp}" />
+                <ComboBoxItem Content="{l:Str Synth_FactorBp}" />
+                <ComboBoxItem Content="{l:Str Synth_FactorBr}" />
+              </ComboBox>
+              <TextBlock Grid.Row="1" Text="{l:Str Synth_LoadFactor}" />
+              <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding LoadFactorText}" Classes="derived" />
+              <TextBlock Grid.Row="2" Text="{l:Str Synth_Tolerance}" />
+              <TextBox AutomationProperties.Name="{l:Str Synth_Tolerance}" Grid.Row="2" Grid.Column="1" Text="{Binding ToleranceText}" />
+              <TextBlock Grid.Row="3" Text="{l:Str Synth_Range}" />
+              <ComboBox AutomationProperties.Name="{l:Str Synth_Range}" Grid.Row="3" Grid.Column="1" HorizontalAlignment="Stretch" SelectedIndex="{Binding RangeIndex}">
+                <ComboBoxItem Content="{l:Str Synth_RangeBoth}" />
+                <ComboBoxItem Content="{l:Str Synth_RangeAbove}" />
+                <ComboBoxItem Content="{l:Str Synth_RangeBelow}" />
+              </ComboBox>
+              <TextBlock Grid.Row="4" Text="{l:Str Synth_Source}" />
+              <ComboBox AutomationProperties.Name="{l:Str Synth_Source}" Grid.Row="4" Grid.Column="1" HorizontalAlignment="Stretch" SelectedIndex="{Binding SourceIndex}">
+                <ComboBoxItem Content="{l:Str Synth_SourceAll}" />
+                <ComboBoxItem Content="{l:Str Synth_SourceDb}" />
+                <ComboBoxItem Content="{l:Str Synth_SourceUser}" />
+              </ComboBox>
+              <Button x:Name="FindButton" Grid.Row="4" Grid.Column="2" Classes="dialog" Content="{l:Str Synth_Find}"
+                      Command="{Binding FindCommand}" IsDefault="True" />
+            </Grid>
+            <DockPanel DockPanel.Dock="Bottom" Margin="0,8,0,0">
+              <Button DockPanel.Dock="Right" Classes="dialog" Content="{l:Str Synth_Add}" Command="{Binding AddCommand}" />
+              <TextBlock Text="{Binding FindStatus}" VerticalAlignment="Center" Classes="derived" />
+            </DockPanel>
+            <ListBox x:Name="FoundList" Margin="0,8,0,0" ItemsSource="{Binding Found}" SelectedItem="{Binding SelectedFound}"
+                     DoubleTapped="OnAddFound">
+              <ListBox.ItemTemplate>
+                <DataTemplate x:DataType="vm:PowderItem">
+                  <TextBlock Text="{Binding Text}" />
+                </DataTemplate>
+              </ListBox.ItemTemplate>
+            </ListBox>
+          </DockPanel>
+        </TabItem>
+
+        <!-- Via shot development: the targets and the powders to search a charge for -->
+        <TabItem Header="{l:Str Synth_TabShot}">
+          <DockPanel Margin="0,8,0,0">
+            <Grid DockPanel.Dock="Top" Classes="inputs" ColumnDefinitions="Auto,*,110,110,110,Auto"
+                  RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto">
+              <TextBlock Grid.Column="2" Text="{l:Str Synth_Target}" HorizontalAlignment="Center" />
+              <TextBlock Grid.Column="3" Text="{l:Str Synth_Min}" HorizontalAlignment="Center" />
+              <TextBlock Grid.Column="4" Text="{l:Str Synth_Max}" HorizontalAlignment="Center" />
+
+              <CheckBox x:Name="PEnabled" Grid.Row="1" IsChecked="{Binding P.Enabled}" />
+              <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding P.Label}" />
+              <TextBox AutomationProperties.Name="{Binding P.Label}" AutomationProperties.HelpText="{l:Str Synth_Target}" Grid.Row="1" Grid.Column="2" Text="{Binding P.TargetText}" IsEnabled="{Binding P.Enabled}" />
+              <TextBox AutomationProperties.Name="{Binding P.Label}" AutomationProperties.HelpText="{l:Str Synth_Min}" Grid.Row="1" Grid.Column="3" Text="{Binding P.MinText}" IsEnabled="{Binding P.Enabled}" />
+              <TextBox AutomationProperties.Name="{Binding P.Label}" AutomationProperties.HelpText="{l:Str Synth_Max}" Grid.Row="1" Grid.Column="4" Text="{Binding P.MaxText}" IsEnabled="{Binding P.Enabled}" />
+              <TextBlock Grid.Row="1" Grid.Column="5" Text="{Binding P.Unit}" />
+
+              <CheckBox Grid.Row="2" IsChecked="{Binding V.Enabled}" />
+              <TextBlock Grid.Row="2" Grid.Column="1" Text="{Binding V.Label}" />
+              <TextBox AutomationProperties.Name="{Binding V.Label}" AutomationProperties.HelpText="{l:Str Synth_Target}" Grid.Row="2" Grid.Column="2" Text="{Binding V.TargetText}" IsEnabled="{Binding V.Enabled}" />
+              <TextBox AutomationProperties.Name="{Binding V.Label}" AutomationProperties.HelpText="{l:Str Synth_Min}" Grid.Row="2" Grid.Column="3" Text="{Binding V.MinText}" IsEnabled="{Binding V.Enabled}" />
+              <TextBox AutomationProperties.Name="{Binding V.Label}" AutomationProperties.HelpText="{l:Str Synth_Max}" Grid.Row="2" Grid.Column="4" Text="{Binding V.MaxText}" IsEnabled="{Binding V.Enabled}" />
+              <TextBlock Grid.Row="2" Grid.Column="5" Text="{Binding V.Unit}" />
+
+              <CheckBox Grid.Row="3" IsChecked="{Binding Bt.Enabled}" />
+              <TextBlock Grid.Row="3" Grid.Column="1" Text="{Binding Bt.Label}" />
+              <TextBox AutomationProperties.Name="{Binding Bt.Label}" AutomationProperties.HelpText="{l:Str Synth_Target}" Grid.Row="3" Grid.Column="2" Text="{Binding Bt.TargetText}" IsEnabled="{Binding Bt.Enabled}" />
+              <TextBox AutomationProperties.Name="{Binding Bt.Label}" AutomationProperties.HelpText="{l:Str Synth_Min}" Grid.Row="3" Grid.Column="3" Text="{Binding Bt.MinText}" IsEnabled="{Binding Bt.Enabled}" />
+              <TextBox AutomationProperties.Name="{Binding Bt.Label}" AutomationProperties.HelpText="{l:Str Synth_Max}" Grid.Row="3" Grid.Column="4" Text="{Binding Bt.MaxText}" IsEnabled="{Binding Bt.Enabled}" />
+              <TextBlock Grid.Row="3" Grid.Column="5" Text="{Binding Bt.Unit}" />
+
+              <CheckBox Grid.Row="4" IsChecked="{Binding Blt.Enabled}" />
+              <TextBlock Grid.Row="4" Grid.Column="1" Text="{Binding Blt.Label}" />
+              <TextBox AutomationProperties.Name="{Binding Blt.Label}" AutomationProperties.HelpText="{l:Str Synth_Target}" Grid.Row="4" Grid.Column="2" Text="{Binding Blt.TargetText}" IsEnabled="{Binding Blt.Enabled}" />
+              <TextBox AutomationProperties.Name="{Binding Blt.Label}" AutomationProperties.HelpText="{l:Str Synth_Min}" Grid.Row="4" Grid.Column="3" Text="{Binding Blt.MinText}" IsEnabled="{Binding Blt.Enabled}" />
+              <TextBox AutomationProperties.Name="{Binding Blt.Label}" AutomationProperties.HelpText="{l:Str Synth_Max}" Grid.Row="4" Grid.Column="4" Text="{Binding Blt.MaxText}" IsEnabled="{Binding Blt.Enabled}" />
+              <TextBlock Grid.Row="4" Grid.Column="5" Text="{Binding Blt.Unit}" />
+
+              <CheckBox Grid.Row="5" IsChecked="{Binding LvEnabled}" />
+              <TextBlock Grid.Row="5" Grid.Column="1" Text="{l:Str Synth_Lv}" />
+              <TextBox AutomationProperties.Name="{l:Str Synth_Lv}" AutomationProperties.HelpText="{l:Str Synth_Min}" Grid.Row="5" Grid.Column="3" Text="{Binding LvMinText}" IsEnabled="{Binding LvEnabled}" />
+              <TextBox AutomationProperties.Name="{l:Str Synth_Lv}" AutomationProperties.HelpText="{l:Str Synth_Max}" Grid.Row="5" Grid.Column="4" Text="{Binding LvMaxText}" IsEnabled="{Binding LvEnabled}" />
+              <TextBlock Grid.Row="5" Grid.Column="5" Text="%" />
+
+              <CheckBox Grid.Row="6" IsChecked="{Binding ZEnabled}" />
+              <TextBlock Grid.Row="6" Grid.Column="1" Text="{l:Str Synth_Z}" />
+              <TextBox AutomationProperties.Name="{l:Str Synth_Z}" AutomationProperties.HelpText="{l:Str Synth_Min}" Grid.Row="6" Grid.Column="3" Text="{Binding ZMinText}" IsEnabled="{Binding ZEnabled}" />
+              <TextBlock Grid.Row="6" Grid.Column="5" Text="%" />
+            </Grid>
+            <!-- GRT's flt_list: drop a result past a set row's min or max -->
+            <Grid DockPanel.Dock="Top" ColumnDefinitions="*,80,80" Margin="4,10,4,0">
+              <TextBlock Grid.Column="1" Text="{l:Str Synth_FilterMin}" HorizontalAlignment="Center" />
+              <TextBlock Grid.Column="2" Text="{l:Str Synth_FilterMax}" HorizontalAlignment="Center" />
+            </Grid>
+            <ItemsControl x:Name="FilterList" DockPanel.Dock="Top" ItemsSource="{Binding Filters}" Margin="4,0">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="vm:SynthFilterRow">
+                  <Grid ColumnDefinitions="*,80,80" IsEnabled="{Binding Enabled}">
+                    <TextBlock Text="{Binding Label}" VerticalAlignment="Center" />
+                    <CheckBox Grid.Column="1" IsChecked="{Binding Min}" HorizontalAlignment="Center" />
+                    <CheckBox Grid.Column="2" IsChecked="{Binding Max}" HorizontalAlignment="Center"
+                              IsVisible="{Binding HasMax}" />
+                  </Grid>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+            <DockPanel DockPanel.Dock="Bottom" Margin="0,8,0,0">
+              <Button x:Name="StartButton" DockPanel.Dock="Right" Classes="dialog" Content="{Binding StartCaption}"
+                      Command="{Binding StartCommand}" />
+              <CheckBox x:Name="LiveDiagramBox" DockPanel.Dock="Right" Margin="0,0,12,0" Content="{l:Str Synth_LiveDiagram}"
+                        IsChecked="{Binding LiveDiagram}" />
+              <Button Classes="dialog" Content="{l:Str Synth_Delete}" Command="{Binding DeleteCommand}"
+                      HorizontalAlignment="Left" />
+            </DockPanel>
+            <TextBlock DockPanel.Dock="Top" Text="{l:Str Synth_Powders}" FontWeight="SemiBold" Margin="0,10,0,4" />
+            <ListBox x:Name="PowderList" ItemsSource="{Binding Powders}" SelectedItem="{Binding SelectedPowder}">
+              <ListBox.ContextMenu>
+                <ContextMenu>
+                  <MenuItem Header="{l:Str Synth_Delete}" Command="{Binding DeleteCommand}" />
+                </ContextMenu>
+              </ListBox.ContextMenu>
+              <ListBox.ItemTemplate>
+                <DataTemplate x:DataType="vm:PowderItem">
+                  <TextBlock Text="{Binding Text}" />
+                </DataTemplate>
+              </ListBox.ItemTemplate>
+            </ListBox>
+          </DockPanel>
+        </TabItem>
+
+        <!-- Synthesis results: one powder per row with its charge and values -->
+        <TabItem Header="{l:Str Synth_TabResults}">
+          <DockPanel Margin="0,8,0,0">
+            <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Spacing="12" Margin="0,0,0,8">
+              <Button Classes="dialog" Content="{l:Str Synth_SortBy}">
+                <Button.Flyout>
+                  <MenuFlyout>
+                    <MenuItem Header="{l:Str Synth_SortPUp}" Command="{Binding SortCommand}" CommandParameter="{x:Static vm:SynthSort.PUp}" />
+                    <MenuItem Header="{l:Str Synth_SortPDown}" Command="{Binding SortCommand}" CommandParameter="{x:Static vm:SynthSort.PDown}" />
+                    <MenuItem Header="{l:Str Synth_SortVUp}" Command="{Binding SortCommand}" CommandParameter="{x:Static vm:SynthSort.VUp}" />
+                    <MenuItem Header="{l:Str Synth_SortVDown}" Command="{Binding SortCommand}" CommandParameter="{x:Static vm:SynthSort.VDown}" />
+                    <MenuItem Header="{l:Str Synth_SortBtUp}" Command="{Binding SortCommand}" CommandParameter="{x:Static vm:SynthSort.BtUp}" />
+                    <MenuItem Header="{l:Str Synth_SortBtDown}" Command="{Binding SortCommand}" CommandParameter="{x:Static vm:SynthSort.BtDown}" />
+                    <MenuItem Header="{l:Str Synth_SortBltUp}" Command="{Binding SortCommand}" CommandParameter="{x:Static vm:SynthSort.BltUp}" />
+                    <MenuItem Header="{l:Str Synth_SortBltDown}" Command="{Binding SortCommand}" CommandParameter="{x:Static vm:SynthSort.BltDown}" />
+                  </MenuFlyout>
+                </Button.Flyout>
+              </Button>
+              <Button x:Name="ResultsTextButton" Classes="dialog" Content="{l:Str Synth_ResultsText}"
+                      Command="{Binding ShowResultsTextCommand}" />
+              <Button x:Name="ResultsHtmlButton" Classes="dialog" Content="{l:Str Synth_ResultsHtml}"
+                      Command="{Binding ShowResultsHtmlCommand}" />
+            </StackPanel>
+            <Grid ColumnDefinitions="2*,8,3*">
+            <!-- The selected result's diagram with its values (GRT's synth_ResultsDiagram; values beside, not over it) -->
+            <DockPanel Grid.Column="2" DataContext="{Binding Chart}">
+              <TextBlock x:Name="SynthTitle" DockPanel.Dock="Top" x:DataType="vm:SynthChart" Text="{Binding Title}"
+                         FontSize="{l:FontSize 15}" FontWeight="SemiBold" Margin="0,0,0,4" />
+              <ItemsControl x:Name="SynthValues" DockPanel.Dock="Bottom" x:DataType="vm:SynthChart"
+                            ItemsSource="{Binding Values}" Margin="0,6,0,0">
+                <ItemsControl.ItemsPanel>
+                  <ItemsPanelTemplate><WrapPanel /></ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate x:DataType="vm:SynthValue">
+                    <StackPanel Orientation="Horizontal" Spacing="4" Margin="0,0,14,2">
+                      <TextBlock Text="{Binding Label}" FontSize="{l:FontSize 12}" Classes="derived" />
+                      <TextBlock Text="{Binding Text}" FontSize="{l:FontSize 12}" />
+                    </StackPanel>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+              <v:ChartView x:Name="SynthChart" MinHeight="260" />
+            </DockPanel>
+            <ListBox x:Name="ResultList" Grid.Column="0" ItemsSource="{Binding Results}" SelectedItem="{Binding SelectedResult}">
+              <ListBox.ContextMenu>
+                <ContextMenu>
+                  <MenuItem Header="{l:Str Synth_Delete}" Command="{Binding DeleteResultCommand}" />
+                </ContextMenu>
+              </ListBox.ContextMenu>
+              <ListBox.ItemTemplate>
+                <DataTemplate x:DataType="vm:SynthResultItem">
+                  <DockPanel>
+                    <Panel DockPanel.Dock="Right" Width="32" Margin="8,0,0,0" VerticalAlignment="Center">
+                      <!-- GRT's icn_hazard / icn_warn pictures -->
+                      <v:PressureMark Hazard="True" Width="{l:FontSize 26}" Height="{l:FontSize 26}" IsVisible="{Binding Hazard}" />
+                      <v:PressureMark Width="{l:FontSize 26}" Height="{l:FontSize 26}" IsVisible="{Binding WarnOnly}" />
+                    </Panel>
+                    <StackPanel Spacing="2">
+                      <TextBlock Text="{Binding Name}" FontSize="{l:FontSize 15}" FontWeight="SemiBold" />
+                      <ItemsControl ItemsSource="{Binding Cells}">
+                        <ItemsControl.ItemsPanel>
+                          <ItemsPanelTemplate><WrapPanel /></ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                          <DataTemplate x:DataType="vm:SynthCell">
+                            <TextBlock Text="{Binding Text}" FontSize="{l:FontSize 12}"
+                                       FontWeight="{Binding Bold, Converter={x:Static v:SynthTones.Weight}}"
+                                       Foreground="{Binding Tone, Converter={x:Static v:SynthTones.Brush}}" />
+                          </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                      </ItemsControl>
+                    </StackPanel>
+                  </DockPanel>
+                </DataTemplate>
+              </ListBox.ItemTemplate>
+            </ListBox>
+            </Grid>
+          </DockPanel>
+        </TabItem>
+      </TabControl>
+    </DockPanel>
+  </DockPanel>
+</Window>

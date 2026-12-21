@@ -1,0 +1,137 @@
+<!-- Copyright © 2026 XquiziT Arms. Licensed under the GNU General Public License v3.0; see LICENSE and NOTICE. -->
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:l="using:Grt.App"
+        xmlns:v="using:Grt.App.Views"
+        xmlns:vm="using:Grt.App.ViewModels"
+        x:Class="Grt.App.Views.PcdWindow"
+        x:DataType="vm:PcdViewModel"
+        Title="{l:Str Assist_Pcd_Title}" Width="{l:Scaled 760}" SizeToContent="Height" WindowStartupLocation="CenterOwner">
+  <Window.Styles>
+    <Style Selector="Grid.row > :is(Control)">
+      <Setter Property="Margin" Value="4,2" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Grid.row > TextBlock.head">
+      <Setter Property="HorizontalAlignment" Value="Right" />
+      <Setter Property="TextWrapping" Value="Wrap" />
+      <Setter Property="TextAlignment" Value="Right" />
+      <Setter Property="VerticalAlignment" Value="Bottom" />
+    </Style>
+    <Style Selector="Grid.row > TextBlock.derived">
+      <Setter Property="HorizontalAlignment" Value="Right" />
+      <Setter Property="Foreground" Value="{DynamicResource GrtDerived}" />
+    </Style>
+    <!-- slate input boxes, as the other assistants -->
+    <Style Selector="Grid.row > TextBox">
+      <Setter Property="Background" Value="#3D485A" />
+      <Setter Property="BorderBrush" Value="#576578" />
+      <Setter Property="Foreground" Value="White" />
+      <Setter Property="CaretBrush" Value="White" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="0" />
+      <Setter Property="HorizontalContentAlignment" Value="Right" />
+    </Style>
+    <Style Selector="Grid.row > TextBox:pointerover, Grid.row > TextBox:focus">
+      <Setter Property="Foreground" Value="White" />
+    </Style>
+    <Style Selector="Grid.row > TextBox:pointerover /template/ Border#PART_BorderElement">
+      <Setter Property="Background" Value="#46526A" />
+    </Style>
+    <Style Selector="Grid.row > TextBox:focus /template/ Border#PART_BorderElement">
+      <Setter Property="Background" Value="#3D485A" />
+    </Style>
+    <Style Selector="Grid.row > TextBox.invalid">
+      <Setter Property="BorderBrush" Value="{DynamicResource GrtDanger}" />
+      <Setter Property="BorderThickness" Value="2" />
+    </Style>
+    <Style Selector="Button.dialog">
+      <Setter Property="Width" Value="{l:Scaled 146}" />
+      <Setter Property="Height" Value="{l:Scaled 30}" />
+      <Setter Property="Background" Value="White" />
+      <Setter Property="Foreground" Value="#1E1E1E" />
+      <Setter Property="CornerRadius" Value="2" />
+      <Setter Property="HorizontalContentAlignment" Value="Center" />
+      <Setter Property="VerticalContentAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Button.dialog:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="#E5EEF8" />
+      <Setter Property="Foreground" Value="#1E1E1E" />
+    </Style>
+    <Style Selector="Button.dialog:pressed /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="#CCDDEE" />
+      <Setter Property="Foreground" Value="#1E1E1E" />
+    </Style>
+    <Style Selector="Button.dialog:disabled /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="#B0B4BA" />
+      <Setter Property="Foreground" Value="#5A5A5A" />
+    </Style>
+  </Window.Styles>
+  <DockPanel Margin="10">
+    <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="20" Margin="0,14,0,0">
+      <Button Classes="dialog" Content="{l:Str Cancel}" IsCancel="True" Click="OnCancel" />
+      <Button Classes="dialog" Content="{l:Str Assist_Mc_Apply}" IsDefault="True" IsEnabled="{Binding CanApply}" Click="OnApply" />
+    </StackPanel>
+    <Border BorderBrush="{DynamicResource GrtDerived}" BorderThickness="1" CornerRadius="3" Padding="12,8,12,12">
+      <StackPanel Spacing="8">
+        <StackPanel Orientation="Horizontal" Spacing="6">
+          <PathIcon Data="{StaticResource IconStar}" Width="14" Height="14" Foreground="{DynamicResource GrtInfo}" />
+          <TextBlock Text="{l:Str Assist_Pcd_Title}" VerticalAlignment="Center" />
+        </StackPanel>
+        <TextBlock Text="{l:Str Assist_Pcd_Descr}" TextWrapping="Wrap" />
+        <StackPanel Margin="0,6,0,0">
+          <!-- columns: case no., empty, powder-filled, water-filled, powder inside, water inside (powder before water:
+               no powder in a wet case) -->
+          <Grid Classes="row" v:ScaledGrid.Columns="40,110,110,110,110,110">
+            <TextBlock Classes="head" Text="#" />
+            <TextBlock Grid.Column="1" Classes="head" Text="{l:Str Assist_Pcd_Empty}" />
+            <TextBlock Grid.Column="2" Classes="head" Text="{l:Str Assist_Pcd_PowderFilled}" />
+            <TextBlock Grid.Column="3" Classes="head" Text="{l:Str Assist_Pcd_WaterFilled}" />
+            <TextBlock Grid.Column="4" Classes="head" Text="{l:Str Assist_Pcd_Powder}" />
+            <TextBlock Grid.Column="5" Classes="head" Text="{l:Str Assist_Pcd_Water}" />
+          </Grid>
+          <ItemsControl ItemsSource="{Binding Cases}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="vm:PcdCase">
+                <Grid Classes="row" v:ScaledGrid.Columns="40,110,110,110,110,110">
+                  <TextBlock Text="{Binding Number}" HorizontalAlignment="Right" />
+                  <TextBox AutomationProperties.Name="{l:Str Assist_Pcd_Empty}" AutomationProperties.HelpText="{Binding Number}" Grid.Column="1" Text="{Binding EmptyText}" Classes.invalid="{Binding !EmptyValid}" />
+                  <TextBox AutomationProperties.Name="{l:Str Assist_Pcd_PowderFilled}" AutomationProperties.HelpText="{Binding Number}" Grid.Column="2" Text="{Binding PowderFilledText}" Classes.invalid="{Binding !PowderValid}" />
+                  <TextBox AutomationProperties.Name="{l:Str Assist_Pcd_WaterFilled}" AutomationProperties.HelpText="{Binding Number}" Grid.Column="3" Text="{Binding WaterFilledText}" Classes.invalid="{Binding !WaterValid}" />
+                  <TextBlock Grid.Column="4" Classes="derived" Text="{Binding PowderNetText}" />
+                  <TextBlock Grid.Column="5" Classes="derived" Text="{Binding WaterNetText}" />
+                </Grid>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+          <Grid Classes="row" v:ScaledGrid.Columns="40,110,110,110,110,110" Margin="0,4,0,0">
+            <TextBlock Grid.ColumnSpan="4" Text="{Binding CountText}" HorizontalAlignment="Right" />
+            <TextBlock Grid.Column="4" Classes="derived" Text="{Binding PowderText}" />
+            <TextBlock Grid.Column="5" Classes="derived" Text="{Binding WaterText}" />
+          </Grid>
+          <TextBlock Text="{Binding UnitsText}" Margin="4,2" Opacity="0.75" />
+        </StackPanel>
+        <!-- the results; the ticked ones are what Apply writes -->
+        <Grid ColumnDefinitions="Auto,Auto,Auto,*" RowDefinitions="Auto,Auto" Margin="0,8,0,0">
+          <CheckBox IsChecked="{Binding ApplyPcd}" Content="{l:Str Assist_Pcd_Result}" VerticalAlignment="Center" />
+          <TextBlock Grid.Column="1" Text="{Binding ResultText}" FontSize="{l:FontSize 22}" MinWidth="{l:Scaled 110}"
+                     TextAlignment="Right" Foreground="{DynamicResource GrtDerived}" VerticalAlignment="Center" Margin="8,0" />
+          <TextBlock Grid.Column="2" Text="{Binding DensityUnit}" FontSize="{l:FontSize 18}" VerticalAlignment="Center" />
+          <TextBlock Grid.Column="3" Text="{Binding CurrentText}" Opacity="0.75" VerticalAlignment="Center" Margin="16,0,0,0"
+                     IsVisible="{Binding CurrentText, Converter={x:Static ObjectConverters.IsNotNull}}" />
+          <CheckBox Grid.Row="1" IsChecked="{Binding ApplyCaseVolume}" Content="{l:Str Field_caliber_casevol}"
+                    IsEnabled="{Binding CanApplyCaseVolume}"
+                    VerticalAlignment="Center" />
+          <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding CaseVolumeText}" FontSize="{l:FontSize 22}"
+                     MinWidth="{l:Scaled 110}" TextAlignment="Right" Foreground="{DynamicResource GrtDerived}"
+                     VerticalAlignment="Center" Margin="8,0" />
+          <TextBlock Grid.Row="1" Grid.Column="2" Text="{Binding VolumeUnit}" FontSize="{l:FontSize 18}" VerticalAlignment="Center" />
+          <TextBlock Grid.Row="1" Grid.Column="3" Text="{Binding CurrentCaseVolumeText}" Opacity="0.75" VerticalAlignment="Center"
+                     Margin="16,0,0,0" IsVisible="{Binding CurrentCaseVolumeText, Converter={x:Static ObjectConverters.IsNotNull}}" />
+        </Grid>
+        <TextBlock Text="{Binding Error}" Foreground="{DynamicResource GrtDanger}" TextWrapping="Wrap"
+                   IsVisible="{Binding Error, Converter={x:Static ObjectConverters.IsNotNull}}" />
+      </StackPanel>
+    </Border>
+  </DockPanel>
+</Window>

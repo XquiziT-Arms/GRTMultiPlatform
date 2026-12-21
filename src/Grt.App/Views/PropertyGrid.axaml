@@ -1,0 +1,396 @@
+<!-- Copyright © 2026 XquiziT Arms. Licensed under the GNU General Public License v3.0; see LICENSE and NOTICE. -->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:l="using:Grt.App"
+             xmlns:vm="using:Grt.App.ViewModels"
+             xmlns:v="using:Grt.App.Views"
+             x:Class="Grt.App.Views.PropertyGrid" Background="{DynamicResource GrtPanelBg}">
+  <UserControl.Styles>
+    <Style Selector="TextBox">
+      <Setter Property="MinHeight" Value="0" />
+      <Setter Property="Height" Value="{DynamicResource GrtRowHeight}" />
+      <Setter Property="Padding" Value="4,1" />
+      <Setter Property="CornerRadius" Value="0" />
+      <Setter Property="VerticalContentAlignment" Value="Center" />
+      <!-- No scroll bar square in a row-high box (see TextBox.cell in GrtTheme) -->
+      <Setter Property="ScrollViewer.VerticalScrollBarVisibility" Value="Disabled" />
+    </Style>
+    <!-- an input to measure with the user's own gun and components (Measured): red unverified (the value red
+         too), orange typed in by the user, green verified by the user; a bad value's red outline wins -->
+    <!-- The 2 px outline is drawn on the template's frame only. The box keeps its plain 1 px
+         underline for layout, so the text has a plain box's room; a 2 px BorderThickness on the box itself took 3 px
+         of a row-high box and cut the digits and the decimal point, worst at small text. Kept on hover and focus. -->
+    <Style Selector="TextBox.unverified">
+      <Setter Property="Foreground" Value="{DynamicResource GrtDanger}" />
+    </Style>
+    <!-- A text input with the pencil Edit.. takes the unit column too, up to the 22 px pencil -->
+    <Style Selector="TextBox.cell.edit">
+      <Setter Property="Margin" Value="{l:ScaledThickness '0,0,22,0'}" />
+    </Style>
+    <Style Selector="TextBox.unverified /template/ Border#PART_BorderElement">
+      <Setter Property="BorderBrush" Value="{DynamicResource GrtDanger}" />
+      <Setter Property="BorderThickness" Value="2" />
+    </Style>
+    <Style Selector="TextBox.entered /template/ Border#PART_BorderElement">
+      <Setter Property="BorderBrush" Value="{DynamicResource GrtMeasure}" />
+      <Setter Property="BorderThickness" Value="2" />
+    </Style>
+    <Style Selector="TextBox.verified /template/ Border#PART_BorderElement">
+      <Setter Property="BorderBrush" Value="{DynamicResource GrtGood}" />
+      <Setter Property="BorderThickness" Value="2" />
+    </Style>
+    <Style Selector="TextBox.invalid /template/ Border#PART_BorderElement">
+      <Setter Property="BorderBrush" Value="{DynamicResource GrtDanger}" />
+      <Setter Property="BorderThickness" Value="2" />
+    </Style>
+    <Style Selector="Grid.danger > TextBlock.label">
+      <Setter Property="Foreground" Value="{DynamicResource GrtDanger}" />
+    </Style>
+    <Style Selector="Grid.danger > TextBox">
+      <Setter Property="Foreground" Value="{DynamicResource GrtDanger}" />
+    </Style>
+    <!-- GRT greys the label of a value it works out; an input keeps its value white (eff. cross section) -->
+    <Style Selector="Grid.dim > TextBlock.label, TextBlock.label.derived">
+      <Setter Property="Foreground" Value="{DynamicResource GrtDerived}" />
+    </Style>
+    <Style Selector="Grid.good > TextBlock.label">
+      <Setter Property="Foreground" Value="{DynamicResource GrtGood}" />
+    </Style>
+    <Style Selector="Grid.good > TextBox">
+      <Setter Property="Foreground" Value="{DynamicResource GrtGood}" />
+    </Style>
+    <!-- the room for the ▸, ★ and ◇ buttons grows with the text like they do -->
+    <Style Selector="TextBlock.label">
+      <Setter Property="Margin" Value="6,0" />
+    </Style>
+    <Style Selector="TextBlock.label.folds">
+      <Setter Property="Margin" Value="{l:ScaledThickness '20,0,6,0'}" />
+    </Style>
+    <Style Selector="TextBlock.label.child">
+      <Setter Property="Margin" Value="{l:ScaledThickness '26,0,6,0'}" />
+    </Style>
+    <Style Selector="TextBlock.label.assist">
+      <Setter Property="Margin" Value="{l:ScaledThickness '20,0,6,0'}" />
+    </Style>
+    <Style Selector="TextBlock.label.info">
+      <Setter Property="Margin" Value="{l:ScaledThickness '20,0,6,0'}" />
+    </Style>
+    <Style Selector="TextBlock.label.folds.assist">
+      <Setter Property="Margin" Value="{l:ScaledThickness '34,0,6,0'}" />
+    </Style>
+    <!-- the ruler, star, pencil and rifle are for the mouse: Tab goes from box to box; Unlock stays in the
+         chain because it stands in for the box -->
+    <Style Selector="Button.ruler, Button.tick, Button.untick, Button.standard, Button.star, Button.edit, Button.db">
+      <Setter Property="IsTabStop" Value="False" />
+    </Style>
+    <Style Selector="Button.star.folds">
+      <Setter Property="Margin" Value="{l:ScaledThickness '14,0,0,0'}" />
+    </Style>
+    <!-- GRT greys inputs that do not apply (the tail's sizes on a flat base) -->
+    <Style Selector="Grid.muted > TextBlock">
+      <Setter Property="Foreground" Value="{DynamicResource GrtDerived}" />
+    </Style>
+    <Style Selector="Grid.muted > TextBox">
+      <Setter Property="Foreground" Value="{DynamicResource GrtDerived}" />
+      <Setter Property="IsReadOnly" Value="True" />
+      <Setter Property="Focusable" Value="False" />
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="BorderThickness" Value="0" />
+    </Style>
+    <Style Selector="Grid.muted > TextBox:pointerover /template/ Border#PART_BorderElement">
+      <Setter Property="Background" Value="Transparent" />
+    </Style>
+    <Style Selector="ComboBox.choice">
+      <Setter Property="MinHeight" Value="0" />
+      <Setter Property="Height" Value="{DynamicResource GrtRowHeight}" />
+      <Setter Property="Padding" Value="4,0" />
+      <Setter Property="BorderThickness" Value="0" />
+      <Setter Property="CornerRadius" Value="0" />
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="HorizontalAlignment" Value="Stretch" />
+    </Style>
+    <Style Selector="Border.row">
+      <Setter Property="BorderBrush" Value="{DynamicResource GrtBorder}" />
+      <Setter Property="BorderThickness" Value="0,0,0,1" />
+    </Style>
+  </UserControl.Styles>
+  <DockPanel>
+    <!-- rows follow View ▸ Text size: GrtRowHeight and the unit column scale with the text -->
+    <!-- the column header is quiet and the sections stand out: small gray text over a line -->
+    <Border DockPanel.Dock="Top" BorderBrush="{DynamicResource GrtBorder}" BorderThickness="0,0,0,1">
+    <Grid Height="{DynamicResource GrtRowHeight}">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition /><ColumnDefinition Width="{DynamicResource GrtValueColumnWidth}" /><ColumnDefinition Width="{DynamicResource GrtUnitColumnWidth}" />
+      </Grid.ColumnDefinitions>
+      <TextBlock x:Name="HeadingText" Classes="small" Text="{l:Str Grid_Property}" Margin="6,0" VerticalAlignment="Center" LetterSpacing="0.4"
+                 TextTrimming="CharacterEllipsis"
+                 Foreground="{DynamicResource GrtDerived}" />
+      <TextBlock Grid.Column="1" Classes="small" Text="{l:Str Grid_Value}" Margin="4,0" VerticalAlignment="Center" LetterSpacing="0.4"
+                 Foreground="{DynamicResource GrtDerived}" />
+    </Grid>
+    </Border>
+    <!-- the scroll bar takes its own column, not over the unit column's rulers: the taller rows make
+         the grids scroll more often -->
+    <ScrollViewer HorizontalScrollBarVisibility="Disabled" AllowAutoHide="False">
+      <ItemsControl x:Name="RowsHost">
+        <ItemsControl.DataTemplates>
+          <DataTemplate DataType="vm:SearchRow" x:DataType="vm:SearchRow">
+            <Border Classes="row">
+              <Grid ColumnDefinitions="Auto,*">
+                <Button Grid.Column="1" Height="{DynamicResource GrtRowHeight}" Padding="6,0" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left"
+                        Background="Transparent" CornerRadius="0"
+                        Command="{Binding Pick}" CommandParameter="{Binding Group}"
+                        ToolTip.Tip="{Binding Reason}" ToolTip.ShowOnDisabled="True">
+                  <Button.ContextMenu>
+                    <ContextMenu>
+                      <MenuItem Header="{l:Str Cmd_AddToDb}" Command="{Binding AddToDb}" CommandParameter="{Binding Group}" />
+                    </ContextMenu>
+                  </Button.ContextMenu>
+                  <StackPanel Orientation="Horizontal" Spacing="6">
+                    <PathIcon Data="{StaticResource IconSearch}" Width="{l:Scaled 12}" Height="{l:Scaled 12}" Foreground="{DynamicResource GrtAccent}" />
+                    <TextBlock Text="{Binding Text}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+                  </StackPanel>
+                </Button>
+                <!-- GRT's rifle left of the caliber row: the Gun Database. -->
+                <Button Grid.Column="0" Classes="db icon" Width="{l:Scaled 28}" Height="{DynamicResource GrtRowHeight}" Padding="4,0" Background="Transparent" CornerRadius="0"
+                        IsVisible="{Binding HasGun}" Command="{Binding Gun}" ToolTip.Tip="{l:Str GunDb_Title}">
+                  <PathIcon Data="{StaticResource IconRifle}" Width="{l:Scaled 18}" Height="{l:Scaled 12}" Foreground="{DynamicResource GrtAccent}" />
+                </Button>
+              </Grid>
+            </Border>
+          </DataTemplate>
+          <DataTemplate DataType="vm:SectionRow" x:DataType="vm:SectionRow">
+            <Border Height="{DynamicResource GrtRowHeight}" Background="{DynamicResource GrtHeaderBg}"
+                    BorderBrush="{DynamicResource GrtAccent}" BorderThickness="3,0,0,0">
+              <TextBlock Text="{Binding Title}" Margin="8,0" VerticalAlignment="Center" FontWeight="SemiBold" />
+            </Border>
+          </DataTemplate>
+          <DataTemplate DataType="vm:InfoRow" x:DataType="vm:InfoRow">
+            <Border Classes="row">
+              <Grid Height="{DynamicResource GrtRowHeight}">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition /><ColumnDefinition Width="{DynamicResource GrtValueColumnWidth}" /><ColumnDefinition Width="{DynamicResource GrtUnitColumnWidth}" />
+                </Grid.ColumnDefinitions>
+                <Button Grid.Column="0" Classes="star icon" HorizontalAlignment="Left" Width="{l:Scaled 20}" Height="{DynamicResource GrtRowHeight}" Padding="2,0"
+                        Background="Transparent" CornerRadius="0" IsVisible="{Binding HasAssist}" Command="{Binding Assist}" Click="OnAssistClick"
+                        ToolTip.Tip="{l:Str Assist_Mc_Tip}">
+                  <PathIcon Data="{StaticResource IconStar}" Width="{l:Scaled 12}" Height="{l:Scaled 12}" Foreground="{DynamicResource GrtInfo}" />
+                </Button>
+                <!-- a worked-out value greys its label too; the gas leakage row (Edit.. editor) stays white -->
+                <TextBlock Classes="label" Classes.assist="{Binding HasAssist}" Classes.derived="{Binding !IsEditable}" Text="{Binding Label}"
+                           VerticalAlignment="Center" TextTrimming="CharacterEllipsis" AutomationProperties.HelpText="{Binding ToneHelp}" />
+                <!-- A value with its unit in the text (guided seating depth) spans the unit column, left of the ruler -->
+                <TextBlock Grid.Column="1" Grid.ColumnSpan="{Binding ValueSpan}" Text="{Binding Text}" Margin="4,0" VerticalAlignment="Center" IsVisible="{Binding !HasEdit}"
+                           Foreground="{DynamicResource GrtDerived}" />
+                <!-- GRT's pencil "Edit.." block (gas leakage), no wider than a value and its unit -->
+                <Button Grid.Column="1" Grid.ColumnSpan="2" Classes="edit" IsVisible="{Binding HasEdit}" Command="{Binding Edit}"
+                        Height="{DynamicResource GrtRowHeight}" Padding="6,0" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left"
+                        CornerRadius="0" ToolTip.Tip="{Binding Label}">
+                  <StackPanel Orientation="Horizontal" Spacing="5">
+                    <Image Source="{x:Static v:PropertyGrid.PenIcon}" Width="{l:Scaled 8}" Height="{l:Scaled 16}" VerticalAlignment="Center" />
+                    <TextBlock Text="{Binding Text}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                  </StackPanel>
+                </Button>
+                <DockPanel Grid.Column="2" Margin="4,0,0,0" IsVisible="{Binding !HasEdit}">
+                  <Button DockPanel.Dock="Right" Classes="ruler icon" IsVisible="{Binding HasRuler}" Click="OnRulerClick"
+                          Width="{l:Scaled 16}" Height="{DynamicResource GrtRowHeight}" Padding="1,0" Background="Transparent" BorderThickness="0" CornerRadius="0"
+                          ToolTip.Tip="{l:Str Field_ChangeUnit}">
+                    <PathIcon Data="{StaticResource IconRuler}" Width="{l:Scaled 13}" Height="{l:Scaled 13}" Foreground="{DynamicResource GrtDerived}" />
+                  </Button>
+                  <TextBlock Text="{Binding Unit}" VerticalAlignment="Center"
+                             Foreground="{DynamicResource GrtDerived}" TextTrimming="CharacterEllipsis" />
+                </DockPanel>
+              </Grid>
+            </Border>
+          </DataTemplate>
+          <!-- BNP1 mode's powder values: base and Ba, two rows that show only in BNP1 mode -->
+          <DataTemplate DataType="vm:Bnp1PowderViewModel" x:DataType="vm:Bnp1PowderViewModel">
+            <StackPanel IsVisible="{Binding IsVisible}">
+              <Border Classes="row">
+                <Grid Height="{DynamicResource GrtRowHeight}">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition /><ColumnDefinition Width="{DynamicResource GrtValueColumnWidth}" /><ColumnDefinition Width="{DynamicResource GrtUnitColumnWidth}" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Classes="label" Text="{Binding BaseLabel}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                  <ComboBox Grid.Column="1" Grid.ColumnSpan="2" Classes="choice" ItemsSource="{Binding BaseChoices}" SelectedIndex="{Binding BaseIndex}" ToolTip.Tip="{Binding BaseProblem}"
+                            AutomationProperties.Name="{Binding BaseLabel}" AutomationProperties.HelpText="{Binding BaseProblem}" />
+                </Grid>
+              </Border>
+              <Border Classes="row">
+                <Grid Height="{DynamicResource GrtRowHeight}">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition /><ColumnDefinition Width="{DynamicResource GrtValueColumnWidth}" /><ColumnDefinition Width="{DynamicResource GrtUnitColumnWidth}" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Classes="label" Text="{Binding BaLabel}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                  <TextBox Grid.Column="1" Classes="cell" Text="{Binding BaText, UpdateSourceTrigger=LostFocus}"
+                           v:FieldKeys.EnterCommits="True" Classes.invalid="{Binding IsInvalid}" ToolTip.Tip="{Binding Tip}"
+                           AutomationProperties.Name="{Binding BaLabel}" AutomationProperties.HelpText="{Binding Tip}" />
+                  <TextBlock Grid.Column="2" Margin="4,0,0,0" Text="{Binding SourceNote}" IsVisible="{Binding HasSourceNote}" VerticalAlignment="Center"
+                             Foreground="{DynamicResource GrtDerived}" TextTrimming="CharacterEllipsis" ToolTip.Tip="{Binding SourceNote}" />
+                </Grid>
+              </Border>
+              <!-- The γ and n Kolbe's model runs with (read-only; Gordon's k and pn are not its) -->
+              <Border Classes="row">
+                <Grid Height="{DynamicResource GrtRowHeight}" ToolTip.Tip="{Binding GasTip}">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition /><ColumnDefinition Width="{DynamicResource GrtValueColumnWidth}" /><ColumnDefinition Width="{DynamicResource GrtUnitColumnWidth}" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Classes="label" Text="{Binding GasLabel}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                  <TextBlock Grid.Column="1" Margin="4,0" Text="{Binding GasText}" VerticalAlignment="Center" Foreground="{DynamicResource GrtDerived}"
+                             AutomationProperties.Name="{Binding GasLabel}" AutomationProperties.HelpText="{Binding GasTip}" />
+                </Grid>
+              </Border>
+              <!-- the force Kolbe's model runs with, and the Qex that goes with it (BNP1) -->
+              <Border Classes="row">
+                <Grid Height="{DynamicResource GrtRowHeight}" ToolTip.Tip="{Binding ForceTip}">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition /><ColumnDefinition Width="{DynamicResource GrtValueColumnWidth}" /><ColumnDefinition Width="{DynamicResource GrtUnitColumnWidth}" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Classes="label" Text="{Binding ForceLabel}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                  <TextBlock Grid.Column="1" Margin="4,0" Text="{Binding ForceText}" VerticalAlignment="Center" Foreground="{DynamicResource GrtDerived}"
+                             AutomationProperties.Name="{Binding ForceLabel}" AutomationProperties.HelpText="{Binding ForceTip}" />
+                  <TextBlock Grid.Column="2" Margin="4,0,0,0" Text="kJ/kg" VerticalAlignment="Center" Foreground="{DynamicResource GrtDerived}" />
+                </Grid>
+              </Border>
+              <!-- Qex = force / (γ − 1) -->
+              <Border Classes="row">
+                <Grid Height="{DynamicResource GrtRowHeight}" ToolTip.Tip="{Binding QexTip}">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition /><ColumnDefinition Width="{DynamicResource GrtValueColumnWidth}" /><ColumnDefinition Width="{DynamicResource GrtUnitColumnWidth}" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Classes="label" Text="{Binding QexLabel}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                  <TextBlock Grid.Column="1" Margin="4,0" Text="{Binding QexText}" VerticalAlignment="Center" Foreground="{DynamicResource GrtDerived}"
+                             AutomationProperties.Name="{Binding QexLabel}" AutomationProperties.HelpText="{Binding QexTip}" />
+                  <TextBlock Grid.Column="2" Margin="4,0,0,0" Text="kJ/kg" VerticalAlignment="Center" Foreground="{DynamicResource GrtDerived}" />
+                </Grid>
+              </Border>
+              <!-- The load keeps its own Ba and your powders hold another one -->
+              <Border Classes="row bnp1differs" IsVisible="{Binding HasDiffers}">
+                <DockPanel Margin="4,2">
+                  <Button DockPanel.Dock="Right" Margin="4,0,0,0" Padding="6,0" VerticalAlignment="Center" Content="{Binding UseStoreText}"
+                          Command="{Binding UseStoreBaCommand}" AutomationProperties.Name="{Binding UseStoreText}" />
+                  <TextBlock Text="{Binding DiffersNote}" VerticalAlignment="Center" TextWrapping="Wrap"
+                             Foreground="{DynamicResource GrtDerived}" />
+                </DockPanel>
+              </Border>
+              <!-- the User line's Ba was calibrated with another heat loss or covolume setting -->
+              <Border Classes="row bnp1settings" IsVisible="{Binding HasSettingsNote}">
+                <TextBlock Margin="4,2" Text="{Binding SettingsNote}" VerticalAlignment="Center" TextWrapping="Wrap"
+                           Foreground="{DynamicResource GrtDerived}" />
+              </Border>
+            </StackPanel>
+          </DataTemplate>
+          <DataTemplate DataType="vm:FieldViewModel" x:DataType="vm:FieldViewModel">
+            <Border Classes="row" IsVisible="{Binding IsShown}">
+              <Grid Height="{DynamicResource GrtRowHeight}" Classes.danger="{Binding IsDanger}" Classes.good="{Binding IsGood}" Classes.dim="{Binding IsDim}"
+                    Classes.muted="{Binding IsMuted}">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition /><ColumnDefinition Width="{DynamicResource GrtValueColumnWidth}" /><ColumnDefinition Width="{DynamicResource GrtUnitColumnWidth}" />
+                </Grid.ColumnDefinitions>
+                <!-- The editors and buttons a row does not use are not built (v:OnDemand); each keeps its IsVisible -->
+                <v:OnDemand When="{Binding HasChildren}"><DataTemplate x:DataType="vm:FieldViewModel">
+                <Button IsVisible="{Binding HasChildren}" Command="{Binding ToggleCommand}" Content="{Binding Glyph}"
+                        HorizontalAlignment="Left" VerticalAlignment="Center" Margin="2,0,0,0" Padding="2,0"
+                        MinHeight="0" Background="Transparent" BorderThickness="0" AutomationProperties.Name="{Binding Label}" />
+                </DataTemplate></v:OnDemand>
+            <v:OnDemand Grid.Column="0" When="{Binding HasAssist}"><DataTemplate x:DataType="vm:FieldViewModel">
+            <Button Classes="star icon" Classes.folds="{Binding HasChildren}" HorizontalAlignment="Left" Width="{l:Scaled 20}" Height="{DynamicResource GrtRowHeight}"
+                    Padding="2,0" Background="Transparent" CornerRadius="0" IsVisible="{Binding HasAssist}" Command="{Binding Assist}" Click="OnAssistClick"
+                    ToolTip.Tip="{l:Str Assist_Mc_Tip}">
+              <PathIcon Data="{StaticResource IconStar}" Width="{l:Scaled 12}" Height="{l:Scaled 12}" Foreground="{DynamicResource GrtInfo}" />
+            </Button>
+            </DataTemplate></v:OnDemand>
+            <!-- GRT's blue ◇ "Important information about this value" in the ★'s place -->
+            <v:OnDemand Grid.Column="0" When="{Binding HasInfoWindow}"><DataTemplate x:DataType="vm:FieldViewModel">
+            <Button Classes="star icon" HorizontalAlignment="Left" Width="{l:Scaled 20}" Height="{DynamicResource GrtRowHeight}"
+                    Padding="2,0" Background="Transparent" CornerRadius="0" IsVisible="{Binding HasInfoWindow}" Command="{Binding InfoWindow}"
+                    ToolTip.Tip="{l:Str Info_Tip}">
+              <Image Source="{x:Static v:PropertyGrid.InfoIcon}" Width="{l:Scaled 15}" Height="{l:Scaled 15}" />
+            </Button>
+            </DataTemplate></v:OnDemand>
+                <TextBlock Classes="label" Classes.folds="{Binding HasChildren}" Classes.child="{Binding IsChild}"
+                           Classes.assist="{Binding HasAssist}" Classes.info="{Binding HasInfoWindow}" Text="{Binding Label}" VerticalAlignment="Center"
+                           TextTrimming="CharacterEllipsis" AutomationProperties.HelpText="{Binding ToneHelp}" />
+                <TextBox Grid.Column="1" Grid.ColumnSpan="{Binding InputSpan}" IsVisible="{Binding IsTextBox}" Classes="cell"
+                         Classes.edit="{Binding HasEdit}"
+                         Text="{Binding Text, UpdateSourceTrigger=LostFocus}"
+                         v:FieldKeys.EnterCommits="True" Classes.unverified="{Binding IsMeasureUnverified}"
+                         Classes.entered="{Binding IsMeasureEntered}" Classes.verified="{Binding IsMeasureVerified}" Classes.invalid="{Binding IsFlagged}"
+                         ToolTip.Tip="{Binding Tip}" PlaceholderText="{Binding Placeholder}" AutomationProperties.Name="{Binding Label}"
+                         AutomationProperties.HelpText="{Binding HelpText}" />
+                <!-- A word in place of the value (ladder Step size "Custom"); a click opens the row's ★ -->
+                <v:OnDemand Grid.Column="1" When="{Binding HasStandIn}"><DataTemplate x:DataType="vm:FieldViewModel">
+                <Button Classes="standin" IsVisible="{Binding HasStandIn}" Command="{Binding Assist}" Content="{Binding StandIn}"
+                        Height="{DynamicResource GrtRowHeight}" Padding="4,0" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left"
+                        VerticalContentAlignment="Center" CornerRadius="0" ToolTip.Tip="{Binding Tip}" AutomationProperties.Name="{Binding Label}" AutomationProperties.HelpText="{Binding HelpText}" />
+                </DataTemplate></v:OnDemand>
+                <!-- a choice (tail type) has no unit: it takes the unit column too, so its names fit the narrow value column -->
+                <!-- the choice and the flag carry the row's tip (a load's error) and name like the box, for the mouse and a screen reader;
+                     the tip is the screen reader's description too, so a red outline or measure colour is said in words -->
+                <v:OnDemand Grid.Column="1" Grid.ColumnSpan="2" When="{Binding IsChoice}"><DataTemplate x:DataType="vm:FieldViewModel">
+                <ComboBox Classes="choice" IsVisible="{Binding IsChoice}" ItemsSource="{Binding Choices}"
+                          SelectedIndex="{Binding ChoiceIndex}" ToolTip.Tip="{Binding Tip}" AutomationProperties.Name="{Binding Label}" AutomationProperties.HelpText="{Binding HelpText}" />
+                </DataTemplate></v:OnDemand>
+                <v:OnDemand Grid.Column="1" When="{Binding IsFlag}"><DataTemplate x:DataType="vm:FieldViewModel">
+                <CheckBox IsVisible="{Binding IsFlag}" IsChecked="{Binding IsChecked}" MinHeight="0" Margin="4,0"
+                          ToolTip.Tip="{Binding Tip}" AutomationProperties.Name="{Binding Label}" AutomationProperties.HelpText="{Binding HelpText}" />
+                </DataTemplate></v:OnDemand>
+                <!-- GRT's locked Bullet jump: a padlock Unlock button over the value and unit columns -->
+                <v:OnDemand Grid.Column="1" Grid.ColumnSpan="2" When="{Binding IsLocked}"><DataTemplate x:DataType="vm:FieldViewModel">
+                <Button Classes="unlock icon" IsVisible="{Binding IsLocked}" Command="{Binding Unlock}"
+                        Height="{DynamicResource GrtRowHeight}" Padding="6,0" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left"
+                        CornerRadius="0" ToolTip.Tip="{Binding UnlockTip}">
+                  <StackPanel Orientation="Horizontal" Spacing="5">
+                    <PathIcon Data="{StaticResource IconLock}" Width="{l:Scaled 12}" Height="{l:Scaled 13}" Foreground="{DynamicResource GrtInfo}" />
+                    <TextBlock Text="{l:Str InfoGjump_Unlock}" VerticalAlignment="Center" />
+                  </StackPanel>
+                </Button>
+                </DataTemplate></v:OnDemand>
+                <DockPanel Grid.Column="2" Margin="4,0,0,0" IsVisible="{Binding !IsLocked}">
+                  <v:OnDemand DockPanel.Dock="Right" When="{Binding HasRuler}"><DataTemplate x:DataType="vm:FieldViewModel">
+                  <Button Classes="ruler icon" IsVisible="{Binding HasRuler}" Click="OnRulerClick"
+                          Width="{l:Scaled 16}" Height="{DynamicResource GrtRowHeight}" Padding="1,0" Background="Transparent" BorderThickness="0" CornerRadius="0"
+                          ToolTip.Tip="{l:Str Field_ChangeUnit}">
+                    <PathIcon Data="{StaticResource IconRuler}" Width="{l:Scaled 13}" Height="{l:Scaled 13}" Foreground="{DynamicResource GrtDerived}" />
+                  </Button>
+                  </DataTemplate></v:OnDemand>
+                  <!-- the tick and the cross come together, for every value one measures (CanMeasure) -->
+                  <v:OnDemand DockPanel.Dock="Right" When="{Binding CanMeasure}"><DataTemplate x:DataType="vm:FieldViewModel">
+                  <Button Classes="tick icon" IsVisible="{Binding NeedsMeasure}" Command="{Binding ConfirmMeasureCommand}"
+                          Width="{l:Scaled 16}" Height="{DynamicResource GrtRowHeight}" Padding="1,0" Background="Transparent" BorderThickness="0" CornerRadius="0"
+                          Content="✓" Foreground="{DynamicResource GrtGood}" FontWeight="Bold"
+                          HorizontalContentAlignment="Center" VerticalContentAlignment="Center" ToolTip.Tip="{l:Str Field_Measure_Confirm}" />
+                  </DataTemplate></v:OnDemand>
+                  <v:OnDemand DockPanel.Dock="Right" When="{Binding CanMeasure}"><DataTemplate x:DataType="vm:FieldViewModel">
+                  <Button Classes="untick icon" IsVisible="{Binding IsMeasureVerified}" Command="{Binding UnconfirmMeasureCommand}"
+                          Width="{l:Scaled 16}" Height="{DynamicResource GrtRowHeight}" Padding="1,0" Background="Transparent" BorderThickness="0" CornerRadius="0"
+                          Content="✕" Foreground="{DynamicResource GrtDerived}" FontWeight="Bold"
+                          HorizontalContentAlignment="Center" VerticalContentAlignment="Center" ToolTip.Tip="{l:Str Field_Measure_Unconfirm}" />
+                  </DataTemplate></v:OnDemand>
+                  <!-- A powder's own tcc or tch has a small Default button back to the standard value -->
+                  <v:OnDemand DockPanel.Dock="Right" When="{Binding CanUseStandard}"><DataTemplate x:DataType="vm:FieldViewModel">
+                  <Button Classes="standard" IsVisible="{Binding CanUseStandard}" Command="{Binding UseStandardCommand}"
+                          Height="{DynamicResource GrtRowHeight}" Padding="4,0" CornerRadius="0" VerticalContentAlignment="Center"
+                          Content="{l:Str Field_Default}" ToolTip.Tip="{l:Str Field_Default_Tip}" />
+                  </DataTemplate></v:OnDemand>
+                  <TextBlock Text="{Binding UnitText}" VerticalAlignment="Center"
+                             Foreground="{DynamicResource GrtDerived}" TextTrimming="CharacterEllipsis" />
+                </DockPanel>
+                <!-- GRT's pencil "Edit.." on Construction / Material opens the UBCS chart; the box stays for typing.
+                     Only the pencil, at the unit column's right end, so the box shows the whole code -->
+                <v:OnDemand Grid.Column="2" When="{Binding HasEdit}"><DataTemplate x:DataType="vm:FieldViewModel">
+                <Button Classes="edit icon" IsVisible="{Binding HasEdit}" Command="{Binding Edit}"
+                        Width="{l:Scaled 22}" Height="{DynamicResource GrtRowHeight}" Padding="0"
+                        HorizontalAlignment="Right" HorizontalContentAlignment="Center"
+                        CornerRadius="0" ToolTip.Tip="{l:Str Field_Edit}">
+                  <Image Source="{x:Static v:PropertyGrid.PenIcon}" Width="{l:Scaled 8}" Height="{l:Scaled 16}" VerticalAlignment="Center" />
+                </Button>
+                </DataTemplate></v:OnDemand>
+              </Grid>
+            </Border>
+          </DataTemplate>
+        </ItemsControl.DataTemplates>
+      </ItemsControl>
+    </ScrollViewer>
+  </DockPanel>
+</UserControl>

@@ -1,0 +1,57 @@
+<!-- Copyright © 2026 XquiziT Arms. Licensed under the GNU General Public License v3.0; see LICENSE and NOTICE. -->
+<!-- GRT's ExportResultsWin: spec sections, result values, ladder or load, format, curves + resolution, show file -->
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:l="using:Grt.App"
+        xmlns:vm="using:Grt.App.ViewModels"
+        x:Class="Grt.App.Views.ExportResultsWindow"
+        x:DataType="vm:ExportResultsViewModel"
+        Title="{l:Str ExpRes_Title}" SizeToContent="WidthAndHeight" MinWidth="{l:Scaled 620}" CanResize="True"
+        WindowStartupLocation="CenterOwner">
+  <Window.Styles>
+    <Style Selector="HeaderedContentControl">
+      <Setter Property="Margin" Value="0,0,0,10" />
+    </Style>
+  </Window.Styles>
+  <DockPanel Margin="12">
+    <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="12" Margin="0,14,0,0">
+      <Button Content="{l:Str ExpRes_Close}" MinWidth="90" HorizontalContentAlignment="Center" IsCancel="True" Click="OnCancel" />
+      <Button Content="{l:Str ExpRes_Export}" MinWidth="90" HorizontalContentAlignment="Center" IsDefault="True" Click="OnOk" />
+    </StackPanel>
+    <Grid ColumnDefinitions="*,16,*">
+      <StackPanel Grid.Column="0" Spacing="4">
+        <TextBlock Text="{l:Str ExpRes_Specs}" FontWeight="Bold" />
+        <ItemsControl ItemsSource="{Binding Specs}">
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="vm:ExportTick">
+              <CheckBox Content="{Binding Label}" IsChecked="{Binding Ticked}" />
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+        <TextBlock Text="{l:Str ExpRes_Load}" FontWeight="Bold" Margin="0,10,0,0" />
+        <RadioButton GroupName="ladder" Content="{l:Str ExpRes_LadderAll}" IsChecked="{Binding LadderAll}" />
+        <RadioButton GroupName="ladder" Content="{l:Str ExpRes_LadderActive}" IsChecked="{Binding LadderActive}" />
+        <TextBlock Text="{l:Str ExpRes_Format}" FontWeight="Bold" Margin="0,10,0,0" />
+        <ComboBox AutomationProperties.Name="{l:Str ExpRes_Format}" HorizontalAlignment="Stretch" ItemsSource="{Binding Formats}" SelectedIndex="{Binding Format}" />
+        <CheckBox Content="{l:Str ExpRes_Curves}" IsChecked="{Binding Curves}" Margin="0,10,0,0" />
+        <TextBlock Text="{l:Str ExpRes_Resolution}" IsEnabled="{Binding Curves}" />
+        <DockPanel IsEnabled="{Binding Curves}">
+          <TextBlock DockPanel.Dock="Right" Width="48" TextAlignment="Right" VerticalAlignment="Center"
+                     Text="{Binding Resolution, StringFormat={}{0} %}" />
+          <Slider Minimum="1" Maximum="100" TickFrequency="1" IsSnapToTickEnabled="True" Value="{Binding Resolution}" />
+        </DockPanel>
+        <CheckBox Content="{l:Str ExpDia_ShowAfter}" IsChecked="{Binding ShowAfter}" Margin="0,10,0,0" />
+      </StackPanel>
+      <StackPanel Grid.Column="2" Spacing="4">
+        <TextBlock Text="{l:Str ExpRes_Results}" FontWeight="Bold" />
+        <ItemsControl ItemsSource="{Binding Results}">
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="vm:ExportTick">
+              <CheckBox Content="{Binding Label}" IsChecked="{Binding Ticked}" />
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </StackPanel>
+    </Grid>
+  </DockPanel>
+</Window>

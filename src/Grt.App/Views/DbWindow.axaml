@@ -1,0 +1,361 @@
+<!-- Copyright © 2026 XquiziT Arms. Licensed under the GNU General Public License v3.0; see LICENSE and NOTICE. -->
+<!-- GRT's Caliber / Projectile / Propellant Database: the modal picker from a load
+     (Use in the load / Cancel) and the modeless database window from Extras (Close). -->
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:l="using:Grt.App"
+        xmlns:v="using:Grt.App.Views"
+        xmlns:vm="using:Grt.App.ViewModels"
+        x:Class="Grt.App.Views.DbWindow"
+        x:DataType="vm:DbPickerViewModel"
+        Title="{Binding Title}" Width="{l:Scaled 1100}" Height="{l:Scaled 620}" WindowStartupLocation="CenterOwner">
+  <Window.Resources>
+    <!-- GRT's propellant list picture icon (drawn, not extracted): a blue-framed landscape. -->
+    <DrawingImage x:Key="PictureIcon">
+      <DrawingGroup>
+        <GeometryDrawing Brush="#2E6DB4" Geometry="M0,1 H16 V15 H0 Z" />
+        <GeometryDrawing Brush="#CDEBFB" Geometry="M1.5,2.5 H14.5 V13.5 H1.5 Z" />
+        <GeometryDrawing Brush="#F2C230" Geometry="M10,6 A1.75,1.75 0 1 1 13.5,6 A1.75,1.75 0 1 1 10,6 Z" />
+        <GeometryDrawing Brush="#4E9A3A" Geometry="M1.5,13.5 V10.5 L5.5,6.5 L9.5,10.5 L11,9 L14.5,12.5 V13.5 Z" />
+      </DrawingGroup>
+    </DrawingImage>
+  </Window.Resources>
+  <Window.Styles>
+    <Style Selector="Button.pictureLink">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="Padding" Value="0" />
+      <Setter Property="MinHeight" Value="0" />
+      <Setter Property="Cursor" Value="Hand" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Button.sort">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="Padding" Value="0" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="HorizontalAlignment" Value="Stretch" />
+      <Setter Property="HorizontalContentAlignment" Value="Left" />
+    </Style>
+    <!-- A cell keeps a gap before the next column and ends in "…" when its text is wider. -->
+    <Style Selector="Grid.caliberCols > TextBlock, Grid.bulletCols > TextBlock">
+      <Setter Property="Margin" Value="0,0,6,0" />
+      <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+    </Style>
+    <!-- A flatbase bullet's tail sizes greyed, as the editor's muted rows -->
+    <Style Selector="Grid.muted > TextBlock">
+      <Setter Property="Foreground" Value="{DynamicResource GrtDerived}" />
+    </Style>
+    <Style Selector="ListBox#DetailList ListBoxItem">
+      <Setter Property="Padding" Value="2,1" />
+      <Setter Property="MinHeight" Value="0" />
+    </Style>
+    <!-- Below the caliber drawing; the other tables' values fill the pane. -->
+    <Style Selector="ScrollViewer#Details.below">
+      <Setter Property="Grid.Row" Value="2" />
+      <Setter Property="Grid.RowSpan" Value="1" />
+    </Style>
+  </Window.Styles>
+  <Window.KeyBindings>
+    <KeyBinding Gesture="{OnPlatform Default=Ctrl+N, macOS=Cmd+N}" Command="{Binding NewCommand}" />
+    <KeyBinding Gesture="{OnPlatform Default=Ctrl+Shift+N, macOS=Cmd+Shift+N}" Command="{Binding CopyCommand}" />
+    <KeyBinding Gesture="{OnPlatform Default=Ctrl+Shift+E, macOS=Cmd+Shift+E}" Command="{Binding EditCommand}" />
+    <KeyBinding Gesture="{OnPlatform Default=Ctrl+I, macOS=Cmd+I}" Command="{Binding ImportCommand}" />
+    <KeyBinding Gesture="{OnPlatform Default=Ctrl+E, macOS=Cmd+E}" Command="{Binding ExportSelectedCommand}" />
+  </Window.KeyBindings>
+  <DockPanel Margin="8">
+    <Menu DockPanel.Dock="Top" Margin="0,0,0,4">
+      <MenuItem Header="{l:Str Picker_File}">
+        <MenuItem Header="{l:Str Picker_New}" Command="{Binding NewCommand}" InputGesture="{OnPlatform Default=Ctrl+N, macOS=Cmd+N}" />
+        <MenuItem Header="{l:Str Picker_Copy}" Command="{Binding CopyCommand}" InputGesture="{OnPlatform Default=Ctrl+Shift+N, macOS=Cmd+Shift+N}" />
+        <MenuItem Header="{l:Str Picker_Edit}" Command="{Binding EditCommand}" IsVisible="{Binding HasEdit}" InputGesture="{OnPlatform Default=Ctrl+Shift+E, macOS=Cmd+Shift+E}" />
+        <MenuItem Header="{l:Str Picker_Delete}" Command="{Binding DeleteCommand}" />
+        <!-- Edit database (Extras ▸ Edit database…) on: Gordon's side -->
+        <Separator IsVisible="{Binding IsEditing}" />
+        <MenuItem Header="{l:Str DbEdit_Move}" Command="{Binding MoveToGordonsCommand}" IsVisible="{Binding IsEditing}" />
+        <MenuItem Header="{l:Str DbEdit_MoveListed}" Command="{Binding MoveListedToGordonsCommand}" IsVisible="{Binding IsEditing}" />
+        <MenuItem Header="{l:Str DbEdit_Copy}" Command="{Binding CopyToGordonsCommand}" IsVisible="{Binding IsEditing}" />
+        <MenuItem Header="{l:Str DbEdit_Edit}" Command="{Binding EditGordonsCommand}" IsVisible="{Binding IsEditing}" />
+        <MenuItem Header="{l:Str DbEdit_Delete}" Command="{Binding DeleteGordonsCommand}" IsVisible="{Binding IsEditing}" />
+        <MenuItem Header="{l:Str DbEdit_Undo}" Command="{Binding UndoGordonsCommand}" IsVisible="{Binding IsEditing}" />
+        <!-- One change for every caliber listed -->
+        <Separator IsVisible="{Binding IsCaliber}" />
+        <MenuItem Header="{l:Str Db_SetLink}" Command="{Binding SetLinkCommand}" IsVisible="{Binding IsCaliber}" />
+        <MenuItem Header="{l:Str Db_RemoveSuffix}" Command="{Binding RemoveSuffixCommand}" IsVisible="{Binding IsCaliber}" />
+        <Separator />
+        <MenuItem Header="{l:Str Picker_Import}" Command="{Binding ImportCommand}" InputGesture="{OnPlatform Default=Ctrl+I, macOS=Cmd+I}" />
+        <MenuItem Header="{l:Str Picker_ExportAll}" Command="{Binding ExportAllCommand}" />
+        <MenuItem Header="{l:Str Picker_ExportSelected}" Command="{Binding ExportSelectedCommand}" InputGesture="{OnPlatform Default=Ctrl+E, macOS=Cmd+E}" />
+        <MenuItem Header="{l:Str DbEdit_ExportAll}" Command="{Binding ExportGordonsCommand}" IsVisible="{Binding IsEditing}" />
+        <Separator IsVisible="{Binding DesignCaliber, Converter={x:Static ObjectConverters.IsNotNull}}" />
+        <MenuItem Header="{l:Str Picker_EditInDesigner}" Command="{Binding DesignCommand}" IsEnabled="{Binding CanDesign}"
+                  IsVisible="{Binding DesignCaliber, Converter={x:Static ObjectConverters.IsNotNull}}" />
+        <Separator />
+        <MenuItem Header="{l:Str GunDb_Close}" Click="OnCancel" />
+      </MenuItem>
+    </Menu>
+    <!-- The same red bar as the main window while this window can change Gordon's side -->
+    <Border x:Name="DbEditBanner" DockPanel.Dock="Top" Background="{DynamicResource GrtDanger}" Padding="8,3" Margin="0,0,0,4"
+            IsVisible="{Binding IsEditing}">
+      <TextBlock Text="{l:Str DbEdit_Banner}" Foreground="Black" FontWeight="Bold" TextWrapping="Wrap" />
+    </Border>
+    <TabStrip DockPanel.Dock="Top" SelectedIndex="{Binding Tab}" Margin="0,0,0,6">
+      <TabStripItem x:Name="GrtTab" Content="{Binding GrtTabText}" />
+      <TabStripItem Content="{l:Str Picker_Tab_User}" />
+    </TabStrip>
+    <TextBox AutomationProperties.Name="{l:Str Picker_Search}" x:Name="SearchBox" DockPanel.Dock="Top" PlaceholderText="{l:Str Picker_Search}" Text="{Binding SearchText, Mode=OneWay}"
+             TextChanged="OnSearchTyped" />
+    <TextBlock DockPanel.Dock="Top" Text="{Binding UserError}" Foreground="{DynamicResource GrtDanger}" TextWrapping="Wrap"
+               IsVisible="{Binding UserError, Converter={x:Static ObjectConverters.IsNotNull}}" Margin="0,6,0,0" />
+    <Grid DockPanel.Dock="Bottom" ColumnDefinitions="Auto,*,Auto" Margin="0,8,0,0">
+      <TextBlock x:Name="HelpLink" Text="{l:Str Db_PressF1}" VerticalAlignment="Center" Classes="derived" Cursor="Hand"
+                 Tapped="OnHelp" />
+      <TextBlock x:Name="Count" Grid.Column="1" Text="{Binding CountText}" VerticalAlignment="Center" HorizontalAlignment="Center" />
+      <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="6">
+        <Button x:Name="ApplyButton" Content="{l:Str Picker_Choose}" IsDefault="True" IsEnabled="{Binding CanChoose}"
+                IsVisible="{Binding IsPicker}" Click="OnChoose" />
+        <Button x:Name="CancelButton" Content="{l:Str Cancel}" IsCancel="True" IsVisible="{Binding IsPicker}" Click="OnCancel" />
+        <Button x:Name="CloseButton" Content="{l:Str GunDb_Close}" IsCancel="{Binding IsStandalone}"
+                IsVisible="{Binding IsStandalone}" Click="OnCancel" />
+      </StackPanel>
+    </Grid>
+    <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" Spacing="6" Margin="0,8,0,0">
+      <Button Content="{l:Str Picker_New}" Command="{Binding NewCommand}" />
+      <Button Content="{l:Str Picker_Copy}" Command="{Binding CopyCommand}" />
+      <Button x:Name="EditButton" Content="{l:Str Picker_Edit}" Command="{Binding EditCommand}" IsVisible="{Binding HasEdit}" />
+      <Button Content="{l:Str Picker_Delete}" Command="{Binding DeleteCommand}" />
+      <Button x:Name="DesignButton" Content="{l:Str Picker_EditInDesigner}" Command="{Binding DesignCommand}"
+              IsVisible="{Binding DesignCaliber, Converter={x:Static ObjectConverters.IsNotNull}}" IsEnabled="{Binding CanDesign}" />
+    </StackPanel>
+    <!-- Gordon's side, while Edit database is on -->
+    <StackPanel x:Name="GordonsButtons" DockPanel.Dock="Bottom" Orientation="Horizontal" Spacing="6" Margin="0,8,0,0"
+                IsVisible="{Binding IsEditing}">
+      <Button Content="{l:Str DbEdit_Move}" Command="{Binding MoveToGordonsCommand}" />
+      <Button Content="{l:Str DbEdit_Copy}" Command="{Binding CopyToGordonsCommand}" />
+      <Button Content="{l:Str DbEdit_Edit}" Command="{Binding EditGordonsCommand}" />
+      <Button Content="{l:Str DbEdit_Delete}" Command="{Binding DeleteGordonsCommand}" />
+      <Button Content="{l:Str DbEdit_Undo}" Command="{Binding UndoGordonsCommand}" />
+    </StackPanel>
+    <Grid ColumnDefinitions="3*,Auto,2*" Margin="0,8,0,0">
+      <!-- Columns wider than the pane scroll sideways, the header with the rows (FitList). -->
+      <DockPanel x:Name="ListPane" ClipToBounds="True">
+        <!-- The diameter filter above the column headers, so the headers sit on their rows -->
+        <CheckBox x:Name="DiameterFilter" DockPanel.Dock="Top" Margin="0,0,0,4" Content="{Binding DiameterFilterText}"
+                  IsChecked="{Binding OnlyDiameter}" IsVisible="{Binding HasDiameterFilter}" />
+        <!-- The caliber list filtered by Org., Type and Origin; projectiles by maker, caliber
+             and weight, propellants by maker -->
+        <WrapPanel x:Name="FilterBar" DockPanel.Dock="Top" Margin="0,0,0,4" IsVisible="{Binding HasColumnFilters}">
+          <ItemsControl ItemsSource="{Binding ColumnFilters}">
+            <ItemsControl.ItemsPanel>
+              <ItemsPanelTemplate><StackPanel Orientation="Horizontal" Spacing="6" /></ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="vm:ColumnFilterViewModel">
+                <Button Classes.accent="{Binding IsActive}" AutomationProperties.Name="{Binding ButtonText}">
+                  <TextBlock Text="{Binding ButtonText, StringFormat={}{0} ▾}" MaxWidth="{l:Scaled 200}" TextTrimming="CharacterEllipsis" />
+                  <Button.Flyout>
+                    <Flyout Placement="BottomEdgeAlignedLeft">
+                      <DockPanel MaxHeight="{l:Scaled 380}">
+                        <CheckBox DockPanel.Dock="Top" Content="{l:Str Db_FilterAll}" FontWeight="SemiBold" IsChecked="{Binding All}" />
+                        <ScrollViewer>
+                          <ItemsControl ItemsSource="{Binding Choices}" Margin="0,0,16,0">
+                            <ItemsControl.ItemTemplate>
+                              <DataTemplate x:DataType="vm:FilterChoice">
+                                <CheckBox IsChecked="{Binding IsOn}">
+                                  <TextBlock Text="{Binding Text}" />
+                                </CheckBox>
+                              </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                          </ItemsControl>
+                        </ScrollViewer>
+                      </DockPanel>
+                    </Flyout>
+                  </Button.Flyout>
+                </Button>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+          <TextBlock x:Name="Listed" Text="{Binding ListedText}" VerticalAlignment="Center" Margin="10,0,0,0" />
+          <!-- One tick for every database's filters; kept for the run anyway, ticked also for the next start -->
+          <CheckBox x:Name="RememberFilters" Margin="14,0,0,0" VerticalAlignment="Center" Content="{l:Str Db_FilterRemember}"
+                    ToolTip.Tip="{l:Str Db_FilterRememberTip}" AutomationProperties.Name="{l:Str Db_FilterRemember}"
+                    IsVisible="{Binding HasRememberFilters}" IsChecked="{Binding FilterPrefs.Remember, FallbackValue=False}" />
+        </WrapPanel>
+        <ScrollViewer x:Name="HeaderScroll" DockPanel.Dock="Top" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Disabled">
+        <Panel>
+        <!-- GRT's caliber list headers; the widths match the caliber row below. A click sorts ▲, the next ▼. The headers
+             add the list item's 12 px padding on both sides so each column sits over its rows. -->
+        <Grid x:Name="CaliberHeaders" HorizontalAlignment="Left" ColumnDefinitions="4,70,*,90,110,60,90,90,0*" Margin="24,0,12,4" IsVisible="{Binding IsCaliber}">
+          <TextBlock Grid.Column="1" Margin="6,0,0,0" FontWeight="SemiBold" VerticalAlignment="Center" Text="{l:Str Picker_Col_Datasheet}" TextTrimming="CharacterEllipsis" />
+          <Button Grid.Column="2" Classes="sort" Content="{Binding Headers[name]}" Command="{Binding SortCommand}" CommandParameter="name" />
+          <Button Grid.Column="3" Classes="sort" Content="{Binding Headers[org]}" Command="{Binding SortCommand}" CommandParameter="org" />
+          <Button Grid.Column="4" Classes="sort" Content="{Binding Headers[type]}" Command="{Binding SortCommand}" CommandParameter="type" />
+          <Button Grid.Column="5" Classes="sort" Content="{Binding Headers[origin]}" Command="{Binding SortCommand}" CommandParameter="origin" />
+          <Button Grid.Column="6" Classes="sort" Content="{Binding Headers[created]}" Command="{Binding SortCommand}" CommandParameter="created" />
+          <Button Grid.Column="7" Classes="sort" Content="{Binding Headers[changed]}" Command="{Binding SortCommand}" CommandParameter="changed" />
+        </Grid>
+        <!-- GRT's projectile columns; a click on a header sorts ▲, the next ▼; the handles between them resize. -->
+        <Grid x:Name="ProjectileHeaders" HorizontalAlignment="Left" Margin="44,0,12,4" IsVisible="{Binding IsProjectile}">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="4" /><ColumnDefinition Width="*" MinWidth="150" /><ColumnDefinition Width="70" />
+            <ColumnDefinition Width="60" /><ColumnDefinition Width="60" /><ColumnDefinition Width="60" /><ColumnDefinition Width="60" />
+            <ColumnDefinition Width="100" /><ColumnDefinition Width="80" /><ColumnDefinition Width="80" /><ColumnDefinition Width="80" /><ColumnDefinition Width="0*" />
+          </Grid.ColumnDefinitions>
+          <Button Grid.Column="1" Classes="sort" Content="{Binding Headers[name]}" Command="{Binding SortCommand}" CommandParameter="name" />
+          <Button Grid.Column="2" Classes="sort" Content="{Binding Headers[caliber]}" Command="{Binding SortCommand}" CommandParameter="caliber" />
+          <Button Grid.Column="3" Classes="sort" Content="{Binding Headers[dia]}" Command="{Binding SortCommand}" CommandParameter="dia" />
+          <Button Grid.Column="4" Classes="sort" Content="{Binding Headers[grain]}" Command="{Binding SortCommand}" CommandParameter="grain" />
+          <Button Grid.Column="5" Classes="sort" Content="{Binding Headers[g1]}" Command="{Binding SortCommand}" CommandParameter="g1" />
+          <Button Grid.Column="6" Classes="sort" Content="{Binding Headers[g7]}" Command="{Binding SortCommand}" CommandParameter="g7" />
+          <Button Grid.Column="7" Classes="sort" Content="{Binding Headers[ubcs]}" Command="{Binding SortCommand}" CommandParameter="ubcs" />
+          <Button Grid.Column="8" Classes="sort" Content="{Binding Headers[lot]}" Command="{Binding SortCommand}" CommandParameter="lot" />
+          <Button Grid.Column="9" Classes="sort" Content="{Binding Headers[created]}" Command="{Binding SortCommand}" CommandParameter="created" />
+          <Button Grid.Column="10" Classes="sort" Content="{Binding Headers[changed]}" Command="{Binding SortCommand}" CommandParameter="changed" />
+        </Grid>
+        <!-- The propellant columns, under GRT's field names; same handles as above. -->
+        <Grid x:Name="PropellantHeaders" HorizontalAlignment="Left" ColumnDefinitions="4,*,180,0*" Margin="24,0,12,4" IsVisible="{Binding IsPropellant}">
+          <!-- 6 + the rows' 20 px picture column -->
+          <Button Grid.Column="1" Margin="26,0,0,0" Classes="sort" Content="{Binding Headers[name]}" Command="{Binding SortCommand}" CommandParameter="name" />
+          <Button Grid.Column="2" Classes="sort" Content="{Binding Headers[lot]}" Command="{Binding SortCommand}" CommandParameter="lot" />
+        </Grid>
+        </Panel>
+        </ScrollViewer>
+        <ListBox x:Name="List" ScrollViewer.HorizontalScrollBarVisibility="Auto" ScrollViewer.AllowAutoHide="False" ItemsSource="{Binding Rows}" SelectionMode="Multiple" SelectedItem="{Binding SelectedRow}" SelectionChanged="OnRowsSelected" Tapped="OnTapped" DoubleTapped="OnChoose">
+          <ListBox.ContextMenu>
+            <ContextMenu>
+              <MenuItem Header="{l:Str Picker_New}" Command="{Binding NewCommand}" />
+              <MenuItem Header="{l:Str Picker_Copy}" Command="{Binding CopyCommand}" />
+              <MenuItem Header="{l:Str Picker_Edit}" Command="{Binding EditCommand}" IsVisible="{Binding HasEdit}" />
+              <MenuItem Header="{l:Str Picker_Delete}" Command="{Binding DeleteCommand}" />
+              <MenuItem Header="{l:Str Picker_ExportSelected}" Command="{Binding ExportSelectedCommand}" />
+              <MenuItem Header="{l:Str Picker_EditInDesigner}" Command="{Binding DesignCommand}" IsEnabled="{Binding CanDesign}"
+                        IsVisible="{Binding DesignCaliber, Converter={x:Static ObjectConverters.IsNotNull}}" />
+              <Separator IsVisible="{Binding IsEditing}" />
+              <MenuItem Header="{l:Str DbEdit_Move}" Command="{Binding MoveToGordonsCommand}" IsVisible="{Binding IsEditing}" />
+              <MenuItem Header="{l:Str DbEdit_MoveListed}" Command="{Binding MoveListedToGordonsCommand}" IsVisible="{Binding IsEditing}" />
+              <MenuItem Header="{l:Str DbEdit_Copy}" Command="{Binding CopyToGordonsCommand}" IsVisible="{Binding IsEditing}" />
+              <MenuItem Header="{l:Str DbEdit_Edit}" Command="{Binding EditGordonsCommand}" IsVisible="{Binding IsEditing}" />
+              <MenuItem Header="{l:Str DbEdit_Delete}" Command="{Binding DeleteGordonsCommand}" IsVisible="{Binding IsEditing}" />
+              <MenuItem Header="{l:Str DbEdit_Undo}" Command="{Binding UndoGordonsCommand}" IsVisible="{Binding IsEditing}" />
+              <!-- One change for every caliber listed -->
+              <Separator IsVisible="{Binding IsCaliber}" />
+              <MenuItem Header="{l:Str Db_SetLink}" Command="{Binding SetLinkCommand}" IsVisible="{Binding IsCaliber}" />
+              <MenuItem Header="{l:Str Db_RemoveSuffix}" Command="{Binding RemoveSuffixCommand}" IsVisible="{Binding IsCaliber}" />
+            </ContextMenu>
+          </ListBox.ContextMenu>
+          <ListBox.ItemTemplate>
+            <DataTemplate x:DataType="vm:PickerRow">
+              <Panel>
+                <StackPanel Orientation="Horizontal" Spacing="6" IsVisible="{Binding IsMaker}">
+                  <Border Width="{Binding Indent}" />
+                  <TextBlock Text="{Binding Glyph}" Width="12" />
+                  <TextBlock Text="{Binding MakerText}" FontWeight="SemiBold" />
+                </StackPanel>
+                <Grid Classes="plainCols" ColumnDefinitions="4,*,180,0*" Margin="12,0,0,0" IsVisible="{Binding IsPlain}" AttachedToVisualTree="OnRowAttached" DetachedFromVisualTree="OnRowDetached">
+                  <!-- GRT's UserFileColor: the user's own entries stand out in every list. -->
+                  <Border Width="4" Background="{DynamicResource GrtUserFile}" IsVisible="{Binding Item.IsUser, FallbackValue=False}" />
+                  <DockPanel Grid.Column="1" Margin="6,0,0,0">
+                    <!-- GRT's picture icon; a click opens the propellant's .jpg. -->
+                    <Panel DockPanel.Dock="Left" Width="20" IsVisible="{Binding HasPictureColumn}">
+                      <Button Classes="pictureLink icon" ToolTip.Tip="{Binding Picture}" IsVisible="{Binding HasPicture}"
+                              Click="OnPicture" DoubleTapped="OnDatasheetDoubleTapped">
+                        <Image Source="{StaticResource PictureIcon}" Width="16" Height="16" />
+                      </Button>
+                    </Panel>
+                    <TextBlock Text="{Binding Item.Name, FallbackValue=''}" TextTrimming="CharacterEllipsis" />
+                  </DockPanel>
+                  <TextBlock Grid.Column="2" Text="{Binding Item.LotId, FallbackValue=''}" TextTrimming="CharacterEllipsis" />
+                </Grid>
+                <Grid Classes="bulletCols" Margin="32,0,0,0" IsVisible="{Binding IsBullet}" AttachedToVisualTree="OnRowAttached" DetachedFromVisualTree="OnRowDetached">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="4" /><ColumnDefinition Width="*" MinWidth="150" /><ColumnDefinition Width="70" />
+                    <ColumnDefinition Width="60" /><ColumnDefinition Width="60" /><ColumnDefinition Width="60" /><ColumnDefinition Width="60" />
+                    <ColumnDefinition Width="100" /><ColumnDefinition Width="80" /><ColumnDefinition Width="80" /><ColumnDefinition Width="80" /><ColumnDefinition Width="0*" />
+                  </Grid.ColumnDefinitions>
+                  <Border Width="4" Background="{DynamicResource GrtUserFile}" IsVisible="{Binding Item.IsUser, FallbackValue=False}" />
+                  <TextBlock Grid.Column="1" Margin="6,0,6,0" Text="{Binding Item.Name, FallbackValue=''}" />
+                  <TextBlock Grid.Column="2" Text="{Binding Item.Caliber, FallbackValue=''}" />
+                  <TextBlock Grid.Column="3" Text="{Binding Item.Bullet.DiameterText, FallbackValue=''}" />
+                  <TextBlock Grid.Column="4" Text="{Binding Item.Bullet.GrainText, FallbackValue=''}" />
+                  <TextBlock Grid.Column="5" Text="{Binding Item.Bullet.G1Text, FallbackValue=''}" />
+                  <TextBlock Grid.Column="6" Text="{Binding Item.Bullet.G7Text, FallbackValue=''}" />
+                  <TextBlock Grid.Column="7" Text="{Binding Item.Bullet.Ubcs, FallbackValue=''}" />
+                  <TextBlock Grid.Column="8" Text="{Binding Item.LotId, FallbackValue=''}" TextTrimming="CharacterEllipsis" />
+                  <TextBlock Grid.Column="9" Text="{Binding Item.Bullet.Created, FallbackValue=''}" />
+                  <TextBlock Grid.Column="10" Text="{Binding Item.Bullet.Changed, FallbackValue=''}" />
+                </Grid>
+                <Grid Classes="caliberCols" ColumnDefinitions="4,70,*,90,110,60,90,90,0*" Margin="12,0,0,0" IsVisible="{Binding IsCaliber}" AttachedToVisualTree="OnRowAttached" DetachedFromVisualTree="OnRowDetached">
+                  <Border Width="4" Background="{DynamicResource GrtUserFile}" IsVisible="{Binding Item.IsUser, FallbackValue=False}" />
+                  <Button Grid.Column="1" Margin="6,0,0,0" Padding="6,0" Content="PDF" FontSize="{l:FontSize 11}" Foreground="White" Background="#C62828"
+                          ToolTip.Tip="{Binding Item.Info.Pdf, FallbackValue=''}" IsVisible="{Binding Item.Info.HasDatasheet, FallbackValue=False}"
+                          Click="OnDatasheet" DoubleTapped="OnDatasheetDoubleTapped" />
+                  <TextBlock Grid.Column="2" Text="{Binding Item.Info.Label, FallbackValue=''}" TextTrimming="CharacterEllipsis" />
+                  <TextBlock Grid.Column="3" Text="{Binding Item.Info.Org, FallbackValue=''}" TextTrimming="CharacterEllipsis" />
+                  <TextBlock Grid.Column="4" Text="{Binding Item.Info.Type, FallbackValue=''}" TextTrimming="CharacterEllipsis" />
+                  <TextBlock Grid.Column="5" Text="{Binding Item.Info.Origin, FallbackValue=''}" TextTrimming="CharacterEllipsis" />
+                  <TextBlock Grid.Column="6" Text="{Binding Item.Info.Date, FallbackValue=''}" TextTrimming="CharacterEllipsis" />
+                  <TextBlock Grid.Column="7" Text="{Binding Item.Info.Changed, FallbackValue=''}" TextTrimming="CharacterEllipsis" />
+                </Grid>
+              </Panel>
+            </DataTemplate>
+          </ListBox.ItemTemplate>
+        </ListBox>
+      </DockPanel>
+      <GridSplitter Grid.Column="1" Width="6" ResizeDirection="Columns" Background="Transparent" />
+      <!-- The selected entry: its values as GRT's input fields. -->
+      <!-- The top row keeps room for the tabs and the chart or drawing (KeepPictureRoom), so in
+           a short window they never spill over the values; the values scroll instead. -->
+      <Grid x:Name="PicturePane" Grid.Column="2" RowDefinitions="*,Auto,*">
+      <!-- GRT's caliber window: the cartridge or chamber drawing (cdiaTabs) above the values. -->
+      <DockPanel IsVisible="{Binding IsCaliber}" ClipToBounds="True">
+        <TabStrip x:Name="DrawingTabs" DockPanel.Dock="Top" SelectedIndex="{Binding DrawingIndex}" Margin="0,0,0,4">
+          <TabStripItem Content="{l:Str Cd_TabCartridge}" />
+          <TabStripItem Content="{l:Str Cd_TabChamber}" />
+        </TabStrip>
+        <v:CartridgeDrawingView x:Name="Drawing" Document="{Binding Drawing}" Units="{Binding Units}" MinHeight="200"
+                                Kind="{Binding DrawingKind}" SelectedColumn="{Binding SelectedColumn}"
+                                DimensionClicked="OnDimensionClicked" />
+      </DockPanel>
+      <!-- GRT's propellant window: the vivacity chart, the Picture or the Detail picture of the selected propellant.
+           A picture is scaled to fit; a click opens it in the system viewer. -->
+      <DockPanel IsVisible="{Binding IsPropellant}" ClipToBounds="True">
+        <TabStrip x:Name="PropellantTabs" DockPanel.Dock="Top" SelectedIndex="{Binding PropellantTab}" Margin="0,0,0,4">
+          <TabStripItem Content="{l:Str Db_TabVivacity}" />
+          <TabStripItem Content="{l:Str Db_TabPicture}" />
+          <TabStripItem Content="{l:Str Db_TabDetailPicture}" />
+        </TabStrip>
+        <Panel>
+          <v:PropellantChartView x:Name="PropellantChart" Document="{Binding Details.Document, FallbackValue={x:Null}}"
+                                 MinHeight="200" IsVisible="{Binding ShowsChart}" />
+          <!-- Kolbe's model without a Ba yet: no curve, so it says why. -->
+          <TextBlock x:Name="NoKolbeBa" Text="{l:Str Bnp1_NoEntryYet}" IsVisible="{Binding ShowsNoKolbeBa}" IsHitTestVisible="False"
+                     TextWrapping="Wrap" TextAlignment="Center" VerticalAlignment="Center" Margin="24,32,24,8" />
+          <Image x:Name="PropellantPhoto" MinHeight="200" Stretch="Uniform" Cursor="Hand" IsVisible="{Binding ShowsPhoto}"
+                 Source="{Binding Details.Photos.Image, FallbackValue={x:Null}}" Tapped="OnPhotoTapped" />
+        </Panel>
+      </DockPanel>
+      <GridSplitter Grid.Row="1" Height="6" ResizeDirection="Rows" Background="Transparent" IsVisible="{Binding HasPicture}" />
+      <ScrollViewer x:Name="Details" Grid.RowSpan="3" Classes.below="{Binding HasPicture}">
+        <StackPanel>
+        <!-- The names take the widest name's width, so none is cut. -->
+        <ListBox x:Name="DetailList" ItemsSource="{Binding DetailRows}" SelectedItem="{Binding SelectedDetail}"
+                 Margin="6,0,0,0" Background="Transparent" Grid.IsSharedSizeScope="True">
+          <ListBox.ItemTemplate>
+            <DataTemplate x:DataType="vm:DetailRow">
+              <Panel>
+                <TextBlock Text="{Binding Label}" FontWeight="SemiBold" Margin="0,4,0,0" IsVisible="{Binding IsGroup}" />
+                <Grid IsVisible="{Binding !IsGroup}" Classes.muted="{Binding IsMuted}">
+                  <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" SharedSizeGroup="DetailName" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                  <TextBlock Text="{Binding Label}" Classes="derived" Margin="0,0,12,0" />
+                  <TextBlock Grid.Column="1" Text="{Binding Value}" TextTrimming="CharacterEllipsis" />
+                </Grid>
+              </Panel>
+            </DataTemplate>
+          </ListBox.ItemTemplate>
+        </ListBox>
+        <TextBlock x:Name="Description" Text="{Binding Description}" TextWrapping="Wrap" Margin="6,8,0,0"
+                   IsVisible="{Binding Description, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+        </StackPanel>
+      </ScrollViewer>
+      </Grid>
+    </Grid>
+  </DockPanel>
+</Window>

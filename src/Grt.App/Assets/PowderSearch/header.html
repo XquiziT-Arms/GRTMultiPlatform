@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<style>
+{css}
+</style>
+</head>
+<body>
+<main class="sheet">
+<header class="masthead">
+<p class="version">{version}</p>
+<h1>{heading}</h1>
+</header>
+
+<section class="setup">
+<dl class="load">
+<dt>{lblFile}</dt><dd>{filename}</dd>
+<dt>{lblCaliber}</dt><dd>{calibername}</dd>
+<dt>{lblProjectile}</dt><dd>{projectilename}</dd>
+<dt>{lblSeating}</dt><dd>{gdepth}</dd>
+<dt>{lblCase}</dt><dd>{casevol}, {caselen}</dd>
+<dt>{lblOal}</dt><dd>{oal}</dd>
+<dt>{lblPs}</dt><dd>{ps}</dd>
+</dl>
+
+<table class="window">
+<caption>{lblTolWindow}</caption>
+<thead>
+<tr><td></td><th scope="col">{colTarget}</th><th scope="col">{colMin}</th><th scope="col">{colMax}</th><th scope="col">{colUnit}</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row">{lblP}</th><td>{t0target}</td><td>{t0min}</td><td>{t0max}</td><td>{t0unit}</td></tr>
+<tr><th scope="row">{lblV}</th><td>{t1target}</td><td>{t1min}</td><td>{t1max}</td><td>{t1unit}</td></tr>
+<tr><th scope="row">{lblBt}</th><td>{t2target}</td><td>{t2min}</td><td>{t2max}</td><td>{t2unit}</td></tr>
+<tr><th scope="row">{lblBlt}</th><td>{t3target}</td><td>{t3min}</td><td>{t3max}</td><td>{t3unit}</td></tr>
+<tr><th scope="row">{lblLv}</th><td></td><td>{t4min}</td><td>{t4max}</td><td>{t4unit}</td></tr>
+<tr><th scope="row">{lblZ}</th><td></td><td>{t5min}</td><td>{t5max}</td><td>{t5unit}</td></tr>
+</tbody>
+</table>
+</section>
+
+<aside class="caution" role="note">
+<strong>{warnTitle}</strong>
+<p>{warnText}</p>
+</aside>
+
+<section class="results">
+<!-- results table below -->

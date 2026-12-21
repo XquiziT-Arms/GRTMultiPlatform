@@ -1,0 +1,60 @@
+<!-- Copyright © 2026 XquiziT Arms. Licensed under the GNU General Public License v3.0; see LICENSE and NOTICE. -->
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:v="using:Grt.App.Views"
+        xmlns:vm="using:Grt.App.ViewModels"
+        xmlns:l="using:Grt.App"
+        x:Class="Grt.App.Views.PrintPreviewWindow"
+        x:DataType="vm:PrintPreviewViewModel"
+        Title="{l:Str Preview_Title}"
+        Width="{l:Scaled 1018}" Height="{l:Scaled 747}" MinWidth="{l:Scaled 400}" MinHeight="{l:Scaled 250}"
+        WindowStartupLocation="CenterOwner">
+  <Window.KeyBindings>
+    <KeyBinding Gesture="{OnPlatform Default=Ctrl+P, macOS=Cmd+P}" Command="{Binding PrintCommand}" />
+  </Window.KeyBindings>
+  <DockPanel>
+    <!-- GRT's row across the top: Print, Text size, Zoom; ours adds Fit width / Fit page, Save PDF, Close -->
+    <WrapPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="4">
+      <WrapPanel.Styles>
+        <Style Selector="WrapPanel > :is(Control)">
+          <Setter Property="Margin" Value="3" />
+          <Setter Property="VerticalAlignment" Value="Center" />
+        </Style>
+      </WrapPanel.Styles>
+      <Button x:Name="PrintButton" Content="{l:Str Preview_Print}" Command="{Binding PrintCommand}" IsDefault="True" />
+      <!-- Which printer Print uses (Windows; hidden on macOS/Linux, where the viewer's print dialog chooses) -->
+      <TextBlock Text="{l:Str Preview_Printer}" IsVisible="{Binding HasPrinters}" />
+      <ComboBox x:Name="PrinterBox" AutomationProperties.Name="{l:Str Preview_Printer}" MinWidth="160" MaxWidth="320"
+                IsVisible="{Binding HasPrinters}" ItemsSource="{Binding Printers}" SelectedItem="{Binding SelectedPrinter}">
+        <ComboBox.ItemTemplate>
+          <DataTemplate x:DataType="vm:PrinterChoice">
+            <TextBlock Text="{Binding Text}" TextTrimming="CharacterEllipsis" />
+          </DataTemplate>
+        </ComboBox.ItemTemplate>
+      </ComboBox>
+      <Button x:Name="SavePdfButton" Content="{l:Str Report_SavePdf}" Command="{Binding SavePdfCommand}" />
+      <TextBlock Text="{l:Str Preview_TextSize}" Margin="12,3,3,3" />
+      <!-- GRT's list of steps of 5; ours can also be typed into in whole percent: the code-behind fills the
+           list and keeps the box and the view model's TextSize in step, as the ComboBox cannot select a size that
+           is not in its list -->
+      <ComboBox AutomationProperties.Name="{l:Str Preview_TextSize}" x:Name="TextSizeBox" IsEditable="True" MinWidth="90">
+        <ComboBox.ItemTemplate>
+          <DataTemplate>
+            <TextBlock Text="{Binding StringFormat='{}{0}%'}" />
+          </DataTemplate>
+        </ComboBox.ItemTemplate>
+      </ComboBox>
+      <TextBlock x:Name="ZoomLabel" Text="{Binding ZoomText}" Margin="12,3,3,3" MinWidth="80" />
+      <Slider x:Name="ZoomSlider" Minimum="10" Maximum="100" SmallChange="1" LargeChange="20" TickFrequency="1"
+              IsSnapToTickEnabled="True" Width="179" Value="{Binding Zoom}" />
+      <Button x:Name="FitWidthButton" Content="{l:Str Preview_FitWidth}" Command="{Binding FitWidthCommand}" />
+      <Button x:Name="FitPageButton" Content="{l:Str Preview_FitPage}" Command="{Binding FitPageCommand}" />
+      <TextBlock x:Name="PageCountLabel" Text="{Binding PageCountText}" Margin="12,3,3,3" />
+      <Button x:Name="CloseButton" Content="{l:Str Preview_Close}" Command="{Binding CloseCommand}" IsCancel="True" />
+    </WrapPanel>
+    <ScrollViewer x:Name="Scroller" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto"
+                  Background="#AAAAAA">
+      <v:PrintPreviewView x:Name="Pages" Report="{Binding Report}" Zoom="{Binding Zoom}" />
+    </ScrollViewer>
+  </DockPanel>
+</Window>

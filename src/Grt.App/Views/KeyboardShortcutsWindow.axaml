@@ -1,0 +1,65 @@
+<!-- Copyright © 2026 XquiziT Arms. Licensed under the GNU General Public License v3.0; see LICENSE and NOTICE. -->
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:l="using:Grt.App"
+        xmlns:vm="using:Grt.App.ViewModels"
+        x:Class="Grt.App.Views.KeyboardShortcutsWindow"
+        x:DataType="vm:KeyboardShortcutsViewModel"
+        Title="{Binding Title}" Width="{l:Scaled 640}" Height="{l:Scaled 640}" MinWidth="{l:Scaled 360}" MinHeight="{l:Scaled 280}"
+        WindowStartupLocation="CenterOwner">
+  <Window.Styles>
+    <!-- a screen reader reads a line as "action: keys", a heading as its title -->
+    <Style Selector="ListBox#List > ListBoxItem" x:DataType="vm:ShortcutLine">
+      <Setter Property="AutomationProperties.Name" Value="{Binding AccessibleName}" />
+      <!-- Rows as wide as the list, and room on the right for the vertical scroll bar (Fluent's lies over the
+           content), so the right-aligned keys never sit under it -->
+      <Setter Property="Padding" Value="6,2,24,2" />
+      <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+    </Style>
+  </Window.Styles>
+  <DockPanel Margin="8">
+    <!-- Matches the action or the keys -->
+    <TextBox x:Name="FilterBox" DockPanel.Dock="Top" Margin="0,0,0,8" Text="{Binding Filter}" PlaceholderText="{l:Str Keys_Filter}"
+             AutomationProperties.Name="{l:Str Keys_Filter}" />
+    <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="6" Margin="0,8,0,0">
+      <Button x:Name="PrintButton" Content="{l:Str Preview_Print}" Click="OnPrint" MinWidth="{l:Scaled 90}" HorizontalContentAlignment="Center" />
+      <Button x:Name="CopyButton" Content="{l:Str Portable_Copy}" Click="OnCopy" MinWidth="{l:Scaled 90}" HorizontalContentAlignment="Center" />
+      <Button x:Name="CloseButton" Content="{l:Str GunDb_Close}" IsCancel="True" Click="OnClose" MinWidth="{l:Scaled 90}"
+              HorizontalContentAlignment="Center" />
+    </StackPanel>
+    <Grid x:Name="Header" DockPanel.Dock="Top" ColumnDefinitions="*,Auto" Margin="6,0,24,4">
+      <TextBlock Grid.Column="0" Text="{l:Str Keys_Action}" FontWeight="SemiBold" />
+      <TextBlock Grid.Column="1" Text="{l:Str Keys_Keys}" FontWeight="SemiBold" />
+    </Grid>
+    <TextBlock x:Name="EmptyText" DockPanel.Dock="Top" Text="{l:Str Keys_Empty}" Opacity="0.7" Margin="6,6,0,6" IsVisible="{Binding IsEmpty}"
+               TextWrapping="Wrap" />
+    <!-- No sideways scrolling, so a row is held to the list's width: the action wraps, the keys show in full -->
+    <ListBox x:Name="List" ItemsSource="{Binding Lines}" AutomationProperties.Name="{Binding Title}"
+             ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+      <ListBox.DataTemplates>
+        <DataTemplate DataType="vm:ShortcutHeading">
+          <TextBlock Text="{Binding Title}" FontWeight="SemiBold" Margin="0,6,0,2" TextWrapping="Wrap" />
+        </DataTemplate>
+        <DataTemplate DataType="vm:ShortcutItem">
+          <Grid ColumnDefinitions="*,Auto">
+            <TextBlock Grid.Column="0" Text="{Binding Action}" TextWrapping="Wrap" Margin="12,0,12,0" VerticalAlignment="Center" />
+            <!-- One piece per key, wrapping only between keys, never inside one -->
+            <ItemsControl Grid.Column="1" ItemsSource="{Binding KeyParts}" MaxWidth="{l:Scaled 240}" VerticalAlignment="Center"
+                          HorizontalAlignment="Right">
+              <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                  <WrapPanel Orientation="Horizontal" ItemsAlignment="End" />
+                </ItemsPanelTemplate>
+              </ItemsControl.ItemsPanel>
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="x:String">
+                  <TextBlock x:Name="KeysText" Text="{Binding}" FontWeight="SemiBold" TextWrapping="NoWrap" Margin="4,0,0,0" />
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </Grid>
+        </DataTemplate>
+      </ListBox.DataTemplates>
+    </ListBox>
+  </DockPanel>
+</Window>

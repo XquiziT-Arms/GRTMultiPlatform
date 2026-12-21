@@ -1,0 +1,22 @@
+<!-- Copyright © 2026 XquiziT Arms. Licensed under the GNU General Public License v3.0; see LICENSE and NOTICE. -->
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:l="using:Grt.App"
+        xmlns:vm="using:Grt.App.ViewModels"
+        x:Class="Grt.App.Views.PictureSelectWindow"
+        x:DataType="vm:PictureSelectViewModel"
+        Title="{l:Str Photo_SelectTitle}" Width="{l:Scaled 720}" Height="{l:Scaled 480}" WindowStartupLocation="CenterOwner">
+  <DockPanel Margin="8">
+    <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="6" Margin="0,8,0,0">
+      <Button Content="{l:Str Photo_Select}" IsDefault="True" IsEnabled="{Binding CanSelect}" Click="OnSelect" />
+      <Button Content="{l:Str Cancel}" IsCancel="True" Click="OnCancel" />
+    </StackPanel>
+    <Grid ColumnDefinitions="260,8,*">
+      <DockPanel>
+        <TextBox AutomationProperties.Name="{l:Str Photo_Filter}" DockPanel.Dock="Top" Margin="0,0,0,6" Text="{Binding Filter}" PlaceholderText="{l:Str Photo_Filter}" />
+        <ListBox x:Name="List" ItemsSource="{Binding Items}" SelectedItem="{Binding Selected}" DoubleTapped="OnSelect" />
+      </DockPanel>
+      <Image Grid.Column="2" Source="{Binding Preview}" Stretch="Uniform" />
+    </Grid>
+  </DockPanel>
+</Window>

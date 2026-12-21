@@ -1,0 +1,19 @@
+<!-- Copyright © 2026 XquiziT Arms. Licensed under the GNU General Public License v3.0; see LICENSE and NOTICE. -->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:l="using:Grt.App"
+             xmlns:vm="using:Grt.App.ViewModels"
+             xmlns:v="using:Grt.App.Views"
+             x:Class="Grt.App.Views.ShotGroupTabView"
+             x:DataType="vm:ShotGroupTabViewModel">
+  <DockPanel>
+    <Border DockPanel.Dock="Top" Background="{DynamicResource GrtHeaderBg}" Padding="6,3">
+      <StackPanel Orientation="Horizontal" Spacing="12">
+        <TextBlock Text="{Binding Title}" FontWeight="Bold" VerticalAlignment="Center" />
+        <CheckBox Content="{l:Str Appendix_ShowInReport}" IsChecked="{Binding ShowInReport}" />
+      </StackPanel>
+    </Border>
+    <!-- the picture's menu (GRT's rdiaShotGroup) is built in code on the field -->
+    <v:ShotGroupPanel x:Name="Body" DataContext="{Binding Calc}" />
+  </DockPanel>
+</UserControl>

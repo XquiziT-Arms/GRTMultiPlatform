@@ -1,0 +1,157 @@
+<!-- Copyright © 2026 XquiziT Arms. Licensed under the GNU General Public License v3.0; see LICENSE and NOTICE. -->
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:l="using:Grt.App"
+        xmlns:vm="using:Grt.App.ViewModels"
+        xmlns:v="using:Grt.App.Views"
+        xmlns:ph="using:Grt.PluginHost"
+        x:Class="Grt.App.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Title="{Binding Title, FallbackValue={x:Static l:BuildInfo.WindowTitle}}" Icon="/Assets/GRTMultiPlatform.ico" Width="1600" Height="1000"
+        WindowStartupLocation="CenterScreen" DragDrop.AllowDrop="True">
+  <!-- The menu bar, toolbar, key bindings and tab menu are made from ViewModels/MenuModel.cs
+       (Views/MenuBuilder.cs); what stays here is what their lists' items look like -->
+  <Window.Resources>
+    <DataTemplate x:Key="PluginButtonTemplate" x:DataType="vm:PluginButton">
+      <Button ToolTip.Tip="{Binding Tip}" IsEnabled="{Binding Item.Enabled}"
+              Command="{Binding $parent[Window].((vm:MainWindowViewModel)DataContext).InvokePluginCommand}"
+              CommandParameter="{Binding Item}">
+        <Panel>
+          <Image Source="{Binding IconPath, Converter={x:Static v:PluginIcon.Load}}"
+                 Width="{DynamicResource GrtToolbarIconSize}" Height="{DynamicResource GrtToolbarIconSize}"
+                 IsVisible="{Binding IconPath, Converter={x:Static ObjectConverters.IsNotNull}}" />
+          <PathIcon Data="{StaticResource IconPlugin}"
+                    IsVisible="{Binding IconPath, Converter={x:Static ObjectConverters.IsNull}}" />
+        </Panel></Button>
+    </DataTemplate>
+  </Window.Resources>
+  <DockPanel>
+    <Menu x:Name="MainMenu" DockPanel.Dock="Top">
+      <Menu.Styles>
+        <Style Selector="MenuItem#RecentMenu > MenuItem" x:DataType="vm:RecentFile">
+          <Setter Property="Header" Value="{Binding Label}" />
+          <Setter Property="ToolTip.Tip" Value="{Binding Path}" />
+          <Setter Property="Command" Value="{Binding $parent[Window].((vm:MainWindowViewModel)DataContext).OpenRecentCommand}" />
+          <Setter Property="CommandParameter" Value="{Binding}" />
+        </Style>
+        <Style Selector="MenuItem#RecentProjectsMenu > MenuItem" x:DataType="vm:RecentFile">
+          <Setter Property="Header" Value="{Binding Label}" />
+          <Setter Property="ToolTip.Tip" Value="{Binding Path}" />
+          <Setter Property="Command" Value="{Binding $parent[Window].((vm:MainWindowViewModel)DataContext).OpenRecentProjectCommand}" />
+          <Setter Property="CommandParameter" Value="{Binding}" />
+        </Style>
+        <Style Selector="MenuItem#LanguageMenu > MenuItem" x:DataType="l:GuiLanguageItem">
+          <Setter Property="Header" Value="{Binding Header}" />
+          <Setter Property="ToggleType" Value="CheckBox" />
+          <Setter Property="IsChecked" Value="{Binding IsChecked, Mode=OneWay}" />
+          <Setter Property="Command" Value="{Binding $parent[Window].((vm:MainWindowViewModel)DataContext).ChooseLanguageCommand}" />
+          <Setter Property="CommandParameter" Value="{Binding}" />
+        </Style>
+        <Style Selector="MenuItem#PluginsMenu > MenuItem" x:DataType="ph:PluginItem">
+          <Setter Property="Header" Value="{Binding Label}" />
+          <Setter Property="IsEnabled" Value="{Binding Enabled}" />
+          <Setter Property="Command" Value="{Binding $parent[Window].((vm:MainWindowViewModel)DataContext).InvokePluginCommand}" />
+          <Setter Property="CommandParameter" Value="{Binding}" />
+        </Style>
+      </Menu.Styles>
+    </Menu>
+    <!-- the version label fills what the buttons leave, at the right end as GRT's -->
+    <DockPanel DockPanel.Dock="Top" Background="{DynamicResource GrtPanelBg}">
+    <!-- A narrow window wraps the buttons to a second row instead of cutting them off -->
+    <WrapPanel x:Name="Toolbar" DockPanel.Dock="Left" Orientation="Horizontal" Classes="toolbar" />
+    <TextBlock x:Name="VersionLabel" Text="{x:Static l:BuildInfo.VersionLabel}" Foreground="{DynamicResource GrtDanger}"
+               HorizontalAlignment="Right" VerticalAlignment="Top" Margin="8,6,10,0" TextTrimming="CharacterEllipsis" />
+    </DockPanel>
+    <!-- Edit database on is shown in every window, not only by the tick in Extras -->
+    <Border x:Name="DbEditBanner" DockPanel.Dock="Top" Background="{DynamicResource GrtDanger}" Padding="10,4"
+            IsVisible="{Binding DbEdit.KolbeOn}">
+      <!-- Also with the Kolbe-only password, saying Kolbe mode -->
+      <DockPanel>
+        <Button DockPanel.Dock="Right" Content="{l:Str DbEdit_TurnOff}" Command="{Binding ToggleDbEditCommand}" />
+        <TextBlock x:Name="DbEditBannerText" Text="{Binding DbEdit.BannerText}" Foreground="Black" FontWeight="Bold" VerticalAlignment="Center"
+                   TextWrapping="Wrap" Margin="0,0,10,0" />
+      </DockPanel>
+    </Border>
+    <!-- Long file names: one compact row like GRT's, captions trimmed (full path in the tooltip). With many tabs
+         they shrink to fit, never narrower than a new (noname) tab; past that the row scrolls, with a solid scroll bar
+         below the tab names. -->
+    <!-- A window with a saved project tints all its tabs (GRT's Tabs_PrepareTabColors). -->
+    <!-- The tab row only: the documents are shown by the DocumentHost below it, one live DocumentView per open tab,
+         so a switch does not build the selected load's rows again. -->
+    <TabControl x:Name="Tabs" DockPanel.Dock="Top" ItemsSource="{Binding Tabs}" SelectedItem="{Binding Selected}"
+                Classes.project="{Binding Project, Converter={x:Static ObjectConverters.IsNotNull}}">
+      <TabControl.Styles>
+        <Style Selector="TabItem">
+          <Setter Property="FontSize" Value="{DynamicResource GrtFontSize}" />
+          <Setter Property="MinHeight" Value="0" />
+          <Setter Property="Padding" Value="8,3" />
+          <!-- On the TabItem, not /template/: the template binds these, and a template binding outranks a
+               plain style on the part. -->
+          <Setter Property="Background" Value="{DynamicResource GrtTabBgInactive}" />
+          <Setter Property="BorderThickness" Value="0,2,0,0" />
+          <Setter Property="BorderBrush" Value="Transparent" />
+        </Style>
+        <!-- the tab's name for a screen reader says "unsaved changes" too -->
+        <Style Selector="TabControl#Tabs > TabItem" x:DataType="vm:DocumentViewModel">
+          <Setter Property="AutomationProperties.Name" Value="{Binding TabName}" />
+        </Style>
+        <Style Selector="TabItem:selected /template/ Border#PART_LayoutRoot">
+          <Setter Property="Background" Value="{DynamicResource GrtTabBg}" />
+          <Setter Property="BorderBrush" Value="{DynamicResource GrtTabBorder}" />
+        </Style>
+        <Style Selector="TabControl.project TabItem">
+          <Setter Property="Background" Value="{DynamicResource GrtTabProjectBgInactive}" />
+        </Style>
+        <Style Selector="TabControl.project TabItem:selected /template/ Border#PART_LayoutRoot">
+          <Setter Property="Background" Value="{DynamicResource GrtTabProjectBg}" />
+          <Setter Property="BorderBrush" Value="{DynamicResource GrtTabProjectBorder}" />
+        </Style>
+      </TabControl.Styles>
+      <TabControl.Template>
+        <ControlTemplate>
+          <DockPanel>
+            <ItemsPresenter DockPanel.Dock="Top" Name="PART_ItemsPresenter" ItemsPanel="{TemplateBinding ItemsPanel}" />
+            <ScrollBar DockPanel.Dock="Top" Name="PART_TabsScroll" Orientation="Horizontal" AllowAutoHide="False"
+                       Visibility="Auto" SmallChange="48" LargeChange="200" />
+            <!-- TabControl wants its content part; it shows nothing here -->
+            <ContentPresenter Name="PART_SelectedContentHost" IsVisible="False" />
+          </DockPanel>
+        </ControlTemplate>
+      </TabControl.Template>
+      <TabControl.ItemsPanel>
+        <ItemsPanelTemplate><v:ShrinkTabPanel MinTitle="{l:Str App_NoName}" /></ItemsPanelTemplate>
+      </TabControl.ItemsPanel>
+      <TabControl.ItemTemplate>
+        <DataTemplate x:DataType="vm:DocumentViewModel">
+          <DockPanel ToolTip.Tip="{Binding Document.Path}">
+            <DockPanel.ContextMenu>
+              <ContextMenu v:MenuBuilder.TabMenu="True" />
+            </DockPanel.ContextMenu>
+            <PathIcon DockPanel.Dock="Left" Data="{StaticResource IconFile}" Width="{l:Scaled 12}" Height="{l:Scaled 12}" Margin="0,0,6,0"
+                      Foreground="{DynamicResource GrtDerived}" />
+            <Button DockPanel.Dock="Right" Content="✕" Padding="4,0" Margin="6,0,0,0" Classes="close icon"
+                    ToolTip.Tip="{l:Str Cmd_CloseTab}"
+                    Command="{Binding $parent[Window].((vm:MainWindowViewModel)DataContext).CloseTabCommand}"
+                    CommandParameter="{Binding}" />
+            <!-- A tab running Kolbe's model says so -->
+            <Border Name="ModelTag" DockPanel.Dock="Right" IsVisible="{Binding ModelTag}" Margin="6,0,0,0" Padding="4,0"
+                    VerticalAlignment="Center" CornerRadius="3" BorderThickness="1" BorderBrush="{DynamicResource GrtSelectedBg}"
+                    Background="{DynamicResource GrtSelectedTint}" ToolTip.Tip="{l:Str Label_Bnp1Model}">
+              <TextBlock Text="{l:Str Model_TabTag}" Classes="small" Foreground="{DynamicResource GrtText}" />
+            </Border>
+            <!-- A load with unsaved changes has its name in red, as in GRT; its tip says so. -->
+            <TextBlock Name="TabTitle" Text="{Binding Header}" VerticalAlignment="Center" MaxWidth="280"
+                       TextTrimming="CharacterEllipsis" Classes.changed="{Binding Changed}" ToolTip.Tip="{Binding TabTip}">
+              <TextBlock.Styles>
+                <Style Selector="TextBlock.changed">
+                  <Setter Property="Foreground" Value="{DynamicResource GrtDanger}" />
+                </Style>
+              </TextBlock.Styles>
+            </TextBlock>
+          </DockPanel>
+        </DataTemplate>
+      </TabControl.ItemTemplate>
+    </TabControl>
+    <v:DocumentHost x:Name="Documents" Tabs="{Binding Tabs}" Selected="{Binding Selected}" />
+  </DockPanel>
+</Window>

@@ -1,0 +1,70 @@
+<!-- Copyright © 2026 XquiziT Arms. Licensed under the GNU General Public License v3.0; see LICENSE and NOTICE. -->
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:l="using:Grt.App"
+        x:Class="Grt.App.Views.ShotNoteEditWindow"
+        Title="{l:Str Sg_EditNote}" Width="{l:Scaled 620}" Height="{l:Scaled 400}" MinWidth="{l:Scaled 360}" MinHeight="{l:Scaled 240}"
+        WindowStartupLocation="CenterOwner">
+  <DockPanel Margin="8">
+    <DockPanel DockPanel.Dock="Bottom" Margin="0,8,0,0">
+      <StackPanel Orientation="Horizontal" Spacing="6" DockPanel.Dock="Left">
+        <ComboBox AutomationProperties.Name="{l:Str Sg_InsertPragma}" x:Name="Pragmas" MinWidth="180" />
+        <Button x:Name="InsertButton" Content="{l:Str Sg_InsertPragma}" Click="OnInsert" />
+      </StackPanel>
+      <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="6">
+        <Button x:Name="CancelButton" Content="{l:Str Cancel}" IsCancel="True" Click="OnCancel" />
+        <Button x:Name="OkButton" Content="{l:Str Ok}" IsDefault="False" Click="OnOk" />
+      </StackPanel>
+    </DockPanel>
+    <!-- the note box's look (GRT's btn_options): font size, font, colors, border and opacity -->
+    <WrapPanel x:Name="Options" DockPanel.Dock="Bottom" Margin="0,8,0,0" IsVisible="False">
+      <WrapPanel.Styles>
+        <Style Selector="WrapPanel#Options > StackPanel">
+          <Setter Property="Orientation" Value="Horizontal" />
+          <Setter Property="Spacing" Value="4" />
+          <Setter Property="Margin" Value="0,0,12,6" />
+        </Style>
+        <Style Selector="WrapPanel#Options TextBlock">
+          <Setter Property="VerticalAlignment" Value="Center" />
+        </Style>
+      </WrapPanel.Styles>
+      <StackPanel>
+        <TextBlock Text="{l:Str Sg_NoteFontSize}" />
+        <NumericUpDown AutomationProperties.Name="{l:Str Sg_NoteFontSize}" x:Name="TextSize" Minimum="1" Maximum="400" Increment="1" FormatString="0" Width="{l:Scaled 110}" />
+      </StackPanel>
+      <StackPanel>
+        <TextBlock Text="{l:Str Sg_NoteFont}" />
+        <ComboBox AutomationProperties.Name="{l:Str Sg_NoteFont}" x:Name="TextFont" MinWidth="170" MaxDropDownHeight="320" />
+      </StackPanel>
+      <StackPanel>
+        <Button x:Name="ForeButton" Click="OnPickColour" Tag="Fore">
+          <StackPanel Orientation="Horizontal" Spacing="6">
+            <Border x:Name="ForeSwatch" Width="14" Height="14" BorderBrush="Gray" BorderThickness="1" />
+            <TextBlock Text="{l:Str Sg_NoteTextColour}" />
+          </StackPanel>
+        </Button>
+        <Button x:Name="BackButton" Click="OnPickColour" Tag="Back">
+          <StackPanel Orientation="Horizontal" Spacing="6">
+            <Border x:Name="BackSwatch" Width="14" Height="14" BorderBrush="Gray" BorderThickness="1" />
+            <TextBlock Text="{l:Str Sg_NoteBackColour}" />
+          </StackPanel>
+        </Button>
+        <Button x:Name="BorderButton" Click="OnPickColour" Tag="Border">
+          <StackPanel Orientation="Horizontal" Spacing="6">
+            <Border x:Name="BorderSwatch" Width="14" Height="14" BorderBrush="Gray" BorderThickness="1" />
+            <TextBlock Text="{l:Str Sg_NoteBorderColour}" />
+          </StackPanel>
+        </Button>
+      </StackPanel>
+      <StackPanel>
+        <TextBlock Text="{l:Str Sg_NoteBorder}" />
+        <NumericUpDown AutomationProperties.Name="{l:Str Sg_NoteBorder}" x:Name="BorderWidth" Minimum="0" Maximum="100" Increment="1" FormatString="0" Width="{l:Scaled 100}" />
+      </StackPanel>
+      <StackPanel>
+        <TextBlock Text="{l:Str Sg_NoteOpacity}" />
+        <NumericUpDown AutomationProperties.Name="{l:Str Sg_NoteOpacity}" x:Name="NoteOpacity" Minimum="0" Maximum="100" Increment="5" FormatString="0" Width="{l:Scaled 100}" />
+      </StackPanel>
+    </WrapPanel>
+    <TextBox AutomationProperties.Name="{l:Str Sg_Notes}" x:Name="Text" AcceptsReturn="True" TextWrapping="Wrap" />
+  </DockPanel>
+</Window>

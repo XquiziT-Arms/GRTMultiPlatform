@@ -1,0 +1,386 @@
+<!-- Copyright © 2026 XquiziT Arms. Licensed under the GNU General Public License v3.0; see LICENSE and NOTICE. -->
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:l="using:Grt.App"
+        xmlns:v="using:Grt.App.Views">
+  <!-- GRT's dark palette, sampled from GRT 2021.2030 on the Windows PC (spec: Theme). -->
+  <Styles.Resources>
+    <!-- three clear surface levels: window, panels above it, headers lifted; a
+         dark preset with Colored Window Background (DefaultDark) sets the window and panels itself -->
+    <SolidColorBrush x:Key="GrtWindowBg" Color="#16191E" />
+    <SolidColorBrush x:Key="GrtPanelBg" Color="#232830" />
+    <SolidColorBrush x:Key="GrtHeaderBg" Color="#353C47" />
+    <!-- ours: panel outlines, grid lines, separators (a preset mixes its own, PresetChrome.Mixed) -->
+    <SolidColorBrush x:Key="GrtBorder" Color="#3A414C" />
+    <!-- A light frame round every menu that drops down and every submenu beside it, so a menu stands
+         out from the window below (the light look: a dark one, AppLook; a preset mixes its own, PresetChrome.Mixed).
+         Fluent's own keys, used by its menu and context menu popups. -->
+    <SolidColorBrush x:Key="MenuFlyoutPresenterBorderBrush" Color="#C8CDD4" />
+    <Thickness x:Key="MenuFlyoutPresenterBorderThemeThickness">2</Thickness>
+    <!-- ours: the "well" behind a value you can type into, a step above the panels -->
+    <SolidColorBrush x:Key="GrtInputBg" Color="#2B313A" />
+    <!-- A report or help page and a drawing's paper, the dark preset's color_doku_bg and color_drawing_bg
+         (were literals in five windows) -->
+    <SolidColorBrush x:Key="GrtPaperBg" Color="#1E2229" />
+    <SolidColorBrush x:Key="GrtDrawingBg" Color="#262B33" />
+    <SolidColorBrush x:Key="GrtText" Color="#E6E6E6" />
+    <!-- lightened for 4.5:1 on the panels, hue kept: was #7C8590, #E05A5A, #E07070 -->
+    <SolidColorBrush x:Key="GrtDerived" Color="#9AA3AE" />
+    <SolidColorBrush x:Key="GrtUserFile" Color="#E08A2E" />
+    <SolidColorBrush x:Key="GrtAccent" Color="#4FA3E0" />
+    <!-- ours: the accent at 25 % over whatever lies below, a pressed toolbar button -->
+    <SolidColorBrush x:Key="GrtAccentSoft" Color="#404FA3E0" />
+    <!-- The segment that is on (the Model panel): the accent filled, its text dark for high contrast
+         (6.4:1); the light look has its own (AppLook) -->
+    <SolidColorBrush x:Key="GrtSelectedBg" Color="#4FA3E0" />
+    <SolidColorBrush x:Key="GrtSelectedText" Color="#10141A" />
+    <!-- The toolbar's Model chip, the selection colour at 14 % (28 % under the pointer) over the toolbar -->
+    <SolidColorBrush x:Key="GrtSelectedTint" Color="#244FA3E0" />
+    <SolidColorBrush x:Key="GrtSelectedTintHover" Color="#474FA3E0" />
+    <!-- the info line's help text: GRT shows it white and people miss it -->
+    <SolidColorBrush x:Key="GrtInfo" Color="#F2C94C" />
+    <SolidColorBrush x:Key="GrtMeasure" Color="#F2A93B" />
+    <SolidColorBrush x:Key="GrtDanger" Color="#F07272" />
+    <SolidColorBrush x:Key="GrtGood" Color="#6CC070" />
+    <SolidColorBrush x:Key="GrtPressure" Color="#E87C7C" />
+    <SolidColorBrush x:Key="GrtVelocity" Color="#8C8CF0" />
+    <SolidColorBrush x:Key="GrtGas" Color="#50C0C0" />
+    <SolidColorBrush x:Key="GrtTime" Color="#D8D0A0" />
+    <!-- the note's numbers: the dark preset's color_doku_code_number and color_doku_code_float -->
+    <SolidColorBrush x:Key="GrtNoteNumber" Color="#7CC6D6" />
+    <SolidColorBrush x:Key="GrtNoteDecimal" Color="#E6A0DC" />
+    <!-- a project window's tabs: the dark preset's color_tabpanel_project_bg, _bg_inactive, _border_selected -->
+    <SolidColorBrush x:Key="GrtTabProjectBg" Color="#1F3A5A" />
+    <SolidColorBrush x:Key="GrtTabProjectBgInactive" Color="#12161B" />
+    <SolidColorBrush x:Key="GrtTabProjectBorder" Color="#4FA3E0" />
+    <!-- the main window's file tabs: selected, the others, the selected one's top line -->
+    <SolidColorBrush x:Key="GrtTabBg" Color="#232830" />
+    <SolidColorBrush x:Key="GrtTabBgInactive" Color="#16191E" />
+    <SolidColorBrush x:Key="GrtTabBorder" Color="#4FA3E0" />
+    <!-- a report or help page's links, heading cells and cell borders (were literals in DokuPageView) -->
+    <SolidColorBrush x:Key="GrtLink" Color="#4EA1FF" />
+    <SolidColorBrush x:Key="GrtDokuHeadingBg" Color="#40808080" />
+    <SolidColorBrush x:Key="GrtDokuTableBorder" Color="#808080" />
+    <!-- the powder search's deviation steps: ✔ values from best to worst, the dark preset's
+         color_deviation_00, _01, _03, _05, _10, _20 -->
+    <SolidColorBrush x:Key="GrtSynthBand0" Color="#8FE08C" />
+    <SolidColorBrush x:Key="GrtSynthBand1" Color="#A3DC86" />
+    <SolidColorBrush x:Key="GrtSynthBand2" Color="#C8DC8A" />
+    <SolidColorBrush x:Key="GrtSynthBand3" Color="#E8C88C" />
+    <SolidColorBrush x:Key="GrtSynthBand4" Color="#EC9A9A" />
+    <SolidColorBrush x:Key="GrtSynthBand5" Color="#C9A3F2" />
+    <!-- the 100 % sizes; View ▸ Text and Toolbar size scales them in the application's resources (Views/AppLook) -->
+    <!-- the type scale: body 14 (was 13), small 0.9x (units, captions, the path line), title 1.3x -->
+    <x:Double x:Key="GrtFontSize">14</x:Double>
+    <x:Double x:Key="GrtFontSizeSmall">12.6</x:Double>
+    <x:Double x:Key="GrtFontSizeTitle">18.2</x:Double>
+    <!-- a grid row and the property grids' unit column (were a fixed 22 and 88). Rows are spaced as GRT's: 20, the text stays 14 -->
+    <x:Double x:Key="GrtRowHeight">20</x:Double>
+    <GridLength x:Key="GrtUnitColumnWidth">88</GridLength>
+    <!-- 80, was 100; with the scroll bar square gone a value's digits need no more -->
+    <GridLength x:Key="GrtValueColumnWidth">80</GridLength>
+    <!-- the spacing steps for margins and gaps -->
+    <x:Double x:Key="GrtGap1">4</x:Double>
+    <x:Double x:Key="GrtGap2">8</x:Double>
+    <x:Double x:Key="GrtGap3">12</x:Double>
+    <x:Double x:Key="GrtGap4">16</x:Double>
+    <x:Double x:Key="GrtToolbarButtonSize">32</x:Double>
+    <x:Double x:Key="GrtToolbarIconSize">24</x:Double>
+    <x:Double x:Key="GrtToolbarGlyphSize">20</x:Double>
+    <x:Double x:Key="GrtToolbarSeparatorHeight">22</x:Double>
+  </Styles.Resources>
+  <Style Selector="Window">
+    <Setter Property="Background" Value="{DynamicResource GrtWindowBg}" />
+    <Setter Property="Foreground" Value="{DynamicResource GrtText}" />
+    <Setter Property="FontSize" Value="{DynamicResource GrtFontSize}" />
+  </Style>
+  <!-- a value you can type into: a quiet well with an underline, and the accent underline on focus so
+       the keyboard focus shows. A read-only or muted value stays flat (its grid's own styles). -->
+  <!-- A one-line value never scrolls up and down. A row-high box has a pixel or two less room than
+       the text's line, and Fluent's TextBox then showed its vertical scroll bar: a grey square at the box's right. -->
+  <Style Selector="TextBox.cell">
+    <Setter Property="ScrollViewer.VerticalScrollBarVisibility" Value="Disabled" />
+    <Setter Property="Background" Value="{DynamicResource GrtInputBg}" />
+    <Setter Property="BorderThickness" Value="0,0,0,1" />
+    <Setter Property="BorderBrush" Value="{DynamicResource GrtBorder}" />
+  </Style>
+  <Style Selector="TextBox.cell:pointerover /template/ Border#PART_BorderElement, TextBox.cell:focus /template/ Border#PART_BorderElement">
+    <Setter Property="Background" Value="{DynamicResource GrtInputBg}" />
+  </Style>
+  <Style Selector="TextBox.cell:focus /template/ Border#PART_BorderElement">
+    <Setter Property="BorderBrush" Value="{DynamicResource GrtAccent}" />
+    <Setter Property="BorderThickness" Value="0,0,0,2" />
+  </Style>
+  <!-- a panel of the main window (".card" there): an outlined, slightly rounded card on the window color; the
+       splitters between them are the gutters. A property grid card clips its header row to the corners. -->
+  <Style Selector="Border.pane">
+    <Setter Property="Background" Value="{DynamicResource GrtPanelBg}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource GrtBorder}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="4" />
+    <Setter Property="ClipToBounds" Value="True" />
+  </Style>
+  <Style Selector=":is(UserControl).pane">
+    <Setter Property="Background" Value="{DynamicResource GrtPanelBg}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource GrtBorder}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="4" />
+    <Setter Property="ClipToBounds" Value="True" />
+  </Style>
+  <Style Selector=":is(UserControl).pane /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="ClipToBounds" Value="True" />
+  </Style>
+  <!-- a warning banner (the OBT, ladder and designer warnings can reuse it): a danger bar on the left.
+       No danger tint behind it: even 4 % takes the dark preset's red text below 4.5:1. -->
+  <Style Selector="Border.banner">
+    <Setter Property="BorderThickness" Value="3,0,0,0" />
+    <Setter Property="Padding" Value="10,6" />
+  </Style>
+  <!-- the results' standing caution: black on bright yellow in both themes, so it doesn't look like a warning about the load -->
+  <Style Selector="Border.banner.caution">
+    <Setter Property="Background" Value="#FFDE00" />
+    <Setter Property="BorderBrush" Value="#111111" />
+  </Style>
+  <Style Selector="Border.banner.caution TextBlock">
+    <Setter Property="Foreground" Value="#111111" />
+    <Setter Property="FontWeight" Value="Bold" />
+  </Style>
+  <Style Selector="Border.banner.caution Button.icon">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="Foreground" Value="#111111" />
+    <Setter Property="FontWeight" Value="Bold" />
+  </Style>
+  <!-- the theme's hover colours are made for its own backgrounds, not for yellow -->
+  <Style Selector="Border.banner.caution Button.icon:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="#33000000" />
+    <Setter Property="Foreground" Value="#111111" />
+  </Style>
+  <Style Selector="Border.banner.danger">
+    <Setter Property="BorderBrush" Value="{DynamicResource GrtDanger}" />
+  </Style>
+  <Style Selector="Menu">
+    <Setter Property="Background" Value="{DynamicResource GrtPanelBg}" />
+  </Style>
+  <Style Selector=":is(Panel).toolbar">
+    <Setter Property="Background" Value="{DynamicResource GrtPanelBg}" />
+  </Style>
+  <!-- A popup a toolbar button opens (the Model panel) counts as inside the toolbar, so its segment buttons are
+       left out of the toolbar's button looks: they were a toolbar button wide ("Gor") with the toolbar's checked fill -->
+  <!-- And its plain buttons (class inpanel, "Kolbe powders…") keep the normal button look -->
+  <Style Selector=":is(Panel).toolbar Button:not(.segment):not(.inpanel), :is(Panel).toolbar ToggleButton:not(.segment)">
+    <Setter Property="Width" Value="{DynamicResource GrtToolbarButtonSize}" />
+    <Setter Property="Height" Value="{DynamicResource GrtToolbarButtonSize}" />
+    <Setter Property="Padding" Value="4" />
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="CornerRadius" Value="2" />
+  </Style>
+  <!-- A button with a word instead of a picture (the Model button) is as wide as its words, never
+       narrower than a picture button -->
+  <Style Selector=":is(Panel).toolbar Button.label, :is(Panel).toolbar ToggleButton.label">
+    <Setter Property="Width" Value="NaN" />
+    <Setter Property="MinWidth" Value="{DynamicResource GrtToolbarButtonSize}" />
+    <Setter Property="Padding" Value="8,4" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+  </Style>
+  <!-- An icon-only button is named by its tooltip, so a screen reader says more than "button" -->
+  <Style Selector=":is(Panel).toolbar:not(.text) Button:not(.segment), :is(Panel).toolbar:not(.text) ToggleButton:not(.segment)">
+    <Setter Property="AutomationProperties.Name" Value="{Binding $self.(ToolTip.Tip)}" />
+  </Style>
+  <!-- the same for icon-only buttons elsewhere (tab close, rulers, stars, pencils): class "icon" -->
+  <Style Selector="Button.icon, ToggleButton.icon">
+    <Setter Property="AutomationProperties.Name" Value="{Binding $self.(ToolTip.Tip)}" />
+  </Style>
+  <!-- A red-outlined box says why in words too, on hover and to a screen reader; a box with its own tip
+       (the load grid's reason, the Ballistic calculator's range) keeps it -->
+  <Style Selector="TextBox.invalid">
+    <Setter Property="ToolTip.Tip" Value="{l:Str Cd_Invalid}" />
+    <Setter Property="AutomationProperties.HelpText" Value="{l:Str Cd_Invalid}" />
+  </Style>
+  <!-- A text tooltip draws every line it measured, even when Windows makes its popup a hair shorter -->
+  <!-- Tooltips get the same frame as the menus, so a tooltip stands out from the window below and follows the look and the preset with them. -->
+  <Style Selector="ToolTip">
+    <Setter Property="BorderBrush" Value="{DynamicResource MenuFlyoutPresenterBorderBrush}" />
+    <Setter Property="BorderThickness" Value="{DynamicResource MenuFlyoutPresenterBorderThemeThickness}" />
+    <Setter Property="ContentTemplate">
+      <DataTemplate x:DataType="x:String">
+        <v:TipText Text="{Binding}" />
+      </DataTemplate>
+    </Setter>
+  </Style>
+  <!-- "box these out" too: a list that drops down from a choice box, and a button's popup panel, get
+       the same frame as the menus, so it follows the look and the preset with them. Fluent's template sets the
+       list's frame on the border itself, which a plain style can't beat; one with a pseudo-class can, and the list
+       only shows while the box is open. -->
+  <Style Selector="ComboBox:dropdownopen /template/ Border#PopupBorder">
+    <Setter Property="BorderBrush" Value="{DynamicResource MenuFlyoutPresenterBorderBrush}" />
+    <Setter Property="BorderThickness" Value="{DynamicResource MenuFlyoutPresenterBorderThemeThickness}" />
+  </Style>
+  <Style Selector="FlyoutPresenter">
+    <Setter Property="BorderBrush" Value="{DynamicResource MenuFlyoutPresenterBorderBrush}" />
+    <Setter Property="BorderThickness" Value="{DynamicResource MenuFlyoutPresenterBorderThemeThickness}" />
+  </Style>
+  <!-- Segment buttons (the Model panel): a row of equal, joined buttons in one rounded group.
+       Off: the text colour on the card with a faint line; on: the accent filled with high-contrast text, the most
+       visible; greyed out (Kolbe's options under Gordon's model): the group dimmed, the one that is on a header fill
+       with a grey line, never the accent -->
+  <Style Selector="ToggleButton.segment">
+    <Setter Property="HorizontalAlignment" Value="Stretch" />
+    <Setter Property="VerticalAlignment" Value="Stretch" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="Padding" Value="6,5" />
+    <Setter Property="MinHeight" Value="30" />
+    <Setter Property="BorderThickness" Value="1" />
+  </Style>
+  <Style Selector="ToggleButton.segment /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderBrush" Value="{DynamicResource GrtBorder}" />
+    <Setter Property="Foreground" Value="{DynamicResource GrtText}" />
+  </Style>
+  <Style Selector="ToggleButton.segment:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource GrtAccentSoft}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource GrtBorder}" />
+    <Setter Property="Foreground" Value="{DynamicResource GrtText}" />
+  </Style>
+  <Style Selector="ToggleButton.segment:pressed /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource GrtAccentSoft}" />
+  </Style>
+  <Style Selector="ToggleButton.segment:checked /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource GrtSelectedBg}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource GrtSelectedBg}" />
+    <Setter Property="Foreground" Value="{DynamicResource GrtSelectedText}" />
+  </Style>
+  <Style Selector="ToggleButton.segment:checked:disabled /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource GrtHeaderBg}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource GrtDerived}" />
+    <Setter Property="Foreground" Value="{DynamicResource GrtText}" />
+  </Style>
+  <Style Selector="ToggleButton.segment:checked">
+    <Setter Property="ZIndex" Value="1" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+  </Style>
+  <Style Selector="ToggleButton.segment:focus-visible">
+    <Setter Property="ZIndex" Value="2" />
+  </Style>
+  <!-- text buttons (help and report windows): as wide as their label -->
+  <Style Selector=":is(Panel).toolbar.text Button">
+    <Setter Property="Width" Value="NaN" />
+    <Setter Property="Padding" Value="8,4" />
+    <!-- the label after GRT's picture, named by the button's Tag (none: label only); AccessText so "_Back" shows "Back" with its access key -->
+    <Setter Property="ContentTemplate">
+      <DataTemplate x:DataType="x:String">
+        <StackPanel Orientation="Horizontal" Spacing="6">
+          <v:ToolbarIcon Icon="{Binding $parent[Button].Tag}" Width="{DynamicResource GrtToolbarGlyphSize}"
+                         Height="{DynamicResource GrtToolbarGlyphSize}"
+                         IsVisible="{Binding $parent[Button].Tag, Converter={x:Static ObjectConverters.IsNotNull}}" />
+          <AccessText Text="{Binding}" VerticalAlignment="Center" />
+        </StackPanel>
+      </DataTemplate>
+    </Setter>
+  </Style>
+  <Style Selector=":is(Panel).toolbar PathIcon">
+    <Setter Property="Width" Value="{DynamicResource GrtToolbarGlyphSize}" />
+    <Setter Property="Height" Value="{DynamicResource GrtToolbarGlyphSize}" />
+    <Setter Property="Foreground" Value="{DynamicResource GrtText}" />
+  </Style>
+  <!-- GRT's 32x32 pictures (colored or mono) -->
+  <Style Selector=":is(Panel).toolbar v|ToolbarIcon">
+    <Setter Property="Width" Value="{DynamicResource GrtToolbarIconSize}" />
+    <Setter Property="Height" Value="{DynamicResource GrtToolbarIconSize}" />
+  </Style>
+  <Style Selector=":is(Panel).toolbar Button:disabled v|ToolbarIcon">
+    <Setter Property="Opacity" Value="0.35" />
+  </Style>
+  <!-- hover and press show which button you are on; a checked toggle is the header fill with an accent underline,
+       not Fluent's solid accent square -->
+  <Style Selector=":is(Panel).toolbar Button:not(.segment):not(.inpanel):pointerover /template/ ContentPresenter#PART_ContentPresenter, :is(Panel).toolbar ToggleButton:not(.segment):pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource GrtHeaderBg}" />
+  </Style>
+  <Style Selector=":is(Panel).toolbar ToggleButton:not(.segment):checked /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource GrtHeaderBg}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource GrtAccent}" />
+    <Setter Property="BorderThickness" Value="0,0,0,2" />
+  </Style>
+  <Style Selector=":is(Panel).toolbar Button:not(.segment):not(.inpanel):pressed /template/ ContentPresenter#PART_ContentPresenter, :is(Panel).toolbar ToggleButton:not(.segment):pressed /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource GrtAccentSoft}" />
+  </Style>
+  <Style Selector=":is(Panel).toolbar ToggleButton:checked PathIcon">
+    <Setter Property="Foreground" Value="{DynamicResource GrtAccent}" />
+  </Style>
+  <!-- The Model button is an outlined chip with a chevron, so it reads as something that opens: a 1.5 px line in
+       the selection colour round a faint tint of it, semibold text; stronger tint under the pointer, filled like a
+       segment that is on while its panel is open, dimmed when disabled. Height and width as before. -->
+  <Style Selector=":is(Panel).toolbar Button.model">
+    <Setter Property="BorderThickness" Value="1.5" />
+    <Setter Property="CornerRadius" Value="4" />
+    <Setter Property="BorderBrush" Value="{DynamicResource GrtSelectedBg}" />
+    <Setter Property="Background" Value="{DynamicResource GrtSelectedTint}" />
+    <Setter Property="Foreground" Value="{DynamicResource GrtText}" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+  </Style>
+  <Style Selector=":is(Panel).toolbar Button.model /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource GrtSelectedTint}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource GrtSelectedBg}" />
+    <Setter Property="Foreground" Value="{DynamicResource GrtText}" />
+  </Style>
+  <Style Selector=":is(Panel).toolbar Button.model:pointerover /template/ ContentPresenter#PART_ContentPresenter, :is(Panel).toolbar Button.model:pressed /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource GrtSelectedTintHover}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource GrtSelectedBg}" />
+    <Setter Property="Foreground" Value="{DynamicResource GrtText}" />
+  </Style>
+  <Style Selector=":is(Panel).toolbar Button.model.open /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource GrtSelectedBg}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource GrtSelectedBg}" />
+    <Setter Property="Foreground" Value="{DynamicResource GrtSelectedText}" />
+  </Style>
+  <Style Selector=":is(Panel).toolbar Button.model:disabled">
+    <Setter Property="Opacity" Value="0.5" />
+  </Style>
+  <Style Selector=":is(Panel).toolbar Button.model:disabled /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource GrtSelectedTint}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource GrtSelectedBg}" />
+    <Setter Property="Foreground" Value="{DynamicResource GrtText}" />
+  </Style>
+  <Style Selector=":is(Panel).toolbar Separator">
+    <Setter Property="Width" Value="1" />
+    <Setter Property="Height" Value="{DynamicResource GrtToolbarSeparatorHeight}" />
+    <Setter Property="Margin" Value="8,0" />   <!-- groups 8 px apart -->
+    <Setter Property="Background" Value="{DynamicResource GrtBorder}" />
+  </Style>
+  <!-- the main window's toolbar wraps in a narrow window; WrapPanel has no Spacing, so buttons keep 2 px
+       with a margin -->
+  <Style Selector="WrapPanel.toolbar > :is(Button)">
+    <Setter Property="Margin" Value="0,0,2,0" />
+  </Style>
+  <Style Selector="WrapPanel.toolbar > Separator">
+    <Setter Property="Margin" Value="8,0,10,0" />
+  </Style>
+  <!-- the type scale's text styles -->
+  <Style Selector="TextBlock.small">
+    <Setter Property="FontSize" Value="{DynamicResource GrtFontSizeSmall}" />
+  </Style>
+  <Style Selector="TextBlock.title">
+    <Setter Property="FontSize" Value="{DynamicResource GrtFontSizeTitle}" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+  </Style>
+  <!-- Fluent's tabs are 24 px headings; ours are body text, like the rest of the window -->
+  <Style Selector="TabItem, TabStripItem">
+    <Setter Property="FontSize" Value="{DynamicResource GrtFontSize}" />
+    <Setter Property="MinHeight" Value="0" />
+    <Setter Property="Padding" Value="10,5" />
+  </Style>
+  <!-- the results/note and drawing tab strips: a 2 px accent line under the selected tab, matching the file tabs'
+       top line (a view opts in with Classes="underline") -->
+  <Style Selector="TabControl.underline > TabItem:selected /template/ Border#PART_SelectedPipe, TabStrip.underline > TabStripItem:selected /template/ Border#PART_SelectedPipe">
+    <Setter Property="IsVisible" Value="True" />
+    <Setter Property="Background" Value="{DynamicResource GrtAccent}" />
+    <Setter Property="Margin" Value="0" />
+  </Style>
+  <!-- GRT marks the selected tab by its top border only. Fluent's own style shows the pipe on :selected, so
+       this needs :selected too to win. -->
+  <Style Selector="TabItem:selected /template/ Border#PART_SelectedPipe, TabStripItem:selected /template/ Border#PART_SelectedPipe">
+    <Setter Property="IsVisible" Value="False" />
+  </Style>
+</Styles>

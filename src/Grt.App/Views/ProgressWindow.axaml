@@ -1,0 +1,12 @@
+<!-- Copyright © 2026 XquiziT Arms. Licensed under the GNU General Public License v3.0; see LICENSE and NOTICE. -->
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:l="using:Grt.App"
+        x:Class="Grt.App.Views.ProgressWindow"
+        SizeToContent="WidthAndHeight" MinWidth="{l:Scaled 420}" CanResize="True" WindowStartupLocation="CenterOwner">
+  <StackPanel Margin="16" Spacing="12">
+    <TextBlock x:Name="Message" TextWrapping="Wrap" />
+    <ProgressBar x:Name="Bar" Minimum="0" Maximum="1" IsIndeterminate="True" />
+    <Button x:Name="CancelButton" Content="{l:Str Cancel}" HorizontalAlignment="Right" IsCancel="True" />
+  </StackPanel>
+</Window>

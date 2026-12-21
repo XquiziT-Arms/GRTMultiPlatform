@@ -1,0 +1,105 @@
+<!-- Copyright © 2026 XquiziT Arms. Licensed under the GNU General Public License v3.0; see LICENSE and NOTICE. -->
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:l="using:Grt.App"
+        xmlns:vm="using:Grt.App.ViewModels"
+        x:Class="Grt.App.Views.UbcsWindow"
+        x:DataType="vm:UbcsViewModel"
+        Title="{l:Str Ubcs_Title}" Width="{l:Scaled 1180}" SizeToContent="Height" WindowStartupLocation="CenterOwner">
+  <Window.Styles>
+    <Style Selector="Border.box">
+      <Setter Property="Width" Value="{l:Scaled 64}" />
+      <Setter Property="Height" Value="{l:Scaled 74}" />
+      <Setter Property="Margin" Value="14,0" />
+      <Setter Property="BorderBrush" Value="{DynamicResource GrtText}" />
+      <Setter Property="BorderThickness" Value="2" />
+    </Style>
+    <Style Selector="Border.list">
+      <Setter Property="Width" Value="{l:Scaled 200}" />
+      <Setter Property="Margin" Value="4" />
+      <Setter Property="BorderBrush" Value="{DynamicResource GrtBorder}" />
+      <Setter Property="BorderThickness" Value="1" />
+    </Style>
+    <Style Selector="Button.choice">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="BorderThickness" Value="0" />
+      <Setter Property="CornerRadius" Value="0" />
+      <Setter Property="Padding" Value="6,1" />
+      <Setter Property="MinHeight" Value="0" />
+      <Setter Property="HorizontalAlignment" Value="Stretch" />
+      <Setter Property="HorizontalContentAlignment" Value="Left" />
+    </Style>
+    <Style Selector="Button.choice.picked">
+      <Setter Property="Background" Value="{DynamicResource GrtAccent}" />
+    </Style>
+    <Style Selector="Button.choice.picked /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource GrtAccent}" />
+    </Style>
+    <Style Selector="Button.dialog">
+      <Setter Property="Width" Value="{l:Scaled 146}" />
+      <Setter Property="HorizontalContentAlignment" Value="Center" />
+    </Style>
+  </Window.Styles>
+  <Window.DataTemplates>
+    <DataTemplate DataType="vm:UbcsBoxViewModel" x:DataType="vm:UbcsBoxViewModel">
+      <Border Classes="box">
+        <Panel>
+          <TextBlock Text="{Binding Text}" FontSize="{l:FontSize 40}" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" />
+          <TextBlock Text="{Binding Position}" FontSize="{l:FontSize 13}" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,3,1" />
+        </Panel>
+      </Border>
+    </DataTemplate>
+    <!-- one box's list: its heading, then "code  NAME" entries; a click puts the code in the box -->
+    <DataTemplate DataType="vm:UbcsAttributeViewModel" x:DataType="vm:UbcsAttributeViewModel">
+      <Border Classes="list" VerticalAlignment="Top">
+        <StackPanel>
+          <Border Background="{DynamicResource GrtHeaderBg}" Padding="4,3">
+            <TextBlock Text="{Binding Name}" FontWeight="SemiBold" HorizontalAlignment="Center" />
+          </Border>
+          <ItemsControl ItemsSource="{Binding Choices}" Margin="0,2">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="vm:UbcsChoiceViewModel">
+                <Button Classes="choice" Classes.picked="{Binding IsPicked}" Command="{Binding PickCommand}">
+                  <Grid ColumnDefinitions="20,*">
+                    <TextBlock Text="{Binding CodeText}" />
+                    <TextBlock Grid.Column="1" Text="{Binding Name}" TextTrimming="CharacterEllipsis" ToolTip.Tip="{Binding Name}" />
+                  </Grid>
+                </Button>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </StackPanel>
+      </Border>
+    </DataTemplate>
+  </Window.DataTemplates>
+  <!-- The UBCS chart: title, the projectile's name, the ten boxes, the lists,
+       Clear at the left, Cancel and OK at the right -->
+  <DockPanel Margin="10">
+    <Grid DockPanel.Dock="Bottom" ColumnDefinitions="Auto,*,Auto,Auto" Margin="0,14,0,0">
+      <Button x:Name="ClearButton" Classes="dialog" Content="{l:Str Ubcs_Clear}" Command="{Binding ClearCommand}" />
+      <Button Grid.Column="2" Classes="dialog" Margin="0,0,10,0" Content="{l:Str Cancel}" IsCancel="True" Click="OnCancel" />
+      <Button x:Name="OkButton" Grid.Column="3" Classes="dialog" Content="{l:Str Ok}" IsDefault="True" Click="OnOk" />
+    </Grid>
+    <StackPanel Spacing="12">
+      <TextBlock Text="{l:Str Ubcs_Chart}" FontSize="{l:FontSize 30}" FontWeight="Bold" />
+      <Border BorderBrush="{DynamicResource GrtBorder}" BorderThickness="1" Padding="10,6" HorizontalAlignment="Left" MinWidth="380">
+        <TextBlock x:Name="NameText" Text="{Binding Name}" FontSize="{l:FontSize 22}" />
+      </Border>
+      <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,8">
+        <ItemsControl ItemsSource="{Binding FirstBoxes}">
+          <ItemsControl.ItemsPanel><ItemsPanelTemplate><StackPanel Orientation="Horizontal" /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+        </ItemsControl>
+        <TextBlock Text="-" FontSize="{l:FontSize 40}" FontWeight="Bold" VerticalAlignment="Center" />
+        <ItemsControl ItemsSource="{Binding LastBoxes}">
+          <ItemsControl.ItemsPanel><ItemsPanelTemplate><StackPanel Orientation="Horizontal" /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+        </ItemsControl>
+      </StackPanel>
+      <ItemsControl x:Name="UpperLists" ItemsSource="{Binding UpperRow}" HorizontalAlignment="Center">
+        <ItemsControl.ItemsPanel><ItemsPanelTemplate><StackPanel Orientation="Horizontal" /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+      </ItemsControl>
+      <ItemsControl x:Name="LowerLists" ItemsSource="{Binding LowerRow}" HorizontalAlignment="Center">
+        <ItemsControl.ItemsPanel><ItemsPanelTemplate><StackPanel Orientation="Horizontal" /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+      </ItemsControl>
+    </StackPanel>
+  </DockPanel>
+</Window>

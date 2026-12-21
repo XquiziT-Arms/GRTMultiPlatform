@@ -1,0 +1,51 @@
+<!-- Copyright © 2026 XquiziT Arms. Licensed under the GNU General Public License v3.0; see LICENSE and NOTICE. -->
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:l="using:Grt.App"
+        xmlns:v="using:Grt.App.Views"
+        xmlns:vm="using:Grt.App.ViewModels"
+        x:Class="Grt.App.Views.LadderStepsWindow"
+        x:DataType="vm:LadderStepsViewModel"
+        Title="{l:Str LadderSteps_Title}" Width="{l:Scaled 460}" SizeToContent="Height" WindowStartupLocation="CenterOwner">
+  <!-- GRT's AssistLadderStepsWin: two radios, then a list of #, label, gap, charge (both in the charge's unit) -->
+  <DockPanel Margin="10">
+    <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="12" Margin="0,14,0,0">
+      <Button Content="{l:Str Cancel}" IsCancel="True" Click="OnCancel" MinWidth="90" HorizontalContentAlignment="Center" />
+      <Button Content="{l:Str Ok}" IsDefault="True" Click="OnOk" MinWidth="90" HorizontalContentAlignment="Center" />
+    </StackPanel>
+    <TextBlock DockPanel.Dock="Bottom" Text="{Binding Error}" Foreground="{DynamicResource GrtDanger}" TextWrapping="Wrap"
+               IsVisible="{Binding Error, Converter={x:Static ObjectConverters.IsNotNull}}" />
+    <StackPanel Spacing="8">
+      <StackPanel Orientation="Horizontal" Spacing="16">
+        <RadioButton GroupName="LadderMode" Content="{l:Str LadderSteps_Automatically}" IsChecked="{Binding IsAutomatic}" />
+        <RadioButton GroupName="LadderMode" Content="{l:Str LadderSteps_Custom}" IsChecked="{Binding IsCustom}" />
+      </StackPanel>
+      <Grid v:ScaledGrid.Columns="32,*,110,110" Margin="0,4,0,0">
+        <TextBlock Grid.Column="2" Text="{Binding Unit, StringFormat='Δ [{0}]'}" HorizontalAlignment="Center" />
+        <TextBlock Grid.Column="3" HorizontalAlignment="Center">
+          <Run Text="{l:Str LadderSteps_Charge}" /><Run Text=" [" /><Run Text="{Binding Unit}" /><Run Text="]" />
+        </TextBlock>
+      </Grid>
+      <Grid v:ScaledGrid.Columns="32,*,110,110">
+        <TextBlock Text="{Binding Main.Number}" VerticalAlignment="Center" />
+        <TextBlock Grid.Column="1" Text="{Binding Main.Label}" VerticalAlignment="Center" />
+        <TextBox AutomationProperties.Name="{Binding Main.Label}" AutomationProperties.HelpText="{l:Str LadderSteps_Charge}" Grid.Column="3" Text="{Binding Main.ChargeText, Mode=OneWay}" IsReadOnly="True" Margin="2,0"
+                 HorizontalContentAlignment="Right" />
+      </Grid>
+      <ItemsControl x:Name="StepList" ItemsSource="{Binding Steps}" IsVisible="{Binding IsCustom}">
+        <ItemsControl.ItemTemplate>
+          <DataTemplate x:DataType="vm:LadderStepRow">
+            <Grid v:ScaledGrid.Columns="32,*,110,110" Margin="0,2">
+              <TextBlock Text="{Binding Number}" VerticalAlignment="Center" />
+              <TextBlock Grid.Column="1" Text="{Binding Label}" VerticalAlignment="Center" />
+              <TextBox AutomationProperties.Name="{Binding Label}" Grid.Column="2" Text="{Binding GapText, UpdateSourceTrigger=LostFocus}" Margin="2,0"
+                       HorizontalContentAlignment="Right" />
+              <TextBox AutomationProperties.Name="{Binding Label}" AutomationProperties.HelpText="{l:Str LadderSteps_Charge}" Grid.Column="3" Text="{Binding ChargeText, UpdateSourceTrigger=LostFocus}" Margin="2,0"
+                       HorizontalContentAlignment="Right" />
+            </Grid>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+    </StackPanel>
+  </DockPanel>
+</Window>

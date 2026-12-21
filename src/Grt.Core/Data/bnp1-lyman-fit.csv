@@ -1,0 +1,9 @@
+# Vivacity of Alliant's Reloder 7 from the Lyman Reloading Handbook, 44th edition: the one book powder with GRT names
+# that Lyman covers and Hodgdon's and Vihtavuori's manuals do not; no ten loads are published for it, so it is fitted
+# to the muzzle speeds of two max loads (the lightest compressed max load and the heaviest max load in another
+# cartridge) in BNP1 mode at GMP's defaults (pressure exponent 0.9, British pressure ratio): least squares on the
+# relative speed misses. Not from the book: bnp1-book-powders.csv keeps Table A4.1, and the base and the GRT names
+# come from its row with the same maker and powder. vivacity is per second per 100 bar (book units); ref_bar is the
+# burn law's reference pressure it was fitted at (Bnp1Book rescales it to Bnp1Model.ReferencePressure).
+maker,powder,vivacity,ref_bar
+Alliant,RL7,72.68,2500

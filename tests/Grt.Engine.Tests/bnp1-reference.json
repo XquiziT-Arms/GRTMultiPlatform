@@ -1,0 +1,14 @@
+[
+  { "loadFile": "103 pmax 308 win N150.grtload", "base": "single", "ba": 0.58055, "muzzleMs": 847, "peakBar": 3682,
+    "source": "p-max.uk: .308 Win, case 2 in, barrel 30 in, 50 gr water powder space, 155 gr copper jacket, 45 gr N150 (BNP1: 53,391 psi, 2781 fps)",
+    "boreMm": 7.8232 },
+  { "loadFile": "101 ib1965 30 cal M2 frankford.grtload", "base": "single", "ba": 0.59722, "muzzleMs": 835, "peakBar": 3195,
+    "source": "p-max.uk: IMR 4895 (P-Max Ba 60.9 per 100 bar), powder space 4.0968 cc, 150 gr, 49.9 gr, case 63.35 mm, barrel 607.88 mm (P-Max seats 1.5 calibres, so travel 556.26 mm as the load)",
+    "boreMm": 7.8232 },
+  { "loadFile": "102 ib1965 30 cal strittmater.grtload", "base": "single", "ba": 0.59722, "muzzleMs": 823, "peakBar": 3024,
+    "source": "p-max.uk: IMR 4895 (P-Max Ba 60.9 per 100 bar), powder space 4.2279 cc, 150.5 gr, 50 gr, case 63.35 mm, barrel 605.09 mm (travel 553.47 mm as the load)",
+    "boreMm": 7.8232 },
+  { "loadFile": "105 pmax 300 wsm N555.grtload", "base": "single", "ba": 0.48347, "muzzleMs": 911, "peakBar": 4643,
+    "source": "P-Max: .300 WSM, case 2.1 in, barrel 650 mm, 72.8 gr water powder space, Nosler 180 gr copper jacket seated one calibre, 65.8 gr N555 (Ba 49.3 per 100 bar, the book's); muzzle pressure 673 bar, 99 % burnt",
+    "boreMm": 7.8232 }
+]

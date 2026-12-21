@@ -1,0 +1,272 @@
+<!-- Copyright © 2026 XquiziT Arms. Licensed under the GNU General Public License v3.0; see LICENSE and NOTICE. -->
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:l="using:Grt.App"
+        xmlns:v="using:Grt.App.Views"
+        xmlns:vm="using:Grt.App.ViewModels"
+        x:Class="Grt.App.Views.PowderCalibrationWindow"
+        x:DataType="vm:PowderCalibrationViewModel"
+        Title="{l:Str Calibration_Title}" Width="{l:Scaled 1300}" Height="{l:Scaled 760}" MinWidth="{l:Scaled 560}" MinHeight="{l:Scaled 480}"
+        WindowStartupLocation="CenterOwner" DragDrop.AllowDrop="True">
+  <Window.Styles>
+    <Style Selector="WrapPanel#ButtonPanel > Button">
+      <Setter Property="Margin" Value="0,0,6,6" />
+      <Setter Property="MinWidth" Value="80" />
+    </Style>
+    <Style Selector="Grid.param > TextBox">
+      <Setter Property="HorizontalContentAlignment" Value="Right" />
+      <Setter Property="VerticalContentAlignment" Value="Center" />
+      <Setter Property="MinHeight" Value="20" />
+      <Setter Property="Padding" Value="4,1" />
+    </Style>
+    <!-- the theme gives these their own text size; in the parameters pane they take the pane's smaller one -->
+    <Style Selector="ScrollViewer#ParamsPane TextBox, ScrollViewer#ParamsPane CheckBox, ScrollViewer#ParamsPane ComboBox">
+      <Setter Property="FontSize" Value="{l:FontSize 12}" />
+    </Style>
+    <!-- the theme slider is 50 px tall (15 px tick rows above and below the track); a thumb-high one keeps the
+         file tree usable, so the template is pulled over the empty tick rows -->
+    <Style Selector="Grid.param > Slider">
+      <Setter Property="Height" Value="20" />
+    </Style>
+    <Style Selector="Grid.param > Slider /template/ Grid#HorizontalTemplate">
+      <Setter Property="MinHeight" Value="0" />
+      <Setter Property="Margin" Value="0,-15" />
+    </Style>
+  </Window.Styles>
+  <!-- The buttons' shortcuts, only while this window is active. Apply (Ctrl+A) and Clear (Ctrl+C) are
+       in OnKeyDown: a text box keeps them for select all and copy. -->
+  <Window.KeyBindings>
+    <KeyBinding Gesture="{OnPlatform Default=Ctrl+F, macOS=Cmd+F}" Command="{Binding FitCommand}" />
+    <KeyBinding Gesture="{OnPlatform Default=Ctrl+B, macOS=Cmd+B}" Command="{Binding AbortCommand}" />
+    <KeyBinding Gesture="{OnPlatform Default=Ctrl+R, macOS=Cmd+R}" Command="{Binding ResetCommand}" />
+    <KeyBinding Gesture="{OnPlatform Default=Ctrl+S, macOS=Cmd+S}" Command="{Binding SaveToUserDbCommand}" />
+  </Window.KeyBindings>
+  <DockPanel Margin="8">
+    <!-- buttons wrap onto a second row in a narrow window, so none is ever cut off -->
+    <DockPanel DockPanel.Dock="Bottom" Margin="0,6,0,0">
+      <ProgressBar DockPanel.Dock="Bottom" Minimum="0" Maximum="1" Value="{Binding Progress}" IsVisible="{Binding Busy}"
+                   Height="6" MinHeight="6" />
+      <WrapPanel x:Name="ButtonPanel">
+        <Button x:Name="FitButton" Content="{l:Str Calibration_Fit}" Command="{Binding FitCommand}" />
+        <Button x:Name="AbortButton" Content="{l:Str Calibration_Abort}" Command="{Binding AbortCommand}" />
+        <Button x:Name="ResetButton" Content="{l:Str Calibration_Reset}" Command="{Binding ResetCommand}" />
+        <Button x:Name="SaveButton" Content="{l:Str Calibration_SaveUserDb}" Command="{Binding SaveToUserDbCommand}" />
+        <Button x:Name="ApplyButton" Content="{l:Str Calibration_ApplyFiles}" Command="{Binding ApplyToFilesCommand}" />
+        <Button x:Name="UndoButton" Content="{l:Str Calibration_Undo}" Command="{Binding UndoWriteCommand}"
+                ToolTip.Tip="{l:Str Calibration_UndoTip}" />
+        <!-- Add the loads open in GMP, or pick files -->
+        <Button x:Name="AddButton" Content="{l:Str Calibration_AddFilesButton}" IsEnabled="{Binding !Busy}">
+          <Button.Flyout>
+            <MenuFlyout Placement="TopEdgeAlignedLeft">
+              <MenuItem Header="{l:Str Calibration_AddOpenLoads}" Command="{Binding AddOpenLoadsCommand}" />
+              <MenuItem Header="{l:Str Calibration_AddFromFiles}" Command="{Binding AddFilesCommand}" />
+            </MenuFlyout>
+          </Button.Flyout>
+        </Button>
+        <Button x:Name="RemoveButton" Content="{l:Str Calibration_Remove}" Command="{Binding RemoveCommand}"
+                ToolTip.Tip="{l:Str Calibration_RemoveTip}" />
+        <Button x:Name="ClearButton" Content="{l:Str Calibration_Clear}" Command="{Binding ClearCommand}" />
+        <Button x:Name="OptionsButton" Content="{l:Str Calibration_Options}">
+          <Button.Flyout>
+            <Flyout Placement="TopEdgeAlignedLeft">
+              <StackPanel Spacing="6" Width="{l:Scaled 300}">
+                <TextBlock Text="{l:Str Calibration_PressureWeight}" TextWrapping="Wrap" />
+                <DockPanel>
+                  <TextBlock DockPanel.Dock="Right" Width="40" TextAlignment="Right" VerticalAlignment="Center"
+                             Text="{Binding PressureWeight, StringFormat={}{0:0.00}}" />
+                  <Slider Minimum="0" Maximum="1" SmallChange="0.05" LargeChange="0.25" Value="{Binding PressureWeight}" />
+                </DockPanel>
+              </StackPanel>
+            </Flyout>
+          </Button.Flyout>
+        </Button>
+        <Button x:Name="CloseButton" Content="{l:Str Obt_Close}" IsCancel="True" Click="OnClose" />
+      </WrapPanel>
+    </DockPanel>
+    <!-- The load files, the chart over the model's values, and the offsets side by side, a third of
+         the width each; the chart and the values share the middle's height; the log with the buttons takes about a
+         fifth of the window. Every border between them drags. -->
+    <!-- A splitter stops at each row's MinHeight; a row it took below its pane's MinHeight drew the pane
+         over the splitter, which then could not be grabbed again -->
+    <Grid x:Name="Root">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="4*" MinHeight="160" />
+      <RowDefinition Height="5" />
+      <RowDefinition Height="*" MinHeight="40" />
+    </Grid.RowDefinitions>
+    <Grid x:Name="Body" RowDefinitions="*,0">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="*" MinWidth="160" />
+        <ColumnDefinition Width="5" />
+        <ColumnDefinition Width="*" MinWidth="200" />
+        <ColumnDefinition Width="5" />
+        <ColumnDefinition Width="*" MinWidth="200" />
+      </Grid.ColumnDefinitions>
+      <!-- the side panes' text is smaller than the window's; narrow, the offsets share this column -->
+      <DockPanel x:Name="FilesPane" Grid.Column="0">
+        <TextBlock DockPanel.Dock="Top" Text="{l:Str Calibration_Files}" FontWeight="Bold" Margin="0,0,0,4"
+                   FontSize="{l:FontSize 12}" />
+        <TreeView x:Name="FileTree" ItemsSource="{Binding Powders}" SelectionChanged="OnTreeSelection" KeyDown="OnTreeKey"
+                  IsEnabled="{Binding !Busy}" FontSize="{l:FontSize 12}">
+          <TreeView.Styles>
+            <Style Selector="TreeViewItem">
+              <Setter Property="MinHeight" Value="26" />
+            </Style>
+          </TreeView.Styles>
+          <TreeView.DataTemplates>
+            <!-- the box ticks, the name picks the row: a click on the name must reach the tree -->
+            <TreeDataTemplate DataType="vm:CalibrationPowderNode" ItemsSource="{Binding Files}">
+              <StackPanel Orientation="Horizontal">
+                <CheckBox IsChecked="{Binding IsChecked}" MinWidth="0" Padding="0" Margin="0,0,4,0" />
+                <TextBlock Text="{Binding Name}" VerticalAlignment="Center" />
+              </StackPanel>
+            </TreeDataTemplate>
+            <DataTemplate DataType="vm:CalibrationFileNode">
+              <StackPanel Orientation="Horizontal" ToolTip.Tip="{Binding Path}">
+                <CheckBox IsChecked="{Binding IsChecked}" MinWidth="0" Padding="0" Margin="0,0,4,0" />
+                <TextBlock Text="{Binding Name}" VerticalAlignment="Center" />
+              </StackPanel>
+            </DataTemplate>
+          </TreeView.DataTemplates>
+        </TreeView>
+      </DockPanel>
+      <GridSplitter Grid.Column="1" Grid.RowSpan="2" ResizeDirection="Columns" />
+      <Grid x:Name="Middle" Grid.Column="2" Grid.RowSpan="2">
+        <Grid.RowDefinitions>
+          <RowDefinition Height="*" MinHeight="120" />
+          <RowDefinition Height="5" />
+          <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <v:PropellantChartView x:Name="Chart" MinHeight="120" />
+        <!-- An empty list left every pane blank; say how to start -->
+        <TextBlock x:Name="EmptyHint" Text="{l:Str Calibration_Empty}" TextWrapping="Wrap" TextAlignment="Center"
+                   HorizontalAlignment="Center" VerticalAlignment="Center" Margin="24" MaxWidth="{l:Scaled 380}"
+                   Foreground="{DynamicResource GrtDerived}" IsVisible="{Binding !HasFiles}" />
+        <GridSplitter x:Name="ChartSplitter" Grid.Row="1" ResizeDirection="Rows" />
+        <!-- The parameters' text is the side panes' smaller size, so more of them show in half the height.
+             The scroll bar gets its own strip; an auto-hiding one was drawn over the values' last character -->
+        <ScrollViewer x:Name="ParamsPane" Grid.Row="2" HorizontalScrollBarVisibility="Disabled" AllowAutoHide="False"
+                      FontSize="{l:FontSize 12}">
+          <StackPanel Margin="0,0,4,0">
+        <!-- the model's values: Ba, a0, z1, z2 can be typed (clamped to the fit's bounds) and locked for the fit -->
+        <ItemsControl x:Name="ParamList" ItemsSource="{Binding Parameters}"
+                      IsEnabled="{Binding !Busy}" IsVisible="{Binding ShowGordons}">
+          <ItemsControl.ItemTemplate>
+            <DataTemplate DataType="vm:CalibrationParam">
+              <Grid Classes="param" ColumnDefinitions="44,*,Auto,Auto" RowDefinitions="Auto,Auto" Margin="0,1">
+                <TextBlock Text="{Binding Name}" VerticalAlignment="Center" />
+                <TextBox AutomationProperties.Name="{Binding Name}" Grid.Column="1" Classes="cell" Text="{Binding Text, UpdateSourceTrigger=LostFocus}"
+                         v:FieldKeys.EnterCommits="True" v:FieldKeys.SelectOnClick="True" ToolTip.Tip="{Binding Tip}" />
+                <!-- a value the window keeps in a range gets a slider too -->
+                <Slider Grid.Row="1" Grid.Column="1" IsVisible="{Binding HasRange}" Minimum="{Binding Minimum}" Maximum="{Binding Maximum}"
+                        SmallChange="{Binding SmallStep}" LargeChange="{Binding LargeStep}"
+                        Value="{Binding SliderValue}" ToolTip.Tip="{Binding Tip}" />
+                <TextBlock Grid.Column="2" Text="{Binding Unit}" VerticalAlignment="Center" Margin="4,0,0,0"
+                           IsVisible="{Binding ShowsUnitText}" />
+                <!-- Pc and pcd pick their unit here (kg/m³ or lb/ft³) -->
+                <ComboBox AutomationProperties.Name="{l:Str Field_ChangeUnit}" Grid.Column="2" Margin="4,0,0,0" MinHeight="20" Padding="4,0" VerticalAlignment="Center"
+                          IsVisible="{Binding HasUnitChoice}" ItemsSource="{Binding UnitChoices}"
+                          SelectedIndex="{Binding UnitIndex}" ToolTip.Tip="{l:Str Field_ChangeUnit}" />
+                <CheckBox Grid.Column="3" Margin="6,0,0,0" MinWidth="0" MinHeight="0" Padding="0" VerticalAlignment="Center" IsChecked="{Binding IsLocked}"
+                          IsVisible="{Binding Lockable}" ToolTip.Tip="{l:Str Calibration_Locked}" />
+              </Grid>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+        <!-- which models Fit fits (both ticked at first, as OBT Auto Fit) and which one the table,
+             chart and warnings show: Kolbe's fits Ba only, its base and Ba replace Gordon's table -->
+        <StackPanel Margin="0,6,0,0" Spacing="4" IsEnabled="{Binding !Busy}">
+          <DockPanel>
+            <!-- an option, not the start: ticks every lock box but Ba's, so Fit moves Gordon's Ba alone (on the tick
+                 boxes' line, so the values need no more height) -->
+            <Button x:Name="BaOnlyButton" DockPanel.Dock="Right" Content="{l:Str Calibration_BaOnly}" Command="{Binding BaOnlyCommand}"
+                    ToolTip.Tip="{l:Str Calibration_BaOnlyTip}" Margin="6,0,0,0" Padding="8,1" MinHeight="0"
+                    VerticalAlignment="Center" IsVisible="{Binding ShowGordons}" />
+            <!-- the tick boxes and the switch on one line where there is room (the values need no more height) -->
+            <WrapPanel x:Name="FitModels" Orientation="Horizontal">
+              <StackPanel Orientation="Horizontal" Margin="0,0,16,0">
+                <TextBlock Text="{l:Str AutoFit_FitWith}" VerticalAlignment="Center" Margin="0,0,8,0" />
+                <CheckBox x:Name="FitGordonsBox" Content="{l:Str AutoFit_ModelGordons}" IsChecked="{Binding FitGordons}" Margin="0,0,12,0" />
+                <CheckBox x:Name="FitKolbeBox" Content="{l:Str AutoFit_ModelKolbe}" IsChecked="{Binding KolbeTicked}"
+                          IsEnabled="{Binding KolbeAvailable}" ToolTip.Tip="{l:Str Calibration_Bnp1Fit}" />
+              </StackPanel>
+              <StackPanel x:Name="ShowModels" Orientation="Horizontal" IsVisible="{Binding CanShowBoth}">
+                <TextBlock Text="{l:Str AutoFit_Show}" VerticalAlignment="Center" Margin="0,0,8,0" />
+                <RadioButton x:Name="ShowGordonsButton" GroupName="CalibrationShow" Content="{l:Str AutoFit_ModelGordons}"
+                             IsChecked="{Binding ShowGordons}" Margin="0,0,12,0" />
+                <RadioButton x:Name="ShowKolbeButton" GroupName="CalibrationShow" Content="{l:Str AutoFit_ModelKolbe}"
+                             IsChecked="{Binding ShowKolbe}" />
+              </StackPanel>
+            </WrapPanel>
+          </DockPanel>
+          <TextBlock x:Name="KolbeNote" Text="{Binding KolbeNote}" TextWrapping="Wrap" Foreground="{DynamicResource GrtDerived}"
+                     IsVisible="{Binding KolbeNote, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+          <TextBlock x:Name="ModelWarning" Text="{Binding ModelWarning}" TextWrapping="Wrap" Foreground="{DynamicResource GrtDanger}"
+                     IsVisible="{Binding ModelWarning, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+          <StackPanel x:Name="Bnp1Panel" Spacing="4" IsVisible="{Binding ShowKolbe}">
+            <TextBlock Text="{l:Str Label_Bnp1Base}" />
+            <ComboBox AutomationProperties.Name="{l:Str Label_Bnp1Base}" x:Name="Bnp1BaseBox" ItemsSource="{Binding Bnp1BaseChoices}" SelectedIndex="{Binding Bnp1BaseIndex}"
+                      HorizontalAlignment="Stretch" />
+            <TextBlock Text="{l:Str Label_Bnp1Ba}" />
+            <TextBox AutomationProperties.Name="{l:Str Label_Bnp1Ba}" x:Name="Bnp1BaBox" Classes="cell" Text="{Binding Bnp1BaText, UpdateSourceTrigger=LostFocus}" HorizontalContentAlignment="Right"
+                     v:FieldKeys.EnterCommits="True" v:FieldKeys.SelectOnClick="True" />
+            <TextBlock Text="{l:Str Label_Bnp1SeededLoad}" Foreground="{DynamicResource GrtDerived}" IsVisible="{Binding Bnp1Seeded}" />
+            <TextBlock x:Name="Bnp1HeatLossText" Text="{Binding Bnp1HeatLossText}" TextWrapping="Wrap" Foreground="{DynamicResource GrtDerived}"
+                       ToolTip.Tip="{l:Str Tip_Bnp1HeatLoss}" />
+            <TextBlock x:Name="Bnp1ChronoText" Text="{Binding Bnp1ChronoText}" TextWrapping="Wrap" Foreground="{DynamicResource GrtDerived}"
+                       ToolTip.Tip="{l:Str Tip_Bnp1Chrono}" />
+            <TextBlock x:Name="Bnp1CovolumeText" Text="{Binding Bnp1CovolumeText}" TextWrapping="Wrap" Foreground="{DynamicResource GrtDerived}"
+                       ToolTip.Tip="{l:Str Tip_Bnp1Covolume}" />
+            <TextBlock Text="{Binding Bnp1Message}" TextWrapping="Wrap" Foreground="{DynamicResource GrtDanger}"
+                       IsVisible="{Binding Bnp1Message, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+          </StackPanel>
+        </StackPanel>
+        <TextBlock Text="{l:Str Calibration_Hint}" TextWrapping="Wrap" Margin="0,4,0,0"
+                   Foreground="{DynamicResource GrtDerived}" IsVisible="{Binding ShowGordons}" />
+        <TextBlock Text="{l:Str Calibration_Bnp1Hint}" TextWrapping="Wrap" Margin="0,4,0,0"
+                   Foreground="{DynamicResource GrtDerived}" IsVisible="{Binding ShowKolbe}" />
+        <TextBlock Text="{l:Str Calibration_Bnp1Manual}" TextWrapping="Wrap" Margin="0,4,0,0"
+                   Foreground="{DynamicResource GrtDerived}" IsVisible="{Binding ShowKolbe}" />
+          </StackPanel>
+        </ScrollViewer>
+      </Grid>
+      <GridSplitter x:Name="OffsetsSplitter" Grid.Column="3" Grid.RowSpan="2" ResizeDirection="Columns" />
+      <!-- A row wider than the pane scrolls sideways instead of being cut at its edge; the scroll bars get
+           their own strip, as the parameters'. The warnings still wrap at the pane's width. -->
+      <ScrollViewer x:Name="Offsets" Grid.Column="4" Grid.RowSpan="2" HorizontalScrollBarVisibility="Auto" AllowAutoHide="False">
+        <StackPanel>
+          <v:PowderCalibrationOffsetsView x:Name="OffsetsView" Result="{Binding Offsets}" Units="{Binding Units}" />
+          <!-- warnings: the fit's values (Gordon's model), then data-rule warnings per load (the load is still used) -->
+          <Border MaxWidth="{Binding #Offsets.Viewport.Width}" HorizontalAlignment="Left" Padding="6,6,6,0"
+                  IsVisible="{Binding HasWarnings}">
+          <StackPanel x:Name="WarningsPanel" Spacing="2" IsVisible="{Binding HasWarnings}">
+            <TextBlock Text="{Binding WarningsHeading}" FontWeight="Bold" FontSize="{l:FontSize 12}" />
+            <ItemsControl x:Name="WarningsList" ItemsSource="{Binding Warnings}">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate DataType="vm:CalibrationWarning">
+                  <StackPanel Margin="0,2">
+                    <TextBlock Text="{Binding Label}" FontSize="{l:FontSize 11}" />
+                    <TextBlock Text="{Binding Text}" TextWrapping="Wrap" Foreground="{DynamicResource GrtDanger}"
+                               FontSize="{l:FontSize 11}" />
+                  </StackPanel>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </StackPanel>
+          </Border>
+        </StackPanel>
+      </ScrollViewer>
+    </Grid>
+    <GridSplitter x:Name="LogSplitter" Grid.Row="1" ResizeDirection="Rows" />
+    <!-- the log, the newest line kept in view -->
+    <ListBox x:Name="LogList" Grid.Row="2" ItemsSource="{Binding Log}" MinHeight="40">
+      <ListBox.Styles>
+        <Style Selector="ListBoxItem">
+          <Setter Property="Padding" Value="4,1" />
+          <Setter Property="MinHeight" Value="0" />
+        </Style>
+      </ListBox.Styles>
+    </ListBox>
+    </Grid>
+  </DockPanel>
+</Window>

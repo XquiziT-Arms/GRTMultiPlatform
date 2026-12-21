@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Reads and writes GMP's shipped translations (src/Grt.App/Translations/gmp.<code>.locale) for
+       machine translation runs; see tools/translate/README.md. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\src\Grt.Core\Grt.Core.csproj" />
+  </ItemGroup>
+</Project>

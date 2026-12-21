@@ -1,0 +1,99 @@
+<!-- Copyright © 2026 XquiziT Arms. Licensed under the GNU General Public License v3.0; see LICENSE and NOTICE. -->
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:l="using:Grt.App"
+        xmlns:v="using:Grt.App.Views"
+        xmlns:vm="using:Grt.App.ViewModels"
+        x:Class="Grt.App.Views.UnitConverterWindow"
+        x:DataType="vm:UnitConverterViewModel"
+        Title="{l:Str UnitConv_Title}" Width="{l:Scaled 480}" SizeToContent="Height" WindowStartupLocation="CenterOwner">
+  <Window.Styles>
+    <!-- GRT (unitcalculator.png): large left-aligned slate value boxes, popups with ▼ at the right, From/To above them -->
+    <Style Selector="Grid#Rows TextBox">
+      <Setter Property="Background" Value="#3D485A" />
+      <Setter Property="BorderBrush" Value="#576578" />
+      <Setter Property="Foreground" Value="White" />
+      <Setter Property="CaretBrush" Value="White" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="0" />
+      <Setter Property="FontSize" Value="{l:FontSize 22}" />
+      <Setter Property="MinHeight" Value="52" />
+      <Setter Property="VerticalContentAlignment" Value="Center" />
+      <Setter Property="Margin" Value="0,0,12,0" />
+    </Style>
+    <Style Selector="Grid#Rows TextBox:pointerover, Grid#Rows TextBox:focus">
+      <Setter Property="Foreground" Value="White" />
+    </Style>
+    <Style Selector="Grid#Rows TextBox:pointerover /template/ Border#PART_BorderElement">
+      <Setter Property="Background" Value="#46526A" />
+    </Style>
+    <Style Selector="Grid#Rows TextBox:focus /template/ Border#PART_BorderElement">
+      <Setter Property="Background" Value="#3D485A" />
+    </Style>
+    <Style Selector="Button.popup">
+      <Setter Property="HorizontalAlignment" Value="Stretch" />
+      <Setter Property="HorizontalContentAlignment" Value="Center" />
+      <Setter Property="Padding" Value="8,4,24,4" />
+    </Style>
+    <Style Selector="TextBlock.arrow">
+      <Setter Property="Text" Value="▼" />
+      <Setter Property="FontSize" Value="{l:FontSize 11}" />
+      <Setter Property="HorizontalAlignment" Value="Right" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+      <Setter Property="Margin" Value="0,0,8,0" />
+      <Setter Property="IsHitTestVisible" Value="False" />
+    </Style>
+    <Style Selector="Button.dialog">
+      <Setter Property="Width" Value="{l:Scaled 146}" />
+      <Setter Property="Height" Value="{l:Scaled 30}" />
+      <Setter Property="Background" Value="White" />
+      <Setter Property="Foreground" Value="#1E1E1E" />
+      <Setter Property="CornerRadius" Value="2" />
+      <Setter Property="HorizontalContentAlignment" Value="Center" />
+      <Setter Property="VerticalContentAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Button.dialog:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="#E5EEF8" />
+      <Setter Property="Foreground" Value="#1E1E1E" />
+    </Style>
+    <Style Selector="Button.dialog:pressed /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="#CCDDEE" />
+      <Setter Property="Foreground" Value="#1E1E1E" />
+    </Style>
+  </Window.Styles>
+  <DockPanel Margin="10">
+    <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,14,0,0">
+      <Button x:Name="CloseButton" Classes="dialog" Content="{l:Str UnitConv_Close}" IsCancel="True" Click="OnClose" />
+    </StackPanel>
+    <!-- GRT's group box of the same name as the window -->
+    <Border BorderBrush="{DynamicResource GrtDerived}" BorderThickness="1" CornerRadius="3" Padding="12,8,12,12">
+      <StackPanel Spacing="8">
+        <TextBlock Text="{l:Str UnitConv_Title}" />
+        <TextBlock Text="{l:Str UnitConv_Descr}" TextWrapping="Wrap" />
+        <Grid x:Name="Rows" v:ScaledGrid.Columns="*,110" RowDefinitions="Auto,Auto,Auto" Margin="0,8,0,0">
+          <TextBlock Text="{l:Str UnitConv_Decimals}" VerticalAlignment="Center" />
+          <Panel Grid.Column="1" Width="{l:Scaled 64}" HorizontalAlignment="Left">
+            <Button x:Name="DecimalsButton" Classes="popup" Content="{Binding DecimalsText}" />
+            <TextBlock Classes="arrow" />
+          </Panel>
+          <TextBox AutomationProperties.Name="{l:Str UnitConv_From}" x:Name="FromBox" Grid.Row="1" Margin="0,10,12,0" Text="{Binding FromValue}" />
+          <StackPanel Grid.Row="1" Grid.Column="1" VerticalAlignment="Center" Margin="0,10,0,0" Spacing="2">
+            <TextBlock Text="{l:Str UnitConv_From}" />
+            <Panel>
+              <Button x:Name="FromButton" Classes="popup" Content="{Binding FromLabel}" />
+              <TextBlock Classes="arrow" />
+            </Panel>
+          </StackPanel>
+          <TextBox AutomationProperties.Name="{l:Str UnitConv_To}" x:Name="ToBox" Grid.Row="2" Margin="0,10,12,0" Text="{Binding ToValue}" />
+          <StackPanel Grid.Row="2" Grid.Column="1" VerticalAlignment="Center" Margin="0,10,0,0" Spacing="2">
+            <TextBlock Text="{l:Str UnitConv_To}" />
+            <Panel>
+              <Button x:Name="ToButton" Classes="popup" Content="{Binding ToLabel}" />
+              <TextBlock Classes="arrow" />
+            </Panel>
+          </StackPanel>
+        </Grid>
+      </StackPanel>
+    </Border>
+  </DockPanel>
+</Window>

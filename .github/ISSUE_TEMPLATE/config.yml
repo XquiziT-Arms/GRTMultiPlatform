@@ -1,0 +1,12 @@
+# New issues come from the Discord #bugs bot; the "New issue" button only shows these links.
+blank_issues_enabled: false
+contact_links:
+  - name: "Report a bug (Discord #bugs)"
+    url: "https://discord.gg/ngujG5n2au"
+    about: "Post it in #bugs on the GRTMultiPlatform Discord; the bot files it here."
+  - name: "Ideas and questions (Discord)"
+    url: "https://discord.gg/ngujG5n2au"
+    about: "#feature-requests for ideas, #help for questions."
+  - name: "Security problem"
+    url: "https://github.com/XquiziT-Arms/GRTMultiPlatform/security/advisories/new"
+    about: "Report it privately, not as an issue."

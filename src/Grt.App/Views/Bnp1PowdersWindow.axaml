@@ -1,0 +1,149 @@
+<!-- Copyright © 2026 XquiziT Arms. Licensed under the GNU General Public License v3.0; see LICENSE and NOTICE. -->
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:l="using:Grt.App"
+        xmlns:vm="using:Grt.App.ViewModels"
+        x:Class="Grt.App.Views.Bnp1PowdersWindow"
+        x:DataType="vm:Bnp1PowdersViewModel"
+        Title="{Binding Title}" Width="{l:Scaled 1510}" Height="{l:Scaled 640}" MinWidth="{l:Scaled 600}" MinHeight="{l:Scaled 320}"
+        WindowStartupLocation="CenterOwner">
+  <Window.Styles>
+    <Style Selector="StackPanel.columns > TextBlock">
+      <Setter Property="Margin" Value="0,0,8,0" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+      <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+    </Style>
+    <Style Selector="StackPanel.columns.header > TextBlock">
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="TextWrapping" Value="Wrap" />
+      <Setter Property="TextTrimming" Value="None" />
+      <Setter Property="VerticalAlignment" Value="Bottom" />
+    </Style>
+    <!-- a screen reader reads a row as maker, powder, Ba, source -->
+    <Style Selector="ListBox#List > ListBoxItem" x:DataType="vm:Bnp1PowderRowViewModel">
+      <Setter Property="AutomationProperties.Name" Value="{Binding AccessibleName}" />
+      <Setter Property="Padding" Value="4,2" />
+    </Style>
+    <Style Selector="TextBlock.own">
+      <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+    <!-- a locked Kolbe default reads as text, not as a box to type in (the boxes are the user's own lines) -->
+    <Style Selector="TextBox.locked /template/ Border#PART_BorderElement">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="BorderBrush" Value="Transparent" />
+    </Style>
+    <Style Selector="TextBox.locked:pointerover /template/ Border#PART_BorderElement">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="BorderBrush" Value="Transparent" />
+    </Style>
+    <Style Selector="ComboBox.locked /template/ Border#Background">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="BorderBrush" Value="Transparent" />
+    </Style>
+    <Style Selector="ComboBox.locked /template/ PathIcon#DropDownGlyph">
+      <Setter Property="IsVisible" Value="False" />
+    </Style>
+  </Window.Styles>
+  <DockPanel Margin="8">
+    <!-- A filter (maker or name) and Only mine; Kolbe defaults (the two exclude each other) -->
+    <Grid DockPanel.Dock="Top" ColumnDefinitions="*,Auto,Auto" Margin="0,0,0,8">
+      <TextBox x:Name="FilterBox" Grid.Column="0" Text="{Binding Filter}" PlaceholderText="{l:Str Bnp1List_Filter}"
+               AutomationProperties.Name="{l:Str Bnp1List_Filter}" />
+      <CheckBox x:Name="OnlyMineBox" Grid.Column="1" Margin="12,0,0,0" Content="{l:Str Bnp1List_OnlyMine}" IsChecked="{Binding OnlyMine}"
+                VerticalAlignment="Center" />
+      <CheckBox x:Name="KolbeDefaultsBox" Grid.Column="2" Margin="12,0,0,0" Content="{l:Str Bnp1List_KolbeDefaults}"
+                IsChecked="{Binding KolbeDefaults}" VerticalAlignment="Center" />
+    </Grid>
+    <Grid DockPanel.Dock="Bottom" ColumnDefinitions="Auto,*,Auto" Margin="0,8,0,0">
+      <WrapPanel Grid.Column="0" Orientation="Horizontal">
+        <!-- A file of the defaults to check and send back; the user's own lines in another one; anyone can import either -->
+        <Button x:Name="ExportButton" Content="{l:Str Bnp1List_Export}" Command="{Binding ExportCommand}" Margin="0,0,6,0"
+                ToolTip.Tip="{l:Str Bnp1List_ExportTip}" AutomationProperties.HelpText="{l:Str Bnp1List_ExportTip}" />
+        <Button x:Name="ExportUserButton" Content="{l:Str Bnp1List_ExportUser}" Command="{Binding ExportUserCommand}" Margin="0,0,6,0"
+                ToolTip.Tip="{l:Str Bnp1List_ExportUserTip}" ToolTip.ShowOnDisabled="True" AutomationProperties.HelpText="{l:Str Bnp1List_ExportUserTip}" />
+        <Button x:Name="ImportButton" Content="{l:Str Bnp1List_Import}" Command="{Binding ImportCommand}" Margin="0,0,6,0"
+                ToolTip.Tip="{l:Str Bnp1List_ImportTip}" ToolTip.ShowOnDisabled="True" AutomationProperties.HelpText="{l:Str Bnp1List_ImportTip}" />
+        <!-- the old "seeded from GRT" lines an older version wrote; only when the file has any -->
+        <Button x:Name="RemoveSeededButton" Content="{Binding RemoveSeededText}" Command="{Binding RemoveOldSeededCommand}"
+                IsVisible="{Binding HasOldSeeded}" ToolTip.Tip="{l:Str Bnp1List_RemoveSeededTip}"
+                AutomationProperties.HelpText="{l:Str Bnp1List_RemoveSeededTip}" />
+      </WrapPanel>
+      <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="6">
+        <!-- the user's own lines beside the locked defaults -->
+        <Button x:Name="AddLineButton" Content="{l:Str Bnp1List_AddLine}" Command="{Binding AddLineCommand}"
+                ToolTip.Tip="{l:Str Bnp1List_AddLineTip}" ToolTip.ShowOnDisabled="True" AutomationProperties.HelpText="{l:Str Bnp1List_AddLineTip}" />
+        <Button x:Name="DeleteLinesButton" Content="{l:Str Bnp1List_DeleteLines}" Command="{Binding DeleteLinesCommand}"
+                ToolTip.Tip="{l:Str Bnp1List_DeleteLinesTip}" ToolTip.ShowOnDisabled="True" AutomationProperties.HelpText="{l:Str Bnp1List_DeleteLinesTip}" />
+        <!-- Your own propellants (calibrated/fitted copies); database powders are never deleted -->
+        <Button x:Name="DeleteButton" Content="{l:Str Bnp1List_Delete}" Command="{Binding DeletePropellantCommand}"
+                ToolTip.Tip="{l:Str Bnp1List_DeleteTip}" ToolTip.ShowOnDisabled="True" AutomationProperties.HelpText="{l:Str Bnp1List_DeleteTip}" />
+        <Button x:Name="ResetButton" Content="{l:Str Bnp1List_Reset}" Command="{Binding BackToStartingCommand}"
+                ToolTip.Tip="{l:Str Bnp1List_ResetTip}" ToolTip.ShowOnDisabled="True" AutomationProperties.HelpText="{l:Str Bnp1List_ResetTip}" />
+        <Button x:Name="UseButton" Content="{l:Str Picker_Choose}" Command="{Binding UseInLoadCommand}"
+                ToolTip.Tip="{l:Str Bnp1List_UseTip}" ToolTip.ShowOnDisabled="True" AutomationProperties.HelpText="{l:Str Bnp1List_UseTip}" />
+        <Button x:Name="CloseButton" Content="{l:Str GunDb_Close}" IsCancel="True" Click="OnClose" MinWidth="{l:Scaled 90}"
+                HorizontalContentAlignment="Center" />
+      </StackPanel>
+    </Grid>
+    <TextBlock x:Name="ErrorText" DockPanel.Dock="Bottom" Text="{Binding Error}" Foreground="{DynamicResource GrtDanger}" TextWrapping="Wrap"
+               IsVisible="{Binding Error, Converter={x:Static ObjectConverters.IsNotNull}}" Margin="0,6,0,0" />
+    <!-- the header: the same column widths as the rows (scaled with the text size) -->
+    <StackPanel x:Name="Header" DockPanel.Dock="Top" Orientation="Horizontal" Classes="columns header" Margin="22,0,0,4">
+      <TextBlock Width="{l:Scaled 130}" Text="{l:Str Bnp1List_Maker}" />
+      <TextBlock Width="{l:Scaled 170}" Text="{l:Str BringBack_Powder}" />
+      <TextBlock Width="{l:Scaled 160}" Text="{l:Str Bnp1List_Line}" />
+      <TextBlock x:Name="BaHeader" Width="{l:Scaled 88}" Text="Ba" ToolTip.Tip="{l:Str Bnp1List_BaTip}" AutomationProperties.HelpText="{l:Str Bnp1List_BaTip}" />
+      <TextBlock Width="{l:Scaled 90}" Text="{l:Str Bnp1List_StartingBa}" ToolTip.Tip="{l:Str Bnp1List_BaTip}" />
+      <TextBlock Width="{l:Scaled 130}" Text="{l:Str Bnp1List_Base}" />
+      <TextBlock Width="{l:Scaled 110}" Text="{l:Str Bnp1List_BaseFrom}" />
+      <TextBlock Width="{l:Scaled 180}" Text="{l:Str Bnp1List_Note}" />
+      <TextBlock Width="{l:Scaled 200}" Text="{l:Str Bnp1List_Source}" />
+      <TextBlock Width="{l:Scaled 120}" Text="{l:Str Db_Col_Changed}" />
+    </StackPanel>
+    <TextBlock x:Name="EmptyText" DockPanel.Dock="Top" Text="{l:Str Bnp1List_Empty}" Opacity="0.7" Margin="12,6,0,6" IsVisible="{Binding IsEmpty}" />
+    <ListBox x:Name="List" ItemsSource="{Binding Rows}" SelectionMode="Multiple" SelectionChanged="OnSelectionChanged" DoubleTapped="OnListDoubleTapped"
+             AutomationProperties.Name="{Binding Title}">
+      <ListBox.ItemTemplate>
+        <DataTemplate x:DataType="vm:Bnp1PowderRowViewModel">
+          <StackPanel Orientation="Horizontal" Classes="columns">
+            <!-- the orange User flag, as in the propellant list -->
+            <Panel Width="4" Margin="0,0,6,0">
+              <Border x:Name="UserFlag" Background="{DynamicResource GrtUserFile}" IsVisible="{Binding IsOwn}" />
+            </Panel>
+            <TextBlock Width="{l:Scaled 130}" Text="{Binding Maker}" ToolTip.Tip="{Binding Maker}" />
+            <TextBlock Width="{l:Scaled 170}" Text="{Binding Name}" ToolTip.Tip="{Binding Name}" Classes.own="{Binding IsOwn}" />
+            <Panel Width="{l:Scaled 160}" Margin="0,0,8,0">
+              <TextBlock Text="{Binding LineText}" ToolTip.Tip="{Binding LineText}" IsVisible="{Binding !IsOwn}"
+                         VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+              <TextBox x:Name="LineBox" Text="{Binding LineText, UpdateSourceTrigger=LostFocus}" IsVisible="{Binding IsOwn}" ToolTip.Tip="{Binding LineText}"
+                       AutomationProperties.Name="{l:Str Bnp1List_Line}" KeyDown="OnLineKeyDown" MinHeight="0" Padding="4,1" />
+            </Panel>
+            <TextBox x:Name="BaBox" Width="{l:Scaled 88}" Margin="0,0,8,0" Text="{Binding BaText, UpdateSourceTrigger=LostFocus}" Classes.error="{Binding IsInvalid}"
+                     Classes.locked="{Binding IsLocked}" IsReadOnly="{Binding IsLocked}" ToolTip.Tip="{Binding BaBoxTip}"
+                     AutomationProperties.Name="Ba" AutomationProperties.HelpText="{Binding BaBoxTip}"
+                     KeyDown="OnBaKeyDown" MinHeight="0" Padding="4,1" />
+            <TextBlock Width="{l:Scaled 90}" Text="{Binding StartingText}" ToolTip.Tip="{Binding StartingTip}" />
+            <!-- The base; a Kolbe default is read-only (not faded) unless Extras > Edit database... is on -->
+            <ComboBox x:Name="BaseBox" Width="{l:Scaled 130}" Margin="0,0,8,0" SelectedIndex="{Binding BaseIndex}"
+                      Classes.locked="{Binding !CanEditBase}" IsHitTestVisible="{Binding CanEditBase}" Focusable="{Binding CanEditBase}"
+                      ToolTip.Tip="{Binding BaseTip}" AutomationProperties.Name="{l:Str Bnp1List_Base}"
+                      AutomationProperties.HelpText="{Binding BaseTip}" MinHeight="0" Padding="4,1">
+              <ComboBoxItem Content="{l:Str Label_Bnp1Single}" />
+              <ComboBoxItem Content="{l:Str Label_Bnp1Double}" />
+            </ComboBox>
+            <TextBlock Width="{l:Scaled 110}" Text="{Binding BaseFromText}" ToolTip.Tip="{Binding BaseTip}" />
+            <!-- the note: typed in place on a User line, and on a Kolbe default with Extras > Edit database... on -->
+            <Panel Width="{l:Scaled 180}" Margin="0,0,8,0">
+              <TextBlock x:Name="NoteBlock" Text="{Binding NoteText}" ToolTip.Tip="{Binding NoteText}" IsVisible="{Binding !CanEditNote}"
+                         VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+              <TextBox x:Name="NoteBox" Text="{Binding NoteText, UpdateSourceTrigger=LostFocus}" IsVisible="{Binding CanEditNote}" ToolTip.Tip="{Binding NoteText}"
+                       AutomationProperties.Name="{l:Str Bnp1List_Note}" KeyDown="OnNoteKeyDown" MinHeight="0" Padding="4,1" />
+            </Panel>
+            <TextBlock Width="{l:Scaled 200}" Text="{Binding SourceText}" ToolTip.Tip="{Binding SourceTip}" Classes.own="{Binding IsOwn}" />
+            <TextBlock Width="{l:Scaled 120}" Text="{Binding ChangedText}" />
+          </StackPanel>
+        </DataTemplate>
+      </ListBox.ItemTemplate>
+    </ListBox>
+  </DockPanel>
+</Window>

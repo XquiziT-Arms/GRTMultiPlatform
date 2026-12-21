@@ -1,0 +1,14 @@
+# Vivacity of Ramshot's powders from the Western Powders Handloading Guide, edition 8.0 (2020), published online;
+# fitted, per powder, to the muzzle speeds of ten max loads, fewer where the maker publishes fewer, in BNP1 mode at
+# GMP's defaults (pressure exponent 0.9, British pressure ratio): least squares on the relative speed misses. The
+# loads: case 95 to 105 % full and at least 95 % burnt at the muzzle, one load per cartridge first; where there are
+# too few, the loads that miss these limits least. Not from the book: bnp1-book-powders.csv keeps Table A4.1, and the
+# base and the GRT names come from its row with the same maker and powder. vivacity is per second per 100 bar (book
+# units); ref_bar is the burn law's reference pressure it was fitted at (Bnp1Book rescales it to
+# Bnp1Model.ReferencePressure).
+maker,powder,vivacity,ref_bar
+Ramshot,Big Game,42.97,2500
+Ramshot,Hunter,40.25,2500
+Ramshot,Magnum,32.07,2500
+Ramshot,TAC,50.96,2500
+Ramshot,X-Terminator,53.47,2500

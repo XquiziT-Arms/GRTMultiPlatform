@@ -1,0 +1,107 @@
+<!-- Copyright © 2026 XquiziT Arms. Licensed under the GNU General Public License v3.0; see LICENSE and NOTICE. -->
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:l="using:Grt.App"
+        xmlns:vm="using:Grt.App.ViewModels"
+        x:Class="Grt.App.Views.TranslateWindow"
+        x:DataType="vm:TranslateViewModel"
+        Title="{Binding Title}" Width="{l:Scaled 1100}" Height="{l:Scaled 720}" MinWidth="{l:Scaled 700}" MinHeight="{l:Scaled 400}"
+        WindowStartupLocation="CenterOwner">
+  <Window.KeyBindings>
+    <KeyBinding Gesture="{OnPlatform Default=Ctrl+S, macOS=Cmd+S}" Command="{Binding SaveCommand}" />
+    <KeyBinding Gesture="{OnPlatform Default=Ctrl+O, macOS=Cmd+O}" Command="{Binding OpenCommand}" />
+    <KeyBinding Gesture="{OnPlatform Default=Ctrl+F, macOS=Cmd+F}" Command="{Binding FindReplaceCommand}" />
+  </Window.KeyBindings>
+  <Window.Styles>
+    <Style Selector="MenuItem.languages MenuItem" x:DataType="vm:TranslateLanguageItem">
+      <Setter Property="Header" Value="{Binding Header}" />
+      <Setter Property="IsEnabled" Value="{Binding IsEnabled}" />
+      <Setter Property="Command" Value="{Binding Command}" />
+      <Setter Property="CommandParameter" Value="{Binding Code}" />
+      <Setter Property="ItemsSource" Value="{Binding Items}" />
+    </Style>
+    <Style Selector="TreeViewItem" x:DataType="vm:TranslateRow">
+      <Setter Property="IsExpanded" Value="{Binding IsExpanded, Mode=TwoWay}" />
+    </Style>
+    <Style Selector="TextBlock.changed">
+      <Setter Property="FontStyle" Value="Italic" />
+      <Setter Property="Foreground" Value="{DynamicResource GrtInfo}" />
+    </Style>
+  </Window.Styles>
+  <DockPanel>
+    <Menu x:Name="TranslateMenu" DockPanel.Dock="Top">
+      <MenuItem Header="{l:Str Menu_File}">
+        <MenuItem x:Name="NewItem" Header="{l:Str Cmd_New}" Classes="languages" ItemsSource="{Binding AddItems}" />
+        <MenuItem x:Name="OpenItem" Header="{l:Str Cmd_Open}" Command="{Binding OpenCommand}"
+                  InputGesture="{OnPlatform Default=Ctrl+O, macOS=Cmd+O}" />
+        <Separator />
+        <MenuItem x:Name="SaveItem" Header="{l:Str Cmd_Save}" Command="{Binding SaveCommand}"
+                  InputGesture="{OnPlatform Default=Ctrl+S, macOS=Cmd+S}" />
+        <MenuItem x:Name="SaveAsItem" Header="{l:Str Cmd_SaveAs}" Command="{Binding SaveAsCommand}" />
+        <MenuItem x:Name="ExportItem" Header="{l:Str Tr_Export}" Command="{Binding ExportCommand}" />
+        <Separator />
+        <MenuItem x:Name="CloseItem" Header="{l:Str Sg_Close}" Click="OnClose" />
+      </MenuItem>
+      <MenuItem Header="{l:Str Menu_Edit}">
+        <MenuItem x:Name="FindReplaceItem" Header="{l:Str Cmd_FindReplace}" Command="{Binding FindReplaceCommand}"
+                  InputGesture="{OnPlatform Default=Ctrl+F, macOS=Cmd+F}" />
+      </MenuItem>
+    </Menu>
+    <Grid DockPanel.Dock="Top" Margin="8" ColumnDefinitions="Auto,Auto,24,Auto,Auto,24,Auto,*">
+      <TextBlock Grid.Column="0" Text="{l:Str Tr_Source}" VerticalAlignment="Center" Margin="0,0,6,0" />
+      <Menu Grid.Column="1">
+        <MenuItem x:Name="SourcePicker" Classes="languages" Header="{Binding SourceLabel}" ItemsSource="{Binding SourceItems}" />
+      </Menu>
+      <TextBlock Grid.Column="3" Text="{l:Str Tr_Destination}" VerticalAlignment="Center" Margin="0,0,6,0" />
+      <Menu Grid.Column="4">
+        <MenuItem x:Name="DestinationPicker" Classes="languages" Header="{Binding DestinationLabel}" ItemsSource="{Binding DestinationMenu}" />
+      </Menu>
+      <TextBlock Grid.Column="6" Text="{l:Str Tr_File}" VerticalAlignment="Center" Margin="0,0,6,0" />
+      <TextBlock Grid.Column="7" x:Name="FileLine" Text="{Binding FileText}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+    </Grid>
+    <ProgressBar x:Name="Progress" DockPanel.Dock="Bottom" Margin="8" Minimum="0" Maximum="1" Value="{Binding Progress}"
+                 ShowProgressText="True" ProgressTextFormat="{}{1:0}%" />
+    <Grid ColumnDefinitions="2*,5,3*" Margin="8,0">
+      <TreeView x:Name="Tree" Grid.Column="0" ItemsSource="{Binding Groups}" SelectedItem="{Binding SelectedRow, Mode=TwoWay}">
+        <TreeView.DataTemplates>
+          <TreeDataTemplate DataType="vm:TranslateGroupRow" ItemsSource="{Binding Entries}">
+            <StackPanel Orientation="Horizontal" Spacing="4">
+              <TextBlock Text="{Binding Header}" />
+              <TextBlock Text="✎" IsVisible="{Binding Pencil}" />
+            </StackPanel>
+          </TreeDataTemplate>
+          <DataTemplate DataType="vm:TranslateEntryRow">
+            <TextBlock Text="{Binding Text}" Classes.changed="{Binding Changed}" />
+          </DataTemplate>
+        </TreeView.DataTemplates>
+      </TreeView>
+      <GridSplitter Grid.Column="1" ResizeDirection="Columns" />
+      <HeaderedContentControl Grid.Column="2" Header="{l:Str Tr_EditValue}" Margin="8,0,0,0">
+        <DockPanel>
+          <TextBlock x:Name="KeyLabel" DockPanel.Dock="Top" Text="{Binding KeyName}" FontWeight="Bold" Margin="0,0,0,6" />
+          <WrapPanel DockPanel.Dock="Bottom" Orientation="Horizontal" Margin="0,6,0,0">
+            <Button x:Name="PreviousButton" Content="{l:Str Tr_Previous}" Command="{Binding PreviousCommand}" Margin="0,0,6,6" />
+            <Button x:Name="NextButton" Content="{l:Str Tr_Next}" Command="{Binding NextCommand}" Margin="0,0,6,6" />
+            <Button x:Name="NextUnprocessedButton" Content="{l:Str Tr_NextUnprocessed}" Command="{Binding NextUnprocessedCommand}"
+                    Margin="0,0,6,6" />
+            <Button x:Name="ConfirmButton" Content="{l:Str Tr_Confirm}" ToolTip.Tip="{l:Str Tr_ConfirmTip}" Command="{Binding ConfirmCommand}"
+                    Margin="0,0,6,6" />
+            <Button x:Name="TestButton" Content="{l:Str Tr_Test}" Command="{Binding TestCommand}" IsVisible="{Binding IsAlert}"
+                    Margin="0,0,6,6" />
+          </WrapPanel>
+          <Grid RowDefinitions="*,Auto,*">
+            <TextBox AutomationProperties.Name="{l:Str Tr_Source}" x:Name="SourceBox" Grid.Row="0" Text="{Binding SourceText, Mode=OneWay}" IsReadOnly="True"
+                     TextWrapping="Wrap" AcceptsReturn="True" />
+            <StackPanel Grid.Row="1" Margin="0,6,0,2">
+              <TextBlock Text="{l:Str Tr_Translation}" />
+              <TextBlock x:Name="FirstTranslationHint" Text="{l:Str Tr_FirstTranslationHint}" IsVisible="{Binding IsFirstTranslation}"
+                         Opacity="0.7" FontStyle="Italic" TextWrapping="Wrap" Margin="0,2,0,0" />
+            </StackPanel>
+            <TextBox AutomationProperties.Name="{l:Str Tr_Translation}" x:Name="TranslationBox" Grid.Row="2" Text="{Binding Translation}" IsEnabled="{Binding CanEdit}"
+                     TextWrapping="Wrap" AcceptsReturn="True" />
+          </Grid>
+        </DockPanel>
+      </HeaderedContentControl>
+    </Grid>
+  </DockPanel>
+</Window>

@@ -1,0 +1,164 @@
+<!-- Copyright © 2026 XquiziT Arms. Licensed under the GNU General Public License v3.0; see LICENSE and NOTICE. -->
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:l="using:Grt.App"
+        xmlns:vm="using:Grt.App.ViewModels"
+        x:Class="Grt.App.Views.ReportDesignerWindow"
+        x:DataType="vm:ReportDesignerViewModel"
+        Title="{Binding Title}" Width="{l:Scaled 1000}" Height="{l:Scaled 640}" MinWidth="{l:Scaled 760}" MinHeight="{l:Scaled 400}"
+        WindowStartupLocation="CenterOwner">
+  <Window.Styles>
+    <Style Selector="StackPanel.tools > Button">
+      <Setter Property="MinWidth" Value="70" />
+    </Style>
+    <!-- the middle pane's toolbars wrap when the window is narrow (review) -->
+    <Style Selector="WrapPanel.tools > Button">
+      <Setter Property="MinWidth" Value="70" />
+      <Setter Property="Margin" Value="0,6,6,0" />
+    </Style>
+    <Style Selector="TextBlock.caption">
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="Margin" Value="0,0,0,4" />
+    </Style>
+    <!-- a width or decimals the design can't use -->
+    <Style Selector="TextBox.invalid">
+      <Setter Property="BorderBrush" Value="{DynamicResource GrtDanger}" />
+      <Setter Property="BorderThickness" Value="2" />
+    </Style>
+    <!-- the picker's group headings: not printable items, so they look and act like headings -->
+    <Style Selector="Border.group">
+      <Setter Property="BorderBrush" Value="{DynamicResource GrtAccent}" />
+      <Setter Property="BorderThickness" Value="0,1,0,0" />
+      <Setter Property="Margin" Value="0,6,0,0" />
+      <Setter Property="Padding" Value="0,6,0,0" />
+    </Style>
+    <Style Selector="Border.group > TextBlock">
+      <Setter Property="FontWeight" Value="Bold" />
+      <Setter Property="FontSize" Value="15" />
+      <Setter Property="Foreground" Value="{DynamicResource GrtAccent}" />
+    </Style>
+    <Style Selector="ListBox#PickerList ListBoxItem" x:DataType="vm:ReportPickerRow">
+      <Setter Property="IsEnabled" Value="{Binding !IsGroup}" />
+    </Style>
+  </Window.Styles>
+  <DockPanel Margin="10">
+    <DockPanel DockPanel.Dock="Bottom" Margin="0,10,0,0">
+      <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8">
+        <Button x:Name="ShowButton" Content="{l:Str Rd_Show}" MinWidth="90" Command="{Binding ShowCommand}" />
+        <Button x:Name="SaveButton" Content="{l:Str Editor_Save}" MinWidth="90" IsEnabled="{Binding IsDirty}" Command="{Binding SaveCommand}" />
+        <Button x:Name="CloseButton" Content="{l:Str Rv_Close}" MinWidth="90" IsCancel="True" Click="OnClose" />
+      </StackPanel>
+    </DockPanel>
+    <Grid ColumnDefinitions="200,10,*,10,260">
+      <!-- the saved designs -->
+      <DockPanel Grid.Column="0">
+        <TextBlock DockPanel.Dock="Top" Classes="caption" Text="{l:Str Rd_Reports}" />
+        <StackPanel DockPanel.Dock="Bottom" Classes="tools" Spacing="4" Margin="0,6,0,0">
+          <Button x:Name="NewButton" Content="{l:Str Rd_New}" HorizontalAlignment="Stretch" Command="{Binding NewCommand}" />
+          <Button x:Name="DuplicateButton" Content="{l:Str Rd_Duplicate}" HorizontalAlignment="Stretch" Command="{Binding DuplicateCommand}" />
+          <Button x:Name="DeleteButton" Content="{l:Str Rd_Delete}" HorizontalAlignment="Stretch" IsEnabled="{Binding IsEditable}"
+                  Command="{Binding DeleteCommand}" />
+        </StackPanel>
+        <ListBox x:Name="DesignList" ItemsSource="{Binding Names}" SelectedItem="{Binding SelectedName}" />
+      </DockPanel>
+      <!-- the open design -->
+      <DockPanel Grid.Column="2">
+        <DockPanel DockPanel.Dock="Top" Margin="0,0,0,8">
+          <TextBlock x:Name="NameLabel" DockPanel.Dock="Left" VerticalAlignment="Center" Margin="0,0,8,0" Text="{l:Str Rd_Name}" />
+          <Button x:Name="RenameButton" DockPanel.Dock="Right" Margin="8,0,0,0" Content="{l:Str Rd_Rename}"
+                  IsEnabled="{Binding IsEditable}" Command="{Binding RenameCommand}" />
+          <TextBox AutomationProperties.Name="{l:Str Rd_Name}" x:Name="NameBox" Text="{Binding NameText}" IsReadOnly="{Binding IsReadOnly}" />
+        </DockPanel>
+        <TextBlock DockPanel.Dock="Top" Classes="derived" Margin="0,0,0,8" TextWrapping="Wrap" Text="{l:Str Rd_BuiltIn}"
+                   IsVisible="{Binding IsReadOnly}" />
+        <Grid RowDefinitions="*,8,*" IsEnabled="{Binding IsEditable}">
+          <DockPanel Grid.Row="0">
+            <WrapPanel DockPanel.Dock="Bottom" Classes="tools">
+              <Button x:Name="AddSectionButton" Content="{l:Str Rd_AddSection}" Command="{Binding AddSectionCommand}" />
+              <Button x:Name="RemoveSectionButton" Content="{l:Str Rd_RemoveSection}" IsEnabled="{Binding HasSection}"
+                      Command="{Binding RemoveSectionCommand}" />
+              <Button x:Name="SectionUpButton" Content="{l:Str Rd_Up}" IsEnabled="{Binding HasSection}" Command="{Binding SectionUpCommand}" />
+              <Button x:Name="SectionDownButton" Content="{l:Str Rd_Down}" IsEnabled="{Binding HasSection}" Command="{Binding SectionDownCommand}" />
+            </WrapPanel>
+            <!-- Heading on its own line; the other settings wrap as label-over-box blocks so nothing overlaps when narrow -->
+            <StackPanel DockPanel.Dock="Bottom" Margin="0,6,0,0" Spacing="6" IsVisible="{Binding HasSection}">
+              <StackPanel Spacing="2">
+                <TextBlock x:Name="HeadingLabel" Text="{l:Str Rd_Heading}" />
+                <TextBox AutomationProperties.Name="{l:Str Rd_Heading}" x:Name="HeadingBox" Text="{Binding SelectedSection.Heading, FallbackValue=''}" />
+              </StackPanel>
+              <WrapPanel>
+                <StackPanel Spacing="2" Margin="0,0,12,6">
+                  <TextBlock x:Name="ColumnsLabel" Text="{l:Str Rd_Columns}" ToolTip.Tip="{l:Str Rd_ColumnsTip}" />
+                  <ComboBox AutomationProperties.Name="{l:Str Rd_Columns}" x:Name="ColumnsBox" ItemsSource="{x:Static vm:ReportSectionViewModel.ColumnChoices}"
+                            SelectedItem="{Binding SelectedSection.Columns, FallbackValue=1}" ToolTip.Tip="{l:Str Rd_ColumnsTip}" />
+                </StackPanel>
+                <StackPanel Spacing="2" Margin="0,0,12,6">
+                  <TextBlock x:Name="LabelWidthLabel" Text="{l:Str Rd_LabelWidth}" ToolTip.Tip="{l:Str Rd_WidthTip}" />
+                  <TextBox AutomationProperties.Name="{l:Str Rd_LabelWidth}" x:Name="LabelWidthBox" Width="56" HorizontalAlignment="Left" PlaceholderText="{l:Str Rd_Auto}"
+                           ToolTip.Tip="{l:Str Rd_WidthTip}" Text="{Binding SelectedSection.LabelWidth, FallbackValue=''}"
+                           Classes.invalid="{Binding SelectedSection.LabelWidthInvalid, FallbackValue=False}" />
+                </StackPanel>
+                <StackPanel Spacing="2" Margin="0,0,12,6">
+                  <TextBlock x:Name="ValueWidthLabel" Text="{l:Str Rd_ValueWidth}" ToolTip.Tip="{l:Str Rd_WidthTip}" />
+                  <TextBox AutomationProperties.Name="{l:Str Rd_ValueWidth}" x:Name="ValueWidthBox" Width="56" HorizontalAlignment="Left" PlaceholderText="{l:Str Rd_Auto}"
+                           ToolTip.Tip="{l:Str Rd_WidthTip}" Text="{Binding SelectedSection.ValueWidth, FallbackValue=''}"
+                           Classes.invalid="{Binding SelectedSection.ValueWidthInvalid, FallbackValue=False}" />
+                </StackPanel>
+              </WrapPanel>
+            </StackPanel>
+            <ListBox x:Name="SectionList" ItemsSource="{Binding Sections}" SelectedItem="{Binding SelectedSection}">
+              <ListBox.ItemTemplate>
+                <DataTemplate x:DataType="vm:ReportSectionViewModel">
+                  <TextBlock Text="{Binding Shown}" />
+                </DataTemplate>
+              </ListBox.ItemTemplate>
+            </ListBox>
+          </DockPanel>
+          <DockPanel Grid.Row="2" IsEnabled="{Binding HasSection}">
+            <WrapPanel DockPanel.Dock="Bottom" Classes="tools">
+              <Button x:Name="ItemUpButton" Content="{l:Str Rd_Up}" IsEnabled="{Binding HasItem}" Command="{Binding ItemUpCommand}" />
+              <Button x:Name="ItemDownButton" Content="{l:Str Rd_Down}" IsEnabled="{Binding HasItem}" Command="{Binding ItemDownCommand}" />
+              <Button x:Name="RemoveItemButton" Content="{l:Str Rd_Remove}" IsEnabled="{Binding HasItem}" Command="{Binding RemoveItemCommand}" />
+            </WrapPanel>
+            <!-- label over box, like the section settings, so the boxes keep their width when narrow -->
+            <Grid DockPanel.Dock="Bottom" ColumnDefinitions="*,Auto" Margin="0,6,0,0" IsVisible="{Binding HasItem}">
+              <StackPanel Grid.Column="0" Spacing="2">
+                <TextBlock x:Name="ItemLabelLabel" Text="{l:Str Rd_Label}" />
+                <TextBox AutomationProperties.Name="{l:Str Rd_Label}" x:Name="LabelBox" Text="{Binding SelectedItem.Label, FallbackValue=''}"
+                         PlaceholderText="{Binding SelectedItem.Name, FallbackValue=''}" />
+              </StackPanel>
+              <StackPanel Grid.Column="1" Spacing="2" Margin="12,0,0,0">
+                <TextBlock x:Name="DecimalsLabel" Text="{l:Str Rd_Decimals}" />
+                <TextBox AutomationProperties.Name="{l:Str Rd_Decimals}" x:Name="DecimalsBox" Width="64" HorizontalAlignment="Left" Text="{Binding SelectedItem.Decimals, FallbackValue=''}"
+                         IsEnabled="{Binding SelectedItem.HasDecimals, FallbackValue=False}" MaxLength="1"
+                         Classes.invalid="{Binding SelectedItem.DecimalsInvalid, FallbackValue=False}" />
+              </StackPanel>
+            </Grid>
+            <ListBox x:Name="ItemList" ItemsSource="{Binding SelectedSection.Items, FallbackValue={x:Null}}" SelectedItem="{Binding SelectedItem}">
+              <ListBox.ItemTemplate>
+                <DataTemplate x:DataType="vm:ReportItemViewModel">
+                  <TextBlock Text="{Binding Shown}" />
+                </DataTemplate>
+              </ListBox.ItemTemplate>
+            </ListBox>
+          </DockPanel>
+        </Grid>
+      </DockPanel>
+      <!-- the values to add -->
+      <DockPanel Grid.Column="4" IsEnabled="{Binding IsEditable}">
+        <TextBox AutomationProperties.Name="{l:Str Rd_Search}" x:Name="SearchBox" DockPanel.Dock="Top" Margin="0,0,0,6" PlaceholderText="{l:Str Rd_Search}" Text="{Binding Search}" />
+        <Button x:Name="AddButton" DockPanel.Dock="Bottom" Margin="0,6,0,0" HorizontalAlignment="Stretch" Content="{l:Str Rd_Add}"
+                Command="{Binding AddCommand}" CommandParameter="{x:Null}" />
+        <ListBox x:Name="PickerList" ItemsSource="{Binding Picker}" SelectedItem="{Binding SelectedPick}" DoubleTapped="OnPickerDoubleTapped">
+          <ListBox.ItemTemplate>
+            <DataTemplate x:DataType="vm:ReportPickerRow">
+              <Border Classes.group="{Binding IsGroup}">
+                <TextBlock Text="{Binding Text}" />
+              </Border>
+            </DataTemplate>
+          </ListBox.ItemTemplate>
+        </ListBox>
+      </DockPanel>
+    </Grid>
+  </DockPanel>
+</Window>

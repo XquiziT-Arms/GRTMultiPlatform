@@ -1,0 +1,46 @@
+<!-- Copyright © 2026 XquiziT Arms. Licensed under the GNU General Public License v3.0; see LICENSE and NOTICE. -->
+<!-- GRT's ExportDiagramWin: width and height in px, output, color preset, "Show exported file", Cancel / OK -->
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:l="using:Grt.App"
+        xmlns:vm="using:Grt.App.ViewModels"
+        x:Class="Grt.App.Views.ExportDiagramWindow"
+        x:DataType="vm:ExportDiagramViewModel"
+        Title="{l:Str ExpDia_Title}" SizeToContent="WidthAndHeight" MinWidth="{l:Scaled 420}" CanResize="True"
+        WindowStartupLocation="CenterOwner">
+  <Window.Styles>
+    <Style Selector="TextBox.invalid">
+      <Setter Property="BorderBrush" Value="{DynamicResource GrtDanger}" />
+      <Setter Property="BorderThickness" Value="2" />
+    </Style>
+    <Style Selector="Grid.inputs > :is(Control)">
+      <Setter Property="Margin" Value="4,3" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Grid.inputs > TextBox">
+      <Setter Property="HorizontalContentAlignment" Value="Right" />
+    </Style>
+  </Window.Styles>
+  <DockPanel Margin="12">
+    <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="12" Margin="0,14,0,0">
+      <Button Content="{l:Str Cancel}" MinWidth="90" HorizontalContentAlignment="Center" IsCancel="True" Click="OnCancel" />
+      <Button Content="{l:Str Ok}" MinWidth="90" HorizontalContentAlignment="Center" IsDefault="True"
+              IsEnabled="{Binding IsValid}" Click="OnOk" />
+    </StackPanel>
+    <Grid Classes="inputs" ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto">
+      <TextBlock Grid.Row="0" Text="{l:Str ExpDia_Width}" />
+      <TextBox AutomationProperties.Name="{l:Str ExpDia_Width}" Grid.Row="0" Grid.Column="1" Width="100" HorizontalAlignment="Left" Text="{Binding Width}"
+               Classes.invalid="{Binding WidthInvalid}" />
+      <TextBlock Grid.Row="1" Text="{l:Str ExpDia_Height}" />
+      <TextBox AutomationProperties.Name="{l:Str ExpDia_Height}" Grid.Row="1" Grid.Column="1" Width="100" HorizontalAlignment="Left" Text="{Binding Height}"
+               Classes.invalid="{Binding HeightInvalid}" />
+      <TextBlock Grid.Row="2" Text="{l:Str ExpDia_Output}" />
+      <ComboBox AutomationProperties.Name="{l:Str ExpDia_Output}" Grid.Row="2" Grid.Column="1" HorizontalAlignment="Stretch" ItemsSource="{Binding Outputs}"
+                SelectedIndex="{Binding Output}" />
+      <TextBlock Grid.Row="3" Text="{l:Str ExpDia_Style}" />
+      <ComboBox AutomationProperties.Name="{l:Str ExpDia_Style}" Grid.Row="3" Grid.Column="1" HorizontalAlignment="Stretch" ItemsSource="{Binding Styles}"
+                SelectedIndex="{Binding Style}" />
+      <CheckBox Grid.Row="4" Grid.Column="1" Content="{l:Str ExpDia_ShowAfter}" IsChecked="{Binding ShowAfter}" />
+    </Grid>
+  </DockPanel>
+</Window>

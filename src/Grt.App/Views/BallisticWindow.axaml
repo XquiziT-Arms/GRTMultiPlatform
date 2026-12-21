@@ -1,0 +1,262 @@
+<!-- Copyright © 2026 XquiziT Arms. Licensed under the GNU General Public License v3.0; see LICENSE and NOTICE. -->
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:l="using:Grt.App"
+        xmlns:v="using:Grt.App.Views"
+        xmlns:vm="using:Grt.App.ViewModels"
+        x:Class="Grt.App.Views.BallisticWindow"
+        x:DataType="vm:BallisticViewModel"
+        Title="{l:Str Ballistic_Title}" Width="{l:Scaled 1480}" Height="{l:Scaled 860}" WindowStartupLocation="CenterOwner">
+  <Window.Styles>
+    <Style Selector="TextBox.invalid">
+      <Setter Property="BorderBrush" Value="{DynamicResource GrtDanger}" />
+      <Setter Property="BorderThickness" Value="2" />
+    </Style>
+    <Style Selector="Grid.inputs > :is(Control)">
+      <Setter Property="Margin" Value="4,3" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    <!-- long translations wrap instead of clipping -->
+    <Style Selector="Grid.inputs > TextBlock">
+      <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+    <!-- GRT (obt_window_step1.png): slate input boxes, white buttons, as the other assistants -->
+    <Style Selector="Grid.inputs > TextBox">
+      <Setter Property="Background" Value="#3D485A" />
+      <Setter Property="BorderBrush" Value="#576578" />
+      <Setter Property="Foreground" Value="White" />
+      <Setter Property="CaretBrush" Value="White" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="0" />
+      <Setter Property="HorizontalContentAlignment" Value="Right" />
+    </Style>
+    <Style Selector="Grid.inputs > TextBox:pointerover, Grid.inputs > TextBox:focus">
+      <Setter Property="Foreground" Value="White" />
+    </Style>
+    <Style Selector="Grid.inputs > TextBox:pointerover /template/ Border#PART_BorderElement">
+      <Setter Property="Background" Value="#46526A" />
+    </Style>
+    <Style Selector="Grid.inputs > TextBox:focus /template/ Border#PART_BorderElement">
+      <Setter Property="Background" Value="#3D485A" />
+    </Style>
+    <Style Selector="TextBlock.derived">
+      <Setter Property="Foreground" Value="{DynamicResource GrtDerived}" />
+    </Style>
+    <Style Selector="Button.dialog">
+      <Setter Property="MinWidth" Value="{l:Scaled 146}" />
+      <Setter Property="Height" Value="{l:Scaled 30}" />
+      <Setter Property="Background" Value="White" />
+      <Setter Property="Foreground" Value="#1E1E1E" />
+      <Setter Property="CornerRadius" Value="2" />
+      <Setter Property="HorizontalContentAlignment" Value="Center" />
+      <Setter Property="VerticalContentAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Button.dialog:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="#E5EEF8" />
+      <Setter Property="Foreground" Value="#1E1E1E" />
+    </Style>
+    <Style Selector="Button.dialog:pressed /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="#CCDDEE" />
+      <Setter Property="Foreground" Value="#1E1E1E" />
+    </Style>
+    <Style Selector="Button.dialog:disabled /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="#B0B4BA" />
+      <Setter Property="Foreground" Value="#5A5A5A" />
+    </Style>
+    <Style Selector="Grid.table > TextBlock">
+      <Setter Property="Margin" Value="4,1" />
+      <Setter Property="TextAlignment" Value="Right" />
+    </Style>
+    <!-- Mach, the last column, takes the spare width: its text starts next to Time so a wider window doesn't
+         push it away, and the rows' scrollbar only covers blank space at the right -->
+    <Style Selector="Grid.table > TextBlock.mach">
+      <Setter Property="Margin" Value="6,1,4,1" />
+      <Setter Property="TextAlignment" Value="Left" />
+    </Style>
+    <Style Selector="Grid.subsonic > TextBlock">
+      <Setter Property="Foreground" Value="{DynamicResource GrtDanger}" />
+    </Style>
+  </Window.Styles>
+  <DockPanel Margin="10">
+    <TextBlock x:Name="ModelLabel" DockPanel.Dock="Top" Text="{Binding ModelLabel}" IsVisible="{Binding HasModelLabel}"
+               FontWeight="SemiBold" Margin="0,0,0,6" />
+    <DockPanel DockPanel.Dock="Bottom" Margin="0,10,0,0">
+      <TextBlock Text="{Binding FileName}" VerticalAlignment="Center" Classes="derived" />
+      <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="20">
+        <Button x:Name="CopyButton" Classes="dialog" Content="{l:Str Ballistic_CopyTable}" Command="{Binding CopyTableCommand}" />
+        <Button x:Name="ExportButton" Classes="dialog" Content="{l:Str Ballistic_ExportCsv}" Command="{Binding ExportCsvCommand}" />
+        <Button x:Name="CloseButton" Classes="dialog" Content="{l:Str Obt_Close}" IsCancel="True" Click="OnClose" />
+      </StackPanel>
+    </DockPanel>
+    <Grid ColumnDefinitions="Auto,Auto,*" RowDefinitions="Auto,*">
+      <ScrollViewer x:Name="InputsLeft" Grid.Column="0" Grid.RowSpan="2" VerticalScrollBarVisibility="Auto" AllowAutoHide="False" Margin="0,0,8,0">
+        <StackPanel Width="{l:Scaled 336}" Margin="0,0,16,0">
+          <Grid Classes="inputs" v:ScaledGrid.Columns="*,100,Auto" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto">
+            <TextBlock Grid.Row="0" Grid.ColumnSpan="3" Text="{l:Str Ballistic_MvSource}" FontWeight="SemiBold" Margin="4,10,4,2" />
+            <ComboBox x:Name="SourceBox" Grid.Row="1" Grid.ColumnSpan="3" AutomationProperties.Name="{l:Str Ballistic_MvSource}" HorizontalAlignment="Stretch" ItemsSource="{Binding Sources}" SelectedItem="{Binding SelectedSource}">
+              <ComboBox.ItemTemplate>
+                <DataTemplate x:DataType="vm:BallisticMvSource"><TextBlock Text="{Binding Text}" /></DataTemplate>
+              </ComboBox.ItemTemplate>
+            </ComboBox>
+            <TextBlock Grid.Row="2" Text="{l:Str Ballistic_MvValue}" />
+            <TextBox x:Name="VelocityBox" Grid.Row="2" Grid.Column="1" Text="{Binding Velocity.Text}" Classes.invalid="{Binding !Velocity.Valid}"
+                     AutomationProperties.Name="{l:Str Ballistic_MvValue}" ToolTip.Tip="{Binding Velocity.Hint}" AutomationProperties.HelpText="{Binding Velocity.Hint}" />
+            <TextBlock Grid.Row="2" Grid.Column="2" Text="{Binding Velocity.Unit}" />
+            <TextBlock Grid.Row="3" Grid.ColumnSpan="3" Text="{l:Str Ballistic_Bullet}" FontWeight="SemiBold" Margin="4,10,4,2" />
+            <RadioButton x:Name="G1Radio" Grid.Row="4" GroupName="drag" Content="{l:Str Ballistic_G1}" IsChecked="{Binding UseG1}" />
+            <TextBox x:Name="G1Box" Grid.Row="4" Grid.Column="1" Text="{Binding G1.Text}" Classes.invalid="{Binding !G1.Valid}" IsEnabled="{Binding UseG1}"
+                     AutomationProperties.Name="{l:Str Ballistic_G1}" ToolTip.Tip="{Binding G1.Hint}" AutomationProperties.HelpText="{Binding G1.Hint}" />
+            <TextBlock Grid.Row="4" Grid.Column="2" Text="{Binding G1.Unit}" />
+            <RadioButton x:Name="G7Radio" Grid.Row="5" GroupName="drag" Content="{l:Str Ballistic_G7}" IsChecked="{Binding UseG7}" />
+            <TextBox x:Name="G7Box" Grid.Row="5" Grid.Column="1" Text="{Binding G7.Text}" Classes.invalid="{Binding !G7.Valid}" IsEnabled="{Binding UseG7}"
+                     AutomationProperties.Name="{l:Str Ballistic_G7}" ToolTip.Tip="{Binding G7.Hint}" AutomationProperties.HelpText="{Binding G7.Hint}" />
+            <TextBlock Grid.Row="5" Grid.Column="2" Text="{Binding G7.Unit}" />
+            <TextBlock Grid.Row="6" Text="{l:Str Ballistic_Weight}" />
+            <TextBox x:Name="WeightBox" Grid.Row="6" Grid.Column="1" Text="{Binding Weight.Text}" Classes.invalid="{Binding !Weight.Valid}"
+                     AutomationProperties.Name="{l:Str Ballistic_Weight}" ToolTip.Tip="{Binding Weight.Hint}" AutomationProperties.HelpText="{Binding Weight.Hint}" />
+            <TextBlock Grid.Row="6" Grid.Column="2" Text="{Binding Weight.Unit}" />
+            <TextBlock Grid.Row="7" Text="{l:Str Ballistic_Diameter}" />
+            <TextBox x:Name="DiameterBox" Grid.Row="7" Grid.Column="1" Text="{Binding Diameter.Text}" Classes.invalid="{Binding !Diameter.Valid}"
+                     AutomationProperties.Name="{l:Str Ballistic_Diameter}" ToolTip.Tip="{Binding Diameter.Hint}" AutomationProperties.HelpText="{Binding Diameter.Hint}" />
+            <TextBlock Grid.Row="7" Grid.Column="2" Text="{Binding Diameter.Unit}" />
+            <TextBlock Grid.Row="8" Text="{l:Str Ballistic_Length}" />
+            <TextBox x:Name="LengthBox" Grid.Row="8" Grid.Column="1" Text="{Binding Length.Text}" Classes.invalid="{Binding !Length.Valid}"
+                     AutomationProperties.Name="{l:Str Ballistic_Length}" ToolTip.Tip="{Binding Length.Hint}" AutomationProperties.HelpText="{Binding Length.Hint}" />
+            <TextBlock Grid.Row="8" Grid.Column="2" Text="{Binding Length.Unit}" />
+            <TextBlock Grid.Row="9" Text="{l:Str Ballistic_Twist}" />
+            <TextBox x:Name="TwistBox" Grid.Row="9" Grid.Column="1" Text="{Binding Twist.Text}" Classes.invalid="{Binding !Twist.Valid}"
+                     AutomationProperties.Name="{l:Str Ballistic_Twist}" ToolTip.Tip="{Binding Twist.Hint}" AutomationProperties.HelpText="{Binding Twist.Hint}" />
+            <TextBlock Grid.Row="9" Grid.Column="2" Text="{Binding Twist.Unit}" />
+            <CheckBox x:Name="RightHandBox" Grid.Row="10" Grid.ColumnSpan="3" Content="{l:Str Ballistic_RightHand}" IsChecked="{Binding TwistRightHand}" />
+            <TextBlock Grid.Row="11" Text="{l:Str Ballistic_PowderTemp}" />
+            <TextBox x:Name="PowderTempBox" Grid.Row="11" Grid.Column="1" Text="{Binding PowderTemp.Text}" Classes.invalid="{Binding !PowderTemp.Valid}" IsEnabled="{Binding PowderTempCorrection}"
+                     AutomationProperties.Name="{l:Str Ballistic_PowderTemp}" ToolTip.Tip="{Binding PowderTemp.Hint}" AutomationProperties.HelpText="{Binding PowderTemp.Hint}" />
+            <TextBlock Grid.Row="11" Grid.Column="2" Text="{Binding PowderTemp.Unit}" />
+            <CheckBox x:Name="PowderTempCorrectionBox" Grid.Row="12" Grid.ColumnSpan="3" IsChecked="{Binding PowderTempCorrection}">
+              <TextBlock Text="{l:Str Ballistic_PowderTempCorrection}" TextWrapping="Wrap" />
+            </CheckBox>
+            <TextBlock Grid.Row="13" Grid.ColumnSpan="3" Text="{l:Str Ballistic_Corrections}" FontWeight="SemiBold" Margin="4,10,4,2" />
+            <CheckBox x:Name="SpinDriftBox" Grid.Row="14" Grid.ColumnSpan="3" Content="{l:Str Ballistic_SpinDrift}" IsChecked="{Binding SpinDrift}" />
+            <CheckBox x:Name="AeroJumpBox" Grid.Row="15" Grid.ColumnSpan="3" Content="{l:Str Ballistic_AeroJump}" IsChecked="{Binding AeroJump}" />
+            <CheckBox x:Name="CoriolisBox" Grid.Row="16" Grid.ColumnSpan="3" Content="{l:Str Ballistic_Coriolis}" IsChecked="{Binding Coriolis}" />
+            <TextBlock Grid.Row="17" Text="{l:Str Ballistic_Latitude}" />
+            <TextBox x:Name="LatitudeBox" Grid.Row="17" Grid.Column="1" Text="{Binding Latitude.Text}" Classes.invalid="{Binding !Latitude.Valid}" IsEnabled="{Binding Coriolis}"
+                     AutomationProperties.Name="{l:Str Ballistic_Latitude}" ToolTip.Tip="{Binding Latitude.Hint}" AutomationProperties.HelpText="{Binding Latitude.Hint}" />
+            <TextBlock Grid.Row="17" Grid.Column="2" Text="{Binding Latitude.Unit}" />
+            <TextBlock Grid.Row="18" Text="{l:Str Ballistic_Azimuth}" />
+            <TextBox x:Name="AzimuthBox" Grid.Row="18" Grid.Column="1" Text="{Binding Azimuth.Text}" Classes.invalid="{Binding !Azimuth.Valid}" IsEnabled="{Binding Coriolis}"
+                     AutomationProperties.Name="{l:Str Ballistic_Azimuth}" ToolTip.Tip="{Binding Azimuth.Hint}" AutomationProperties.HelpText="{Binding Azimuth.Hint}" />
+            <TextBlock Grid.Row="18" Grid.Column="2" Text="{Binding Azimuth.Unit}" />
+          </Grid>
+        </StackPanel>
+      </ScrollViewer>
+      <ScrollViewer x:Name="InputsMiddle" Grid.Column="1" Grid.RowSpan="2" VerticalScrollBarVisibility="Auto" AllowAutoHide="False" Margin="0,0,10,0">
+        <StackPanel Width="{l:Scaled 370}" Margin="0,0,16,0">
+          <Grid Classes="inputs" v:ScaledGrid.Columns="*,100,Auto" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto">
+            <TextBlock Grid.Row="0" Grid.ColumnSpan="3" Text="{l:Str Ballistic_Rifle}" FontWeight="SemiBold" Margin="4,10,4,2" />
+            <TextBlock Grid.Row="1" Text="{l:Str Ballistic_SightHeight}" />
+            <TextBox x:Name="SightHeightBox" Grid.Row="1" Grid.Column="1" Text="{Binding SightHeight.Text}" Classes.invalid="{Binding !SightHeight.Valid}"
+                     AutomationProperties.Name="{l:Str Ballistic_SightHeight}" ToolTip.Tip="{Binding SightHeight.Hint}" AutomationProperties.HelpText="{Binding SightHeight.Hint}" />
+            <TextBlock Grid.Row="1" Grid.Column="2" Text="{Binding SightHeight.Unit}" />
+            <TextBlock Grid.Row="2" Text="{l:Str Ballistic_Zero}" />
+            <TextBox x:Name="ZeroBox" Grid.Row="2" Grid.Column="1" Text="{Binding Zero.Text}" Classes.invalid="{Binding !Zero.Valid}"
+                     AutomationProperties.Name="{l:Str Ballistic_Zero}" ToolTip.Tip="{Binding Zero.Hint}" AutomationProperties.HelpText="{Binding Zero.Hint}" />
+            <TextBlock Grid.Row="2" Grid.Column="2" Text="{Binding Zero.Unit}" />
+            <TextBlock Grid.Row="3" Text="{l:Str Ballistic_RangeStart}" />
+            <TextBox x:Name="RangeStartBox" Grid.Row="3" Grid.Column="1" Text="{Binding RangeStart.Text}" Classes.invalid="{Binding !RangeStart.Valid}"
+                     AutomationProperties.Name="{l:Str Ballistic_RangeStart}" ToolTip.Tip="{Binding RangeStart.Hint}" AutomationProperties.HelpText="{Binding RangeStart.Hint}" />
+            <TextBlock Grid.Row="3" Grid.Column="2" Text="{Binding RangeStart.Unit}" />
+            <TextBlock Grid.Row="4" Text="{l:Str Ballistic_RangeStep}" />
+            <TextBox x:Name="RangeStepBox" Grid.Row="4" Grid.Column="1" Text="{Binding RangeStep.Text}" Classes.invalid="{Binding !RangeStep.Valid}"
+                     AutomationProperties.Name="{l:Str Ballistic_RangeStep}" ToolTip.Tip="{Binding RangeStep.Hint}" AutomationProperties.HelpText="{Binding RangeStep.Hint}" />
+            <TextBlock Grid.Row="4" Grid.Column="2" Text="{Binding RangeStep.Unit}" />
+            <TextBlock Grid.Row="5" Text="{l:Str Ballistic_RangeMax}" />
+            <TextBox x:Name="RangeMaxBox" Grid.Row="5" Grid.Column="1" Text="{Binding RangeMax.Text}" Classes.invalid="{Binding !RangeMax.Valid}"
+                     AutomationProperties.Name="{l:Str Ballistic_RangeMax}" ToolTip.Tip="{Binding RangeMax.Hint}" AutomationProperties.HelpText="{Binding RangeMax.Hint}" />
+            <TextBlock Grid.Row="5" Grid.Column="2" Text="{Binding RangeMax.Unit}" />
+            <TextBlock Grid.Row="6" Grid.ColumnSpan="3" Text="{l:Str Ballistic_Conditions}" FontWeight="SemiBold" Margin="4,10,4,2" />
+            <TextBlock Grid.Row="7" Text="{l:Str Ballistic_Temperature}" />
+            <TextBox x:Name="TemperatureBox" Grid.Row="7" Grid.Column="1" Text="{Binding Temperature.Text}" Classes.invalid="{Binding !Temperature.Valid}"
+                     AutomationProperties.Name="{l:Str Ballistic_Temperature}" ToolTip.Tip="{Binding Temperature.Hint}" AutomationProperties.HelpText="{Binding Temperature.Hint}" />
+            <TextBlock Grid.Row="7" Grid.Column="2" Text="{Binding Temperature.Unit}" />
+            <RadioButton x:Name="PressureRadio" Grid.Row="8" GroupName="air" Content="{l:Str Ballistic_UsePressure}" IsChecked="{Binding UsePressure}" />
+            <TextBox x:Name="PressureBox" Grid.Row="8" Grid.Column="1" Text="{Binding Pressure.Text}" Classes.invalid="{Binding !Pressure.Valid}" IsEnabled="{Binding UsePressure}"
+                     AutomationProperties.Name="{l:Str Ballistic_UsePressure}" ToolTip.Tip="{Binding Pressure.Hint}" AutomationProperties.HelpText="{Binding Pressure.Hint}" />
+            <TextBlock Grid.Row="8" Grid.Column="2" Text="{Binding Pressure.Unit}" />
+            <RadioButton x:Name="AltitudeRadio" Grid.Row="9" GroupName="air" Content="{l:Str Ballistic_UseAltitude}" IsChecked="{Binding UseAltitude}" />
+            <TextBox x:Name="AltitudeBox" Grid.Row="9" Grid.Column="1" Text="{Binding Altitude.Text}" Classes.invalid="{Binding !Altitude.Valid}" IsEnabled="{Binding UseAltitude}"
+                     AutomationProperties.Name="{l:Str Ballistic_UseAltitude}" ToolTip.Tip="{Binding Altitude.Hint}" AutomationProperties.HelpText="{Binding Altitude.Hint}" />
+            <TextBlock Grid.Row="9" Grid.Column="2" Text="{Binding Altitude.Unit}" />
+            <TextBlock Grid.Row="10" Text="{l:Str Ballistic_Humidity}" />
+            <TextBox x:Name="HumidityBox" Grid.Row="10" Grid.Column="1" Text="{Binding Humidity.Text}" Classes.invalid="{Binding !Humidity.Valid}"
+                     AutomationProperties.Name="{l:Str Ballistic_Humidity}" ToolTip.Tip="{Binding Humidity.Hint}" AutomationProperties.HelpText="{Binding Humidity.Hint}" />
+            <TextBlock Grid.Row="10" Grid.Column="2" Text="{Binding Humidity.Unit}" />
+            <TextBlock Grid.Row="11" Text="{l:Str Ballistic_WindSpeed}" />
+            <TextBox x:Name="WindSpeedBox" Grid.Row="11" Grid.Column="1" Text="{Binding WindSpeed.Text}" Classes.invalid="{Binding !WindSpeed.Valid}"
+                     AutomationProperties.Name="{l:Str Ballistic_WindSpeed}" ToolTip.Tip="{Binding WindSpeed.Hint}" AutomationProperties.HelpText="{Binding WindSpeed.Hint}" />
+            <TextBlock Grid.Row="11" Grid.Column="2" Text="{Binding WindSpeed.Unit}" />
+            <TextBlock Grid.Row="12" Text="{l:Str Ballistic_WindDirection}" />
+            <TextBox x:Name="WindDirectionBox" Grid.Row="12" Grid.Column="1" Text="{Binding WindDirection.Text}" Classes.invalid="{Binding !WindDirection.Valid}"
+                     AutomationProperties.Name="{l:Str Ballistic_WindDirection}" ToolTip.Tip="{Binding WindDirection.Hint}" AutomationProperties.HelpText="{Binding WindDirection.Hint}" />
+            <TextBlock Grid.Row="12" Grid.Column="2" Text="{Binding WindDirection.Unit}" />
+            <CheckBox x:Name="WindClockBox" Grid.Row="13" Grid.ColumnSpan="3" IsChecked="{Binding WindClock}">
+              <TextBlock Text="{l:Str Ballistic_WindClock}" TextWrapping="Wrap" />
+            </CheckBox>
+            <TextBlock Grid.Row="14" Text="{l:Str Ballistic_Inclination}" />
+            <TextBox x:Name="InclinationBox" Grid.Row="14" Grid.Column="1" Text="{Binding Inclination.Text}" Classes.invalid="{Binding !Inclination.Valid}"
+                     AutomationProperties.Name="{l:Str Ballistic_Inclination}" ToolTip.Tip="{Binding Inclination.Hint}" AutomationProperties.HelpText="{Binding Inclination.Hint}" />
+            <TextBlock Grid.Row="14" Grid.Column="2" Text="{Binding Inclination.Unit}" />
+          </Grid>
+        </StackPanel>
+      </ScrollViewer>
+      <DockPanel Grid.Column="2" Grid.Row="0">
+        <TextBlock x:Name="SummaryText" DockPanel.Dock="Bottom" Text="{Binding Summary}" TextWrapping="Wrap" Margin="0,6,0,0" />
+        <TextBlock x:Name="MessageText" DockPanel.Dock="Bottom" Text="{Binding Message}" TextWrapping="Wrap" Foreground="{DynamicResource GrtDanger}"
+                   IsVisible="{Binding Message, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+        <v:BallisticChart x:Name="Chart" Height="220" Points="{Binding Points}" RangeUnit="{Binding RangeUnit}" DropUnit="{Binding DropUnit}" />
+      </DockPanel>
+      <ScrollViewer x:Name="TableScroll" Grid.Column="2" Grid.Row="1" Margin="0,8,0,0" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
+        <DockPanel MinWidth="{l:Scaled 680}">
+          <Grid DockPanel.Dock="Top" Classes="table" v:ScaledGrid.Columns="58,62,56,58,62,56,58,62,62,52,*">
+          <TextBlock Grid.Column="0" Text="{Binding Headers[0]}" TextWrapping="Wrap" />
+          <TextBlock Grid.Column="1" Text="{Binding Headers[1]}" TextWrapping="Wrap" />
+          <TextBlock Grid.Column="2" Text="{Binding Headers[2]}" TextWrapping="Wrap" />
+          <TextBlock Grid.Column="3" Text="{Binding Headers[3]}" TextWrapping="Wrap" />
+          <TextBlock Grid.Column="4" Text="{Binding Headers[4]}" TextWrapping="Wrap" />
+          <TextBlock Grid.Column="5" Text="{Binding Headers[5]}" TextWrapping="Wrap" />
+          <TextBlock Grid.Column="6" Text="{Binding Headers[6]}" TextWrapping="Wrap" />
+          <TextBlock Grid.Column="7" Text="{Binding Headers[7]}" TextWrapping="Wrap" />
+          <TextBlock Grid.Column="8" Text="{Binding Headers[8]}" TextWrapping="Wrap" />
+          <TextBlock Grid.Column="9" Text="{Binding Headers[9]}" TextWrapping="Wrap" />
+          <TextBlock Grid.Column="10" Classes="mach" Text="{Binding Headers[10]}" TextWrapping="Wrap" />
+          </Grid>
+          <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <ItemsControl x:Name="RowList" ItemsSource="{Binding Rows}">
+              <!-- only the rows in view are built: a long range table (up to 1000 rows) follows each keystroke at once -->
+              <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate><VirtualizingStackPanel /></ItemsPanelTemplate>
+              </ItemsControl.ItemsPanel>
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="vm:BallisticRow">
+                  <Grid Classes="table" Classes.subsonic="{Binding Subsonic}" v:ScaledGrid.Columns="58,62,56,58,62,56,58,62,62,52,*">
+                  <TextBlock Grid.Column="0" Text="{Binding Range}" />
+                  <TextBlock Grid.Column="1" Text="{Binding Drop}" />
+                  <TextBlock Grid.Column="2" Text="{Binding ElevationMil}" />
+                  <TextBlock Grid.Column="3" Text="{Binding ElevationMoa}" />
+                  <TextBlock Grid.Column="4" Text="{Binding Wind}" />
+                  <TextBlock Grid.Column="5" Text="{Binding WindageMil}" />
+                  <TextBlock Grid.Column="6" Text="{Binding WindageMoa}" />
+                  <TextBlock Grid.Column="7" Text="{Binding Velocity}" />
+                  <TextBlock Grid.Column="8" Text="{Binding Energy}" />
+                  <TextBlock Grid.Column="9" Text="{Binding Time}" />
+                  <TextBlock Grid.Column="10" Classes="mach" Text="{Binding Mach}" />
+                  </Grid>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </ScrollViewer>
+        </DockPanel>
+      </ScrollViewer>
+    </Grid>
+  </DockPanel>
+</Window>

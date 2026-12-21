@@ -1,0 +1,141 @@
+<!-- Copyright © 2026 XquiziT Arms. Licensed under the GNU General Public License v3.0; see LICENSE and NOTICE. -->
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:l="using:Grt.App"
+        xmlns:v="using:Grt.App.Views"
+        xmlns:vm="using:Grt.App.ViewModels"
+        x:Class="Grt.App.Views.CartridgeDesignerWindow"
+        x:DataType="vm:CartridgeDesignerViewModel"
+        Title="{Binding Title}" Width="{l:Scaled 1280}" Height="{l:Scaled 860}" MinWidth="{l:Scaled 700}" MinHeight="{l:Scaled 400}"
+        WindowStartupLocation="CenterOwner">
+  <Window.KeyBindings>
+    <KeyBinding Gesture="{OnPlatform Default=Ctrl+Z, macOS=Cmd+Z}" Command="{Binding UndoCommand}" />
+    <KeyBinding Gesture="{OnPlatform Default=Ctrl+S, macOS=Cmd+S}" Command="{Binding SaveCommand}" />
+    <KeyBinding Gesture="{OnPlatform Default=Ctrl+O, macOS=Cmd+O}" Command="{Binding OpenCommand}" />
+    <KeyBinding Gesture="{OnPlatform Default=Ctrl+Shift+E, macOS=Cmd+Shift+E}" Command="{Binding ExportAsCommand}" />
+  </Window.KeyBindings>
+  <Window.Styles>
+    <Style Selector="TextBlock.group">
+      <Setter Property="FontWeight" Value="Bold" />
+      <Setter Property="Margin" Value="0,10,0,2" />
+    </Style>
+    <Style Selector="TextBlock.label.important">
+      <Setter Property="FontWeight" Value="Bold" />
+      <Setter Property="Foreground" Value="{DynamicResource GrtUserFile}" />
+    </Style>
+    <Style Selector="Grid.row.selected">
+      <Setter Property="Background" Value="{DynamicResource GrtAccentSoft}" />
+    </Style>
+    <Style Selector="Grid.row > TextBox">
+      <Setter Property="MinHeight" Value="0" />
+      <Setter Property="Height" Value="{l:Scaled 24}" />
+      <Setter Property="Padding" Value="4,2" />
+      <Setter Property="VerticalContentAlignment" Value="Center" />
+    </Style>
+    <!-- A text row with its … editor (Datasheet URL, Description) has no unit; its box takes the unit
+         column too, the … button at its right end, as Gordon's value runs to the pane's edge -->
+    <Style Selector="Grid.row > TextBox.editor">
+      <Setter Property="Grid.ColumnSpan" Value="2" />
+      <Setter Property="Margin" Value="{l:ScaledThickness '0,0,32,0'}" />
+    </Style>
+    <Style Selector="TabControl#Tabs > TabItem">
+      <Setter Property="FontSize" Value="{l:FontSize 15}" />
+      <Setter Property="MinHeight" Value="32" />
+    </Style>
+    <Style Selector="TextBox.issue">
+      <Setter Property="BorderBrush" Value="{DynamicResource GrtDanger}" />
+      <Setter Property="BorderThickness" Value="0,0,0,2" />
+    </Style>
+  </Window.Styles>
+  <Window.DataTemplates>
+    <DataTemplate DataType="vm:CaliberRowViewModel" x:DataType="vm:CaliberRowViewModel">
+      <Panel>
+        <TextBlock Classes="group" Text="{Binding Label}" IsVisible="{Binding IsGroup}" />
+        <Grid Classes="row" Classes.selected="{Binding IsSelected}" v:ScaledGrid.Columns="200,*,96,20" Height="{DynamicResource GrtRowHeight}"
+              IsVisible="{Binding !IsGroup}">
+          <TextBlock Classes="label" Classes.important="{Binding Important}" Text="{Binding Label}"
+                     VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+          <TextBox AutomationProperties.Name="{Binding Label}" Grid.Column="1" Classes="cell" Text="{Binding Text, UpdateSourceTrigger=LostFocus}" Classes.issue="{Binding HasIssue}" Classes.editor="{Binding HasEditor}"
+                   GotFocus="OnRowFocus" v:FieldKeys.EnterCommits="True" v:FieldKeys.SelectOnClick="True" ToolTip.Tip="{Binding Issue}" />
+          <!-- GRT's ruler after every unit but an angle's cycles that field's unit; for the mouse, Tab skips it -->
+          <DockPanel Grid.Column="2" Margin="6,0,0,0">
+            <Button DockPanel.Dock="Right" Classes="ruler icon" IsVisible="{Binding HasRuler}" Command="{Binding ChangeUnitCommand}"
+                    IsTabStop="False" Width="{l:Scaled 16}" Height="{DynamicResource GrtRowHeight}" Padding="1,0" Background="Transparent"
+                    BorderThickness="0" CornerRadius="0" ToolTip.Tip="{l:Str Field_ChangeUnit}">
+              <PathIcon Data="{StaticResource IconRuler}" Width="{l:Scaled 13}" Height="{l:Scaled 13}" Foreground="{DynamicResource GrtDerived}" />
+            </Button>
+            <TextBlock Text="{Binding Unit}" VerticalAlignment="Center"
+                       Foreground="{DynamicResource GrtDerived}" />
+          </DockPanel>
+          <Button Grid.Column="2" HorizontalAlignment="Right" Width="{l:Scaled 28}" Padding="0" HorizontalContentAlignment="Center" Height="{l:Scaled 24}" Content="…" Classes="icon" IsVisible="{Binding HasEditor}"
+                  Command="{Binding EditTextCommand}" ToolTip.Tip="{l:Str Cd_EditText}" />
+          <TextBlock Grid.Column="3" Text="⚠" IsVisible="{Binding HasIssue}" VerticalAlignment="Center"
+                     Foreground="{DynamicResource GrtDanger}" ToolTip.Tip="{Binding Issue}" />
+        </Grid>
+      </Panel>
+    </DataTemplate>
+  </Window.DataTemplates>
+  <DockPanel>
+    <Menu x:Name="DesignerMenu" DockPanel.Dock="Top">
+      <MenuItem Header="{l:Str Menu_File}">
+        <MenuItem x:Name="NewItem" Header="{l:Str Cmd_New}" Command="{Binding NewCommand}" />
+        <MenuItem x:Name="OpenItem" Header="{l:Str Cmd_Open}" Command="{Binding OpenCommand}"
+                  InputGesture="{OnPlatform Default=Ctrl+O, macOS=Cmd+O}" />
+        <Separator />
+        <MenuItem x:Name="SaveItem" Header="{l:Str Cmd_Save}" Command="{Binding SaveCommand}"
+                  InputGesture="{OnPlatform Default=Ctrl+S, macOS=Cmd+S}" />
+        <MenuItem x:Name="SaveAsItem" Header="{l:Str Cmd_SaveAs}" Command="{Binding SaveAsCommand}" />
+        <Separator />
+        <MenuItem x:Name="ExportAsItem" Header="{l:Str ExpDrw_ExportAs}" Command="{Binding ExportAsCommand}"
+                  InputGesture="{OnPlatform Default=Ctrl+Shift+E, macOS=Cmd+Shift+E}" />
+        <Separator />
+        <MenuItem x:Name="CloseItem" Header="{l:Str Cd_Close}" Click="OnClose" />
+      </MenuItem>
+      <MenuItem Header="{l:Str Menu_Edit}">
+        <MenuItem x:Name="UndoItem" Header="{l:Str Cmd_Undo}" Command="{Binding UndoCommand}"
+                  InputGesture="{OnPlatform Default=Ctrl+Z, macOS=Cmd+Z}" />
+      </MenuItem>
+    </Menu>
+    <Grid DockPanel.Dock="Top" ColumnDefinitions="*,Auto" Margin="8,4">
+      <TextBlock x:Name="StatusText" Text="{Binding Status}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+      <TextBlock x:Name="InfoText" Grid.Column="1" Text="{Binding Info}" VerticalAlignment="Center"
+                 Foreground="{DynamicResource GrtInfo}" Margin="12,0,0,0" />
+    </Grid>
+    <Border DockPanel.Dock="Bottom" Background="{DynamicResource GrtHeaderBg}" Padding="8,4" MinHeight="{DynamicResource GrtRowHeight}">
+      <TextBlock x:Name="MessageText" Text="{Binding Message}" Foreground="{DynamicResource GrtDanger}" TextWrapping="Wrap" />
+    </Border>
+    <Grid v:ScaledGrid.Columns="*,5,460">
+      <DockPanel>
+        <ComboBox AutomationProperties.Name="{l:Str Cd_Drawing}" x:Name="DrawingPicker" DockPanel.Dock="Top" Margin="4" SelectedIndex="{Binding DrawingIndex}"
+                  IsEnabled="{Binding CanPickDrawing}">
+          <ComboBoxItem Content="{l:Str Cd_TabCartridge}" />
+          <ComboBoxItem Content="{l:Str Cd_TabChamber}" />
+          <ComboBoxItem Content="{l:Str Cd_DrawingBoth}" />
+        </ComboBox>
+        <Border Background="{DynamicResource GrtDrawingBg}">
+          <v:CartridgeDrawingView x:Name="Drawing" Document="{Binding Document}" Units="{Binding Units}"
+                                  Kind="{Binding Drawing}" SelectedColumn="{Binding SelectedColumn}"
+                                  DimensionClicked="OnDimensionClicked" />
+        </Border>
+      </DockPanel>
+      <GridSplitter Grid.Column="1" ResizeDirection="Columns" />
+      <TabControl x:Name="Tabs" Grid.Column="2" SelectedIndex="{Binding TabIndex}">
+        <TabItem Header="{l:Str Cd_TabGeneral}">
+          <ScrollViewer HorizontalScrollBarVisibility="Disabled">
+            <ItemsControl x:Name="GeneralList" ItemsSource="{Binding GeneralRows}" Margin="4,0,8,8" />
+          </ScrollViewer>
+        </TabItem>
+        <TabItem Header="{l:Str Cd_TabCartridge}">
+          <ScrollViewer HorizontalScrollBarVisibility="Disabled">
+            <ItemsControl x:Name="CartridgeList" ItemsSource="{Binding CartridgeRows}" Margin="4,0,8,8" />
+          </ScrollViewer>
+        </TabItem>
+        <TabItem Header="{l:Str Cd_TabChamber}">
+          <ScrollViewer HorizontalScrollBarVisibility="Disabled">
+            <ItemsControl x:Name="ChamberList" ItemsSource="{Binding ChamberRows}" Margin="4,0,8,8" />
+          </ScrollViewer>
+        </TabItem>
+      </TabControl>
+    </Grid>
+  </DockPanel>
+</Window>

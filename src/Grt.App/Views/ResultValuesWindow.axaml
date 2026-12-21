@@ -1,0 +1,52 @@
+<!-- Copyright © 2026 XquiziT Arms. Licensed under the GNU General Public License v3.0; see LICENSE and NOTICE. -->
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:l="using:Grt.App"
+        xmlns:vm="using:Grt.App.ViewModels"
+        x:Class="Grt.App.Views.ResultValuesWindow"
+        x:DataType="vm:ResultValuesViewModel"
+        Title="{l:Str Rv_Title}" Width="{l:Scaled 760}" Height="{l:Scaled 520}" MinWidth="{l:Scaled 480}" MinHeight="{l:Scaled 320}" WindowStartupLocation="CenterOwner">
+  <Window.Styles>
+    <Style Selector="TextBox.syntax">
+      <Setter Property="FontFamily" Value="Menlo, Consolas, DejaVu Sans Mono, monospace" />
+      <Setter Property="AcceptsReturn" Value="True" />
+      <Setter Property="TextWrapping" Value="Wrap" />
+      <Setter Property="VerticalContentAlignment" Value="Top" />
+    </Style>
+    <Style Selector="StackPanel.tools > Button">
+      <Setter Property="MinWidth" Value="90" />
+    </Style>
+  </Window.Styles>
+  <DockPanel Margin="10">
+    <DockPanel DockPanel.Dock="Bottom" Margin="0,10,0,0">
+      <Button x:Name="HelpButton" Content="{l:Str Rv_Help}" Click="OnHelp" />
+      <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8">
+        <Button x:Name="OkButton" Content="{l:Str Ok}" MinWidth="90" IsDefault="True" Command="{Binding OkCommand}" />
+        <Button x:Name="ApplyButton" Content="{l:Str Rv_Apply}" MinWidth="90" Command="{Binding ApplyCommand}" />
+        <Button x:Name="CloseButton" Content="{l:Str Rv_Close}" MinWidth="90" IsCancel="True" Click="OnClose" />
+      </StackPanel>
+    </DockPanel>
+    <TabControl x:Name="Tabs">
+      <TabItem Header="{l:Str Rv_TabSummary}">
+        <DockPanel>
+          <TextBlock DockPanel.Dock="Top" Text="{l:Str Rv_DescrSummary}" TextWrapping="Wrap" Classes="derived" Margin="0,0,0,6" />
+          <StackPanel DockPanel.Dock="Bottom" Classes="tools" Orientation="Horizontal" Spacing="8" Margin="0,6,0,0">
+            <Button x:Name="SummaryAdd" Content="{l:Str Rv_Add}" Click="OnSummaryAdd" />
+            <Button x:Name="SummaryReset" Content="{l:Str Rv_Reset}" Command="{Binding ResetSummaryCommand}" />
+          </StackPanel>
+          <TextBox AutomationProperties.Name="{l:Str Rv_TabSummary}" x:Name="SummaryBox" Classes="syntax" Text="{Binding SummaryText}" CaretIndex="{Binding SummaryCaret}" />
+        </DockPanel>
+      </TabItem>
+      <TabItem Header="{l:Str Rv_TabLists}">
+        <DockPanel>
+          <TextBlock DockPanel.Dock="Top" Text="{l:Str Rv_DescrLists}" TextWrapping="Wrap" Classes="derived" Margin="0,0,0,6" />
+          <StackPanel DockPanel.Dock="Bottom" Classes="tools" Orientation="Horizontal" Spacing="8" Margin="0,6,0,0">
+            <Button x:Name="ListsAdd" Content="{l:Str Rv_Add}" Click="OnListsAdd" />
+            <Button x:Name="ListsReset" Content="{l:Str Rv_Reset}" Command="{Binding ResetListsCommand}" />
+          </StackPanel>
+          <TextBox AutomationProperties.Name="{l:Str Rv_TabLists}" x:Name="ListsBox" Classes="syntax" Text="{Binding ListsText}" CaretIndex="{Binding ListsCaret}" />
+        </DockPanel>
+      </TabItem>
+    </TabControl>
+  </DockPanel>
+</Window>

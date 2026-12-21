@@ -1,0 +1,185 @@
+<!-- Copyright © 2026 XquiziT Arms. Licensed under the GNU General Public License v3.0; see LICENSE and NOTICE. -->
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:l="using:Grt.App"
+        xmlns:v="using:Grt.App.Views"
+        xmlns:vm="using:Grt.App.ViewModels"
+        x:Class="Grt.App.Views.ObtWindow"
+        x:DataType="vm:ObtViewModel"
+        Title="{l:Str Obt_Title}" Width="{l:Scaled 720}" SizeToContent="Height" WindowStartupLocation="CenterOwner">
+  <Window.Styles>
+    <Style Selector="TextBox.invalid">
+      <Setter Property="BorderBrush" Value="{DynamicResource GrtDanger}" />
+      <Setter Property="BorderThickness" Value="2" />
+    </Style>
+    <Style Selector="Grid.inputs > :is(Control)">
+      <Setter Property="Margin" Value="4,3" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    <!-- GRT (obt_window_step1.png): slate input boxes, white buttons, as the other assistants -->
+    <Style Selector="Grid.inputs > TextBox">
+      <Setter Property="Background" Value="#3D485A" />
+      <Setter Property="BorderBrush" Value="#576578" />
+      <Setter Property="Foreground" Value="White" />
+      <Setter Property="CaretBrush" Value="White" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="0" />
+      <Setter Property="HorizontalContentAlignment" Value="Right" />
+    </Style>
+    <Style Selector="Grid.inputs > TextBox:pointerover, Grid.inputs > TextBox:focus">
+      <Setter Property="Foreground" Value="White" />
+    </Style>
+    <Style Selector="Grid.inputs > TextBox:pointerover /template/ Border#PART_BorderElement">
+      <Setter Property="Background" Value="#46526A" />
+    </Style>
+    <Style Selector="Grid.inputs > TextBox:focus /template/ Border#PART_BorderElement">
+      <Setter Property="Background" Value="#3D485A" />
+    </Style>
+    <Style Selector="TextBlock.derived">
+      <Setter Property="Foreground" Value="{DynamicResource GrtDerived}" />
+    </Style>
+    <Style Selector="Button.dialog">
+      <Setter Property="MinWidth" Value="{l:Scaled 146}" />
+      <Setter Property="Height" Value="{l:Scaled 30}" />
+      <Setter Property="Background" Value="White" />
+      <Setter Property="Foreground" Value="#1E1E1E" />
+      <Setter Property="CornerRadius" Value="2" />
+      <Setter Property="HorizontalContentAlignment" Value="Center" />
+      <Setter Property="VerticalContentAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Button.dialog:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="#E5EEF8" />
+      <Setter Property="Foreground" Value="#1E1E1E" />
+    </Style>
+    <Style Selector="Button.dialog:pressed /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="#CCDDEE" />
+      <Setter Property="Foreground" Value="#1E1E1E" />
+    </Style>
+    <Style Selector="Button.dialog:disabled /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="#B0B4BA" />
+      <Setter Property="Foreground" Value="#5A5A5A" />
+    </Style>
+  </Window.Styles>
+  <DockPanel Margin="10">
+    <TextBlock x:Name="ModelLabel" DockPanel.Dock="Top" Text="{Binding ModelLabel}" IsVisible="{Binding HasModelLabel}"
+               FontWeight="SemiBold" Margin="0,0,0,6" />
+    <DockPanel DockPanel.Dock="Bottom" Margin="0,14,0,0">
+      <TextBlock Text="{l:Str Obt_PressF1}" VerticalAlignment="Center" Classes="derived" />
+      <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="20">
+        <Button x:Name="BackButton" Classes="dialog" Content="{l:Str Obt_Back}" Command="{Binding BackCommand}"
+                IsVisible="{Binding IsResults}" />
+        <Button x:Name="CloseButton" Classes="dialog" Content="{l:Str Obt_Close}" IsCancel="True" Click="OnClose" />
+      </StackPanel>
+    </DockPanel>
+    <Border BorderBrush="{DynamicResource GrtDerived}" BorderThickness="1" CornerRadius="3" Padding="12,8,12,12">
+      <Panel>
+        <!-- page 1: GRT's description, the load and the chronograph reading -->
+        <StackPanel x:Name="InputsPage" Spacing="8" IsVisible="{Binding !IsResults}">
+          <TextBlock Text="{l:Str Obt_Title}" FontWeight="SemiBold" />
+          <TextBlock Text="{l:Str Obt_Descr}" TextWrapping="Wrap" />
+          <SelectableTextBlock Text="{l:Str Obt_Link}" TextWrapping="Wrap" Foreground="{DynamicResource GrtInfo}" />
+          <TextBlock Text="{l:Str Obt_DescrF1}" TextWrapping="Wrap" />
+          <StackPanel Orientation="Horizontal" Spacing="6" Margin="0,6,0,0">
+            <TextBlock Text="{l:Str Obt_File}" />
+            <TextBlock Text="{Binding FileName}" />
+          </StackPanel>
+          <TextBlock Text="{l:Str Obt_Group}" FontWeight="SemiBold" Margin="0,6,0,0" />
+          <Grid Classes="inputs" v:ScaledGrid.Columns="*,130,Auto" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto">
+            <TextBlock Grid.Row="0" Text="{l:Str Obt_BarrelLength}" />
+            <TextBlock Grid.Row="0" Grid.Column="1" Classes="derived" HorizontalAlignment="Right" Text="{Binding BarrelLengthText}" />
+            <TextBlock Grid.Row="0" Grid.Column="2" Text="{Binding BarrelLengthUnit}" />
+            <TextBlock Grid.Row="1" Text="{l:Str Obt_Blt}" />
+            <TextBlock Grid.Row="1" Grid.Column="1" Classes="derived" HorizontalAlignment="Right" Text="{Binding BltText}" />
+            <TextBlock Grid.Row="1" Grid.Column="2" Text="ms" />
+            <TextBlock Grid.Row="2" Text="{Binding VelocityLabel}" TextWrapping="Wrap" />
+            <TextBox AutomationProperties.Name="{Binding VelocityLabel}" x:Name="VelocityBox" Grid.Row="2" Grid.Column="1" Text="{Binding VelocityText}" Classes.invalid="{Binding !VelocityValid}" />
+            <TextBlock Grid.Row="2" Grid.Column="2" Text="{Binding VelocityUnit}" />
+            <TextBlock Grid.Row="3" Text="{l:Str Obt_ChronoDistance}" TextWrapping="Wrap" />
+            <TextBox AutomationProperties.Name="{l:Str Obt_ChronoDistance}" x:Name="ChronoBox" Grid.Row="3" Grid.Column="1" Text="{Binding ChronoText}" Classes.invalid="{Binding !ChronoValid}" />
+            <TextBlock Grid.Row="3" Grid.Column="2" Text="{Binding ChronoUnit}" />
+            <TextBlock Grid.Row="4" Text="{l:Str Obt_Bc}" />
+            <TextBox AutomationProperties.Name="{l:Str Obt_Bc}" x:Name="BcBox" Grid.Row="4" Grid.Column="1" Text="{Binding BcText}" Classes.invalid="{Binding !BcValid}" />
+            <TextBlock Grid.Row="5" Text="{l:Str Obt_BcG7}" />
+            <TextBox AutomationProperties.Name="{l:Str Obt_BcG7}" x:Name="G7Box" Grid.Row="5" Grid.Column="1" Text="{Binding G7Text}" Classes.invalid="{Binding !G7Valid}" />
+            <StackPanel Grid.Row="6" Grid.ColumnSpan="3" Orientation="Horizontal" Spacing="6">
+              <TextBlock Text="{l:Str Obt_MuzzleVelocity}" />
+              <TextBlock Text="=" />
+              <TextBlock x:Name="MuzzleVelocityText" Classes="derived" Text="{Binding MuzzleVelocityText}" />
+              <TextBlock Text="{Binding VelocityUnit}" />
+            </StackPanel>
+          </Grid>
+          <StackPanel Orientation="Horizontal" Spacing="10" Margin="4,4,0,0">
+            <Button x:Name="ComputeButton" Classes="dialog" Content="{l:Str Obt_Compute}" Command="{Binding ComputeCommand}" IsDefault="{Binding !IsResults}"
+                    Padding="12,0" />
+            <Button x:Name="AutoFitButton" Classes="dialog" Content="{l:Str Obt_AutoFit}" Command="{Binding AutoFitCommand}"
+                    ToolTip.Tip="{l:Str Obt_AutoFitTip}" IsVisible="{Binding HasAutoFit}" Padding="12,0" />
+          </StackPanel>
+        </StackPanel>
+        <!-- page 2: the calibrated run, its nodes and the charge for the chosen one -->
+        <StackPanel x:Name="ResultsPage" Spacing="8" IsVisible="{Binding IsResults}">
+          <StackPanel Orientation="Horizontal" Spacing="6">
+            <TextBlock Text="{l:Str Obt_File}" />
+            <TextBlock Text="{Binding FileName}" />
+          </StackPanel>
+          <ItemsControl x:Name="SummaryList" ItemsSource="{Binding Summary}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="vm:SummaryRow">
+                <Grid v:ScaledGrid.Columns="300,*" Margin="0,1">
+                  <TextBlock Text="{Binding Label}" />
+                  <TextBlock Grid.Column="1" Classes="derived" Text="{Binding Value}" />
+                </Grid>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+          <ItemsControl x:Name="MessageList" ItemsSource="{Binding Messages}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="vm:ObtMessage">
+                <TextBlock Text="{Binding Text}" TextWrapping="Wrap" Classes.error="{Binding IsError}" />
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+            <ItemsControl.Styles>
+              <Style Selector="TextBlock.error">
+                <Setter Property="Foreground" Value="{DynamicResource GrtDanger}" />
+              </Style>
+            </ItemsControl.Styles>
+          </ItemsControl>
+          <TextBlock Text="{l:Str Obt_NodeAdjustment}" FontWeight="SemiBold" Margin="0,6,0,0" />
+          <StackPanel Orientation="Horizontal" Spacing="12">
+            <ComboBox AutomationProperties.Name="{l:Str Obt_NodeAdjustment}" x:Name="NodesBox" ItemsSource="{Binding Nodes}" SelectedItem="{Binding SelectedNode}" MinWidth="360">
+              <ComboBox.ItemTemplate>
+                <DataTemplate x:DataType="vm:ObtNodeItem">
+                  <TextBlock Text="{Binding Text}" Classes.doubtful="{Binding IsDoubtful}"
+                             Classes.unreliable="{Binding IsUnreliable}" />
+                </DataTemplate>
+              </ComboBox.ItemTemplate>
+              <!-- Yellow above node 7, red above node 10 -->
+              <ComboBox.Styles>
+                <Style Selector="TextBlock.doubtful">
+                  <Setter Property="Foreground" Value="{DynamicResource GrtInfo}" />
+                </Style>
+                <Style Selector="TextBlock.unreliable">
+                  <Setter Property="Foreground" Value="{DynamicResource GrtDanger}" />
+                </Style>
+              </ComboBox.Styles>
+            </ComboBox>
+            <CheckBox x:Name="HalfNodesBox" Content="{l:Str Obt_HalfNodes}" IsChecked="{Binding HalfNodes}" />
+          </StackPanel>
+          <Grid v:ScaledGrid.Columns="140,*" RowDefinitions="Auto,Auto,Auto">
+            <TextBlock Text="{l:Str Obt_CurrentBlt}" />
+            <TextBlock Grid.Column="1" Classes="derived" Text="{Binding CurrentBltText}" />
+            <TextBlock Grid.Row="1" Text="{l:Str Obt_TargetObt}" />
+            <TextBlock Grid.Row="1" Grid.Column="1" Classes="derived" Text="{Binding TargetObtText}" />
+            <TextBlock Grid.Row="2" Text="{l:Str Obt_Charge}" />
+            <TextBlock x:Name="ChargeText" Grid.Row="2" Grid.Column="1" Classes="derived" Text="{Binding ChargeText}" />
+          </Grid>
+          <StackPanel Orientation="Horizontal" Spacing="20" Margin="0,4,0,0">
+            <Button x:Name="ComputeChargeButton" Classes="dialog" Content="{l:Str Obt_ComputeCharge}"
+                    Command="{Binding ComputeChargeCommand}" Padding="12,0" />
+            <Button x:Name="CreateCopyButton" Classes="dialog" Content="{l:Str Obt_CreateCopy}"
+                    Command="{Binding CreateCopyCommand}" Padding="12,0" />
+          </StackPanel>
+        </StackPanel>
+      </Panel>
+    </Border>
+  </DockPanel>
+</Window>

@@ -1,0 +1,19 @@
+<!-- Copyright © 2026 XquiziT Arms. Licensed under the GNU General Public License v3.0; see LICENSE and NOTICE. -->
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:l="using:Grt.App"
+        x:Class="Grt.App.Views.PromptWindow"
+        SizeToContent="WidthAndHeight" MaxWidth="{l:Scaled 560}" CanResize="False" WindowStartupLocation="CenterOwner">
+  <Window.Styles>
+    <!-- Many or long buttons wrap onto a second row instead of running off the window. -->
+    <Style Selector="WrapPanel#Buttons > Button">
+      <Setter Property="Margin" Value="6,6,0,0" />
+    </Style>
+  </Window.Styles>
+  <StackPanel Margin="16" Spacing="12">
+    <!-- The message can be selected and copied (Ctrl+C), e.g. an error's text into a bug report. -->
+    <SelectableTextBlock x:Name="Message" TextWrapping="Wrap" />
+    <StackPanel x:Name="Extras" IsVisible="False" />
+    <WrapPanel x:Name="Buttons" HorizontalAlignment="Right" Margin="0,-6,0,0" />
+  </StackPanel>
+</Window>

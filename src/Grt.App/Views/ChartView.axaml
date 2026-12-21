@@ -1,0 +1,17 @@
+<!-- Copyright © 2026 XquiziT Arms. Licensed under the GNU General Public License v3.0; see LICENSE and NOTICE. -->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:l="using:Grt.App"
+             xmlns:vm="using:Grt.App.ViewModels"
+             xmlns:sp="using:ScottPlot.Avalonia"
+             x:Class="Grt.App.Views.ChartView"
+             x:DataType="vm:DocumentViewModel">
+  <DockPanel>
+    <DockPanel x:Name="Toolbar" DockPanel.Dock="Top" Margin="0,4">
+      <ToggleButton x:Name="AxisToggle" Classes="icon" DockPanel.Dock="Left" Content="p/x" ToolTip.Tip="{l:Str Chart_AxisToggle}" Padding="6,1" MinHeight="0" />
+      <!-- v p e t x: one line, trimmed in a narrow chart so the plot doesn't jump as the pointer moves -->
+      <TextBlock x:Name="Readout" VerticalAlignment="Center" Margin="20,0,0,0" TextTrimming="CharacterEllipsis" />
+    </DockPanel>
+    <sp:AvaPlot x:Name="Plot" MinHeight="250" />
+  </DockPanel>
+</UserControl>

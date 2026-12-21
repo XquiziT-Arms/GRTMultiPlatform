@@ -1,0 +1,12 @@
+<!-- Copyright © 2026 XquiziT Arms. Licensed under the GNU General Public License v3.0; see LICENSE and NOTICE. -->
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:v="using:Grt.App.Views"
+        xmlns:l="using:Grt.App"
+        x:Class="Grt.App.Views.NotePreviewWindow"
+        Title="{l:Str Note_PreviewTitle}"
+        Width="{l:Scaled 700}" Height="{l:Scaled 600}" MinWidth="{l:Scaled 300}" MinHeight="{l:Scaled 200}" Background="{DynamicResource GrtPaperBg}">
+  <ScrollViewer HorizontalScrollBarVisibility="Disabled">
+    <v:DokuPageView x:Name="Page" Margin="16" />
+  </ScrollViewer>
+</Window>

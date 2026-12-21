@@ -1,0 +1,200 @@
+<!-- Copyright © 2026 XquiziT Arms. Licensed under the GNU General Public License v3.0; see LICENSE and NOTICE. -->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:l="using:Grt.App"
+             xmlns:vm="using:Grt.App.ViewModels"
+             xmlns:v="using:Grt.App.Views"
+             xmlns:core="using:Grt.Core"
+             x:Class="Grt.App.Views.ResultsView"
+             x:DataType="vm:DocumentViewModel">
+  <UserControl.Styles>
+    <!-- the "+" tab that adds an appendix tab -->
+    <Style Selector="TabItem#AddTab TextBlock.add">
+      <Setter Property="FontWeight" Value="Bold" />
+      <Setter Property="Foreground" Value="{DynamicResource GrtGood}" />
+    </Style>
+    <!-- GRT's ladder: one full-width cell per step, the shown one in blue -->
+    <Style Selector="ListBox#LadderStrip > ListBoxItem">
+      <Setter Property="Padding" Value="0" />
+      <Setter Property="MinHeight" Value="0" />
+      <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+    </Style>
+    <Style Selector="ListBox#LadderStrip > ListBoxItem:selected /template/ ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource GrtAccent}" />
+    </Style>
+    <Style Selector="ListBox#LadderStrip TextBlock.ratio">
+      <Setter Property="Foreground" Value="{DynamicResource GrtDerived}" />
+    </Style>
+    <Style Selector="ListBox#LadderStrip > ListBoxItem:selected TextBlock.ratio">
+      <Setter Property="Foreground" Value="{DynamicResource GrtText}" />
+    </Style>
+    <Style Selector="Border.step">
+      <Setter Property="BorderBrush" Value="{DynamicResource GrtHeaderBg}" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="Padding" Value="4,1" />
+    </Style>
+    <Style Selector="Grid#ResultsGrid.stale">
+      <Setter Property="Opacity" Value="0.5" />
+    </Style>
+    <Style Selector="Border.step.load">
+      <Setter Property="BorderBrush" Value="{DynamicResource GrtAccent}" />
+    </Style>
+  </UserControl.Styles>
+  <UserControl.DataTemplates>
+    <DataTemplate DataType="v:AppendixHeader" x:DataType="v:AppendixHeader">
+      <!-- the title column trims when the strip shrinks the tab -->
+      <Grid ColumnDefinitions="Auto,*,Auto" ToolTip.Tip="{Binding Tab.Title}">
+        <PathIcon Data="{Binding Icon}" Width="{l:Scaled 12}" Height="{l:Scaled 12}" />
+        <TextBlock Grid.Column="1" Text="{Binding Tab.ShortTitle}" Margin="4,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+        <Button Grid.Column="2" Classes="icon" Content="✕" Command="{Binding Close}" CommandParameter="{Binding Tab}" Padding="2,0" MinWidth="0"
+                FontSize="{l:FontSize 10}" Background="Transparent" ToolTip.Tip="{l:Str Appendix_Close}" />
+      </Grid>
+    </DataTemplate>
+    <DataTemplate DataType="vm:NoteTabViewModel" x:DataType="vm:NoteTabViewModel"><v:NoteTabView /></DataTemplate>
+    <DataTemplate DataType="vm:MeasurementTabViewModel" x:DataType="vm:MeasurementTabViewModel"><v:MeasurementTabView /></DataTemplate>
+    <DataTemplate DataType="vm:GalleryTabViewModel" x:DataType="vm:GalleryTabViewModel"><v:GalleryTabView /></DataTemplate>
+    <DataTemplate DataType="vm:ShotGroupTabViewModel" x:DataType="vm:ShotGroupTabViewModel"><v:ShotGroupTabView /></DataTemplate>
+    <DataTemplate DataType="vm:PlaceholderTabViewModel" x:DataType="vm:PlaceholderTabViewModel">
+      <DockPanel>
+        <Border DockPanel.Dock="Top" Background="{DynamicResource GrtHeaderBg}" Padding="6,3">
+          <TextBlock Text="{Binding Title}" FontWeight="Bold" />
+        </Border>
+        <TextBlock Text="{Binding Message}" Margin="12" Foreground="{DynamicResource GrtDerived}" />
+      </DockPanel>
+    </DataTemplate>
+  </UserControl.DataTemplates>
+  <TabControl x:Name="ResultTabs" Classes="underline" Padding="0">
+    <TabControl.ItemsPanel>
+      <ItemsPanelTemplate><v:ShrinkTabPanel /></ItemsPanelTemplate>
+    </TabControl.ItemsPanel>
+    <TabItem Header="{l:Str Tab_Results}">
+      <!-- The ScrollViewer stretches the grid to the view when it fits (the chart takes the rest) and scrolls
+           when it doesn't, so the chart keeps its MinHeight below the ladder instead of overlapping it. -->
+      <!-- The Results take this view's load, not the one TabControl hands its content; Avalonia 12
+           can leave that on an earlier load, and then every tab showed it -->
+      <!-- The scroll bar takes its own room; an auto-hiding one slid over the right edge of the results.
+           It is always there, so a ladder step's warning that makes the results scroll does not narrow them. -->
+      <ScrollViewer x:Name="ResultsPane" Margin="6" FontSize="{l:FontSize 12}" AllowAutoHide="False"
+                    VerticalScrollBarVisibility="Visible"
+                    DataContext="{Binding $parent[v:ResultsView].DataContext}">
+        <!-- GRT's results-diagram menu; the overlay submenus are filled on opening -->
+        <ScrollViewer.ContextMenu>
+          <ContextMenu x:Name="ResultsMenu" Opening="OnResultsMenuOpening">
+            <MenuItem x:Name="ResultValuesItem" Header="{l:Str Cmd_ResultValues}" Click="OnResultValues" />
+            <Separator />
+            <MenuItem Header="{l:Str Results_ChangeUnits}">
+              <MenuItem Header="{l:Str Results_Pressure}" Command="{Binding ChangeResultUnitCommand}" CommandParameter="{x:Static core:Quantity.Pressure}" />
+              <MenuItem Header="{l:Str Results_Velocity}" Command="{Binding ChangeResultUnitCommand}" CommandParameter="{x:Static core:Quantity.Velocity}" />
+              <MenuItem Header="{l:Str Results_Energy}" Command="{Binding ChangeResultUnitCommand}" CommandParameter="{x:Static core:Quantity.Energy}" />
+              <MenuItem Header="{l:Str Results_Length}" Command="{Binding ChangeResultUnitCommand}" CommandParameter="{x:Static core:Quantity.Length}" />
+              <MenuItem Header="{l:Str Results_Impulse}" Command="{Binding ChangeResultUnitCommand}" CommandParameter="{x:Static core:Quantity.Impulse}" />
+              <MenuItem Header="{l:Str Results_Force}" Command="{Binding ChangeResultUnitCommand}" CommandParameter="{x:Static core:Quantity.Force}" />
+            </MenuItem>
+            <Separator />
+            <MenuItem x:Name="OverlayItem" Header="{l:Str Results_OverlayTrace}" />
+            <MenuItem x:Name="OverlayTempItem" Header="{l:Str Results_OverlayTraceTemp}" />
+            <MenuItem x:Name="RemoveTraceItem" Header="{l:Str Results_RemoveTrace}" Click="OnRemoveTrace" IsEnabled="{Binding HasTrace}" />
+            <MenuItem x:Name="RemoveAllTracesItem" Header="{l:Str Results_RemoveAllTraces}" Click="OnRemoveAllTraces" IsEnabled="{Binding HasAnyTrace}" />
+            <!-- A command switches the filter, as the View menu's toggles; the tick alone never reached it -->
+            <MenuItem Header="{l:Str Results_TraceHermite}" ToggleType="CheckBox"
+                      Command="{Binding $parent[Window].((vm:MainWindowViewModel)DataContext).ToggleTraceHermiteCommand}"
+                      IsChecked="{Binding $parent[Window].((vm:MainWindowViewModel)DataContext).TraceHermite, Mode=OneWay, FallbackValue=False}" />
+            <MenuItem Header="{l:Str Results_TraceCalibrate}" ToggleType="CheckBox"
+                      Command="{Binding $parent[Window].((vm:MainWindowViewModel)DataContext).ToggleTraceCalibrateCommand}"
+                      IsChecked="{Binding $parent[Window].((vm:MainWindowViewModel)DataContext).TraceCalibrate, Mode=OneWay, FallbackValue=False}" />
+            <Separator />
+            <MenuItem Header="{l:Str Cmd_Report}" Click="OnReport" />
+            <MenuItem Header="{l:Str Results_ExportResults}" Click="OnExportResults" />
+            <MenuItem Header="{l:Str Cmd_ExportResultsDiagram}" Click="OnExportDiagram" />
+          </ContextMenu>
+        </ScrollViewer.ContextMenu>
+        <!-- A compute still running after a moment dims the results it will replace; its result brings them back at once -->
+        <Grid x:Name="ResultsGrid" RowDefinitions="Auto,Auto,Auto,Auto,Auto,*" Classes.stale="{Binding ResultsStale}">
+          <!-- GRT's summary with the propellant chart in its top-right corner, as high as the summary -->
+          <v:DiagramHeaderView Grid.Row="0" Classes="screen"
+              ShowPropellantGraph="{Binding $parent[Window].((vm:MainWindowViewModel)DataContext).PropellantGraph, FallbackValue=True}" />
+          <!-- for every model, and not in red, which the page has enough of; its × hides it
+               until the next program start -->
+          <Border x:Name="CautionBanner" Classes="banner caution" Grid.Row="1" Margin="0,0,0,8"
+                  IsVisible="{Binding $parent[Window].((vm:MainWindowViewModel)DataContext).CautionLine, FallbackValue=True}">
+            <Grid ColumnDefinitions="*,Auto">
+              <TextBlock x:Name="CautionLine" Text="{l:Str Results_Caution}" TextWrapping="Wrap" VerticalAlignment="Center" />
+              <Button x:Name="CautionClose" Grid.Column="1" Classes="icon" Content="✕" Padding="6,0" Margin="8,0,0,0" VerticalAlignment="Center"
+                      ToolTip.Tip="{l:Str Appendix_Close}"
+                      Command="{Binding $parent[Window].((vm:MainWindowViewModel)DataContext).CloseCautionLineCommand}" />
+            </Grid>
+          </Border>
+          <!-- below the chart, so a warning does not resize it (GRT: fixed chart region) -->
+          <Border x:Name="WarningBlock" Classes="banner danger" Grid.Row="2" IsVisible="{Binding HasMessages}" Margin="0,0,0,8">
+            <DockPanel>
+              <!-- GRT's hazard diamond over the max pressure, its orange triangle near it.
+                   Twice as tall as the warning text's size (so it follows View > Text size), the text
+                   centred beside it -->
+              <v:PressureMark x:Name="PressureHazard" DockPanel.Dock="Left" Hazard="True" IsVisible="{Binding IsOverMax}"
+                              Width="{Binding #WarningMessages.FontSize, Converter={x:Static l:TextSized.Twice}}"
+                              Height="{Binding #WarningMessages.FontSize, Converter={x:Static l:TextSized.Twice}}"
+                              Margin="0,0,10,0" VerticalAlignment="Center" />
+              <v:PressureMark x:Name="PressureWarn" DockPanel.Dock="Left" IsVisible="{Binding IsNearMax}"
+                              Width="{Binding #WarningMessages.FontSize, Converter={x:Static l:TextSized.Twice}}"
+                              Height="{Binding #WarningMessages.FontSize, Converter={x:Static l:TextSized.Twice}}"
+                              Margin="0,0,10,0" VerticalAlignment="Center" />
+              <PathIcon x:Name="OtherWarn" DockPanel.Dock="Left" Data="{StaticResource IconWarning}"
+                        Width="{Binding #WarningMessages.FontSize, Converter={x:Static l:TextSized.Twice}}"
+                        Height="{Binding #WarningMessages.FontSize, Converter={x:Static l:TextSized.Twice}}"
+                        IsVisible="{Binding IsOtherWarning}"
+                        Foreground="{DynamicResource GrtDanger}" Margin="0,0,10,0" VerticalAlignment="Center" />
+              <ItemsControl x:Name="WarningMessages" ItemsSource="{Binding Messages}" VerticalAlignment="Center">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate x:DataType="x:String">
+                    <TextBlock Text="{Binding}" Foreground="{DynamicResource GrtDanger}" TextWrapping="Wrap" />
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+            </DockPanel>
+          </Border>
+          <DockPanel Grid.Row="3" IsVisible="{Binding HasLadder}" Margin="0,0,0,6">
+            <ToggleButton x:Name="LadderOrder" Classes="icon" DockPanel.Dock="Left" IsChecked="{Binding LadderDescending}"
+                          Content="{Binding LadderArrow}" ToolTip.Tip="{l:Str Ladder_OrderToggle}"
+                          Padding="6,1" MinHeight="0" VerticalAlignment="Center" Margin="0,0,6,0" />
+            <ListBox x:Name="LadderStrip" ItemsSource="{Binding LadderRows}" SelectedItem="{Binding SelectedLadderRow}"
+                     Background="Transparent"
+                     ScrollViewer.HorizontalScrollBarVisibility="Auto" ScrollViewer.VerticalScrollBarVisibility="Disabled">
+              <!-- equal boxes across the width; with many steps (up to 15) in a narrow window it scrolls
+                   sideways instead of cutting the triangle and the charge; the last box ends at the edge -->
+              <ListBox.ItemsPanel>
+                <ItemsPanelTemplate><v:LadderPanel /></ItemsPanelTemplate>
+              </ListBox.ItemsPanel>
+              <ListBox.ItemTemplate>
+                <DataTemplate x:DataType="vm:LadderRow">
+                  <Border Classes="step" Classes.load="{Binding IsLoad}" ToolTip.Tip="{Binding Tip}">
+                    <StackPanel HorizontalAlignment="Center">
+                      <StackPanel Orientation="Horizontal" Spacing="3" HorizontalAlignment="Center">
+                        <!-- GRT's orange triangle near the max, its hazard diamond at or over it -->
+                        <v:PressureMark Classes="ladder" Hazard="{Binding Hazard}" IsVisible="{Binding Warn}"
+                                        Width="{l:FontSize 14}" Height="{l:FontSize 14}" VerticalAlignment="Center" />
+                        <TextBlock Text="{Binding Amount}" />
+                      </StackPanel>
+                      <TextBlock Classes="ratio" Text="{Binding LoadRatio}" FontSize="{l:FontSize 10}" HorizontalAlignment="Center" />
+                    </StackPanel>
+                  </Border>
+                </DataTemplate>
+              </ListBox.ItemTemplate>
+            </ListBox>
+          </DockPanel>
+          <!-- GRT's trace strip: the file's name, then Avg, All, 1..n -->
+          <DockPanel x:Name="TraceStrip" Grid.Row="4" IsVisible="{Binding HasTrace}" Margin="0,0,0,6">
+            <TextBlock DockPanel.Dock="Left" Text="{Binding Trace.Name, FallbackValue=''}" VerticalAlignment="Center" Margin="0,0,8,0" />
+            <ListBox x:Name="TracePicker" ItemsSource="{Binding TraceChoices}" SelectedIndex="{Binding TraceFocus}"
+                     Background="Transparent"
+                     ScrollViewer.HorizontalScrollBarVisibility="Disabled" ScrollViewer.VerticalScrollBarVisibility="Disabled">
+              <ListBox.ItemsPanel>
+                <ItemsPanelTemplate><StackPanel Orientation="Horizontal" /></ItemsPanelTemplate>
+              </ListBox.ItemsPanel>
+            </ListBox>
+          </DockPanel>
+          <v:ChartView Grid.Row="5" />
+        </Grid>
+      </ScrollViewer>
+    </TabItem>
+  </TabControl>
+</UserControl>

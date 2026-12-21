@@ -1,0 +1,341 @@
+DefaultDark:1:1:1
+color_bar_bg::#272f3a
+color_bar_border::#000000
+color_bar_title_bg::#4e5e73
+color_bar_title_border::#000000
+color_bar_title_stripes::#3f4c5e
+color_bar_title_stripes_dark::#132838
+color_bar_title_stripes_light::#e2edf5
+color_bar_title_symbol::#8ba5c8
+color_bar_title_symbol_focus::#ffffff
+color_burnchart_fast::#683434
+color_burnchart_line::#c0c0c0
+color_burnchart_mid::#767636
+color_burnchart_slow::#387238
+color_burnchart_text::#eeeeee
+color_burnchart_text_highlight::#ffffff
+color_button_bg_dark:button background dark:#28323c
+color_button_bg_dark_focus:button background dark if focus/mouseover:#516279
+color_button_bg_light:button background light:#4e5e73
+color_button_bg_light_focus:button background if focus/mouseover:#7387a2
+color_button_border:button border:#000000
+color_button_border_focus:button border if focus/mouseover:#ffffff
+color_button_text::#e8edf4
+color_button_text_disabled::#5e738f
+color_button_text_focus::#ffffff
+color_button_update_bg::#8e3399
+color_button_update_text::#ffffff
+color_deviation_00::#98ff96
+color_deviation_01::#98f0a0
+color_deviation_03::#cae996
+color_deviation_05::#e9cd96
+color_deviation_10::#e99696
+color_deviation_20::#d5a0fe
+color_diagram_area_pmax::#50364f
+color_diagram_area_pmax15::#503636
+color_diagram_area_pmax25::#4b5b70
+color_diagram_bg::#394454
+color_diagram_bg_diagram::#2e3744
+color_diagram_bg_graph::#2d3643
+color_diagram_border_dark::#475261
+color_diagram_border_light::#59677a
+color_diagram_burn_info::#8ab98a
+color_diagram_cursor_bg::#000000
+color_diagram_cursor_border::#ffffff
+color_diagram_cursor_line::#c0c0c0
+color_diagram_default_div::#4f5f75
+color_diagram_energy::#8bbebe
+color_diagram_energy_alt::#4c6666
+color_diagram_factor::#bad8e4
+color_diagram_force::#d3b7a7
+color_diagram_graph_highlight::#ffffbd
+color_diagram_graph_legend_text::#748394
+color_diagram_graph_part1::#ff8080
+color_diagram_graph_part2::#8c8cd2
+color_diagram_graph_part3::#60a060
+color_diagram_graph_phys::#898989
+color_diagram_graph_point::#e0e0e0
+color_diagram_graph_point_line::#657a98
+color_diagram_graph_real::#ffb5ff
+color_diagram_graph_tcc::#83d0fa
+color_diagram_graph_tch::#f786ad
+color_diagram_highlight::#ff8000
+color_diagram_ladder_bg::#2d3643
+color_diagram_ladder_border::#59677a
+color_diagram_ladder_sel_bg::#637690
+color_diagram_ladder_sel_text::#ffffff
+color_diagram_ladder_text::#c0c0c0
+color_diagram_light_div::#3e495b
+color_diagram_mousetip_bg::#212732
+color_diagram_mousetip_border::#c0c0c0
+color_diagram_mousetip_text::#c0c0c0
+color_diagram_pressure::#e49e9e
+color_diagram_pressure_alt::#985552
+color_diagram_pressure_div::#808080
+color_diagram_pressure_info::#c0c0c0
+color_diagram_pressure_loss::#fbffbf
+color_diagram_range::#d3cea7
+color_diagram_range_div::#707070
+color_diagram_text::#c0c0c0
+color_diagram_text_bg::#000000
+color_diagram_text_error::#ff8080
+color_diagram_text_highlight::#ffffff
+color_diagram_text_inactive::#808080
+color_diagram_text_warning::#000080
+color_diagram_velocity::#ffffff
+color_diagram_velocity_alt::#48486b
+color_doku_bg::#2e3744
+color_doku_block_bg::#394454
+color_doku_block_border::#546072
+color_doku_block_text::#c0c0c0
+color_doku_border::#14181f
+color_doku_code_comment::#808080
+color_doku_code_pragma::#cbf1ef
+color_doku_code_float::#e195ea
+color_doku_code_heading::#ffffff
+color_doku_code_number::#74baba
+color_doku_code_parenthesis::#ffb871
+color_doku_code_string::#fff27b
+color_doku_code_symbol::#ff7b7b
+color_doku_code_text::#c0c0c0
+color_doku_code_url::#6ab5ff
+color_doku_linkextern::#a7c2f5
+color_doku_linkinvalid::#ffb5b5
+color_doku_linkpage::#b7cdf7
+color_doku_listindex::#ffffff
+color_doku_notetext::#113f94
+color_doku_quote::#bb8ad9
+color_doku_search_highlight::#ffffd5
+color_doku_selection_bg::#1c78c4
+color_doku_selection_text::#ffffff
+color_doku_separator::#3f4856
+color_doku_table_border::#3f4856
+color_doku_table_heading_bg::#2b3139
+color_doku_table_heading_text::#e9e9e9
+color_doku_table_text::#e9e9e9
+color_doku_text::#c0c0c0
+color_doku_text_disabled::#8193ab
+color_doku_text_highlight::#ffffff
+color_doku_title_text::#e0e0e0
+color_drawing_bg::#2d3643
+color_drawing_border::#59677a
+color_drawing_case::#a77730
+color_drawing_case_shot::#2944ad
+color_drawing_centerline::#21262c
+color_drawing_chamber_bolt::#404040
+color_drawing_chamber_edge::#000000
+color_drawing_chamber_line::#bbdeff
+color_drawing_chamber_stock::#003b72
+color_drawing_dimensions::#8a8a8a
+color_drawing_highlight::#ffaa55
+color_drawing_line::#7b8699
+color_drawing_projectile::#924625
+color_drawing_selected::#00ff80
+color_drawing_shape_area::#666c77
+color_drawing_table_bg::#242b35
+color_drawing_table_border::#8a8a8a
+color_drawing_text::#d8d8d8
+color_drawing_text_highlight::#c5dafa
+color_drawing_text_label::#bebebe
+color_drawing_text_value::#bebebe
+color_editor_ac_bg::#fcffc5
+color_editor_ac_prev::#999999
+color_editor_ac_prev_highlight::#0000ff
+color_editor_ac_text::#808080
+color_editor_bg::#313a48
+color_editor_border::#161b21
+color_editor_dark::#48576c
+color_editor_folding::#516279
+color_editor_folding_bg::#2d3542
+color_editor_folding_highlight::#aab6c6
+color_editor_folding_sel::#eac29b
+color_editor_info_bg::#fcffc5
+color_editor_info_border::#ecefb5
+color_editor_info_text::#303030
+color_editor_light::#cccccc
+color_editor_parenthesis_match_bg::#364150
+color_editor_parenthesis_match_text::#00ff80
+color_editor_sb_bg::#29323d
+color_editor_sb_highlight::#3399ff
+color_editor_sb_text::#707070
+color_editor_sel::#465568
+color_editor_struct::#59677a
+color_editor_struct_bg::#404b5e
+color_editor_struct_highlight::#ffffff
+color_editor_struct_sel::#800000
+color_editor_text::#c0c0c0
+color_gallery_bg::#2e3744
+color_gallery_border::#59677a
+color_gallery_highlight::#ffaa55
+color_gallery_selected::#0080ff
+color_gallery_text::#c0c0c0
+color_gallery_thumbnail_bg::#222831
+color_gallery_thumbnail_border::#000000
+color_gallery_thumbnail_text::#ffffff
+color_icon_disabled::#718197
+color_icon_focus::#eeb795
+color_icon_hover::#ffffff
+color_icon_hover_fade::#ff8102
+color_icon_normal::#ffffff
+color_icon_normal_fade::#284f82
+color_inspector_bg::#252f3a
+color_inspector_border::#000000
+color_inspector_border_highlight::#000000
+color_inspector_border_light::#414b5a
+color_inspector_progress_bg::#6894ca
+color_inspector_progress_text::#ffffff
+color_inspector_text::#ffffff
+color_listbox_bg:listbox background:#3d495c
+color_listbox_bg_alt:listbox background alternate:#394454
+color_listbox_bg_disabled:listbox disabled background:#394454
+color_listbox_border:listbox border:#59677a
+color_listbox_border_dark:listbox dark border:#202020
+color_listbox_disclosure:listbox disclosure:#a0a0a0
+color_listbox_disclosure_active:listbox disclosure active (mouseover):#ffffff
+color_listbox_folder1_bg:listbox folding level 1 background:#2c3441
+color_listbox_folder1_bg_alt:listbox folding level 1 alt. background:#2e3541
+color_listbox_folder1_text:listbox folding level 1 text:#ffffff
+color_listbox_folder_bg:listbox folding background:#242b35
+color_listbox_folder_bg_alt:listbox folding alt. background:#282f39
+color_listbox_folder_text:listbox folding text:#ffffff
+color_listbox_gridlines:listbox grid lines:#22282f
+color_listbox_highlight_bg:listbox active row background:#51617b
+color_listbox_highlight_border:listbox active row border:#51617b
+color_listbox_highlight_text:listbox active row text:#ffffff
+color_listbox_rubberband:listbox rubberband on multiselection:#804000
+color_listbox_rubberband_border:listbox rubberband border on multiselection:#ff8040
+color_listbox_selected_alt_bg:changed and unsaved value:#ffe9a6
+color_listbox_selected_alt_border:listbox grid lines:#2f3640
+color_listbox_selected_alt_text:listbox selected entry text:#000000
+color_listbox_selected_bg:listbox selected entry background:#8c98a6
+color_listbox_selected_border:listbox selected entry border:#4f5f75
+color_listbox_selected_focus:listbox selected entry focus:#51a0e1
+color_listbox_selected_text:listbox selected entry text:#ffffff
+color_listbox_text:listbox text:#d0d0d0
+color_listbox_text_changed:changed and unsaved value:#ffe9a6
+color_listbox_text_cue:listbox disabled text:#627691
+color_listbox_text_disabled:listbox disabled text:#8193ab
+color_listbox_text_error:listbox error value:#ff9b9b
+color_listbox_text_important:listbox important value:#ff8040
+color_listbox_title_bg:listbox title row background:#212831
+color_listbox_title_border:listbox title row border:#4f5f75
+color_listbox_title_text:listbox title row text:#ffffff
+color_listbox_type_a0:listbox property specific text:#c0c0c0
+color_listbox_type_aeff:listbox property specific text:#c0c0c0
+color_listbox_type_b:listbox property specific text:#c0c0c0
+color_listbox_type_ba:listbox property specific text:#c0c0c0
+color_listbox_type_caselen:listbox property specific text:#ffffff
+color_listbox_type_casevol:listbox property specific text:#ffffff
+color_listbox_type_dbul:listbox property specific text:#ffffff
+color_listbox_type_dz:listbox property specific text:#ffffff
+color_listbox_type_gdepth:listbox property specific text:#ffffff
+color_listbox_type_gdepthc:listbox property specific text:#c0c0c0
+color_listbox_type_gfriction:listbox property specific text:#e8b393
+color_listbox_type_glen:listbox property specific text:#ffffff
+color_listbox_type_gmaterial:listbox property specific text:#ffffff
+color_listbox_type_gtaildiaa:listbox property specific text:#c0c0c0
+color_listbox_type_gtaildiab:listbox property specific text:#c0c0c0
+color_listbox_type_gtailh:listbox property specific text:#c0c0c0
+color_listbox_type_gtailtype:listbox property specific text:#ffffff
+color_listbox_type_k:listbox property specific text:#c0c0c0
+color_listbox_type_laddercnt:listbox property specific text:#c0c0c0
+color_listbox_type_laddermc:listbox property specific text:#c0c0c0
+color_listbox_type_mc:listbox property specific text:#ffffff
+color_listbox_type_mp:listbox property specific text:#ffffff
+color_listbox_type_oal:listbox property specific text:#ffffff
+color_listbox_type_pc:listbox property specific text:#c0c0c0
+color_listbox_type_pcd:listbox property specific text:#c0c0c0
+color_listbox_type_pmaxzul:listbox property specific text:#e49e9e
+color_listbox_type_pmethod:listbox property specific text:#c0c0c0
+color_listbox_type_po:listbox property specific text:#7dc67d
+color_listbox_type_ps:listbox property specific text:#e49e9e
+color_listbox_type_pt:listbox property specific text:#7dc67d
+color_listbox_type_qex:listbox property specific text:#c0c0c0
+color_listbox_type_sebert:listbox property specific text:#7dc67d
+color_listbox_type_vb:listbox property specific text:#c0c0c0
+color_listbox_type_xe:listbox property specific text:#ffffff
+color_listbox_type_xeeff:listbox property specific text:#c0c0c0
+color_listbox_type_xeeff1:listbox property specific text:#c0c0c0
+color_listbox_type_z1:listbox property specific text:#c0c0c0
+color_listbox_type_z2:listbox property specific text:#c0c0c0
+color_progress_bar_bg::#ee7d00
+color_progress_bar_border::#272f3a
+color_progress_bg::#272f3a
+color_progress_border_lefttop::#59677a
+color_progress_border_rightbottom::#59677a
+color_progress_textcolor::#ffffff
+color_rating_border::#2c343d
+color_rating_high::#288a20
+color_rating_low::#7b2220
+color_rating_mid::#9da00c
+color_scroll_active:scrollbuttons active:#808080
+color_scroll_bg:scrollbox background:#272f3a
+color_scroll_bg_active::#333e4d
+color_scroll_bg_selected::#48576c
+color_scroll_border:scrollbuttons border:#000000
+color_scroll_border_active:scrollbuttons border:#8797af
+color_scroll_border_selected:scrollbuttons border:#ffffff
+color_scroll_button:scrollbutton background:#323c49
+color_scroll_button_active:scrollbuttons active:#424f62
+color_scroll_button_selected:scrollbutton background selected:#52627a
+color_scroll_selected:scrollbutton background selected:#212731
+color_scroll_symbol:scrollbutton symbols:#e8edf4
+color_scroll_symbol_active:scrollbutton symbols selected:#ffffff
+color_scroll_symbol_selected:scrollbutton symbols selected:#ffffff
+color_separator_dark::#53667d
+color_separator_light::#617692
+color_shotgroup_bg::#2e3744
+color_shotgroup_border::#59677a
+color_shotgroup_darkenimage::#000000
+color_shotgroup_es::#ffff00
+color_shotgroup_flyer::#ff0000
+color_shotgroup_group::#00ff00
+color_shotgroup_group_default::#00ff00
+color_shotgroup_group_flyer::#ff6868
+color_shotgroup_group_inactive::#c0c0c0
+color_shotgroup_group_poa::#00ff00
+color_shotgroup_group_poa_distance::#ffffff
+color_shotgroup_group_size::#ffff00
+color_shotgroup_group_size_border::#ffffff
+color_shotgroup_group_text::#ffffff
+color_shotgroup_highlight::#ffaa55
+color_shotgroup_linecolor::#f2f2f2
+color_shotgroup_note_bg::#3c53bf
+color_shotgroup_note_border::#ffffff
+color_shotgroup_note_text::#ffffff
+color_shotgroup_oscillation::#80e2ff
+color_shotgroup_poa_default::#ff80ff
+color_shotgroup_sd1::#d7d7d7
+color_shotgroup_sd2::#d7d7d7
+color_shotgroup_sd3::#d7d7d7
+color_shotgroup_selected::#ffff80
+color_shotgroup_text::#d7d7d7
+color_shotgroup_text_bg::#000000
+color_shotgroup_text_border::#555555
+color_shotgroup_title::#ffffff
+color_tabpanel_bg:tab panel background:#435367
+color_tabpanel_bg_inactive:tab panel background inactive:#000000
+color_tabpanel_border:tabpanel border:#333333
+color_tabpanel_border_hover:tabpanel border mouseove:#c0c0c0
+color_tabpanel_border_selected:tabpanel border selected:#ffbc80
+color_tabpanel_border_selected_project:tabpanel border selected:#82adfd
+color_tabpanel_btn:tabpanel closebutton:#ffffff
+color_tabpanel_btn_inactive:tabpannel closebutton inactive:#b0b0b0
+color_tabpanel_btn_mousedown:tabpanel closebutton mousedown:#ff2020
+color_tabpanel_btn_mouseover:tabpanel closebutton mouseover:#ff4040
+color_tabpanel_project_bg:tab panel background:#2c537e
+color_tabpanel_project_bg_inactive:tab panel background inactive:#000000
+color_tabpanel_project_border_selected:tabpanel border selected:#82adfd
+color_tabpanel_text:tab panel text:#ffffff
+color_tabpanel_text_chg:tabpanel text changes:#ff8080
+color_tabpanel_text_chg_inactive:tabpanel text changes inactive:#974242
+color_tabpanel_text_inactive:tab panel text inactive:#b0b0b0
+color_window_bg:general/window background color:#1f252e
+color_window_border:general/window border color:#59677a
+color_window_border_alt:alternate general/window border color:#728298
+color_window_border_light:general/window light border color:#303947
+color_window_border_notify:general/window border in case of notification:#ffbc80
+color_window_edit_bg:general/window editfield background:#3d485a
+color_window_infotext:general/window info and error text:#ff8080
+color_window_text:general/window text color:#eeeeee
+color_window_text_disabled:general/window text color:#808080

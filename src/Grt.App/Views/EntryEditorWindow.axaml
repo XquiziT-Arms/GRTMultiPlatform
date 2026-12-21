@@ -1,0 +1,34 @@
+<!-- Copyright © 2026 XquiziT Arms. Licensed under the GNU General Public License v3.0; see LICENSE and NOTICE. -->
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:l="using:Grt.App"
+        xmlns:v="using:Grt.App.Views"
+        xmlns:vm="using:Grt.App.ViewModels"
+        x:Class="Grt.App.Views.EntryEditorWindow"
+        x:DataType="vm:EntryEditorViewModel"
+        Title="{Binding Title}" Width="{l:Scaled 480}" Height="{Binding WindowHeight}" WindowStartupLocation="CenterOwner">
+  <DockPanel Margin="8">
+    <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="6" Margin="0,8,0,0">
+      <Button Content="{l:Str Editor_Save}" IsDefault="True" Click="OnSave" IsEnabled="{Binding CanSave}"
+              ToolTip.Tip="{Binding SaveTip}" ToolTip.ShowOnDisabled="True" />
+      <Button Content="{l:Str Cancel}" IsCancel="True" Click="OnCancel" />
+    </StackPanel>
+    <!-- A powder's Picture and Detail picture (GRT's propellant tabs) with GRT's three picture buttons. -->
+    <DockPanel x:Name="PhotoPanel" DockPanel.Dock="Bottom" Height="{l:Scaled 220}" Margin="0,8,0,0" IsVisible="{Binding HasPhotos}">
+      <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" Spacing="6" Margin="0,6,0,0">
+        <Button x:Name="SetPhoto" Content="{l:Str Photo_Set}" Command="{Binding Photos.SetCommand, FallbackValue={x:Null}}" />
+        <Button x:Name="SelectPhoto" Content="{l:Str Photo_SelectButton}" Command="{Binding Photos.SelectCommand, FallbackValue={x:Null}}" />
+        <Button x:Name="DeletePhoto" Content="{l:Str Photo_Delete}" Command="{Binding Photos.DeleteCommand, FallbackValue={x:Null}}" />
+      </StackPanel>
+      <TabStrip DockPanel.Dock="Top" SelectedIndex="{Binding Photos.Index, FallbackValue=0}" Margin="0,0,0,4">
+        <TabStripItem Content="{l:Str Db_TabPicture}" />
+        <TabStripItem Content="{l:Str Db_TabDetailPicture}" />
+      </TabStrip>
+      <Image Stretch="Uniform" Cursor="Hand" Source="{Binding Photos.Image, FallbackValue={x:Null}}" Tapped="OnPhotoTapped" />
+    </DockPanel>
+    <TextBox AutomationProperties.Name="{l:Str GunDb_Description}" x:Name="NotesBox" DockPanel.Dock="Bottom" Height="{l:Scaled 100}" Margin="0,8,0,0" AcceptsReturn="True"
+             TextWrapping="Wrap" IsVisible="{Binding HasNotes}" Text="{Binding Notes}"
+             PlaceholderText="{l:Str GunDb_Description}" />
+    <v:PropertyGrid Rows="{Binding Fields}" />
+  </DockPanel>
+</Window>

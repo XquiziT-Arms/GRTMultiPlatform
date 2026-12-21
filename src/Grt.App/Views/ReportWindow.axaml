@@ -1,0 +1,34 @@
+<!-- Copyright © 2026 XquiziT Arms. Licensed under the GNU General Public License v3.0; see LICENSE and NOTICE. -->
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:v="using:Grt.App.Views"
+        xmlns:vm="using:Grt.App.ViewModels"
+        xmlns:l="using:Grt.App"
+        x:Class="Grt.App.Views.ReportWindow"
+        x:DataType="vm:ReportViewModel"
+        Title="{Binding Title}"
+        Width="{l:Scaled 980}" Height="{l:Scaled 760}" MinWidth="{l:Scaled 300}" MinHeight="{l:Scaled 200}" Background="{DynamicResource GrtPaperBg}">
+  <Window.KeyBindings>
+    <KeyBinding Gesture="{OnPlatform Default=Ctrl+P, macOS=Cmd+P}" Command="{Binding PrintCommand}" />
+  </Window.KeyBindings>
+  <DockPanel>
+    <!-- wraps in a narrow window or a long translation, as the main toolbar does -->
+    <WrapPanel x:Name="Toolbar" DockPanel.Dock="Top" Orientation="Horizontal" Classes="toolbar text" Margin="4">
+      <Button Tag="arrow_left" Content="{l:Str Report_Back}" Command="{Binding BackCommand}" IsEnabled="{Binding CanGoBack}" />
+      <Button Tag="arrow_right" Content="{l:Str Report_Forward}" Command="{Binding ForwardCommand}" IsEnabled="{Binding CanGoForward}" />
+      <Button Tag="home" Content="{l:Str Report_Home}" Command="{Binding HomeCommand}" />
+      <Button Tag="file_pdf" Content="{l:Str Report_SavePdf}" Command="{Binding SavePdfCommand}" />
+      <Button Tag="printer" Content="{l:Str Report_Print}" Command="{Binding PrintCommand}" />
+      <Button x:Name="EditButton" Content="{l:Str Report_Edit}" Command="{Binding EditPageCommand}" />
+      <TextBlock VerticalAlignment="Center" Margin="12,0,4,0" Text="{l:Str Rd_Design}" IsVisible="{Binding HasDesigns}" />
+      <ComboBox AutomationProperties.Name="{l:Str Rd_Design}" x:Name="DesignBox" VerticalAlignment="Center" MinWidth="160" IsVisible="{Binding HasDesigns}"
+                ItemsSource="{Binding DesignNames}" SelectedItem="{Binding SelectedDesign}"
+                PlaceholderText="{l:Str Assist_Ps_Select}" />
+      <Button x:Name="DesignerButton" Content="{l:Str Cmd_ReportDesigner}" IsVisible="{Binding HasDesigns}"
+              Command="{Binding DesignerCommand}" />
+    </WrapPanel>
+    <ScrollViewer x:Name="Scroller" HorizontalScrollBarVisibility="Disabled">
+      <v:DokuPageView x:Name="Page" Margin="16" />
+    </ScrollViewer>
+  </DockPanel>
+</Window>

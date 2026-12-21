@@ -1,0 +1,87 @@
+<!-- Copyright © 2026 XquiziT Arms. Licensed under the GNU General Public License v3.0; see LICENSE and NOTICE. -->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:l="using:Grt.App"
+             xmlns:vm="using:Grt.App.ViewModels"
+             xmlns:v="using:Grt.App.Views"
+             x:Class="Grt.App.Views.DocumentView"
+             x:DataType="vm:DocumentViewModel">
+  <DockPanel>
+    <!-- A double-click shows the load in the file manager; Transparent so the whole line takes it. -->
+    <!-- The active tab's text color, as GRT's flat tab field draws its file path bar (TextColor). Small, so it
+         reads as a breadcrumb (the colour stays a report). -->
+    <TextBlock x:Name="PathLine" Classes="small" DockPanel.Dock="Top" Text="{Binding PathText}" ToolTip.Tip="{Binding PathTip}"
+               DoubleTapped="OnPathDoubleTapped" Background="Transparent" TextTrimming="CharacterEllipsis" Margin="6,3,6,1" Foreground="{DynamicResource TabItemHeaderForegroundSelected}" />
+    <!-- GRT's info line: the help of the property row under the mouse; lined up with the path, a little air below.
+         A long help wraps (CBTO, BBTO) rather than running off the window. The line is always two
+         lines tall, so the panels below never move as the mouse goes from a short help to a long one; a help that
+         needs more than two lines (a very narrow window) ends in "…". -->
+    <!-- View ▸ Inspector / Tool Tips off hides the line, so the panels move up into its room; on, a
+         help shows once the mouse rests on its row (DocumentView.InfoSettle). -->
+    <DockPanel x:Name="InfoBar" DockPanel.Dock="Top" Margin="6,1,6,4"
+               IsVisible="{Binding $parent[Window].((vm:MainWindowViewModel)DataContext).Inspector, FallbackValue=True}">
+      <PathIcon x:Name="ExpertMark" DockPanel.Dock="Left" Data="{StaticResource IconExpert}" Width="{l:Scaled 16}" Height="{l:Scaled 14}"
+                Foreground="{DynamicResource GrtInfo}" Margin="0,0,6,0" />
+      <!-- GRT's ◇ "i": the line holds a message. -->
+      <Border x:Name="InfoIcon" DockPanel.Dock="Left" Width="{l:Scaled 11}" Height="{l:Scaled 11}" Margin="3,0,8,0" RenderTransform="rotate(45deg)"
+              Background="{DynamicResource GrtAccent}" BorderBrush="White" BorderThickness="1"
+              IsVisible="{Binding #InfoLine.Text, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+        <TextBlock Text="i" RenderTransform="rotate(-45deg)" Foreground="White" FontSize="{l:FontSize 10}" FontWeight="Bold"
+                   HorizontalAlignment="Center" VerticalAlignment="Center" />
+      </Border>
+      <Panel>
+        <!-- not shown: holds the line at two lines of the current text size. The ∅ (a fallback font's taller
+             line, as in the measure note's Barrel ∅ and Projectile ∅) is in it, so such a line never grows the bar. -->
+        <TextBlock x:Name="InfoLineRoom" Text="∅&#x2003;&#10;∅&#x2003;" Opacity="0" IsHitTestVisible="False" />
+        <TextBlock x:Name="InfoLine" VerticalAlignment="Center" Foreground="{DynamicResource GrtInfo}" TextWrapping="Wrap"
+                   MaxLines="2" TextTrimming="CharacterEllipsis" />
+        <!-- GMP's: with no help shown, the inputs still to measure with the user's own gun and components -->
+        <TextBlock VerticalAlignment="Center" Foreground="{DynamicResource GrtMeasure}" TextWrapping="Wrap" Text="{Binding MeasureNote}"
+                   MaxLines="2" TextTrimming="CharacterEllipsis"
+                   IsVisible="{Binding #InfoLine.Text, Converter={x:Static StringConverters.IsNullOrEmpty}}" />
+      </Panel>
+    </DockPanel>
+    <!-- GRT's panels, left to right: compact list, caliber/gun over the cartridge drawing, projectile over
+         propellant, results. View ▸ Show property fields ▸ picks which are shown (DocumentView.ApplyPanels sets the
+         columns); dragged splits are kept per mode (PaneSplits), View ▸ Reset Window Positions puts them back. -->
+    <!-- A window narrower than the panels' smallest widths scrolls sideways instead of cutting
+         the results off; FitPanels gives the grid the window's width, or the smallest widths when that is more. -->
+    <ScrollViewer x:Name="PanelScroll" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled"
+                  SizeChanged="OnPanelScrollSizeChanged">
+    <Grid x:Name="PanelGrid" Margin="6,0,6,6">
+      <v:PropertyGrid x:Name="CompactGrid" Classes="pane" NarrowValues="True" Rows="{Binding CompactShownRows}" />
+      <Grid x:Name="LeftColumn" RowDefinitions="*,6,*">
+        <v:PropertyGrid x:Name="LeftGrid" Classes="pane" Heading="{l:Str Panel_Caliber}" NarrowValues="True" Grid.Row="0" Rows="{Binding LeftRows}" />
+        <GridSplitter x:Name="LeftSplit" Grid.Row="1" ResizeDirection="Rows" Background="{DynamicResource GrtWindowBg}" />
+        <!-- GRT's Cartridge | Chamber tabs (cdiaTabs, the app-wide ViewDrawingActive pref). -->
+        <Border x:Name="DrawingPane" Classes="pane" Grid.Row="2">
+          <DockPanel>
+          <TabStrip x:Name="DrawingTabs" Classes="underline" DockPanel.Dock="Top"
+                    SelectedIndex="{Binding $parent[Window].((vm:MainWindowViewModel)DataContext).DrawingActive, FallbackValue=0, Mode=TwoWay}">
+            <TabStripItem Content="{l:Str Cd_TabCartridge}" />
+            <TabStripItem Content="{l:Str Cd_TabChamber}" />
+          </TabStrip>
+          <v:CartridgeDrawingView x:Name="Drawing" ShowZoomIcon="True" ShowExportIcon="True" Document="{Binding Document}" Units="{Binding Units}"
+              Kind="{Binding $parent[Window].((vm:MainWindowViewModel)DataContext).DrawingKind, FallbackValue=Cartridge}"
+              Dimensioning="{Binding $parent[Window].((vm:MainWindowViewModel)DataContext).Dimensioning, FallbackValue=True}"
+              ValuesTable="{Binding $parent[Window].((vm:MainWindowViewModel)DataContext).ValuesTable, FallbackValue=True}"
+              Effect3D="{Binding $parent[Window].((vm:MainWindowViewModel)DataContext).Effect3D, FallbackValue=False}"
+              Glow="{Binding $parent[Window].((vm:MainWindowViewModel)DataContext).Glow, FallbackValue=False}" />
+          </DockPanel>
+        </Border>
+      </Grid>
+      <Grid x:Name="MiddleColumn" RowDefinitions="*,6,*">
+        <v:PropertyGrid x:Name="ProjectileGrid" Classes="pane" Heading="{l:Str Panel_Projectile}" NarrowValues="True" Grid.Row="0" Rows="{Binding ProjectileShownRows}" />
+        <GridSplitter x:Name="MiddleSplit" Grid.Row="1" ResizeDirection="Rows" Background="{DynamicResource GrtWindowBg}" />
+        <v:PropertyGrid x:Name="PropellantGrid" Classes="pane" Heading="{l:Str Panel_Propellant}" NarrowValues="True" Grid.Row="2" Rows="{Binding PropellantShownRows}" />
+      </Grid>
+      <Border x:Name="ResultsColumn" Classes="pane">
+        <v:ResultsView />
+      </Border>
+      <GridSplitter x:Name="Split1" ResizeDirection="Columns" Background="{DynamicResource GrtWindowBg}" />
+      <GridSplitter x:Name="Split2" ResizeDirection="Columns" Background="{DynamicResource GrtWindowBg}" />
+      <GridSplitter x:Name="Split3" ResizeDirection="Columns" Background="{DynamicResource GrtWindowBg}" />
+    </Grid>
+    </ScrollViewer>
+  </DockPanel>
+</UserControl>

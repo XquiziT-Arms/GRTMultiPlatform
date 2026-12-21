@@ -1,0 +1,21 @@
+# Vivacity of Lovex's powders from Explosia's 2020 reloading guide, published online; 600 mm barrels (650 mm for the
+# magnums, as the guide says); fitted, per powder, to the muzzle speeds of ten max loads, fewer where the maker
+# publishes fewer, in BNP1 mode at GMP's defaults (pressure exponent 0.9, British pressure ratio): least squares on
+# the relative speed misses. The loads: case 95 to 105 % full and at least 95 % burnt at the muzzle, one load per
+# cartridge first; where there are too few, the loads that miss these limits least. Not from the book:
+# bnp1-book-powders.csv keeps Table A4.1, and the base and the GRT names come from its row with the same maker and
+# powder. vivacity is per second per 100 bar (book units); ref_bar is the burn law's reference pressure it was fitted
+# at (Bnp1Book rescales it to Bnp1Model.ReferencePressure).
+# S040-01 is not in the book; base and names from bnp1-extra-powders.csv.
+maker,powder,vivacity,ref_bar
+Lovex,D063,78.21,2500
+Lovex,D073.4,54.52,2500
+Lovex,D073.5,53.93,2500
+Lovex,D073.6,49.89,2500
+Lovex,S040-01,150.84,2500
+Lovex,S053,103.19,2500
+Lovex,S060,65.76,2500
+Lovex,S062,51.72,2500
+Lovex,S065,49.11,2500
+Lovex,S070,40.92,2500
+Lovex,S071,43.91,2500

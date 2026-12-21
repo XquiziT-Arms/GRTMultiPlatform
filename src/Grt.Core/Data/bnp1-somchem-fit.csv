@@ -1,0 +1,20 @@
+# Vivacity of Somchem's powders from Somchem's online load data (somchemreload.com, its three rifle sections:
+# conventional, monolithic and Barnes TSX bullets; fetched); rifle loads only, 24-inch barrels. Compressed:
+# a charge marked * (the site gives no legend) or a Barnes TSX load density over 100%. The TSX section gives COL in
+# inches to 0.1 inch. Vivacity is fitted, per powder, to the muzzle speeds of ten max loads, fewer where the maker
+# publishes fewer, in BNP1 mode at GMP's defaults (pressure exponent 0.9, British pressure ratio): least squares on
+# the relative speed misses. The loads: case 95 to 105 % full and at least 95 % burnt at the muzzle, one load per
+# cartridge first; where there are too few, the loads that miss these limits least. Not from the book:
+# bnp1-book-powders.csv keeps Table A4.1, and the base and the GRT names come from its row with the same maker and
+# powder. vivacity is per second per 100 bar (book units); ref_bar is the burn law's reference pressure it was fitted
+# at (Bnp1Book rescales it to Bnp1Model.ReferencePressure).
+# S265, S355 and S361 are not in the book; base and names from bnp1-extra-powders.csv.
+maker,powder,vivacity,ref_bar
+Somchem,S265,105.56,2500
+Somchem,S321,51.85,2500
+Somchem,S335,58.56,2500
+Somchem,S341,45.68,2500
+Somchem,S355,52.68,2500
+Somchem,S361,36.88,2500
+Somchem,S365,48.67,2500
+Somchem,S385,41.84,2500

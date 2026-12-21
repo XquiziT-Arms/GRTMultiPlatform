@@ -1,0 +1,39 @@
+<!-- Copyright © 2026 XquiziT Arms. Licensed under the GNU General Public License v3.0; see LICENSE and NOTICE. -->
+<!-- GRT's SetTextAndToolbarSizeWin: GUI text, diagram text and toolbar size in percent, Apply / Cancel / OK -->
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:l="using:Grt.App"
+        xmlns:vm="using:Grt.App.ViewModels"
+        x:Class="Grt.App.Views.TextSizeWindow"
+        x:DataType="vm:TextSizeViewModel"
+        Title="{l:Str Look_TextSizeTitle}" SizeToContent="WidthAndHeight" CanResize="False"
+        WindowStartupLocation="CenterOwner">
+  <Window.Styles>
+    <Style Selector="Grid.inputs > :is(Control)">
+      <Setter Property="Margin" Value="4,3" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Grid.inputs > TextBox">
+      <Setter Property="HorizontalContentAlignment" Value="Right" />
+      <Setter Property="Width" Value="{l:Scaled 80}" />
+    </Style>
+  </Window.Styles>
+  <DockPanel Margin="12">
+    <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="12" Margin="0,14,0,0">
+      <Button Content="{l:Str Look_Apply}" MinWidth="90" HorizontalContentAlignment="Center" Click="OnApply" />
+      <Button Content="{l:Str Cancel}" MinWidth="90" HorizontalContentAlignment="Center" IsCancel="True" Click="OnCancel" />
+      <Button Content="{l:Str Ok}" MinWidth="90" HorizontalContentAlignment="Center" IsDefault="True" Click="OnOk" />
+    </StackPanel>
+    <Grid Classes="inputs" ColumnDefinitions="Auto,Auto,Auto" RowDefinitions="Auto,Auto,Auto">
+      <TextBlock Grid.Row="0" Text="{l:Str Look_GuiText}" />
+      <TextBox AutomationProperties.Name="{l:Str Look_GuiText}" Grid.Row="0" Grid.Column="1" Text="{Binding GuiText}" />
+      <TextBlock Grid.Row="0" Grid.Column="2" Text="%" />
+      <TextBlock Grid.Row="1" Text="{l:Str Look_DiagramText}" />
+      <TextBox AutomationProperties.Name="{l:Str Look_DiagramText}" Grid.Row="1" Grid.Column="1" Text="{Binding DiagramText}" />
+      <TextBlock Grid.Row="1" Grid.Column="2" Text="%" />
+      <TextBlock Grid.Row="2" Text="{l:Str Look_Toolbar}" />
+      <TextBox AutomationProperties.Name="{l:Str Look_Toolbar}" Grid.Row="2" Grid.Column="1" Text="{Binding Toolbar}" />
+      <TextBlock Grid.Row="2" Grid.Column="2" Text="%" />
+    </Grid>
+  </DockPanel>
+</Window>

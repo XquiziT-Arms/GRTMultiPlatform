@@ -1,0 +1,54 @@
+<!-- Copyright © 2026 XquiziT Arms. Licensed under the GNU General Public License v3.0; see LICENSE and NOTICE. -->
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:l="using:Grt.App"
+        xmlns:vm="using:Grt.App.ViewModels"
+        x:Class="Grt.App.Views.InfoMaterialWindow"
+        x:DataType="vm:InfoMaterialViewModel"
+        Title="{l:Str InfoMaterial_Title}" Width="{l:Scaled 980}" Height="{l:Scaled 820}" MinWidth="{l:Scaled 500}" MinHeight="{l:Scaled 500}" WindowStartupLocation="CenterOwner">
+  <Window.Styles>
+    <!-- GRT's strip: pictures on slate, the picked cell lighter -->
+    <Style Selector="ListBox#Strip ListBoxItem">
+      <Setter Property="Padding" Value="4,10" />
+      <Setter Property="Background" Value="Transparent" />
+    </Style>
+    <Style Selector="ListBox#Strip ListBoxItem:pointerover /template/ ContentPresenter">
+      <Setter Property="Background" Value="#30FFFFFF" />
+    </Style>
+    <Style Selector="ListBox#Strip ListBoxItem:selected /template/ ContentPresenter">
+      <Setter Property="Background" Value="#8A9AAC" />
+    </Style>
+  </Window.Styles>
+  <!-- GRT's InfoGmaterialWin: framed group "◇ Info - …", its text, the strip, then the picked type large -->
+  <DockPanel Margin="10">
+    <Button DockPanel.Dock="Bottom" HorizontalAlignment="Right" MinWidth="140" Margin="0,10,0,0" HorizontalContentAlignment="Center"
+            Content="{l:Str Info_Close}" IsCancel="True" IsDefault="True" Click="OnClose" />
+    <Border BorderBrush="{DynamicResource GrtDerived}" BorderThickness="1" CornerRadius="3" Padding="12,8,12,12">
+      <DockPanel>
+        <StackPanel DockPanel.Dock="Top" Spacing="8">
+          <StackPanel Orientation="Horizontal" Spacing="6">
+            <Image Source="/Assets/Icons/icn_info_rhombus_32x32.png" Width="20" Height="20" />
+            <TextBlock Text="{l:Str InfoMaterial_Title}" VerticalAlignment="Center" />
+          </StackPanel>
+          <TextBlock Text="{l:Str InfoMaterial_Descr}" TextWrapping="Wrap" />
+          <ListBox x:Name="Strip" Margin="0,16,0,0" Background="{DynamicResource GrtHeaderBg}" ItemsSource="{Binding Types}" SelectedIndex="{Binding SelectedIndex}"
+                   ScrollViewer.HorizontalScrollBarVisibility="Auto">
+            <ListBox.ItemsPanel>
+              <ItemsPanelTemplate><StackPanel Orientation="Horizontal" /></ItemsPanelTemplate>
+            </ListBox.ItemsPanel>
+            <ListBox.ItemTemplate>
+              <DataTemplate x:DataType="vm:BulletType">
+                <Image Source="{Binding Picture}" Width="56" Height="112" ToolTip.Tip="{Binding Name}" />
+              </DataTemplate>
+            </ListBox.ItemTemplate>
+          </ListBox>
+        </StackPanel>
+        <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,*" Margin="0,12,0,0">
+          <TextBlock Grid.Column="1" Text="{Binding Selected.Name}" FontSize="{l:FontSize 24}" Margin="24,0,0,12" />
+          <Image x:Name="Big" Grid.Row="1" Source="{Binding Selected.Picture}" Width="200" Height="400" VerticalAlignment="Top" />
+          <TextBlock x:Name="Text" Grid.Row="1" Grid.Column="1" TextWrapping="Wrap" FontSize="{l:FontSize 16}" Margin="24,40,0,0" />
+        </Grid>
+      </DockPanel>
+    </Border>
+  </DockPanel>
+</Window>

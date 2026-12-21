@@ -1,0 +1,158 @@
+<!-- Copyright © 2026 XquiziT Arms. Licensed under the GNU General Public License v3.0; see LICENSE and NOTICE. -->
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:l="using:Grt.App"
+        xmlns:v="using:Grt.App.Views"
+        xmlns:vm="using:Grt.App.ViewModels"
+        x:Class="Grt.App.Views.ObtAutoFitWindow"
+        x:DataType="vm:ObtAutoFitViewModel"
+        Title="{l:Str AutoFit_Title}" Width="{l:Scaled 860}" Height="{l:Scaled 760}" WindowStartupLocation="CenterOwner">
+  <Window.Styles>
+    <Style Selector="Grid.row > TextBlock">
+      <Setter Property="Margin" Value="6,2" />
+      <Setter Property="HorizontalAlignment" Value="Right" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Grid.row > TextBlock.name">
+      <Setter Property="HorizontalAlignment" Value="Left" />
+    </Style>
+    <Style Selector="Grid.head > TextBlock">
+      <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+    <Style Selector="TextBlock.warning">
+      <Setter Property="Foreground" Value="{DynamicResource GrtDanger}" />
+    </Style>
+    <Style Selector="TextBlock.good">
+      <Setter Property="Foreground" Value="{DynamicResource GrtGood}" />
+    </Style>
+    <Style Selector="Button.wizard">
+      <Setter Property="MinWidth" Value="{l:Scaled 130}" />
+      <Setter Property="HorizontalContentAlignment" Value="Center" />
+      <Setter Property="Padding" Value="12,4" />
+    </Style>
+  </Window.Styles>
+  <DockPanel Margin="12">
+    <!-- the step and what to do on it -->
+    <StackPanel DockPanel.Dock="Top" Spacing="4" Margin="0,0,0,8">
+      <TextBlock x:Name="StepTitle" Text="{Binding StepTitle}" FontWeight="SemiBold" FontSize="{l:FontSize 15}" />
+      <TextBlock x:Name="StepHelp" Text="{Binding StepHelp}" TextWrapping="Wrap" />
+      <TextBlock x:Name="OriginText" Text="{Binding OriginText}" TextWrapping="Wrap" Opacity="0.8" IsVisible="{Binding !IsResult}" />
+      <!-- which models to fit (both ticked at first) and which one the table shows -->
+      <WrapPanel Orientation="Horizontal" Margin="0,4,0,0">
+        <TextBlock Text="{l:Str AutoFit_FitWith}" VerticalAlignment="Center" Margin="0,0,8,0" />
+        <CheckBox x:Name="FitGordonsBox" Content="{l:Str AutoFit_ModelGordons}" IsChecked="{Binding FitGordons}"
+                  IsHitTestVisible="{Binding IsPick}" Margin="0,0,12,0" />
+        <CheckBox x:Name="FitKolbeBox" Content="{l:Str AutoFit_ModelKolbe}" IsChecked="{Binding FitKolbe}"
+                  IsEnabled="{Binding KolbeAvailable}" IsHitTestVisible="{Binding IsPick}" Margin="0,0,24,0" />
+        <StackPanel Orientation="Horizontal" IsVisible="{Binding CanShowBoth}">
+          <TextBlock Text="{l:Str AutoFit_Show}" VerticalAlignment="Center" Margin="0,0,8,0" />
+          <RadioButton x:Name="ShowGordonsButton" GroupName="AutoFitShow" Content="{l:Str AutoFit_ModelGordons}"
+                       IsChecked="{Binding ShowGordons}" Margin="0,0,12,0" />
+          <RadioButton x:Name="ShowKolbeButton" GroupName="AutoFitShow" Content="{l:Str AutoFit_ModelKolbe}"
+                       IsChecked="{Binding ShowKolbe}" />
+        </StackPanel>
+      </WrapPanel>
+      <TextBlock x:Name="KolbeNote" Text="{Binding KolbeNote}" TextWrapping="Wrap" Opacity="0.8"
+                 IsVisible="{Binding KolbeNote, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+    </StackPanel>
+    <!-- the buttons of each step -->
+    <DockPanel DockPanel.Dock="Bottom" Margin="0,10,0,0">
+      <StackPanel Orientation="Horizontal" Spacing="10" IsVisible="{Binding IsPick}" HorizontalAlignment="Right" DockPanel.Dock="Right">
+        <Button x:Name="CancelButton" Classes="wizard" Content="{l:Str Cancel}" IsCancel="True" Command="{Binding CloseCommand}" />
+        <Button x:Name="FitButton" Classes="wizard" Content="{l:Str AutoFit_Fit}" IsDefault="True" Command="{Binding FitCommand}" />
+      </StackPanel>
+      <StackPanel Orientation="Horizontal" Spacing="10" IsVisible="{Binding IsFitting}" HorizontalAlignment="Right" DockPanel.Dock="Right">
+        <Button x:Name="StopButton" Classes="wizard" Content="{l:Str AutoFit_Stop}" Command="{Binding StopCommand}" />
+      </StackPanel>
+      <StackPanel Orientation="Horizontal" Spacing="10" IsVisible="{Binding IsResult}" HorizontalAlignment="Right" DockPanel.Dock="Right">
+        <Button x:Name="BackButton" Classes="wizard" Content="{l:Str AutoFit_Back}" Command="{Binding BackCommand}" />
+        <Button x:Name="DontUseButton" Classes="wizard" Content="{l:Str AutoFit_DontUse}" Command="{Binding CloseCommand}" />
+        <Button x:Name="UseButton" Classes="wizard" Content="{l:Str AutoFit_Use}" IsEnabled="{Binding CanUse}" Command="{Binding UseCommand}" />
+      </StackPanel>
+      <Panel />
+    </DockPanel>
+    <!-- step 2: the fit running -->
+    <StackPanel DockPanel.Dock="Bottom" Spacing="4" IsVisible="{Binding IsFitting}" Margin="0,8,0,0">
+      <ProgressBar x:Name="FitProgress" Minimum="0" Maximum="1" Value="{Binding Progress}" Height="{l:Scaled 14}" />
+      <TextBlock x:Name="ProgressText" Text="{Binding ProgressText}" />
+    </StackPanel>
+    <!-- step 3: the verdict, the range, what changed, the name -->
+    <StackPanel DockPanel.Dock="Bottom" Spacing="4" IsVisible="{Binding IsResult}" Margin="0,8,0,0">
+      <SelectableTextBlock x:Name="Verdict" Text="{Binding Verdict}" TextWrapping="Wrap" FontWeight="SemiBold"
+                           Foreground="{DynamicResource GrtDanger}" IsVisible="{Binding !VerdictGood}" />
+      <SelectableTextBlock x:Name="VerdictGood" Text="{Binding Verdict}" TextWrapping="Wrap" FontWeight="SemiBold"
+                           Foreground="{DynamicResource GrtGood}" IsVisible="{Binding VerdictGood}" />
+      <TextBlock x:Name="RangeText" Text="{Binding RangeText}" TextWrapping="Wrap" />
+      <TextBlock Text="{l:Str AutoFit_Changes}" Margin="0,4,0,0" />
+      <ItemsControl x:Name="ChangeList" ItemsSource="{Binding Changes}" Margin="12,0,0,0">
+        <ItemsControl.ItemTemplate>
+          <DataTemplate x:DataType="x:String">
+            <TextBlock Text="{Binding}" />
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+      <TextBlock x:Name="SaveText" Text="{Binding SaveText}" TextWrapping="Wrap" Margin="0,4,0,0" />
+    </StackPanel>
+    <!-- step 1: the suggestion, the ticked strings' gaps, any warning -->
+    <StackPanel DockPanel.Dock="Bottom" Spacing="4" IsVisible="{Binding IsPick}" Margin="0,8,0,0">
+      <TextBlock x:Name="CheckingText" Text="{l:Str AutoFit_Checking}" IsVisible="{Binding Checking}" />
+      <TextBlock x:Name="SuggestionText" Text="{Binding SuggestionText}" TextWrapping="Wrap" />
+      <TextBlock x:Name="PickText" Text="{Binding PickText}" TextWrapping="Wrap" />
+      <TextBlock x:Name="WarningText" Classes="warning" Text="{Binding Warning}" TextWrapping="Wrap" IsVisible="{Binding HasWarning}" />
+    </StackPanel>
+    <!-- the chart (original powder on step 1, fitted on step 3) and the strings -->
+    <Grid RowDefinitions="*,Auto,Auto" Grid.IsSharedSizeScope="True">
+      <v:ChronoVsSimChart x:Name="Chart" MinHeight="200" Points="{Binding Points}"
+                          ChargeUnit="{Binding ChargeUnit}" VelocityUnit="{Binding VelocityUnit}" />
+      <Grid Grid.Row="1" Classes="row head" Margin="0,8,0,0">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="Auto" SharedSizeGroup="t" />
+          <ColumnDefinition Width="*" MinWidth="{l:Scaled 110}" />
+          <ColumnDefinition Width="Auto" MinWidth="{l:Scaled 70}" SharedSizeGroup="c1" />
+          <ColumnDefinition Width="Auto" MinWidth="{l:Scaled 70}" SharedSizeGroup="c2" />
+          <ColumnDefinition Width="Auto" MinWidth="{l:Scaled 70}" SharedSizeGroup="c3" />
+          <ColumnDefinition Width="Auto" MinWidth="{l:Scaled 60}" SharedSizeGroup="c4" />
+          <ColumnDefinition Width="Auto" MinWidth="{l:Scaled 70}" SharedSizeGroup="c5" />
+          <ColumnDefinition Width="Auto" MinWidth="{l:Scaled 60}" SharedSizeGroup="c6" />
+        </Grid.ColumnDefinitions>
+        <TextBlock Grid.Column="0" Classes="name" Text="{l:Str AutoFit_Use_Column}" />
+        <TextBlock Grid.Column="1" Classes="name" Text="{l:Str ChronoVsSim_Name}" />
+        <TextBlock Grid.Column="2" Text="{Binding ChargeHeader}" />
+        <TextBlock Grid.Column="3" Text="{Binding MuzzleHeader}" />
+        <TextBlock Grid.Column="4" Text="{Binding SimHeader}" />
+        <TextBlock Grid.Column="5" Text="{l:Str AutoFit_Gap}" ToolTip.Tip="{l:Str AutoFit_GapTip}" />
+        <TextBlock Grid.Column="6" Text="{Binding SimAfterHeader}" IsVisible="{Binding IsResult}" />
+        <TextBlock Grid.Column="7" Text="{l:Str AutoFit_GapAfter}" ToolTip.Tip="{l:Str AutoFit_GapTip}" IsVisible="{Binding IsResult}" />
+      </Grid>
+      <ScrollViewer Grid.Row="2" MaxHeight="{l:Scaled 220}" VerticalScrollBarVisibility="Auto">
+        <ItemsControl x:Name="RowList" ItemsSource="{Binding Rows}">
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="vm:AutoFitRow">
+              <Grid Classes="row">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="Auto" SharedSizeGroup="t" />
+                  <ColumnDefinition Width="*" MinWidth="{l:Scaled 110}" />
+                  <ColumnDefinition Width="Auto" MinWidth="{l:Scaled 70}" SharedSizeGroup="c1" />
+                  <ColumnDefinition Width="Auto" MinWidth="{l:Scaled 70}" SharedSizeGroup="c2" />
+                  <ColumnDefinition Width="Auto" MinWidth="{l:Scaled 70}" SharedSizeGroup="c3" />
+                  <ColumnDefinition Width="Auto" MinWidth="{l:Scaled 60}" SharedSizeGroup="c4" />
+                  <ColumnDefinition Width="Auto" MinWidth="{l:Scaled 70}" SharedSizeGroup="c5" />
+                  <ColumnDefinition Width="Auto" MinWidth="{l:Scaled 60}" SharedSizeGroup="c6" />
+                </Grid.ColumnDefinitions>
+                <CheckBox Grid.Column="0" IsChecked="{Binding IsTicked}" IsEnabled="{Binding CanTick}" Margin="6,0"
+                          AutomationProperties.Name="{Binding Name}" />
+                <TextBlock Grid.Column="1" Classes="name" Text="{Binding Name}" />
+                <TextBlock Grid.Column="2" Text="{Binding Charge}" />
+                <TextBlock Grid.Column="3" Text="{Binding Muzzle}" />
+                <TextBlock Grid.Column="4" Text="{Binding Sim}" />
+                <TextBlock Grid.Column="5" Text="{Binding Gap}" />
+                <TextBlock Grid.Column="6" Text="{Binding SimAfter}" IsVisible="{Binding $parent[Window].((vm:ObtAutoFitViewModel)DataContext).IsResult}" />
+                <TextBlock Grid.Column="7" Text="{Binding GapAfter}" IsVisible="{Binding $parent[Window].((vm:ObtAutoFitViewModel)DataContext).IsResult}" />
+              </Grid>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </ScrollViewer>
+    </Grid>
+  </DockPanel>
+</Window>

@@ -1,0 +1,107 @@
+<!-- Copyright © 2026 XquiziT Arms. Licensed under the GNU General Public License v3.0; see LICENSE and NOTICE. -->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:l="using:Grt.App"
+             xmlns:vm="using:Grt.App.ViewModels"
+             xmlns:v="using:Grt.App.Views"
+             x:Class="Grt.App.Views.DiagramHeaderView"
+             x:DataType="vm:DocumentViewModel">
+  <UserControl.Styles>
+    <Style Selector="TextBlock.pressure"><Setter Property="Foreground" Value="{DynamicResource GrtPressure}" /></Style>
+    <Style Selector="TextBlock.velocity"><Setter Property="Foreground" Value="{DynamicResource GrtVelocity}" /></Style>
+    <Style Selector="TextBlock.energy"><Setter Property="Foreground" Value="{DynamicResource GrtGas}" /></Style>
+    <Style Selector="TextBlock.time"><Setter Property="Foreground" Value="{DynamicResource GrtTime}" /></Style>
+    <!-- GRT's heading size; on screen (the Results tab, class "screen") the title is the Title size and the key
+         values SemiBold; an exported picture keeps GRT's look -->
+    <Style Selector="TextBlock#ResultTitle"><Setter Property="FontSize" Value="{l:FontSize 16}" /></Style>
+    <Style Selector="v|DiagramHeaderView.screen TextBlock#ResultTitle">
+      <Setter Property="FontSize" Value="{DynamicResource GrtFontSizeTitle}" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+    <Style Selector="v|DiagramHeaderView.screen Run.value"><Setter Property="FontWeight" Value="SemiBold" /></Style>
+    <!-- Peak pressure and muzzle velocity big, on screen only; an exported picture keeps GRT's look -->
+    <Style Selector="ItemsControl#Headline"><Setter Property="IsVisible" Value="False" /></Style>
+    <Style Selector="v|DiagramHeaderView.screen ItemsControl#Headline"><Setter Property="IsVisible" Value="True" /></Style>
+    <!-- GRT's ruler after a result value, shown while the mouse is over its row; looks as the
+         property grid's rulers. The big line has none: the toolbar's units button and these rulers set the same
+         result units, so it follows them. -->
+    <Style Selector="v|SummaryList Button.ruler">
+      <Setter Property="MinWidth" Value="0" />
+      <Setter Property="MinHeight" Value="0" />
+      <Setter Property="Padding" Value="1,0" />
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="BorderThickness" Value="0" />
+      <Setter Property="CornerRadius" Value="0" />
+      <Setter Property="HorizontalContentAlignment" Value="Center" />
+      <Setter Property="VerticalContentAlignment" Value="Center" />
+    </Style>
+    <Style Selector="v|SummaryList Button.ruler PathIcon">
+      <Setter Property="Width" Value="{l:Scaled 13}" />
+      <Setter Property="Height" Value="{l:Scaled 13}" />
+      <Setter Property="Foreground" Value="{DynamicResource GrtDerived}" />
+    </Style>
+  </UserControl.Styles>
+  <v:ChartBesidePanel>
+    <StackPanel>
+      <!-- GRT's "Title & Summary" when one is configured, else the built-in heading -->
+      <TextBlock x:Name="ModelLabel" Text="{Binding ModelLabel}" IsVisible="{Binding HasModelLabel}" FontWeight="SemiBold"
+                 Foreground="{DynamicResource GrtText}" TextTrimming="CharacterEllipsis" />
+      <v:SummaryHeadingView x:Name="SummaryHeading" Lines="{Binding SummaryHeading}"
+                            IsVisible="{Binding HasSummaryHeading}" />
+      <StackPanel Spacing="1" IsVisible="{Binding !HasSummaryHeading}">
+        <TextBlock x:Name="ResultTitle" Text="{Binding ResultTitle}"
+                   Foreground="{DynamicResource GrtText}" TextTrimming="CharacterEllipsis" />
+        <ItemsControl x:Name="ResultLine1" ItemsSource="{Binding ResultLine1}" />
+        <ItemsControl x:Name="ResultLine2" ItemsSource="{Binding ResultLine2}" />
+        <Border Height="1" Margin="0,3,0,0" Background="{DynamicResource GrtHeaderBg}" />
+        <StackPanel.DataTemplates>
+          <DataTemplate DataType="vm:ResultPart" x:DataType="vm:ResultPart">
+            <!-- one line: whitespace between Runs would render as a space; a part longer than the line wraps
+                 instead of running under the propellant chart. Not clipped at its box (a TextBlock is by
+                 default): Inter has no italic face, so the slanted value overhangs its advance, and a part that ends
+                 on the value lost half its last letter -->
+            <TextBlock TextWrapping="Wrap" ClipToBounds="False"><Run Text="{Binding Label}" /><Run Text=": " /><Run Classes="value" Text="{Binding Value}" FontStyle="Italic" /><Run Text="{Binding Tail}" /></TextBlock>
+          </DataTemplate>
+        </StackPanel.DataTemplates>
+        <StackPanel.Styles>
+          <Style Selector="ItemsControl">
+            <Setter Property="ItemsPanel">
+              <ItemsPanelTemplate><WrapPanel /></ItemsPanelTemplate>
+            </Setter>
+          </Style>
+        </StackPanel.Styles>
+      </StackPanel>
+      <TextBlock Text="{Binding Error}" Foreground="{DynamicResource GrtDanger}" TextWrapping="Wrap"
+                 IsVisible="{Binding Error, Converter={x:Static ObjectConverters.IsNotNull}}" />
+      <!-- Stepping through a ladder, the muzzle velocity jumped between beside the pressure and
+           the next line, as each step's digits came out a few px wider or narrower. Equal-width digits (tnum) keep
+           the line's width the same for every step, and the gap sits only between the two, not after the last. -->
+      <ItemsControl x:Name="Headline" ItemsSource="{Binding Headline}" Margin="0,4,0,0">
+        <ItemsControl.ItemsPanel>
+          <ItemsPanelTemplate><WrapPanel ItemSpacing="24" /></ItemsPanelTemplate>
+        </ItemsControl.ItemsPanel>
+        <ItemsControl.ItemTemplate>
+          <DataTemplate x:DataType="vm:SummaryRow">
+            <TextBlock FontSize="{l:FontSize 20}" FontFeatures="+tnum" Classes.pressure="{Binding IsPressure}" Classes.velocity="{Binding IsVelocity}"><Run Text="{Binding Label}" /><Run Text=": " /><Run Text="{Binding Value}" FontWeight="SemiBold" /></TextBlock>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+      <!-- GRT's lists of the result values: one column per list, side by side -->
+      <ItemsControl x:Name="SummaryColumns" ItemsSource="{Binding SummaryColumns}" Margin="0,4">
+        <ItemsControl.ItemsPanel>
+          <ItemsPanelTemplate><v:SummaryColumnsPanel /></ItemsPanelTemplate>
+        </ItemsControl.ItemsPanel>
+        <ItemsControl.ItemTemplate>
+          <!-- GRT: "label:" then the value in a column, both in the quantity's color; a squeezed list cuts the
+               label, never the number -->
+          <DataTemplate x:DataType="vm:SummaryColumn">
+            <v:SummaryList Rows="{Binding Rows}"
+                           ChangeUnit="{Binding $parent[v:DiagramHeaderView].((vm:DocumentViewModel)DataContext).ChangeResultUnitCommand, FallbackValue={x:Null}}" />
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+    </StackPanel>
+    <v:PropellantChartView x:Name="PropellantChart" Document="{Binding Document}"
+        IsVisible="{Binding $parent[v:DiagramHeaderView].ShowPropellantGraph}" />
+  </v:ChartBesidePanel>
+</UserControl>

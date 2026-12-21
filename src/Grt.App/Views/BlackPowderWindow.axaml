@@ -1,0 +1,115 @@
+<!-- Copyright © 2026 XquiziT Arms. Licensed under the GNU General Public License v3.0; see LICENSE and NOTICE. -->
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:l="using:Grt.App"
+        xmlns:vm="using:Grt.App.ViewModels"
+        x:Class="Grt.App.Views.BlackPowderWindow"
+        x:DataType="vm:BlackPowderViewModel"
+        Title="{l:Str BlackPowder_Title}" Width="{l:Scaled 633}" SizeToContent="Height" WindowStartupLocation="CenterOwner">
+  <Window.Styles>
+    <Style Selector="TextBox.invalid">
+      <Setter Property="BorderBrush" Value="{DynamicResource GrtDanger}" />
+      <Setter Property="BorderThickness" Value="2" />
+    </Style>
+    <Style Selector="Grid#Inputs > :is(Control)">
+      <Setter Property="Margin" Value="0,3" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    <!-- GRT (bpcalculator.png): slate boxes with centered numbers, popups as wide as the boxes -->
+    <Style Selector="Grid#Inputs > TextBox">
+      <Setter Property="Background" Value="#3D485A" />
+      <Setter Property="BorderBrush" Value="#576578" />
+      <Setter Property="Foreground" Value="White" />
+      <Setter Property="CaretBrush" Value="White" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="0" />
+      <Setter Property="HorizontalContentAlignment" Value="Center" />
+      <Setter Property="VerticalContentAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Grid#Inputs > TextBox:pointerover, Grid#Inputs > TextBox:focus">
+      <Setter Property="Foreground" Value="White" />
+    </Style>
+    <Style Selector="Grid#Inputs > TextBox:pointerover /template/ Border#PART_BorderElement">
+      <Setter Property="Background" Value="#46526A" />
+    </Style>
+    <Style Selector="Grid#Inputs > TextBox:focus /template/ Border#PART_BorderElement">
+      <Setter Property="Background" Value="#3D485A" />
+    </Style>
+    <Style Selector="Grid#Inputs > TextBlock.unit">
+      <Setter Property="Margin" Value="12,3,0,3" />
+    </Style>
+    <Style Selector="Button.dialog">
+      <Setter Property="Width" Value="{l:Scaled 146}" />
+      <Setter Property="Height" Value="{l:Scaled 30}" />
+      <Setter Property="Background" Value="White" />
+      <Setter Property="Foreground" Value="#1E1E1E" />
+      <Setter Property="CornerRadius" Value="2" />
+      <Setter Property="HorizontalContentAlignment" Value="Center" />
+      <Setter Property="VerticalContentAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Button.dialog:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="#E5EEF8" />
+      <Setter Property="Foreground" Value="#1E1E1E" />
+    </Style>
+    <Style Selector="Button.dialog:pressed /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="#CCDDEE" />
+      <Setter Property="Foreground" Value="#1E1E1E" />
+    </Style>
+  </Window.Styles>
+  <DockPanel Margin="10">
+    <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8" Margin="0,14,0,0">
+      <!-- ours (BNP1): Kolbe's model in its own window with its pressure and velocity graphs -->
+      <Button x:Name="GraphsButton" Classes="dialog" Content="{l:Str BlackPowder_Graphs}" IsEnabled="{Binding HasKolbe}"
+              ToolTip.Tip="{l:Str BlackPowder_GraphsTip}" ToolTip.ShowOnDisabled="True" Click="OnGraphs" />
+      <Button x:Name="CloseButton" Classes="dialog" Content="{l:Str BlackPowder_Close}" IsCancel="True" Click="OnClose" />
+    </StackPanel>
+    <!-- GRT's group box of the same name as the window -->
+    <Border BorderBrush="{DynamicResource GrtDerived}" BorderThickness="1" CornerRadius="3" Padding="12,8,12,12">
+      <StackPanel Spacing="8">
+        <TextBlock Text="{l:Str BlackPowder_Title}" />
+        <TextBlock Text="{l:Str BlackPowder_Descr}" TextWrapping="Wrap" Margin="0,4,0,0" />
+        <Grid x:Name="Inputs" ColumnDefinitions="*,256,Auto" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto" Margin="0,16,0,0">
+          <TextBlock Text="{l:Str BlackPowder_Formula}" FontWeight="Bold" />
+          <ComboBox AutomationProperties.Name="{l:Str BlackPowder_Formula}" x:Name="FormulaBox" Grid.Column="1" HorizontalAlignment="Stretch" FontWeight="Bold"
+                    ItemsSource="{Binding Formulas}" SelectedIndex="{Binding FormulaIndex}" />
+          <TextBlock Grid.Row="1" Text="{l:Str BlackPowder_PowderType}" />
+          <ComboBox AutomationProperties.Name="{l:Str BlackPowder_PowderType}" x:Name="PowderBox" Grid.Row="1" Grid.Column="1" HorizontalAlignment="Stretch"
+                    ItemsSource="{Binding Powders}" SelectedIndex="{Binding PowderIndex}" />
+          <TextBlock Grid.Row="2" Text="{l:Str BlackPowder_BarrelLength}" />
+          <TextBox AutomationProperties.Name="{l:Str BlackPowder_BarrelLength}" x:Name="BarrelBox" Grid.Row="2" Grid.Column="1" Text="{Binding BarrelLengthText}"
+                   Classes.invalid="{Binding !BarrelLengthValid}" />
+          <TextBlock Grid.Row="2" Grid.Column="2" Classes="unit" Text="{l:Str BlackPowder_Inch}" />
+          <TextBlock Grid.Row="3" Text="{l:Str BlackPowder_BulletWeight}" />
+          <TextBox AutomationProperties.Name="{l:Str BlackPowder_BulletWeight}" x:Name="BulletBox" Grid.Row="3" Grid.Column="1" Text="{Binding BulletWeightText}"
+                   Classes.invalid="{Binding !BulletWeightValid}" />
+          <TextBlock Grid.Row="3" Grid.Column="2" Classes="unit" Text="{l:Str BlackPowder_Grain}" />
+          <TextBlock Grid.Row="4" Text="{l:Str BlackPowder_BulletType}" />
+          <ComboBox AutomationProperties.Name="{l:Str BlackPowder_BulletType}" x:Name="BulletTypeBox" Grid.Row="4" Grid.Column="1" HorizontalAlignment="Stretch"
+                    ItemsSource="{Binding BulletTypes}" SelectedIndex="{Binding BulletTypeIndex}" />
+          <TextBlock Grid.Row="5" Text="{l:Str BlackPowder_PowderCharge}" Margin="0,12,0,3" />
+          <TextBox AutomationProperties.Name="{l:Str BlackPowder_PowderCharge}" x:Name="ChargeBox" Grid.Row="5" Grid.Column="1" Text="{Binding PowderChargeText}" Margin="0,12,0,3"
+                   Classes.invalid="{Binding !PowderChargeValid}" />
+          <TextBlock Grid.Row="5" Grid.Column="2" Classes="unit" Text="{l:Str BlackPowder_Grain}" Margin="12,12,0,3" />
+          <!-- ours: the bore for Kolbe's model (BNP1) -->
+          <TextBlock Grid.Row="6" Text="{l:Str BlackPowder_BoreDiameter}" />
+          <TextBox AutomationProperties.Name="{l:Str BlackPowder_BoreDiameter}" x:Name="BoreBox" Grid.Row="6" Grid.Column="1" Text="{Binding BoreDiameterText}"
+                   Classes.invalid="{Binding !BoreDiameterValid}" />
+          <TextBlock Grid.Row="6" Grid.Column="2" Classes="unit" Text="{l:Str BlackPowder_Inch}" />
+        </Grid>
+        <!-- GRT's "Result" group: the velocity large and centered -->
+        <Border BorderBrush="{DynamicResource GrtDerived}" BorderThickness="1" CornerRadius="3" Padding="12,6,12,18"
+                Margin="26,18,26,8">
+          <StackPanel Spacing="10">
+            <TextBlock Text="{l:Str BlackPowder_Result}" />
+            <TextBlock x:Name="Result" Text="{Binding ResultText}" FontSize="{l:FontSize 30}" HorizontalAlignment="Center" MinHeight="40" />
+            <TextBlock x:Name="KolbeResult" Text="{Binding KolbeText}" HorizontalAlignment="Center" TextWrapping="Wrap"
+                       IsVisible="{Binding KolbeText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+            <!-- ours: Kolbe's model stayed hidden until a bore was typed; say how to run it -->
+            <TextBlock x:Name="KolbeHint" Text="{l:Str BlackPowder_KolbeHint}" HorizontalAlignment="Center"
+                       TextWrapping="Wrap" IsVisible="{Binding NeedsBore}" />
+          </StackPanel>
+        </Border>
+      </StackPanel>
+    </Border>
+  </DockPanel>
+</Window>

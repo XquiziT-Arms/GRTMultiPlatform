@@ -1,0 +1,16 @@
+# Vivacity of RWS's powders from the load tables on RWS's website, published online; the barrel lengths are those of
+# the barrel table in RWS's Wiederladebuch; the speeds are RWS's V3 (3 m from the muzzle), used as the muzzle speed;
+# RWS marks no load as compressed; fitted, per powder, to the muzzle speeds of ten max loads, fewer where the maker
+# publishes fewer, in BNP1 mode at GMP's defaults (pressure exponent 0.9, British pressure ratio): least squares on
+# the relative speed misses. The loads: case 95 to 105 % full and at least 95 % burnt at the muzzle, one load per
+# cartridge first; where there are too few, the loads that miss these limits least. Not from the book, which does not
+# list these powders: the base and the GRT names come from their rows in bnp1-extra-powders.csv. vivacity is per
+# second per 100 bar (book units); ref_bar is the burn law's reference pressure it was fitted at (Bnp1Book rescales it
+# to Bnp1Model.ReferencePressure).
+maker,powder,vivacity,ref_bar
+RWS-Rottweil,R901,73.28,2500
+RWS-Rottweil,R902,59.42,2500
+RWS-Rottweil,R903,51.68,2500
+RWS-Rottweil,R904,45.37,2500
+RWS-Rottweil,R905,41.27,2500
+RWS-Rottweil,R907,50.61,2500

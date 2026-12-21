@@ -1,0 +1,10 @@
+<Project>
+  <!-- SkiaSharp 3 ships native .pdb files in its win-x64 runtime folder; DebugType=none only covers our own assemblies.
+       Only package pdbs are dropped, so a publish that keeps our own pdb (the Updater) still has it. -->
+  <Target Name="DropNativePdbs" AfterTargets="ComputeResolvedFilesToPublishList">
+    <ItemGroup>
+      <ResolvedFileToPublish Remove="@(ResolvedFileToPublish)"
+                             Condition="'%(Extension)' == '.pdb' and '%(ResolvedFileToPublish.NuGetPackageId)' != ''" />
+    </ItemGroup>
+  </Target>
+</Project>

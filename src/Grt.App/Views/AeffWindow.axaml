@@ -1,0 +1,114 @@
+<!-- Copyright © 2026 XquiziT Arms. Licensed under the GNU General Public License v3.0; see LICENSE and NOTICE. -->
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:l="using:Grt.App"
+        xmlns:v="using:Grt.App.Views"
+        xmlns:vm="using:Grt.App.ViewModels"
+        x:Class="Grt.App.Views.AeffWindow"
+        x:DataType="vm:AeffViewModel"
+        Title="{l:Str Assist_Aeff_Title}" Width="{l:Scaled 820}" SizeToContent="Height" WindowStartupLocation="CenterOwner">
+  <Window.Styles>
+    <Style Selector="TextBox.invalid">
+      <Setter Property="BorderBrush" Value="{DynamicResource GrtDanger}" />
+      <Setter Property="BorderThickness" Value="2" />
+    </Style>
+    <Style Selector="Grid#Inputs > :is(Control)">
+      <Setter Property="Margin" Value="4,3" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    <!-- GRT: slate input boxes, large white Cancel/Apply buttons (as the tail assistant) -->
+    <Style Selector="Grid#Inputs > TextBox">
+      <Setter Property="Background" Value="#3D485A" />
+      <Setter Property="BorderBrush" Value="#576578" />
+      <Setter Property="Foreground" Value="White" />
+      <Setter Property="CaretBrush" Value="White" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="0" />
+      <Setter Property="HorizontalContentAlignment" Value="Right" />
+    </Style>
+    <Style Selector="Grid#Inputs > TextBox:pointerover, Grid#Inputs > TextBox:focus">
+      <Setter Property="Foreground" Value="White" />
+    </Style>
+    <Style Selector="Grid#Inputs > TextBox:pointerover /template/ Border#PART_BorderElement">
+      <Setter Property="Background" Value="#46526A" />
+    </Style>
+    <Style Selector="Grid#Inputs > TextBox:focus /template/ Border#PART_BorderElement">
+      <Setter Property="Background" Value="#3D485A" />
+    </Style>
+    <Style Selector="Grid#Inputs > TextBlock.derived">
+      <Setter Property="HorizontalAlignment" Value="Right" />
+      <Setter Property="Foreground" Value="{DynamicResource GrtDerived}" />
+    </Style>
+    <Style Selector="Button.dialog">
+      <Setter Property="Width" Value="{l:Scaled 146}" />
+      <Setter Property="Height" Value="{l:Scaled 30}" />
+      <Setter Property="Background" Value="White" />
+      <Setter Property="Foreground" Value="#1E1E1E" />
+      <Setter Property="CornerRadius" Value="2" />
+      <Setter Property="HorizontalContentAlignment" Value="Center" />
+      <Setter Property="VerticalContentAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Button.dialog:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="#E5EEF8" />
+      <Setter Property="Foreground" Value="#1E1E1E" />
+    </Style>
+    <Style Selector="Button.dialog:pressed /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="#CCDDEE" />
+      <Setter Property="Foreground" Value="#1E1E1E" />
+    </Style>
+    <Style Selector="Button.dialog:disabled /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="#B0B4BA" />
+      <Setter Property="Foreground" Value="#5A5A5A" />
+    </Style>
+  </Window.Styles>
+  <DockPanel Margin="10">
+    <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="20" Margin="0,14,0,0">
+      <Button Classes="dialog" Content="{l:Str Cancel}" IsCancel="True" Click="OnCancel" />
+      <Button Classes="dialog" Content="{l:Str Assist_Mc_Apply}" IsDefault="True" IsEnabled="{Binding CanApply}" Click="OnApply" />
+    </StackPanel>
+    <!-- GRT's framed group, headed "★ Assist - Effective cross section (Aeff)" -->
+    <Border x:Name="Frame" BorderBrush="{DynamicResource GrtDerived}" BorderThickness="1" CornerRadius="3" Padding="12,8,12,12">
+      <StackPanel Spacing="8">
+        <StackPanel Orientation="Horizontal" Spacing="6">
+          <PathIcon Data="{StaticResource IconStar}" Width="14" Height="14" Foreground="{DynamicResource GrtInfo}" />
+          <TextBlock Text="{l:Str Assist_Aeff_Title}" VerticalAlignment="Center" />
+        </StackPanel>
+        <TextBlock x:Name="Descr" Text="{l:Str Assist_Aeff_Descr}" TextWrapping="Wrap" />
+        <Grid v:ScaledGrid.Columns="280,*" Margin="0,8,0,0">
+          <v:BoreShapeView Width="{l:Scaled 260}" Height="{l:Scaled 260}" VerticalAlignment="Top" Picture="{Binding Picture}" />
+          <Grid x:Name="Inputs" Grid.Column="1" v:ScaledGrid.Columns="Auto,150,Auto" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto">
+            <TextBlock Grid.Row="0" Text="{l:Str Assist_Aeff_Shape}" />
+            <ComboBox AutomationProperties.Name="{l:Str Assist_Aeff_Shape}" Grid.Row="0" Grid.Column="1" Grid.ColumnSpan="2" HorizontalAlignment="Stretch"
+                      ItemsSource="{Binding Shapes}" SelectedIndex="{Binding ShapeIndex}" />
+            <TextBlock Grid.Row="1" Text="{l:Str Assist_Aeff_Z}" />
+            <TextBox AutomationProperties.Name="{l:Str Assist_Aeff_Z}" Grid.Row="1" Grid.Column="1" Text="{Binding ZText}" Classes.invalid="{Binding !ZValid}" />
+            <TextBlock Grid.Row="1" Grid.Column="2" Text="{Binding LengthUnit}" />
+            <TextBlock Grid.Row="2" Text="{l:Str Assist_Aeff_F}" />
+            <TextBox AutomationProperties.Name="{l:Str Assist_Aeff_F}" Grid.Row="2" Grid.Column="1" Text="{Binding FText}" Classes.invalid="{Binding !FValid}" />
+            <TextBlock Grid.Row="2" Grid.Column="2" Text="{Binding LengthUnit}" />
+            <TextBlock Grid.Row="3" Text="{l:Str Assist_Aeff_B}" />
+            <TextBox AutomationProperties.Name="{l:Str Assist_Aeff_B}" Grid.Row="3" Grid.Column="1" Text="{Binding BText}" Classes.invalid="{Binding !BValid}" />
+            <TextBlock Grid.Row="3" Grid.Column="2" Text="{Binding LengthUnit}" />
+            <TextBlock Grid.Row="4" Text="{l:Str Assist_Aeff_N}" />
+            <TextBox AutomationProperties.Name="{l:Str Assist_Aeff_N}" Grid.Row="4" Grid.Column="1" Text="{Binding NText}" Classes.invalid="{Binding !NValid}" />
+            <TextBlock Grid.Row="5" Text="{l:Str Assist_Aeff_Angle}" />
+            <TextBlock Grid.Row="5" Grid.Column="1" Classes="derived" Text="{Binding AngleText}" />
+            <TextBlock Grid.Row="6" Text="{l:Str Assist_Aeff_LandWidth}" />
+            <TextBlock Grid.Row="6" Grid.Column="1" Classes="derived" Text="{Binding LandWidthText}" />
+            <TextBlock Grid.Row="6" Grid.Column="2" Text="{Binding LengthUnit}" />
+            <TextBlock Grid.Row="7" Text="{l:Str Assist_Aeff_LandHeight}" />
+            <TextBlock Grid.Row="7" Grid.Column="1" Classes="derived" Text="{Binding LandHeightText}" />
+            <TextBlock Grid.Row="7" Grid.Column="2" Text="{Binding LengthUnit}" />
+            <TextBlock Grid.Row="8" Text="{l:Str Assist_Aeff_Result}" Margin="4,14,4,3" />
+            <TextBox AutomationProperties.Name="{l:Str Assist_Aeff_Result}" Grid.Row="8" Grid.Column="1" Text="{Binding ResultText}" FontSize="{l:FontSize 22}" Margin="4,14,4,3"
+                     Classes.invalid="{Binding !ResultValid}" />
+            <TextBlock Grid.Row="8" Grid.Column="2" Text="{Binding AreaUnit}" FontSize="{l:FontSize 18}" Margin="4,14,4,3" />
+            <TextBlock Grid.Row="9" Grid.Column="1" Grid.ColumnSpan="2" Text="{Binding SpecText}" IsVisible="{Binding HasSpec}" />
+          </Grid>
+        </Grid>
+        <TextBlock Text="{Binding Error}" Foreground="{DynamicResource GrtDanger}" TextWrapping="Wrap"
+                   IsVisible="{Binding Error, Converter={x:Static ObjectConverters.IsNotNull}}" />
+      </StackPanel>
+    </Border>
+  </DockPanel>
+</Window>

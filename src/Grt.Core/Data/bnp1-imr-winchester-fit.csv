@@ -1,0 +1,25 @@
+# Vivacity of IMR's and Winchester's rifle powders from Hodgdon's Annual Manuals (2024, and 2017 for what the 2024 one
+# leaves out), which publish their loads; fitted, per powder, to the muzzle speeds of ten max loads, fewer where the
+# maker publishes fewer, in BNP1 mode at GMP's defaults (pressure exponent 0.9, British pressure ratio): least squares
+# on the relative speed misses. The loads: case 95 to 105 % full and at least 95 % burnt at the muzzle, one load per
+# cartridge first; where there are too few, the loads that miss these limits least. Not from the book:
+# bnp1-book-powders.csv keeps Table A4.1, and the base and the GRT names come from its row with the same maker and
+# powder. vivacity is per second per 100 bar (book units); ref_bar is the burn law's reference pressure it was fitted
+# at (Bnp1Book rescales it to Bnp1Model.ReferencePressure).
+# H4227, IMR 4227 and AR 2205 are one powder under three names: they share ten loads and one
+# value.
+maker,powder,vivacity,ref_bar
+IMR,3031,62.32,2500
+IMR,4064,57.91,2500
+IMR,4198,86.03,2500
+IMR,4227,88.94,2500
+IMR,4350,46.58,2500
+IMR,4831,45.60,2500
+IMR,4895,56.69,2500
+IMR,7828,41.52,2500
+IMR,8208,63.03,2500
+Winchester,748,48.67,2500
+Winchester,760,41.63,2500
+Winchester,Staball 6.5,41.19,2500
+Winchester,Staball HD,31.97,2500
+Winchester,Staball Match,48.00,2500
