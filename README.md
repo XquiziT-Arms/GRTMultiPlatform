@@ -70,6 +70,13 @@ The apps are not signed or notarised, so Windows and macOS warn the first time.
   applications menu. The app then runs in Docker with every library it needs. To update, run the new version's
   `install-docker.sh`; `./install-docker.sh --uninstall` removes it (your loads and settings stay).
 
+**Your entries from Gordon's Reloading Tool.** On its very first start, GRTMultiPlatform copies your own entries
+(calibers, projectiles, powders and guns) from Gordon's Reloading Tool on the same computer, so they are ready to use.
+It only reads them: Gordon's Reloading Tool's files are never changed. If you'd rather start without them, then before
+the first start of GRTMultiPlatform rename Gordon's Reloading Tool's folder, `%AppData%\GordonsReloadingTool` (paste
+that into the File Explorer address bar), for example to `GordonsReloadingTool-off`. Rename it back once you have
+saved an entry of your own in GRTMultiPlatform: it copies only while it has none of its own.
+
 More options and the plugins are described in `README.txt` in the zip.
 
 ## Help, bugs and ideas
