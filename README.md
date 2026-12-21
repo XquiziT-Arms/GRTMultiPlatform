@@ -77,8 +77,9 @@ The apps are not signed or notarised, so Windows and macOS warn the first time.
 (calibers, projectiles, powders and guns) from Gordon's Reloading Tool on the same computer, so they are ready to use.
 It only reads them: Gordon's Reloading Tool's files are never changed. If you'd rather start without them, then before
 the first start of GRTMultiPlatform rename Gordon's Reloading Tool's folder, `%AppData%\GordonsReloadingTool` (paste
-that into the File Explorer address bar), for example to `GordonsReloadingTool-off`. Rename it back once you have
-saved an entry of your own in GRTMultiPlatform: it copies only while it has none of its own.
+that into the File Explorer address bar), for example to `GordonsReloadingTool-off`. You don't need to
+rename it back, and nothing is lost in Gordon's Reloading Tool: the next time you add to your user data there, it
+writes a fresh set of these files. (GRTMultiPlatform copies only while it has no entries of its own.)
 
 More options and the plugins are described in `README.txt` in the zip.
 
