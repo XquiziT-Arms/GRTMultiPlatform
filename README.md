@@ -35,6 +35,9 @@ Unzip it anywhere and keep the files together: the app needs the `plugins` and `
 database of Gordon's Reloading Tool comes in the zip, kept up to date by Charlie.
 The zip's `README.txt` has the details. Help ▸ Check for new version/update.. tells you when a new release is out.
 
+Nothing to install, or on a tablet? **GMP Web** runs GRTMultiPlatform in your web browser, with the same engine and
+Charlie's database: <https://xquizit-arms.github.io/GMPWeb/>. It all runs on your own computer; your loads are never sent anywhere.
+
 ## Running it
 
 The apps are not signed or notarised, so Windows and macOS warn the first time.
