@@ -261,8 +261,9 @@ public static partial class ResultsExport
     static readonly XNamespace TextNs = "urn:oasis:names:tc:opendocument:xmlns:text:1.0";
     const string OdsMime = "application/vnd.oasis.opendocument.spreadsheet";
 
-    /// <summary>An OpenDocument spreadsheet: "Cartridge Specs" (section, name, value, unit), then one sheet per result
-    /// (results, messages, datapoints info and the data points), numbers as number cells.</summary>
+    /// <summary>An OpenDocument spreadsheet: "Cartridge Specs" (section, name, value, unit), for a ladder a "Ladder"
+    /// sheet with every charge side by side, then one sheet per result (results, messages, datapoints info and the data
+    /// points), numbers as number cells.</summary>
     public static byte[] Ods(JsonObject tree)
     {
         var sheets = new List<(string Name, List<string?[]> Rows)>();
@@ -273,6 +274,7 @@ public static partial class ResultsExport
         sheets.Add(("Cartridge Specs", specs));
 
         var items = Items(tree).ToList();
+        if (tree["ladder"] is JsonArray) sheets.Add(("Ladder", LadderRows(items)));
         var names = Unique(items.Select(i => ResultsName(i, ['[', ']', '*', '?', ':', '/', '\\', '\''])));
         for (int i = 0; i < items.Count; i++)
         {
@@ -333,6 +335,35 @@ public static partial class ResultsExport
             using (var s = zip.CreateEntry("content.xml").Open()) content.Save(s);
         }
         return ms.ToArray();
+    }
+
+    /// <summary>The "Ladder" sheet: one column per charge ("Charge 1", "Charge 2", …, the same names every export) and
+    /// one row per value (the charge first), each value's unit in the Unit column, so the ladder can be copied into
+    /// another spreadsheet whole. A value a charge lacks is left empty.</summary>
+    static List<string?[]> LadderRows(List<JsonObject> items)
+    {
+        var keys = new List<string> { "charge" };
+        foreach (var item in items)
+        {
+            if (item["error"] is not null && !keys.Contains("error")) keys.Add("error");
+            if (item["results"] is JsonObject results)
+                foreach (var (k, v) in results) if (v is not JsonObject and not JsonArray && !keys.Contains(k)) keys.Add(k);
+        }
+        List<string?[]> rows = [["Name", "Unit", .. items.Select((_, i) => (string?)$"Charge {i + 1}")]];
+        foreach (var key in keys)
+        {
+            string? unit = null;
+            var cells = items.Select(item =>
+            {
+                var node = key switch { "charge" => item["charge"], "error" => item["error"], _ => (item["results"] as JsonObject)?[key] };
+                if (node is null) return null;
+                var (value, u, _) = key == "error" ? (Text(node), null, false) : Split(Text(node));
+                unit ??= u;
+                return (string?)value;
+            }).ToList();
+            rows.Add([key, unit, .. cells]);
+        }
+        return rows;
     }
 
     /// <summary>[section, name, value, unit]: a number with a unit is split so the value cell is a number.</summary>

@@ -2,6 +2,10 @@
 
 Newest first.
 
+## 1.1.3 (2026-12-22)
+
+- Results export: an ODS file of a loading ladder now has a Ladder sheet with every charge side by side, one column per charge (Charge 1, Charge 2, …, the same names every time) and one row per value, ready to copy into another spreadsheet. The sheet for each charge is still there (thanks, Mike Mahler)
+
 ## 1.1.2 (2026-12-22)
 
 - Shot groups: click the unit beside Shoot distance or Reference distance (the small ruler) to switch it between yards and metres, or inches and mm. The group sizes follow the length unit, the file stays the same, and the next window remembers your choice (#2, thanks, badger.106)

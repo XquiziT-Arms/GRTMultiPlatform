@@ -242,8 +242,32 @@ public sealed class ResultsExportTests : IDisposable
         var content = XDocument.Load(zip.GetEntry("content.xml")!.Open());
         var sheets = content.Descendants(table + "table").Select(s => (string)s.Attribute(table + "name")!).ToList();
         Assert.Equal("Cartridge Specs", sheets[0]);
-        Assert.Equal(LadderRuns + 1, sheets.Count);   // specs, then one per result
+        Assert.Equal("Ladder", sheets[1]);
+        Assert.Equal(LadderRuns + 2, sheets.Count);   // specs, the ladder, then one per result
         Assert.Equal(sheets.Count, sheets.Distinct().Count());
+    }
+
+    [SampleFact]
+    public void Ods_LadderSheet_OneColumnPerCharge()
+    {
+        var t = Tree(Samples.Load(Samples.Ladder), ExportResultsConfig.Default with { Ladder = true });
+        var path = ResultsExport.Write(Path.Combine(_tmp, "006 ladder.ods"), t, "ods");
+        using var zip = ZipFile.OpenRead(path);
+        XNamespace table = "urn:oasis:names:tc:opendocument:xmlns:table:1.0", office = "urn:oasis:names:tc:opendocument:xmlns:office:1.0";
+        var sheet = XDocument.Load(zip.GetEntry("content.xml")!.Open()).Descendants(table + "table")
+            .Single(s => (string?)s.Attribute(table + "name") == "Ladder");
+        var rows = sheet.Elements(table + "table-row")
+            .Select(r => r.Elements(table + "table-cell").Select(c => c.Value).ToList()).ToList();
+        Assert.Equal(["Name", "Unit", .. Enumerable.Range(1, LadderRuns).Select(i => $"Charge {i}")], rows[0]);
+        Assert.Equal("charge", rows[1][0]);
+        Assert.False(string.IsNullOrEmpty(rows[1][1]));   // the charge's unit
+        var ladder = t["ladder"]!.AsArray();
+        for (int i = 0; i < LadderRuns; i++)
+            Assert.Equal(ladder[i]!["charge"]!.GetValue<string>().Split(' ')[0], rows[1][i + 2]);
+        var results = ladder[0]!["results"]!.AsObject();
+        Assert.Equal(results.Count(kv => kv.Value is JsonValue) + 1, rows.Count - 1);   // the charge, then each value
+        var row = sheet.Elements(table + "table-row").ElementAt(2);
+        Assert.Equal("float", (string?)row.Elements(table + "table-cell").ElementAt(2).Attribute(office + "value-type"));
     }
 
     [SampleTheory]

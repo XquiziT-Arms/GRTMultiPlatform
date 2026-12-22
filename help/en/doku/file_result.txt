@@ -18,7 +18,7 @@ The pressure diagram can be saved as a picture with **File ▸ Save the results 
 | XML | One file. Raw data in the layout below. |
 | JSON | One file with the same content. |
 | CSV | A folder with several small CSV files: one for each specification, and for each load a results file, a messages file and the curve points. |
-| ODS | A spreadsheet for OpenOffice or LibreOffice. |
+| ODS | A spreadsheet for OpenOffice, LibreOffice or Excel: a sheet with the cartridge specifications, for a ladder a **Ladder** sheet with every charge side by side (one column per charge, named Charge 1, Charge 2 and so on, and one row per value), then a sheet for each charge. |
 
 ===== XML layout =====
 
