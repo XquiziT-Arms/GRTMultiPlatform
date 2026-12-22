@@ -215,15 +215,26 @@ public partial class App : Application
         ViewLook.Current.PropertyChanged += LookChanged;
         // the database filters' Remember my settings, and the filters while it is ticked
         vm.DbFilters.Changed += () => group.SessionChanged?.Invoke();
-        // a later start's files (SingleInstance) open on top in the active window, once start-up is done
+        // a later start's files (SingleInstance) open on top in the active window, once start-up is done; a quitting
+        // app or one with no window says no, so that start opens its own window instead of nothing
         var ready = new TaskCompletionSource();
-        SingleInstance.Current?.Listen(files => Post(() => Run(async () =>
+        SingleInstance.Current?.Listen(files =>
         {
-            await ready.Task;
-            if (group.Quitting || group.Active is not { } target) return;
-            group.Front?.Invoke(target);
-            await target.OpenPathsAsync(files);
-        })));
+            var taken = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
+            Post(() =>
+            {
+                var take = !group.Quitting && group.Active != null;
+                taken.TrySetResult(take);
+                if (take) Run(async () =>
+                {
+                    await ready.Task;
+                    if (group.Quitting || group.Active is not { } target) return;
+                    group.Front?.Invoke(target);
+                    await target.OpenPathsAsync(files);
+                });
+            });
+            return taken.Task;
+        });
         desktop.Exit += (_, _) =>
         {
             // a start-up that failed before the session came back must not write an empty one over it

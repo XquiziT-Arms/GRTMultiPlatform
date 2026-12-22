@@ -273,6 +273,7 @@
  <constant name="GMP_Ballistic.kWeight" value="탄두 중량" edited="false" />
  <constant name="GMP_Ballistic.kWindClock" value="바람 방향을 시계 방향으로 표시(12 = 정면 바람, 3 = 오른쪽에서); 해제하면 각도로 표시" edited="false" />
  <constant name="GMP_Ballistic.kWindDirection" value="바람 방향" edited="false" />
+ <constant name="GMP_Ballistic.kWindNote" value="풍편과 좌우 보정에는 스핀 편류가 체크되어 있으면 스핀 편류가, 코리올리가 켜져 있으면 코리올리가 포함되므로 바람이 없어도 0이 아닙니다. 공력 점프는 낙차를 움직이며, 측풍이 있을 때만 생깁니다. 왼쪽 강선이면 방향이 반대가 됩니다." edited="false" />
  <constant name="GMP_Ballistic.kWindSpeed" value="풍속" edited="false" />
  <constant name="GMP_Ballistic.kZero" value="영점 거리" edited="false" />
  <constant name="GMP_BlackPowder.kBarrelLength" value="총열 길이" edited="false" />

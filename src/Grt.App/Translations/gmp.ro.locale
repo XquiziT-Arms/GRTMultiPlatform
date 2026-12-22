@@ -273,6 +273,7 @@
  <constant name="GMP_Ballistic.kWeight" value="Greutatea proiectilului" edited="false" />
  <constant name="GMP_Ballistic.kWindClock" value="Vânt dinspre, ca ceas (12 = vânt din față, 3 = din dreapta); debifați pentru grade" edited="false" />
  <constant name="GMP_Ballistic.kWindDirection" value="Vânt dinspre" edited="false" />
+ <constant name="GMP_Ballistic.kWindNote" value="Devierea la vânt și corecția laterală includ deriva de rotație cât timp este bifată, și Coriolis când este activat, deci nu sunt zero pe vreme fără vânt. Saltul aerodinamic mută căderea, și doar pe vânt lateral. Ghinturile spre stânga le inversează." edited="false" />
  <constant name="GMP_Ballistic.kWindSpeed" value="Viteza vântului" edited="false" />
  <constant name="GMP_Ballistic.kZero" value="Distanța de zero" edited="false" />
  <constant name="GMP_BlackPowder.kBarrelLength" value="Lungimea țevii" edited="false" />

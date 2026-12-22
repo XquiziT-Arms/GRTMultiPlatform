@@ -273,6 +273,7 @@
  <constant name="GMP_Ballistic.kWeight" value="Hmotnosť strely" edited="false" />
  <constant name="GMP_Ballistic.kWindClock" value="Vietor od ako hodiny (12 = čelný vietor, 3 = sprava); zrušte začiarknutie pre stupne" edited="false" />
  <constant name="GMP_Ballistic.kWindDirection" value="Vietor od" edited="false" />
+ <constant name="GMP_Ballistic.kWindNote" value="Vychýlenie vetrom a bočná korekcia zahŕňajú deriváciu, kým je zaškrtnutá, a Coriolisovu silu, keď je zapnutá, preto nie sú nulové ani za bezvetria. Aerodynamický skok posúva pokles, a to len pri bočnom vetre. Ľavotočivé drážkovanie ich obracia." edited="false" />
  <constant name="GMP_Ballistic.kWindSpeed" value="Rýchlosť vetra" edited="false" />
  <constant name="GMP_Ballistic.kZero" value="Nastrelovacia vzdialenosť" edited="false" />
  <constant name="GMP_BlackPowder.kBarrelLength" value="Dĺžka hlavne" edited="false" />

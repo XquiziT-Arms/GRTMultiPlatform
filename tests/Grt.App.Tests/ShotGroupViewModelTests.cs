@@ -228,6 +228,48 @@ public sealed class ShotGroupViewModelTests : IDisposable
         Assert.Equal("0.100 in", vm.StatRows[1].Length);
     }
 
+    /// <summary>A click on a unit switches that box (yd ↔ m, in ↔ mm, the statistics with the lengths); the
+    /// sheet stays metric and unmodified; the choice is kept in the prefs, and back at the app's unit it follows the app.</summary>
+    [Fact]
+    public async Task UnitClicks_SwitchEachBox_KeptInPrefs()
+    {
+        var vm = await Scaled(imperial: true);   // the app in inches: yd and in
+        vm.Click(0.5, 0.5);
+        vm.Click(0.5254, 0.5);
+        vm.ChangeDistanceUnitCommand.Execute(null);
+        Assert.Equal(("m", "in"), (vm.DistanceUnit, vm.LengthUnit));
+        Assert.Equal("91.44", vm.ShootDistanceText);
+        Assert.Equal("91.4 m", vm.StatRows[0].Length);
+        Assert.Equal("0.100 in", vm.StatRows[1].Length);
+        Assert.Equal(false, _prefs.DistanceImperial);
+        Assert.Null(_prefs.LengthImperial);
+
+        vm.ChangeLengthUnitCommand.Execute(null);
+        Assert.Equal(("m", "mm"), (vm.DistanceUnit, vm.LengthUnit));
+        Assert.Equal("25", vm.RefDistanceText);
+        Assert.Equal("2.54 mm", vm.StatRows[1].Length);
+        Assert.Equal(false, _prefs.LengthImperial);
+
+        vm.ShootDistanceText = "300";   // typed in the clicked unit
+        Assert.Equal(300, vm.Sheet.ShootDistanceM, 9);
+        vm.RefDistanceText = "50";
+        Assert.Equal(50, vm.Sheet.RefDistanceMm, 9);
+        Assert.True(vm.Modified);   // the typing edits; the clicks alone don't (below)
+
+        var again = Vm(imperial: true);   // a new window keeps the choice
+        Assert.Equal(("m", "mm"), (again.DistanceUnit, again.LengthUnit));
+        Assert.Equal(100, again.Sheet.ShootDistanceM);   // its new sheet starts at 100 m
+        Assert.False(again.Modified);
+        again.ChangeDistanceUnitCommand.Execute(null);
+        again.ChangeLengthUnitCommand.Execute(null);
+        Assert.False(again.Modified);
+        Assert.Equal(100, again.Sheet.ShootDistanceM);
+        Assert.Equal(("yd", "in"), (again.DistanceUnit, again.LengthUnit));
+        Assert.Null(_prefs.DistanceImperial);   // back at the app's unit: follows the app again
+        Assert.Null(_prefs.LengthImperial);
+        Assert.Equal(("m", "mm"), (Vm().DistanceUnit, Vm().LengthUnit));   // and a metric app stays metric
+    }
+
     /// <summary>New sheet (and the New command) in imperial: 100 yd, kept in metres.</summary>
     [Fact]
     public void New_Imperial_StartsAt100Yards()

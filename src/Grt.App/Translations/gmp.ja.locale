@@ -273,6 +273,7 @@
  <constant name="GMP_Ballistic.kWeight" value="弾頭重量" edited="false" />
  <constant name="GMP_Ballistic.kWindClock" value="風向を時計の文字盤で指定 (12 = 向かい風、3 = 右から); チェックを外すと度数で指定" edited="false" />
  <constant name="GMP_Ballistic.kWindDirection" value="風向" edited="false" />
+ <constant name="GMP_Ballistic.kWindNote" value="風による偏流と左右修正には、スピンドリフトのチェック中はスピンドリフトが、コリオリがオンのときはコリオリが含まれるため、無風でもゼロになりません。空力ジャンプは落下量を動かし、横風のときだけ働きます。左回りのライフリングでは向きが逆になります。" edited="false" />
  <constant name="GMP_Ballistic.kWindSpeed" value="風速" edited="false" />
  <constant name="GMP_Ballistic.kZero" value="ゼロイン距離" edited="false" />
  <constant name="GMP_BlackPowder.kBarrelLength" value="バレル長" edited="false" />

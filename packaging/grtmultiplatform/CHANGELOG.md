@@ -2,6 +2,15 @@
 
 Newest first.
 
+## 1.1.2 (2026-12-22)
+
+- Shot groups: click the unit beside Shoot distance or Reference distance (the small ruler) to switch it between yards and metres, or inches and mm. The group sizes follow the length unit, the file stays the same, and the next window remembers your choice (#2, thanks, badger.106)
+
+## 1.1.1 (2026-12-22)
+
+- Start-up: clicking a new GMP version while an older one is still open (or one that is closing) now opens the new version, instead of nothing happening (#288)
+- Ballistic calculator: a note under the table now says why wind drift and windage aren't zero in still air: they include spin drift while it is ticked, and Coriolis when it is on. Aerodynamic jump moves the drop, and only in a crosswind. A left-hand twist turns them the other way. All 26 translations have the note (#3, asked for by BNP1)
+
 ## 1.1.0 (2026-12-21)
 
 - Ballistic calculator: click the unit beside a box (the small ruler) to switch that box alone, for example Length in inches, Zero range in metres or Station pressure in mmHg, while the rest stay in your units. The value is kept, the table follows Step's unit, and the next window remembers your choices. Thanks, badger.106, Charlie and Hackstock | Stefan

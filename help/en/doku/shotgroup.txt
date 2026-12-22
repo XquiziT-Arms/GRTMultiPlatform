@@ -20,10 +20,10 @@ The picture can be rotated left or right and fitted to the window from the Edit 
 Do these steps in this order.
 
 ==== 1. Reference distance ====
-Pick the **Reference** mode and click two points on the picture whose real distance you know, for example two rings or two lines of the target grid. Then enter that distance. All measurements are scaled with it. Without it the results cannot be given in mm, MOA and MIL, and the tool asks you to set it.
+Pick the **Reference** mode and click two points on the picture whose real distance you know, for example two rings or two lines of the target grid. Then enter that distance. All measurements are scaled with it. Without it the results cannot be given in mm, MOA and MIL, and the tool asks you to set it. Click the unit beside the box (the small ruler) to switch between mm and inches; the group sizes follow it, and the choice is kept until you click it back.
 
 ==== 2. Shoot distance ====
-Enter the distance the target was shot at (default 100 m, or 100 yards when the program is set to inches).
+Enter the distance the target was shot at (default 100 m, or 100 yards when the program is set to inches). Click the unit beside the box (the small ruler) to switch between yards and metres. The choice is kept until you click it back.
 
 ==== 3. Point of aim ====
 Pick **POA** mode and click where you aimed.
@@ -57,7 +57,7 @@ Open **Options** to switch things on or off for the selected group:
 | Height | Height of the group across the shot centers |
 | POA (Horizontal) / (Vertical) | Offset of the group center from the point of aim |
 
-Values are shown in mm (or inches), in MOA and in MIL.
+Values are shown in mm (or inches, see the reference distance's unit), in MOA and in MIL.
 
 ===== Notes =====
 Click **(+) note** to put a text note on the picture. Drag it to place it. **edit** or a double click opens the note editor: font, size, colors, border and opacity. You can insert placeholders (pragmas) that are replaced with the numbers of the group; see [[en:doku:report-pragmas|Report pragmas]].

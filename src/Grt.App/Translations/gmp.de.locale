@@ -273,6 +273,7 @@
  <constant name="GMP_Ballistic.kWeight" value="Geschossgewicht" edited="false" />
  <constant name="GMP_Ballistic.kWindClock" value="Wind aus als Uhrzeit (12 = Gegenwind, 3 = von rechts); abwählen für Grad" edited="false" />
  <constant name="GMP_Ballistic.kWindDirection" value="Wind aus" edited="false" />
+ <constant name="GMP_Ballistic.kWindNote" value="Windabdrift und Seitenkorrektur enthalten die Drall-Drift, solange sie angehakt ist, und Coriolis, wenn eingeschaltet, daher sind sie auch bei Windstille nicht null. Der aerodynamische Sprung verschiebt den Fall, und nur bei Seitenwind. Linksdrall kehrt beides um." edited="false" />
  <constant name="GMP_Ballistic.kWindSpeed" value="Windgeschwindigkeit" edited="false" />
  <constant name="GMP_Ballistic.kZero" value="Einschießentfernung" edited="false" />
  <constant name="GMP_BlackPowder.kBarrelLength" value="Lauflänge" edited="false" />

@@ -14,6 +14,10 @@ public sealed class ShotGroupPrefs
 {
     public string? Folder { get; set; }
     public double? PanelWidth { get; set; }
+    /// <summary>The shoot distance's and the lengths' unit when clicked away from the app's: true yards /
+    /// inches, false metres / mm; null follows the app's length unit.</summary>
+    public bool? DistanceImperial { get; set; }
+    public bool? LengthImperial { get; set; }
 }
 
 /// <summary>What a click on the picture does: place a shot of the selected group, set the two reference points, or
@@ -29,7 +33,8 @@ public sealed record ShotGroupStatRow(string Caption, string Length, string Moa,
 /// <summary>GRT's ShotGroupWin: one .shotgroup file, its sheets (GRT's tabs, one shown at
 /// a time), the picture and its scale, groups with shots, point of aim, flyers, scoring and notes; statistics from
 /// Grt.Core.ShotGroupStats. Every change is undoable. Lengths show in mm and the shoot distance in m, or inches and
-/// yards when the length unit is inches; the file stays metric.</summary>
+/// yards when the length unit is inches; a click on either unit switches it (kept in ShotGroupPrefs); the
+/// file stays metric.</summary>
 public sealed partial class ShotGroupViewModel : ObservableObject
 {
     static readonly CultureInfo Inv = CultureInfo.InvariantCulture;
@@ -50,22 +55,56 @@ public sealed partial class ShotGroupViewModel : ObservableObject
 
     public ShotGroupViewModel(IDialogs dialogs, ShotGroupPrefs prefs, bool imperial)
     {
-        (_dialogs, _prefs, Imperial) = (dialogs, prefs, imperial);
+        (_dialogs, _prefs, _appImperial) = (dialogs, prefs, imperial);
         _sheets = [NewSheet()];
         ReadSheet();
     }
 
-    public bool Imperial { get; }
+    readonly bool _appImperial;   // the app's length unit is inches
+
+    /// <summary>Lengths (group sizes, the reference distance) in inches, else mm.</summary>
+    public bool Imperial => _prefs.LengthImperial ?? _appImperial;
+
+    /// <summary>The shoot distance in yards, else metres.</summary>
+    public bool DistanceImperial => _prefs.DistanceImperial ?? _appImperial;
+
+    /// <summary>A click on the shoot distance's unit: yards ↔ metres. Back at the app's unit it follows the app again.</summary>
+    [RelayCommand]
+    void ChangeDistanceUnit()
+    {
+        var to = !DistanceImperial;
+        _prefs.DistanceImperial = to == _appImperial ? null : to;
+        UnitsChanged();
+    }
+
+    /// <summary>A click on the reference distance's unit: inches ↔ mm, the statistics and notes with it.</summary>
+    [RelayCommand]
+    void ChangeLengthUnit()
+    {
+        var to = !Imperial;
+        _prefs.LengthImperial = to == _appImperial ? null : to;
+        UnitsChanged();
+    }
+
+    /// <summary>Only the display changes: the sheet stays metric and unmodified.</summary>
+    void UnitsChanged()
+    {
+        OnPropertyChanged(nameof(Imperial));
+        OnPropertyChanged(nameof(DistanceImperial));
+        OnPropertyChanged(nameof(DistanceUnit));
+        OnPropertyChanged(nameof(LengthUnit));
+        ReadSheet();
+    }
 
     /// <summary>The width the list panel was last dragged to (null: never).</summary>
     public double? PanelWidth { get => _prefs.PanelWidth; set => _prefs.PanelWidth = value; }
 
-    public string DistanceUnit => Imperial ? "yd" : "m";
+    public string DistanceUnit => DistanceImperial ? "yd" : "m";
     public string LengthUnit => Imperial ? "in" : "mm";
 
     /// <summary>A fresh sheet: 100 m, or 100 yd when imperial (the file stays metric).</summary>
     ShotGroupSheet NewSheet() => new(Strings.Get("Sg_NewSheet"))
-        { Groups = [new ShotGroup(NewGroupName(1))], ShootDistanceM = Imperial ? 100 * Yard : 100 };
+        { Groups = [new ShotGroup(NewGroupName(1))], ShootDistanceM = DistanceImperial ? 100 * Yard : 100 };
 
     static string NewGroupName(int n) => Strings.Format("Sg_GroupName", n);
 
@@ -200,7 +239,7 @@ public sealed partial class ShotGroupViewModel : ObservableObject
         try
         {
             var s = Sheet;
-            ShootDistanceText = (Imperial ? s.ShootDistanceM / Yard : s.ShootDistanceM).ToString("0.##", Inv);
+            ShootDistanceText = (DistanceImperial ? s.ShootDistanceM / Yard : s.ShootDistanceM).ToString("0.##", Inv);
             var refMm = s.ReferenceOf(Group).DistanceMm;
             RefDistanceText = refMm > 0 ? (Imperial ? refMm / 25.4 : refMm).ToString("0.###", Inv) : "";
         }
@@ -262,7 +301,7 @@ public sealed partial class ShotGroupViewModel : ObservableObject
             new(Strings.Get(key), Length(v), ShotGroupUnits.MoaText(v, d), ShotGroupUnits.MilText(v, d));
         var rows = new List<ShotGroupStatRow>
         {
-            new(Strings.Get("Sg_Distance"), (Imperial ? d / Yard : d).ToString("0.#", Inv) + " " + DistanceUnit, "", ""),
+            new(Strings.Get("Sg_Distance"), (DistanceImperial ? d / Yard : d).ToString("0.#", Inv) + " " + DistanceUnit, "", ""),
         };
         if (!mm)
         {
@@ -321,7 +360,7 @@ public sealed partial class ShotGroupViewModel : ObservableObject
     {
         if (_reading) return;
         if (!FieldViewModel.TryParse(value, out var d) || d <= 0) { ShowDistances(); return; }   // "1,000" or "abc": back to the sheet's
-        var m = Imperial ? d * Yard : d;
+        var m = DistanceImperial ? d * Yard : d;
         if (Math.Abs(m - Sheet.ShootDistanceM) > 1e-9) Edit(s => s with { ShootDistanceM = m }, read: false);
     }
 

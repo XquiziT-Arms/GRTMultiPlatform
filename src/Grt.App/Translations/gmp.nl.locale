@@ -273,6 +273,7 @@
  <constant name="GMP_Ballistic.kWeight" value="Kogelgewicht" edited="false" />
  <constant name="GMP_Ballistic.kWindClock" value="Wind uit als klokuur (12 = tegenwind, 3 = van rechts); uitvinken voor graden" edited="false" />
  <constant name="GMP_Ballistic.kWindDirection" value="Wind uit" edited="false" />
+ <constant name="GMP_Ballistic.kWindNote" value="Winddrift en zijcorrectie bevatten spindrift zolang die is aangevinkt, en Coriolis als die aan staat, dus ze zijn niet nul bij windstilte. De aerodynamische sprong verschuift de val, en alleen bij zijwind. Linksdraaiende trekken keren ze om." edited="false" />
  <constant name="GMP_Ballistic.kWindSpeed" value="Windsnelheid" edited="false" />
  <constant name="GMP_Ballistic.kZero" value="Nulafstand" edited="false" />
  <constant name="GMP_BlackPowder.kBarrelLength" value="Looplengte" edited="false" />

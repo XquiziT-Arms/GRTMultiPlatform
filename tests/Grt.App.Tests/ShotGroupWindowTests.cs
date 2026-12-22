@@ -112,6 +112,26 @@ public sealed class ShotGroupWindowTests : IDisposable
         return new WeakReference(view);
     }
 
+    /// <summary>Each distance's unit is a ruler button; a click switches that box and the box shows the
+    /// same distance in the new unit.</summary>
+    [AvaloniaFact]
+    public void UnitButtons_SwitchTheBoxes()
+    {
+        var dist = Get<Button>("DistanceUnitButton");
+        var len = Get<Button>("LengthUnitButton");
+        Assert.True(dist.IsEffectivelyVisible);
+        Assert.Equal("100", Get<TextBox>("ShootDistanceBox").Text);
+        dist.Command!.Execute(null);
+        Dispatcher.UIThread.RunJobs();
+        Assert.Equal("yd", _vm.DistanceUnit);
+        Assert.Equal("109.36", Get<TextBox>("ShootDistanceBox").Text);
+        len.Command!.Execute(null);
+        Dispatcher.UIThread.RunJobs();
+        Assert.Equal("in", _vm.LengthUnit);
+        Assert.Equal((true, true), (_prefs.DistanceImperial, _prefs.LengthImperial));
+        Assert.False(_vm.Modified);
+    }
+
     /// <summary>GRT's ShotGroupMover: dragging the splitter widens the list and statistics and narrows the
     /// picture.</summary>
     [AvaloniaFact]

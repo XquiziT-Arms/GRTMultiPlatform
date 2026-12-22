@@ -618,6 +618,7 @@ public sealed partial class MainWindowViewModel : ObservableObject, IDisposable
             _ws.Units.ToCfg(), Recent.Select(r => r.Path).ToList(), RecentProjects: RecentProjects.Select(r => r.Path).ToList(), PrintTextSize: PrintPrefs.TextSize, PrintZoom: PrintPrefs.Zoom,
             UnitConverter: UnitConverter.State, ObtChronoDistance: Obt.ChronoDistance, ObtHalfNodes: Obt.HalfNodes,
             BurnRateHideNote: BurnRate.HideNote ? true : null, BurnRateByMaker: BurnRate.ByMaker ? true : null, ShotGroupFolder: ShotGroups.Folder, ShotGroupPanelWidth: ShotGroups.PanelWidth,
+            ShotGroupDistanceImperial: ShotGroups.DistanceImperial, ShotGroupLengthImperial: ShotGroups.LengthImperial,
             BlackPowder: BlackPowder.State, Ballistic: Ballistic.State,
             BallisticUnits: Ballistic.Units.Count > 0 ? new Dictionary<string, string>(Ballistic.Units) : null,
             BallisticHiddenColumns: Ballistic.HiddenColumns.Count > 0 ? [.. Ballistic.HiddenColumns.Order(StringComparer.Ordinal)] : null,
@@ -777,6 +778,7 @@ public sealed partial class MainWindowViewModel : ObservableObject, IDisposable
         BurnRate.ByMaker = session.BurnRateByMaker ?? false;
         ShotGroups.Folder = session.ShotGroupFolder;
         ShotGroups.PanelWidth = session.ShotGroupPanelWidth;
+        (ShotGroups.DistanceImperial, ShotGroups.LengthImperial) = (session.ShotGroupDistanceImperial, session.ShotGroupLengthImperial);
         (Translate.Source, Translate.Destination, Translate.Item) = (session.TranslateSource, session.TranslateDestination, session.TranslateItem);
         Translate.FindText = FindPrefs.Cut(session.TranslateFindText ?? "");
         Translate.ReplaceText = FindPrefs.Cut(session.TranslateReplaceText ?? "");

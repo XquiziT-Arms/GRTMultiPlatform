@@ -43,8 +43,8 @@ public class SingleInstanceTests
         using var first = new SingleInstance(name);
         Assert.True(first.First);
         var got = new BlockingCollection<IReadOnlyList<string>>();
-        first.Listen(got.Add);
-        var file = Path.Combine(Path.GetTempPath(), "a b.grtload");
+        first.Listen(Taking(got));
+        var file =Path.Combine(Path.GetTempPath(), "a b.grtload");
         var (wasFirst, sent) = OnOtherThread(() =>
         {
             using var second = new SingleInstance(name);
@@ -63,7 +63,7 @@ public class SingleInstanceTests
         var name = UniqueName();
         using var first = new SingleInstance(name);
         var got = new BlockingCollection<IReadOnlyList<string>>();
-        first.Listen(got.Add);
+        first.Listen(Taking(got));
         for (var i = 0; i < 2; i++)
         {
             Assert.True(OnOtherThread(() =>
@@ -74,6 +74,57 @@ public class SingleInstanceTests
             Assert.True(got.TryTake(out var files, TimeSpan.FromSeconds(10)));
             Assert.Empty(files);
         }
+    }
+
+    static Func<IReadOnlyList<string>, Task<bool>> Taking(BlockingCollection<IReadOnlyList<string>> got) =>
+        files => { got.Add(files); return Task.FromResult(true); };
+
+    /// <summary>1.1.0 clicked while 1.0.0 was still open handed itself to 1.0.0 and ended, so
+    /// nothing happened. Another build never takes a start: that start opens its own window.</summary>
+    [Fact]
+    public void Issue288_ANewVersion_IsNotHandedToAnOlderOneStillOpen()
+    {
+        var name = UniqueName();
+        using var old = new SingleInstance(name, "1.0.0 build 4270 (abcdef1)");
+        var got = new BlockingCollection<IReadOnlyList<string>>();
+        old.Listen(Taking(got));
+        var (wasFirst, sent) = OnOtherThread(() =>
+        {
+            using var next = new SingleInstance(name, "1.1.0 build 4300 (1234567)");
+            return (next.First, next.TrySend([], timeoutMs: 500));
+        });
+        Assert.False(wasFirst);   // still one guard per session folder
+        Assert.False(sent);       // so the new version starts
+        Assert.False(got.TryTake(out _, TimeSpan.FromMilliseconds(500)));
+        Assert.NotEqual(SingleInstance.PipeName(name, "1.0.0 build 4270 (abcdef1)"), SingleInstance.PipeName(name, "1.1.0 build 4300 (1234567)"));
+    }
+
+    /// <summary>A first one that is quitting or has no window left says no, and the start goes on.</summary>
+    [Fact]
+    public void Issue288_AFirstOneThatCannotShowIt_SaysNo_SoTheStartGoesOn()
+    {
+        var name = UniqueName();
+        using var first = new SingleInstance(name, "1.1.0");
+        first.Listen(_ => Task.FromResult(false));
+        Assert.False(OnOtherThread(() =>
+        {
+            using var second = new SingleInstance(name, "1.1.0");
+            return second.TrySend(["/x.grtload"], timeoutMs: 30000);
+        }));
+    }
+
+    /// <summary>A hung first one never answers; the start goes on after the wait.</summary>
+    [Fact]
+    public void Issue288_AFirstOneThatNeverAnswers_TheStartGoesOn()
+    {
+        var name = UniqueName();
+        using var first = new SingleInstance(name, "1.1.0");
+        first.Listen(_ => new TaskCompletionSource<bool>().Task);
+        Assert.False(OnOtherThread(() =>
+        {
+            using var second = new SingleInstance(name, "1.1.0");
+            return second.TrySend([], timeoutMs: 30000, answerMs: 500);
+        }));
     }
 
     [Fact]

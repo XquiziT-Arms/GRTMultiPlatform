@@ -10,6 +10,19 @@
     <Style Selector="StackPanel#Panel > :is(Control)">
       <Setter Property="Margin" Value="0,2" />
     </Style>
+    <!-- a distance's unit and GRT's ruler: a click switches it, as in the Ballistic calculator -->
+    <Style Selector="Button.unit">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="BorderThickness" Value="0" />
+      <Setter Property="CornerRadius" Value="0" />
+      <Setter Property="Padding" Value="2,0" />
+      <Setter Property="MinHeight" Value="0" />
+      <Setter Property="IsTabStop" Value="False" />
+      <Setter Property="Cursor" Value="Hand" />
+      <Setter Property="HorizontalAlignment" Value="Left" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+      <Setter Property="Margin" Value="2,0" />
+    </Style>
     <Style Selector="TextBlock.head">
       <Setter Property="FontWeight" Value="Bold" />
       <Setter Property="Margin" Value="0,10,0,2" />
@@ -28,16 +41,28 @@
       <StackPanel x:Name="Panel" Margin="8">
         <ComboBox AutomationProperties.Name="{l:Str Sg_NewSheet}" x:Name="SheetBox" ItemsSource="{Binding SheetNames}" SelectedIndex="{Binding SheetSelection}"
                   IsVisible="{Binding HasSheets}" HorizontalAlignment="Stretch" />
-        <Grid v:ScaledGrid.Columns="*,90,32" RowDefinitions="Auto,Auto,Auto">
+        <Grid v:ScaledGrid.Columns="*,90,Auto" RowDefinitions="Auto,Auto,Auto">
           <TextBlock Text="{l:Str Sg_ShootDistance}" VerticalAlignment="Center" />
           <TextBox AutomationProperties.Name="{l:Str Sg_ShootDistance}" x:Name="ShootDistanceBox" Grid.Column="1" HorizontalContentAlignment="Right"
                    Text="{Binding ShootDistanceText, UpdateSourceTrigger=LostFocus}" />
-          <TextBlock Grid.Column="2" Text="{Binding DistanceUnit}" VerticalAlignment="Center" Margin="4,0" />
+          <Button x:Name="DistanceUnitButton" Grid.Column="2" Classes="unit" Command="{Binding ChangeDistanceUnitCommand}"
+                  AutomationProperties.Name="{l:Str Field_ChangeUnit}" ToolTip.Tip="{l:Str Field_ChangeUnit}">
+            <StackPanel Orientation="Horizontal" Spacing="3">
+              <TextBlock Text="{Binding DistanceUnit}" VerticalAlignment="Center" MinWidth="{l:Scaled 18}" />
+              <PathIcon Data="{StaticResource IconRuler}" Width="{l:Scaled 13}" Height="{l:Scaled 13}" Foreground="{DynamicResource GrtDerived}" />
+            </StackPanel>
+          </Button>
           <Button x:Name="ReferenceButton" Grid.Row="1" Content="{l:Str Sg_ReferenceDistance}" Command="{Binding StartReferenceCommand}"
                   IsEnabled="{Binding HasPicture}" Margin="0,4,4,0" HorizontalAlignment="Stretch" />
           <TextBox AutomationProperties.Name="{l:Str Sg_ReferenceDistance}" x:Name="RefDistanceBox" Grid.Row="1" Grid.Column="1" HorizontalContentAlignment="Right" Margin="0,4,0,0"
                    Text="{Binding RefDistanceText, UpdateSourceTrigger=LostFocus}" />
-          <TextBlock Grid.Row="1" Grid.Column="2" Text="{Binding LengthUnit}" VerticalAlignment="Center" Margin="4,0" />
+          <Button x:Name="LengthUnitButton" Grid.Row="1" Grid.Column="2" Classes="unit" Command="{Binding ChangeLengthUnitCommand}"
+                  AutomationProperties.Name="{l:Str Field_ChangeUnit}" ToolTip.Tip="{l:Str Field_ChangeUnit}">
+            <StackPanel Orientation="Horizontal" Spacing="3">
+              <TextBlock Text="{Binding LengthUnit}" VerticalAlignment="Center" MinWidth="{l:Scaled 18}" />
+              <PathIcon Data="{StaticResource IconRuler}" Width="{l:Scaled 13}" Height="{l:Scaled 13}" Foreground="{DynamicResource GrtDerived}" />
+            </StackPanel>
+          </Button>
           <TextBlock Grid.Row="2" Text="{l:Str Sg_Darken}" VerticalAlignment="Center" />
           <ComboBox AutomationProperties.Name="{l:Str Sg_Darken}" x:Name="DarkenBox" Grid.Row="2" Grid.Column="1" Margin="0,4,0,0" HorizontalAlignment="Stretch"
                     ItemsSource="{x:Static vm:ShotGroupViewModel.DarkenSteps}" SelectedIndex="{Binding DarkenIndex}" />

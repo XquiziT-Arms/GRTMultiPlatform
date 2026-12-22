@@ -273,6 +273,7 @@
  <constant name="GMP_Ballistic.kWeight" value="Kulvikt" edited="false" />
  <constant name="GMP_Ballistic.kWindClock" value="Vind från som klockslag (12 = motvind, 3 = från höger); avmarkera för grader" edited="false" />
  <constant name="GMP_Ballistic.kWindDirection" value="Vind från" edited="false" />
+ <constant name="GMP_Ballistic.kWindNote" value="Vindavdrift och sidokorrigering tar med rotationsavdrift när den är markerad, och Corioliseffekt när den är på, så de är inte noll i stilla luft. Aerodynamiskt hopp flyttar fallet, och bara i sidvind. Vänstervriden räffling vänder dem." edited="false" />
  <constant name="GMP_Ballistic.kWindSpeed" value="Vindhastighet" edited="false" />
  <constant name="GMP_Ballistic.kZero" value="Inskjutningsavstånd" edited="false" />
  <constant name="GMP_BlackPowder.kBarrelLength" value="Pipslängd" edited="false" />

@@ -451,8 +451,12 @@ public sealed partial class BallisticViewModel : ObservableObject
     [ObservableProperty] bool _powderTempCorrection;
     [ObservableProperty, NotifyPropertyChangedFor(nameof(UsePressure))] bool _useAltitude;
     [ObservableProperty] bool _windClock;
-    [ObservableProperty] bool _coriolis;
-    [ObservableProperty] bool _spinDrift;
+    [ObservableProperty, NotifyPropertyChangedFor(nameof(WindNoteShown))] bool _coriolis;
+    [ObservableProperty, NotifyPropertyChangedFor(nameof(WindNoteShown))] bool _spinDrift;
+
+    /// <summary>The note under the table: the wind columns carry spin drift and Coriolis, so they
+    /// aren't zero in still air while either is on.</summary>
+    public bool WindNoteShown => SpinDrift || Coriolis;
     [ObservableProperty] bool _aeroJump;
 
     /// <summary>The other radio buttons' side.</summary>

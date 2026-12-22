@@ -273,6 +273,7 @@
  <constant name="GMP_Ballistic.kWeight" value="Teža izstrelka" edited="false" />
  <constant name="GMP_Ballistic.kWindClock" value="Smer vetra kot ura (12 = čelni veter, 3 = z desne); počistite polje za stopinje" edited="false" />
  <constant name="GMP_Ballistic.kWindDirection" value="Veter piha iz" edited="false" />
+ <constant name="GMP_Ballistic.kWindNote" value="Zanos vetra in bočni popravek vključujeta zanos zaradi vrtenja, dokler je označen, in Coriolis, ko je vklopljen, zato nista nič niti v brezvetrju. Aerodinamični skok premakne padec, in to samo pri bočnem vetru. Levi navoj ju obrne." edited="false" />
  <constant name="GMP_Ballistic.kWindSpeed" value="Hitrost vetra" edited="false" />
  <constant name="GMP_Ballistic.kZero" value="Ničelna razdalja" edited="false" />
  <constant name="GMP_BlackPowder.kBarrelLength" value="Dolžina cevi" edited="false" />

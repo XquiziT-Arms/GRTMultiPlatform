@@ -273,6 +273,7 @@
  <constant name="GMP_Ballistic.kWeight" value="Poids de la balle" edited="false" />
  <constant name="GMP_Ballistic.kWindClock" value="Vent venant de, en heures d'horloge (12 = vent de face, 3 = de droite) ; décochez pour des degrés" edited="false" />
  <constant name="GMP_Ballistic.kWindDirection" value="Vent venant de" edited="false" />
+ <constant name="GMP_Ballistic.kWindNote" value="La dérive due au vent et la correction latérale incluent la dérive gyroscopique tant qu'elle est cochée, et Coriolis lorsqu'il est activé : elles ne sont donc pas nulles sans vent. Le saut aérodynamique déplace la chute, et seulement par vent de travers. Un pas à gauche les inverse." edited="false" />
  <constant name="GMP_Ballistic.kWindSpeed" value="Vitesse du vent" edited="false" />
  <constant name="GMP_Ballistic.kZero" value="Distance de réglage" edited="false" />
  <constant name="GMP_BlackPowder.kBarrelLength" value="Longueur du canon" edited="false" />

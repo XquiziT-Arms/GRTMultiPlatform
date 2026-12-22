@@ -273,6 +273,7 @@
  <constant name="GMP_Ballistic.kWeight" value="Hmotnost střely" edited="false" />
  <constant name="GMP_Ballistic.kWindClock" value="Vítr od jako hodiny (12 = protivítr, 3 = zprava); zrušte zaškrtnutí pro stupně" edited="false" />
  <constant name="GMP_Ballistic.kWindDirection" value="Vítr od" edited="false" />
+ <constant name="GMP_Ballistic.kWindNote" value="Snos větrem a stranová korekce zahrnují spinový drift, je-li zaškrtnutý, a Coriolis, je-li zapnutý, takže ani za bezvětří nejsou nulové. Aerodynamický skok mění pokles, a to jen při bočním větru. Levotočivé vývrty je obracejí." edited="false" />
  <constant name="GMP_Ballistic.kWindSpeed" value="Rychlost větru" edited="false" />
  <constant name="GMP_Ballistic.kZero" value="Vzdálenost nástřelu" edited="false" />
  <constant name="GMP_BlackPowder.kBarrelLength" value="Délka hlavně" edited="false" />

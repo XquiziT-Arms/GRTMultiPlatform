@@ -37,6 +37,24 @@ public class BallisticViewModelTests
     static double Num(string s) => double.Parse(s.Split(' ')[0], Inv);
 
     [SampleFact]
+    public void WindNote_ShownWhileSpinDriftOrCoriolisIsOn()
+    {
+        // wind drift isn't zero in still air; the note under the table says why
+        using var fx = new Fx();
+        var vm = fx.Vm();
+        var changed = new List<string?>();
+        vm.PropertyChanged += (_, e) => changed.Add(e.PropertyName);
+        vm.SpinDrift = true; vm.Coriolis = false;
+        Assert.True(vm.WindNoteShown);
+        vm.SpinDrift = false;
+        Assert.False(vm.WindNoteShown);
+        vm.Coriolis = true;
+        Assert.True(vm.WindNoteShown);
+        Assert.Contains(nameof(BallisticViewModel.WindNoteShown), changed);
+        Assert.Contains("spin drift", Strings.Get("Ballistic_WindNote"));
+    }
+
+    [SampleFact]
     public void Prefill_FromTheLoad_SimulatedVelocity_G7_TableToThousandMetres()
     {
         using var fx = new Fx();

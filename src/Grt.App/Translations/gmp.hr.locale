@@ -273,6 +273,7 @@
  <constant name="GMP_Ballistic.kWeight" value="Masa zrna" edited="false" />
  <constant name="GMP_Ballistic.kWindClock" value="Vjetar iz smjera kao sat (12 = čeoni vjetar, 3 = s desne strane); poništite odabir za stupnjeve" edited="false" />
  <constant name="GMP_Ballistic.kWindDirection" value="Vjetar iz smjera" edited="false" />
+ <constant name="GMP_Ballistic.kWindNote" value="Zanošenje vjetrom i bočna korekcija uključuju zanošenje zbog rotacije dok je označeno te Coriolis kad je uključen, pa nisu nula ni bez vjetra. Aerodinamički skok pomiče pad, i to samo pri bočnom vjetru. Lijevi uvoj ih okreće na drugu stranu." edited="false" />
  <constant name="GMP_Ballistic.kWindSpeed" value="Brzina vjetra" edited="false" />
  <constant name="GMP_Ballistic.kZero" value="Domet nuliranja" edited="false" />
  <constant name="GMP_BlackPowder.kBarrelLength" value="Duljina cijevi" edited="false" />

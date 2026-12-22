@@ -273,6 +273,7 @@
  <constant name="GMP_Ballistic.kWeight" value="Lövedéktömeg" edited="false" />
  <constant name="GMP_Ballistic.kWindClock" value="Szél iránya óraállásként (12 = szembeszél, 3 = jobbról); törölje a jelölést fokokhoz" edited="false" />
  <constant name="GMP_Ballistic.kWindDirection" value="Szél iránya" edited="false" />
+ <constant name="GMP_Ballistic.kWindNote" value="A szélsodrás és az oldalirányú korrekció tartalmazza a forgásból eredő sodródást, amíg be van jelölve, és a Coriolist, ha be van kapcsolva, így szélcsendben sem nulla. Az aerodinamikai ugrás az esést mozdítja el, és csak oldalszélben. A balos csavarulat megfordítja őket." edited="false" />
  <constant name="GMP_Ballistic.kWindSpeed" value="Szélsebesség" edited="false" />
  <constant name="GMP_Ballistic.kZero" value="Belövési távolság" edited="false" />
  <constant name="GMP_BlackPowder.kBarrelLength" value="Csőhossz" edited="false" />

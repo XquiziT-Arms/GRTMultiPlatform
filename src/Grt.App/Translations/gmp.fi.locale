@@ -273,6 +273,7 @@
  <constant name="GMP_Ballistic.kWeight" value="Luodin paino" edited="false" />
  <constant name="GMP_Ballistic.kWindClock" value="Tuulen tulosuunta kellotauluna (12 = vastatuuli, 3 = oikealta); poista valinta käyttääksesi asteita" edited="false" />
  <constant name="GMP_Ballistic.kWindDirection" value="Tuulen tulosuunta" edited="false" />
+ <constant name="GMP_Ballistic.kWindNote" value="Tuulen sivusiirtymä ja sivukorjaus sisältävät pyörimisliikkeen sivusiirtymän, kun se on valittuna, ja Corioliksen, kun se on päällä, joten ne eivät ole nolla tyynessä. Aerodynaaminen hyppy siirtää pudotusta, ja vain sivutuulessa. Vasenkätinen rihlakierre kääntää ne toisin päin." edited="false" />
  <constant name="GMP_Ballistic.kWindSpeed" value="Tuulen nopeus" edited="false" />
  <constant name="GMP_Ballistic.kZero" value="Nollausetäisyys" edited="false" />
  <constant name="GMP_BlackPowder.kBarrelLength" value="Piipun pituus" edited="false" />

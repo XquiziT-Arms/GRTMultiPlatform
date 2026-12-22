@@ -1807,6 +1807,7 @@ Check the folder; anything not copied can be copied by hand.</value></data>
   <data name="Ballistic_Inclination" xml:space="preserve"><value>Shot angle</value></data>
   <data name="Ballistic_SpinDrift" xml:space="preserve"><value>Spin drift</value></data>
   <data name="Ballistic_AeroJump" xml:space="preserve"><value>Aerodynamic jump</value></data>
+  <data name="Ballistic_WindNote" xml:space="preserve"><value>Wind drift and windage include spin drift while it is ticked, and Coriolis when it is on, so they aren't zero in still air. Aerodynamic jump moves the drop, and only in a crosswind. A left-hand twist turns them the other way.</value></data>
   <data name="Ballistic_Coriolis" xml:space="preserve"><value>Coriolis</value></data>
   <data name="Ballistic_Latitude" xml:space="preserve"><value>Latitude</value></data>
   <data name="Ballistic_Azimuth" xml:space="preserve"><value>Azimuth</value></data>

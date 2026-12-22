@@ -273,6 +273,7 @@
  <constant name="GMP_Ballistic.kWeight" value="Peso do projétil" edited="false" />
  <constant name="GMP_Ballistic.kWindClock" value="Vento de, como relógio (12 = de frente, 3 = da direita); desmarque para usar graus" edited="false" />
  <constant name="GMP_Ballistic.kWindDirection" value="Vento de" edited="false" />
+ <constant name="GMP_Ballistic.kWindNote" value="A deriva pelo vento e a correção lateral incluem a deriva por giro enquanto estiver marcada, e Coriolis quando estiver ativado, por isso não são zero sem vento. O salto aerodinâmico desloca a queda, e só com vento lateral. Um raiamento à esquerda os inverte." edited="false" />
  <constant name="GMP_Ballistic.kWindSpeed" value="Velocidade do vento" edited="false" />
  <constant name="GMP_Ballistic.kZero" value="Distância de zeragem" edited="false" />
  <constant name="GMP_BlackPowder.kBarrelLength" value="Comprimento do cano" edited="false" />

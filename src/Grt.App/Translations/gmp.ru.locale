@@ -273,6 +273,7 @@
  <constant name="GMP_Ballistic.kWeight" value="Масса пули" edited="false" />
  <constant name="GMP_Ballistic.kWindClock" value="Ветер от как на часах (12 = встречный, 3 = справа); снимите флажок для градусов" edited="false" />
  <constant name="GMP_Ballistic.kWindDirection" value="Ветер от" edited="false" />
+ <constant name="GMP_Ballistic.kWindNote" value="Снос ветром и боковая поправка включают деривацию, пока она отмечена, и Кориолис, когда он включён, поэтому они не равны нулю в безветрие. Аэродинамический джамп смещает понижение, и только при боковом ветре. Левый шаг нарезов меняет их направление." edited="false" />
  <constant name="GMP_Ballistic.kWindSpeed" value="Скорость ветра" edited="false" />
  <constant name="GMP_Ballistic.kZero" value="Дистанция пристрелки" edited="false" />
  <constant name="GMP_BlackPowder.kBarrelLength" value="Длина ствола" edited="false" />

@@ -273,6 +273,7 @@
  <constant name="GMP_Ballistic.kWeight" value="Koeëlgewig" edited="false" />
  <constant name="GMP_Ballistic.kWindClock" value="Wind vanaf as 'n horlosie (12 = teenwind, 3 = van regs); verwyder die merk vir grade" edited="false" />
  <constant name="GMP_Ballistic.kWindDirection" value="Wind vanaf" edited="false" />
+ <constant name="GMP_Ballistic.kWindNote" value="Windverskuiwing en windregstelling sluit draaiverskuiwing in terwyl dit gemerk is, en Coriolis wanneer dit aan is, so hulle is nie nul in stil lug nie. Aerodinamiese sprong skuif die val, en net in 'n dwarswind. 'n Linkse draai keer hulle om." edited="false" />
  <constant name="GMP_Ballistic.kWindSpeed" value="Windspoed" edited="false" />
  <constant name="GMP_Ballistic.kZero" value="Nulstel afstand" edited="false" />
  <constant name="GMP_BlackPowder.kBarrelLength" value="Looplengte" edited="false" />

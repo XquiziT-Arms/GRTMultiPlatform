@@ -273,6 +273,7 @@
  <constant name="GMP_Ballistic.kWeight" value="弹头重量" edited="false" />
  <constant name="GMP_Ballistic.kWindClock" value="风向按钟点表示（12 = 迎面风，3 = 来自右侧）; 取消勾选则按角度" edited="false" />
  <constant name="GMP_Ballistic.kWindDirection" value="风向" edited="false" />
+ <constant name="GMP_Ballistic.kWindNote" value="风偏和左右修正在勾选旋转偏移时包含旋转偏移，开启科里奥利力时也包含它，所以无风时也不为零。空气动力跳跃改变的是下坠，而且只在侧风时出现。左旋膛线会使它们方向相反。" edited="false" />
  <constant name="GMP_Ballistic.kWindSpeed" value="风速" edited="false" />
  <constant name="GMP_Ballistic.kZero" value="归零距离" edited="false" />
  <constant name="GMP_BlackPowder.kBarrelLength" value="枪管长度" edited="false" />

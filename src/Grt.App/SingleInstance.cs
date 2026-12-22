@@ -10,11 +10,14 @@ namespace Grt.App;
 /// <summary>One running app per session folder: a second start hands its files to the first one (which opens them
 /// on top and comes to the front) and ends, so two processes never write the same session.json over each other.
 /// A mutex says whether another instance runs; a pipe that only the same user can reach carries the file paths.
-/// When the first one can't be reached (still starting, hung), the second one starts as before.</summary>
+/// The first one answers whether it took them (it has a window and isn't quitting); without that answer (still
+/// starting, hung, quitting, or another build of GMP) the second one starts as before (a new version clicked
+/// while an older one was open handed itself to the old one and ended, so "nothing happened").</summary>
 public sealed class SingleInstance : IDisposable
 {
     const int MaxLines = 1000;
-    readonly string _name;
+    const string Taken = "ok";
+    readonly string _pipe;
     readonly Mutex _mutex;
     readonly Thread _owner = Thread.CurrentThread;
     CancellationTokenSource? _stop;
@@ -25,9 +28,12 @@ public sealed class SingleInstance : IDisposable
     /// <summary>True when no other instance holds the name: this one is the first.</summary>
     public bool First { get; }
 
-    public SingleInstance(string name)
+    /// <param name="name">One per session folder (<see cref="NameFor"/>): the guard.</param>
+    /// <param name="build">This build (<see cref="BuildInfo.Text"/>): starts only hand over to the same build, so a new
+    /// version is never handed to an older one still open. Null: the bare name (tests).</param>
+    public SingleInstance(string name, string? build = null)
     {
-        _name = name;
+        _pipe = PipeName(name, build);
         // Linux/macOS: an unprefixed name is per Unix session (a dock launch and a double-click can be two), Global\
         // is every session; the name is per user already (it hashes the user's own session folder)
         _mutex = new Mutex(false, OperatingSystem.IsWindows() ? name : "Global\\" + name);
@@ -36,8 +42,13 @@ public sealed class SingleInstance : IDisposable
     }
 
     /// <summary>The name for a session folder: the same folder (any spelling of its case) gives the same name.</summary>
-    public static string NameFor(string sessionFolder) => "GMP-" + Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(
-        Path.TrimEndingDirectorySeparator(Path.GetFullPath(sessionFolder)).ToUpperInvariant())))[..16];
+    public static string NameFor(string sessionFolder) => "GMP-" + Hash(
+        Path.TrimEndingDirectorySeparator(Path.GetFullPath(sessionFolder)).ToUpperInvariant())[..16];
+
+    /// <summary>The hand-over pipe: the guard's name plus the build, short enough for a Unix socket path.</summary>
+    public static string PipeName(string name, string? build) => build == null ? name : name + "-" + Hash(build)[..8];
+
+    static string Hash(string s) => Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(s)));
 
     /// <summary>The session folder Compose will use (the portable folder when there is one), without turning portable
     /// mode on yet. Portable mode chosen at the very first start is not seen here: until that first copy closes, a
@@ -50,35 +61,40 @@ public sealed class SingleInstance : IDisposable
     public static SingleInstance? ForArgs(string[] args, string baseDir)
     {
         if (args.Any(a => a is "--db" or "--plugins" or "--userdb")) return null;
-        try { return new SingleInstance(NameFor(SessionFolder(baseDir))); }
+        try { return new SingleInstance(NameFor(SessionFolder(baseDir)), BuildInfo.Text); }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException or WaitHandleCannotBeOpenedException or ArgumentException)
         {
             return null;   // no guard is no reason not to start
         }
     }
 
-    /// <summary>Second start: gives the files (made absolute) to the first instance; false when it can't be reached.</summary>
-    public bool TrySend(IEnumerable<string> files, int timeoutMs = 3000)
+    /// <summary>Second start: gives the files (made absolute) to the first instance; true only when it answered that it
+    /// took them (within <paramref name="answerMs"/>), else this start goes on.</summary>
+    public bool TrySend(IEnumerable<string> files, int timeoutMs = 3000, int answerMs = 10000)
     {
         try
         {
-            using var pipe = new NamedPipeClientStream(".", _name, PipeDirection.Out, PipeOptions.CurrentUserOnly);
+            using var pipe = new NamedPipeClientStream(".", _pipe, PipeDirection.InOut, PipeOptions.Asynchronous | PipeOptions.CurrentUserOnly);
             pipe.Connect(timeoutMs);
             if (OperatingSystem.IsWindows()) AllowSetForegroundWindow(-1);   // the first one may come to the front
-            using var w = new StreamWriter(pipe, new UTF8Encoding(false));
+            using var w = new StreamWriter(pipe, new UTF8Encoding(false), leaveOpen: true);
             foreach (var f in files) w.WriteLine(Path.GetFullPath(f));
+            w.WriteLine();   // the end of the list
             w.Flush();
-            return true;
+            using var answer = new CancellationTokenSource(answerMs);
+            using var r = new StreamReader(pipe, Encoding.UTF8, leaveOpen: true);
+            return r.ReadLineAsync(answer.Token).AsTask().GetAwaiter().GetResult() == Taken;
         }
-        catch (Exception e) when (e is TimeoutException or IOException or UnauthorizedAccessException or ArgumentException)
+        catch (Exception e) when (e is TimeoutException or IOException or UnauthorizedAccessException or ArgumentException or OperationCanceledException)
         {
             return false;
         }
     }
 
     /// <summary>First instance: each later start's files (none = "come to the front") go to <paramref name="received"/>,
-    /// on a background thread. A pipe that can't be made only means no hand-over.</summary>
-    public void Listen(Action<IReadOnlyList<string>> received)
+    /// on a background thread; its answer (true = taken, it will open them) goes back to that start. A pipe that can't be
+    /// made only means no hand-over.</summary>
+    public void Listen(Func<IReadOnlyList<string>, Task<bool>> received)
     {
         if (!First || _stop != null) return;
         _stop = new CancellationTokenSource();
@@ -104,10 +120,10 @@ public sealed class SingleInstance : IDisposable
         });
     }
 
-    NamedPipeServerStream NewServer() => new(_name, PipeDirection.In, NamedPipeServerStream.MaxAllowedServerInstances,
+    NamedPipeServerStream NewServer() => new(_pipe, PipeDirection.InOut, NamedPipeServerStream.MaxAllowedServerInstances,
         PipeTransmissionMode.Byte, PipeOptions.Asynchronous | PipeOptions.CurrentUserOnly);
 
-    static async Task ReadAsync(NamedPipeServerStream pipe, Action<IReadOnlyList<string>> received, CancellationToken stop)
+    static async Task ReadAsync(NamedPipeServerStream pipe, Func<IReadOnlyList<string>, Task<bool>> received, CancellationToken stop)
     {
         using (pipe)
         using (var timeout = CancellationTokenSource.CreateLinkedTokenSource(stop))
@@ -116,15 +132,24 @@ public sealed class SingleInstance : IDisposable
             var files = new List<string>();
             try
             {
-                using var r = new StreamReader(pipe, Encoding.UTF8);
-                while (files.Count < MaxLines && await r.ReadLineAsync(timeout.Token) is { } line)
+                using var r = new StreamReader(pipe, Encoding.UTF8, leaveOpen: true);
+                while (files.Count < MaxLines && await r.ReadLineAsync(timeout.Token) is { Length: > 0 } line)
                     if (Path.IsPathFullyQualified(line)) files.Add(line);
             }
             catch (Exception e) when (e is OperationCanceledException or IOException)
             {
                 if (stop.IsCancellationRequested) return;
             }
-            received(files);
+            bool taken;
+            try { taken = await received(files); }
+            catch (Exception) { taken = false; }   // the start goes on by itself
+            try
+            {
+                using var w = new StreamWriter(pipe, new UTF8Encoding(false), leaveOpen: true);
+                await w.WriteLineAsync(taken ? Taken : "no");
+                await w.FlushAsync(CancellationToken.None);
+            }
+            catch (Exception e) when (e is IOException or ObjectDisposedException) { }   // that start gave up already
         }
     }
 

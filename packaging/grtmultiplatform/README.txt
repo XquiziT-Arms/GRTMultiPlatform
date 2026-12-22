@@ -49,8 +49,10 @@ Running it
            copy next to it as <name>.new.
 
 The database
-  The database comes with the app, in the Database folder next to GRTMultiPlatform (inside
-  GRTMultiPlatform.app on macOS). Charlie keeps it up to date; each new version brings its newest copy.
+  The database comes with the app, in the Database folder next to GRTMultiPlatform. On macOS it is
+  inside the app, at GRTMultiPlatform.app/Contents/MacOS/Database (right-click the app > Show
+  Package Contents, then Contents > MacOS). Charlie keeps it up to date; each new version brings
+  its newest copy.
   Keep the Database folder with the app. The powder pictures are John Perry's, who made them for
   Gordon's Reloading Tool and gave them to the public domain. Never use them to identify an
   unknown powder.

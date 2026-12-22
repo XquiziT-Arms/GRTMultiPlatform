@@ -330,7 +330,11 @@
                    IsVisible="{Binding Message, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
         <v:BallisticChart x:Name="Chart" Height="220" Points="{Binding Points}" RangeUnit="{Binding RangeUnit}" DropUnit="{Binding DropUnit}" />
       </DockPanel>
-      <ScrollViewer x:Name="TableScroll" Grid.Column="2" Grid.Row="1" Margin="0,8,0,0" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
+      <DockPanel Grid.Column="2" Grid.Row="1" Margin="0,8,0,0">
+      <!-- why the wind columns aren't zero in still air; outside the table's scroller so it wraps -->
+      <TextBlock x:Name="WindNote" DockPanel.Dock="Bottom" Text="{l:Str Ballistic_WindNote}" TextWrapping="Wrap" Margin="0,6,0,0"
+                 Foreground="{DynamicResource GrtDerived}" IsVisible="{Binding WindNoteShown}" />
+      <ScrollViewer x:Name="TableScroll" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
         <DockPanel MinWidth="{l:Scaled 680}">
           <Grid x:Name="TableHeader" DockPanel.Dock="Top" Classes="table" v:ScaledGrid.Columns="{Binding TableColumns}">
           <TextBlock Grid.Column="0" Text="{Binding Headers[0]}" TextWrapping="Wrap" />
@@ -383,6 +387,7 @@
           </ScrollViewer>
         </DockPanel>
       </ScrollViewer>
+      </DockPanel>
     </Grid>
   </DockPanel>
 </Window>

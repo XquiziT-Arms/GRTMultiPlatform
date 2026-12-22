@@ -155,6 +155,7 @@
  "GMP_Assist.kTail_L": "Length (L)",
  "GMP_Assist.kTail_Title": "Assist - Projectile tail",
  "GMP_Ballistic.kAeroJump": "Aerodynamic jump",
+ "GMP_Ballistic.kWindNote": "Wind drift and windage include spin drift while it is ticked, and Coriolis when it is on, so they aren't zero in still air. Aerodynamic jump moves the drop, and only in a crosswind. A left-hand twist turns them the other way.",
  "GMP_Ballistic.kAzimuth": "Azimuth",
  "GMP_Ballistic.kBullet": "Bullet (from the load, not saved to it)",
  "GMP_Ballistic.kColDrop": "Drop ({0})",
