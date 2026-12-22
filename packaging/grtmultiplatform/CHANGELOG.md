@@ -2,6 +2,10 @@
 
 Newest first.
 
+## 1.1.5 (2026-12-22)
+
+- NOTICE (also shown in Help ▸ About): Charlie's updated credits, with Gordon's full name, a new order, a blank line between people, and a credit for Dewey's work on the Cartridge/Caliber database
+
 ## 1.1.4 (2026-12-22)
 
 - The cartridge, projectile and powder rows that start each section of the property grids (Compact View too) are now tinted blue, so it is easier to see where a new section begins (thanks, HockeyDad6631)
