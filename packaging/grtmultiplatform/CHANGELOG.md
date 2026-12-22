@@ -2,6 +2,10 @@
 
 Newest first.
 
+## 1.1.7 (2026-12-22)
+
+- French: the translation has been reviewed and corrected by Mat30260, a longtime user (clearer field names, rifling and seating terms); credited in NOTICE (thanks, Mat30260 and Charlie)
+
 ## 1.1.6 (2026-12-22)
 
 - Cartridge database: Copy of a cartridge from GMP's own database no longer brings its Description/Note along, so the field is empty for your own notes (thanks, Charlie)
