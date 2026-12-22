@@ -2,6 +2,10 @@
 
 Newest first.
 
+## 1.1.4 (2026-12-22)
+
+- The cartridge, projectile and powder rows that start each section of the property grids (Compact View too) are now tinted blue, so it is easier to see where a new section begins (thanks, HockeyDad6631)
+
 ## 1.1.3 (2026-12-22)
 
 - Results export: an ODS file of a loading ladder now has a Ladder sheet with every charge side by side, one column per charge (Charge 1, Charge 2, …, the same names every time) and one row per value, ready to copy into another spreadsheet. The sheet for each charge is still there (thanks, Mike Mahler)

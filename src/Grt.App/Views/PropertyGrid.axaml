@@ -135,7 +135,9 @@
       <ItemsControl x:Name="RowsHost">
         <ItemsControl.DataTemplates>
           <DataTemplate DataType="vm:SearchRow" x:DataType="vm:SearchRow">
-            <Border Classes="row">
+            <!-- the cartridge, projectile and powder rows start a section: tinted with the accent at 25 % so a new
+                 section is easy to spot (a user's mock-up) -->
+            <Border Classes="row" Background="{DynamicResource GrtAccentSoft}">
               <Grid ColumnDefinitions="Auto,*">
                 <Button Grid.Column="1" Height="{DynamicResource GrtRowHeight}" Padding="6,0" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left"
                         Background="Transparent" CornerRadius="0"
