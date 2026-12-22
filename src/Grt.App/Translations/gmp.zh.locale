@@ -740,6 +740,9 @@
  <constant name="GMP_Cmd.kResetWindows" value="重置窗口位置(_W)" edited="false" />
  <constant name="GMP_Cmd.kRestartNow" value="立即重新启动" edited="false" />
  <constant name="GMP_Cmd.kResultValues" value="选择要显示的结果(_A)…" edited="false" />
+ <constant name="GMP_Cmd.kResultsLeft" value="列在左侧(_E)" edited="false" />
+ <constant name="GMP_Cmd.kResultsMiddle" value="列在中间(_M)" edited="false" />
+ <constant name="GMP_Cmd.kResultsRight" value="列在右侧(_R)" edited="false" />
  <constant name="GMP_Cmd.kSave" value="保存(_S)" edited="false" />
  <constant name="GMP_Cmd.kSaveAs" value="另存为(_A)…" edited="false" />
  <constant name="GMP_Cmd.kSaveAsProject" value="将此窗口另存为项目(_E)…" edited="false" />

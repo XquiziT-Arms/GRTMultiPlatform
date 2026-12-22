@@ -2,6 +2,10 @@
 
 Newest first.
 
+## 1.1.8 (2026-12-22)
+
+- Expert view: the results and diagram column can sit on the left, in the middle (between the cartridge column and the projectile and powder column) or on the right: View ▸ Results & diagram ▸ Column on the left / in the middle / on the right. Each column keeps its width and can still be resized; Expert and Compact mode each remember their own choice, and View ▸ Reset Window Positions puts the results back on the right (thanks, Gunpowder Badger)
+
 ## 1.1.7 (2026-12-22)
 
 - French: the translation has been reviewed and corrected by Mat30260, a longtime user (clearer field names, rifling and seating terms); credited in NOTICE (thanks, Mat30260 and Charlie)

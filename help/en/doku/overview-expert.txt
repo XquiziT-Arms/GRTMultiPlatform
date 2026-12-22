@@ -14,7 +14,11 @@ You decide which panels are visible with **View ▸ Show property fields**. Each
 | Results & diagram | The result values and the pressure diagram. |
 | Compact | The single combined input panel of [[en:doku:overview-compact|Compact mode]]. |
 
-GMP remembers the panels you picked separately for each mode. **View ▸ Reset Window Positions** puts the windows back to the size and place they had when first opened.
+GMP remembers the panels you picked separately for each mode. Drag the bars between the panels to make them wider or narrower; GMP keeps those sizes too.
+
+To have the results and diagram somewhere else than on the right, use **View ▸ Results & diagram ▸ Column on the left**, **Column in the middle** or **Column on the right**. In the middle, the results sit between the cartridge column and the projectile and powder column. Each column keeps its width when it moves, and you can still drag the bars to resize them.
+
+**View ▸ Reset Window Positions** puts the windows back to the size and place they had when first opened, the panel sizes back to their defaults and the results column back on the right.
 
 ===== Working in the input panels =====
 

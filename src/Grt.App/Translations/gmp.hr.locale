@@ -740,6 +740,9 @@
  <constant name="GMP_Cmd.kResetWindows" value="_Vrati položaje prozora" edited="false" />
  <constant name="GMP_Cmd.kRestartNow" value="Pokreni ponovno sada" edited="false" />
  <constant name="GMP_Cmd.kResultValues" value="_Odaberi koji se rezultati prikazuju…" edited="false" />
+ <constant name="GMP_Cmd.kResultsLeft" value="Stupac l_ijevo" edited="false" />
+ <constant name="GMP_Cmd.kResultsMiddle" value="Stupac u _sredini" edited="false" />
+ <constant name="GMP_Cmd.kResultsRight" value="Stupac _desno" edited="false" />
  <constant name="GMP_Cmd.kSave" value="Spre_mi" edited="false" />
  <constant name="GMP_Cmd.kSaveAs" value="Spremi _kao…" edited="false" />
  <constant name="GMP_Cmd.kSaveAsProject" value="_Spremi ovaj prozor kao projekt…" edited="false" />

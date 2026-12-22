@@ -740,6 +740,9 @@
  <constant name="GMP_Cmd.kResetWindows" value="Ablakpozíciók _visszaállítása" edited="false" />
  <constant name="GMP_Cmd.kRestartNow" value="Újraindítás most" edited="false" />
  <constant name="GMP_Cmd.kResultValues" value="_A megjelenített eredmények kiválasztása…" edited="false" />
+ <constant name="GMP_Cmd.kResultsLeft" value="Oszlop _balra" edited="false" />
+ <constant name="GMP_Cmd.kResultsMiddle" value="Oszlop _középen" edited="false" />
+ <constant name="GMP_Cmd.kResultsRight" value="Oszlop _jobbra" edited="false" />
  <constant name="GMP_Cmd.kSave" value="M_entés" edited="false" />
  <constant name="GMP_Cmd.kSaveAs" value="_Mentés másként…" edited="false" />
  <constant name="GMP_Cmd.kSaveAsProject" value="_Ablak mentése projektként…" edited="false" />

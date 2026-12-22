@@ -43,7 +43,8 @@
     </DockPanel>
     <!-- GRT's panels, left to right: compact list, caliber/gun over the cartridge drawing, projectile over
          propellant, results. View ▸ Show property fields ▸ picks which are shown (DocumentView.ApplyPanels sets the
-         columns); dragged splits are kept per mode (PaneSplits), View ▸ Reset Window Positions puts them back. -->
+         columns, in the order View ▸ Results & diagram ▸ Column picks); dragged splits are kept per mode (PaneSplits), View ▸
+         Reset Window Positions puts them and the order back. -->
     <!-- A window narrower than the panels' smallest widths scrolls sideways instead of cutting
          the results off; FitPanels gives the grid the window's width, or the smallest widths when that is more. -->
     <ScrollViewer x:Name="PanelScroll" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled"

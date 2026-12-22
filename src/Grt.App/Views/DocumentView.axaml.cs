@@ -85,7 +85,7 @@ public partial class DocumentView : UserControl
         for (int k = 0; k < shown.Length; k++) cols[shown[k]] = sized[k];
         var (lt, lb) = Rows(LeftGrid, DrawingPane, s.LeftTop, s.LeftBottom);
         var (mt, mb) = Rows(ProjectileGrid, PropellantGrid, s.MiddleTop, s.MiddleBottom);
-        var kept = PaneSplits.Checked(new PaneSplits(cols[0], cols[1], cols[2], cols[3], lt, lb, mt, mb));
+        var kept = PaneSplits.Checked(new PaneSplits(cols[0], cols[1], cols[2], cols[3], lt, lb, mt, mb, s.ResultsAt));
         (TopLevel.GetTopLevel(this)?.DataContext as MainWindowViewModel)?.KeepSplits(kept);
     }
 
@@ -113,11 +113,12 @@ public partial class DocumentView : UserControl
         bool projectile = shown.HasFlag(Panels.Projectile), propellant = shown.HasFlag(Panels.Propellant);
         Stack(LeftColumn, LeftGrid, LeftSplit, DrawingPane, caliber, drawing, sizes.LeftTop, sizes.LeftBottom);
         Stack(MiddleColumn, ProjectileGrid, MiddleSplit, PropellantGrid, projectile, propellant, sizes.MiddleTop, sizes.MiddleBottom);
-        var slots = new (Control Panel, bool Shown, double Star)[]
+        var all = new (Control Panel, bool Shown, double Star)[]
         {
             (CompactGrid, shown.HasFlag(Panels.Compact), sizes.Compact), (LeftColumn, caliber || drawing, sizes.Left),
             (MiddleColumn, projectile || propellant, sizes.Middle), (ResultsColumn, shown.HasFlag(Panels.Results), sizes.Results),
         };
+        var slots = sizes.Order().Select(i => all[i]);   // View ▸ Results & diagram ▸ Column: each column keeps its own width
         var splits = new[] { Split1, Split2, Split3 };
         var columns = new ColumnDefinitions();
         int s = 0;

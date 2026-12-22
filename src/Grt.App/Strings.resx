@@ -2104,6 +2104,9 @@ Its files go back to how they were before it.</value></data>
   <data name="Calibration_Bnp1ChronoNone" xml:space="preserve"><value>Chronograph: at the muzzle, set in Extras ▸ Optimal Barrel Time (OBT)</value></data>
   <data name="Tip_Bnp1Chrono" xml:space="preserve"><value>Kolbe's fit compares speeds at the muzzle. With a chronograph distance set in Optimal Barrel Time (OBT), each measured speed is worked back to the muzzle with the load's bullet BC (G1, else G7), as OBT does. A load with no BC keeps its speeds as measured.</value></data>
   <data name="Calibration_Bnp1ChronoNoBc" xml:space="preserve"><value>Chronograph: {0} from the muzzle, but the loads have no bullet BC, so speeds stay as measured</value></data>
+  <data name="Cmd_ResultsLeft" xml:space="preserve"><value>Column on the l_eft</value></data>
+  <data name="Cmd_ResultsMiddle" xml:space="preserve"><value>Column in the _middle</value></data>
+  <data name="Cmd_ResultsRight" xml:space="preserve"><value>Column on the _right</value></data>
   <data name="Cmd_VerifyNotice" xml:space="preserve"><value>Explain the "user verified" _boxes</value></data>
   <data name="Verify_Title" xml:space="preserve"><value>User verified values</value></data>
   <data name="Verify_Open" xml:space="preserve"><value>{0}: some values are not user verified yet. The simulation is only as accurate as these values.</value></data>

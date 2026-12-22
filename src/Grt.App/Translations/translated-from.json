@@ -1988,5 +1988,8 @@
  "GMP_Db.kRemoveSuffix": "_Remove (SAAMI) from all listed names…",
  "GMP_Db.kRemoveSuffixConfirm": "Remove (SAAMI) from the end of {0} caliber names? The Org. column still shows that they are SAAMI.",
  "GMP_Db.kRemoveSuffixTaken": "{0} names stay as they are, because another SAAMI caliber already has that name.",
- "GMP_Db.kNothingToChange": "None of the calibers listed needs this change."
+ "GMP_Db.kNothingToChange": "None of the calibers listed needs this change.",
+ "GMP_Cmd.kResultsLeft": "Column on the l_eft",
+ "GMP_Cmd.kResultsMiddle": "Column in the _middle",
+ "GMP_Cmd.kResultsRight": "Column on the _right"
 }

@@ -740,6 +740,9 @@
  <constant name="GMP_Cmd.kResetWindows" value="_Скинути положення вікон" edited="false" />
  <constant name="GMP_Cmd.kRestartNow" value="Перезапустити зараз" edited="false" />
  <constant name="GMP_Cmd.kResultValues" value="Вибір результатів _для показу…" edited="false" />
+ <constant name="GMP_Cmd.kResultsLeft" value="Стовпець _ліворуч" edited="false" />
+ <constant name="GMP_Cmd.kResultsMiddle" value="Стовпець по _центру" edited="false" />
+ <constant name="GMP_Cmd.kResultsRight" value="Стовпець _праворуч" edited="false" />
  <constant name="GMP_Cmd.kSave" value="З_берегти" edited="false" />
  <constant name="GMP_Cmd.kSaveAs" value="Зберегти _як…" edited="false" />
  <constant name="GMP_Cmd.kSaveAsProject" value="Зберегти _це вікно як проєкт…" edited="false" />

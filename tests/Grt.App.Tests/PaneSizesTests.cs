@@ -143,6 +143,75 @@ public sealed class PaneSizesTests : IDisposable
         Assert.InRange(Width("MiddleColumn"), left - 2, left + 2);
     }
 
+    double X(string name) => Named(name).TranslatePoint(new Point(0, 0), _w!)!.Value.X;
+
+    [SampleAvaloniaFact]
+    public void ResultsInTheMiddle_SitsBetweenCaliberAndProjectile_AndKeepsTheWidths()
+    {
+        Open();
+        var results = Width("ResultsColumn");
+        _vm!.PlaceResultsCommand.Execute(PaneSplits.ResultsMiddle);
+        Pump();
+        Assert.True(_vm.IsResultsMiddle);
+        Assert.True(X("LeftColumn") < X("ResultsColumn") && X("ResultsColumn") < X("MiddleColumn"));
+        Assert.InRange(Width("ResultsColumn"), results - 2, results + 2);
+
+        _vm.PlaceResultsCommand.Execute(PaneSplits.ResultsLeft);
+        Pump();
+        Assert.True(X("ResultsColumn") < X("LeftColumn") && X("LeftColumn") < X("MiddleColumn"));
+    }
+
+    [SampleAvaloniaFact]
+    public void MovedResults_CanStillBeResized_AndTheOrderStays()
+    {
+        Open();
+        _vm!.PlaceResultsCommand.Execute(PaneSplits.ResultsMiddle);
+        Pump();
+        var results = Width("ResultsColumn");
+        Drag("Split2", new Vector(-100, 0));   // between the results and the projectile column: results narrower
+        Assert.InRange(Width("ResultsColumn"), results - 110, results - 90);
+        Assert.Equal(PaneSplits.ResultsMiddle, _vm.ExpertSplits.ResultsAt);
+    }
+
+    [SampleAvaloniaFact]
+    public void ResultsPlace_IsKeptInTheSession_PerMode_AndResetPutsItBack()
+    {
+        Open();
+        _vm!.PlaceResultsCommand.Execute(PaneSplits.ResultsMiddle);
+        Pump();
+        _vm.ExpertMode = false;
+        Pump();
+        Assert.True(_vm.IsResultsRight);   // compact keeps its own place
+        _vm.ExpertMode = true;
+        Pump();
+        var session = _vm.LastOpen();
+        _w!.Close();
+        _vm.Dispose();
+        _w = null;
+
+        Open(session);
+        Assert.True(_vm!.IsResultsMiddle);
+        Assert.True(X("ResultsColumn") < X("MiddleColumn"));
+        var reset = _w!.GetLogicalDescendants().OfType<MenuItem>().Single(m => (string?)m.Header == Strings.Get("Cmd_ResetWindows"));
+        reset.RaiseEvent(new RoutedEventArgs(MenuItem.ClickEvent));
+        Pump();
+        Assert.True(_vm.IsResultsRight);
+        Assert.True(X("MiddleColumn") < X("ResultsColumn"));
+    }
+
+    [Fact]
+    public void Order_PutsTheResultsColumnInItsPlace_AndCheckedRefusesABadPlace()
+    {
+        Assert.Equal([0, 1, 2, 3], PaneSplits.Default.Order());
+        Assert.Equal([0, 1, 3, 2], (PaneSplits.Default with { ResultsAt = PaneSplits.ResultsMiddle }).Order());
+        Assert.Equal([3, 0, 1, 2], (PaneSplits.Default with { ResultsAt = PaneSplits.ResultsLeft }).Order());
+        Assert.Equal(PaneSplits.Default, PaneSplits.Checked(PaneSplits.Default with { ResultsAt = 7 }));
+        var json = System.Text.Json.JsonSerializer.Serialize(PaneSplits.Default with { ResultsAt = 1 });
+        Assert.Equal(1, System.Text.Json.JsonSerializer.Deserialize<PaneSplits>(json)!.ResultsAt);
+        var old = json.Replace(",\"ResultsAt\":1", "");   // a session from before keeps results on the right
+        Assert.Equal(PaneSplits.ResultsRight, System.Text.Json.JsonSerializer.Deserialize<PaneSplits>(old)!.ResultsAt);
+    }
+
     [Fact]
     public void Checked_TakesTheDefault_ForAMissingOrBadValue()
     {

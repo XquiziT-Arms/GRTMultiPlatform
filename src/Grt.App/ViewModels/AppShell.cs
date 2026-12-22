@@ -72,7 +72,7 @@ public sealed partial class AppShell : ObservableObject
     /// arrangement, one list with the main values (GRT's ViewExpertMode, on in Gordon's cfg). For every tab at once
     /// and kept in the session.</summary>
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(ShownPanels))]
+    [NotifyPropertyChangedFor(nameof(ShownPanels), nameof(IsResultsLeft), nameof(IsResultsMiddle), nameof(IsResultsRight))]
     bool _expertMode = true;
 
     partial void OnExpertModeChanged(bool value)
@@ -234,9 +234,26 @@ public sealed partial class AppShell : ObservableObject
 
     /// <summary>The pane splits each mode keeps (GRT's ViewFieldArrangement / ViewFieldArrangementCompact): a dragged
     /// splitter sets them for every tab and window; kept in the session.</summary>
-    [ObservableProperty] PaneSplits _expertSplits = PaneSplits.Default;
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(IsResultsLeft), nameof(IsResultsMiddle), nameof(IsResultsRight))]
+    PaneSplits _expertSplits = PaneSplits.Default;
 
-    [ObservableProperty] PaneSplits _compactSplits = PaneSplits.Default;
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(IsResultsLeft), nameof(IsResultsMiddle), nameof(IsResultsRight))]
+    PaneSplits _compactSplits = PaneSplits.Default;
+
+    /// <summary>View ▸ Results & diagram ▸ Column (ours): the radio marks for the current mode.</summary>
+    public bool IsResultsLeft => ShownSplits.ResultsAt == PaneSplits.ResultsLeft;
+    public bool IsResultsMiddle => ShownSplits.ResultsAt == PaneSplits.ResultsMiddle;
+    public bool IsResultsRight => ShownSplits.ResultsAt == PaneSplits.ResultsRight;
+
+    /// <summary>View ▸ Results & diagram ▸ Column: the current mode's results column moves; the widths stay with their columns,
+    /// View ▸ Reset Window Positions puts it back on the right.</summary>
+    public void PlaceResults(int at)
+    {
+        if (at is < PaneSplits.ResultsLeft or > PaneSplits.ResultsRight) return;
+        KeepSplits(ShownSplits with { ResultsAt = at });
+    }
 
     partial void OnExpertSplitsChanged(PaneSplits value) => PushPanels();
     partial void OnCompactSplitsChanged(PaneSplits value) => PushPanels();

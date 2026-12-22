@@ -740,6 +740,9 @@
  <constant name="GMP_Cmd.kResetWindows" value="_Obnoviť polohy okien" edited="false" />
  <constant name="GMP_Cmd.kRestartNow" value="Reštartovať teraz" edited="false" />
  <constant name="GMP_Cmd.kResultValues" value="_Vybrať, ktoré výsledky sa zobrazia…" edited="false" />
+ <constant name="GMP_Cmd.kResultsLeft" value="Stĺpec vľ_avo" edited="false" />
+ <constant name="GMP_Cmd.kResultsMiddle" value="Stĺpec v _strede" edited="false" />
+ <constant name="GMP_Cmd.kResultsRight" value="Stĺpec vp_ravo" edited="false" />
  <constant name="GMP_Cmd.kSave" value="Ulož_iť" edited="false" />
  <constant name="GMP_Cmd.kSaveAs" value="Uložiť _ako…" edited="false" />
  <constant name="GMP_Cmd.kSaveAsProject" value="Uložiť _toto okno ako projekt…" edited="false" />

@@ -740,6 +740,9 @@
  <constant name="GMP_Cmd.kResetWindows" value="Fensterpositionen _zurücksetzen" edited="false" />
  <constant name="GMP_Cmd.kRestartNow" value="Jetzt neu starten" edited="false" />
  <constant name="GMP_Cmd.kResultValues" value="Angezeigte Ergebnisse _wählen…" edited="false" />
+ <constant name="GMP_Cmd.kResultsLeft" value="Spalte li_nks" edited="false" />
+ <constant name="GMP_Cmd.kResultsMiddle" value="Spalte in der _Mitte" edited="false" />
+ <constant name="GMP_Cmd.kResultsRight" value="Spalte _rechts" edited="false" />
  <constant name="GMP_Cmd.kSave" value="Speic_hern" edited="false" />
  <constant name="GMP_Cmd.kSaveAs" value="Speichern _unter…" edited="false" />
  <constant name="GMP_Cmd.kSaveAsProject" value="_Dieses Fenster als Projekt speichern…" edited="false" />

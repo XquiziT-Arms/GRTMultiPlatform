@@ -740,6 +740,9 @@
  <constant name="GMP_Cmd.kResetWindows" value="창 위치 초기화(_W)" edited="false" />
  <constant name="GMP_Cmd.kRestartNow" value="지금 다시 시작" edited="false" />
  <constant name="GMP_Cmd.kResultValues" value="표시할 결과 선택(_A)…" edited="false" />
+ <constant name="GMP_Cmd.kResultsLeft" value="열을 왼쪽에(_E)" edited="false" />
+ <constant name="GMP_Cmd.kResultsMiddle" value="열을 가운데에(_M)" edited="false" />
+ <constant name="GMP_Cmd.kResultsRight" value="열을 오른쪽에(_R)" edited="false" />
  <constant name="GMP_Cmd.kSave" value="저장(_S)" edited="false" />
  <constant name="GMP_Cmd.kSaveAs" value="다른 이름으로 저장(_A)…" edited="false" />
  <constant name="GMP_Cmd.kSaveAsProject" value="이 창을 프로젝트로 저장(_E)…" edited="false" />

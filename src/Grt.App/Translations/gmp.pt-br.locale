@@ -740,6 +740,9 @@
  <constant name="GMP_Cmd.kResetWindows" value="Redefinir posições das _janelas" edited="false" />
  <constant name="GMP_Cmd.kRestartNow" value="Reiniciar agora" edited="false" />
  <constant name="GMP_Cmd.kResultValues" value="_Escolher os resultados exibidos…" edited="false" />
+ <constant name="GMP_Cmd.kResultsLeft" value="Coluna à es_querda" edited="false" />
+ <constant name="GMP_Cmd.kResultsMiddle" value="Coluna no _meio" edited="false" />
+ <constant name="GMP_Cmd.kResultsRight" value="Coluna à _direita" edited="false" />
  <constant name="GMP_Cmd.kSave" value="Sa_lvar" edited="false" />
  <constant name="GMP_Cmd.kSaveAs" value="Salvar _como…" edited="false" />
  <constant name="GMP_Cmd.kSaveAsProject" value="_Salvar esta janela como projeto…" edited="false" />

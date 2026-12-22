@@ -162,6 +162,12 @@ public static class MenuModel
                         Sep,
                         new("Cmd_DiagramTravel") { Command = "UseTravelAxisCommand", Toggle = MenuToggle.Radio, Group = "Axis", Checked = "IsTravelAxis" },
                         new("Cmd_DiagramTime") { Command = "UseTimeAxisCommand", Toggle = MenuToggle.Radio, Group = "Axis", Checked = "IsTimeAxis" },
+                        Sep,
+                        // ours: where the results column sits (Gordon's Window mode let panels be dragged around); each
+                        // column keeps its width, View ▸ Reset Window Positions puts it back on the right
+                        new("Cmd_ResultsLeft") { Command = "PlaceResultsCommand", Parameter = Grt.Core.PaneSplits.ResultsLeft, Toggle = MenuToggle.Radio, Group = "ResultsAt", Checked = "IsResultsLeft" },
+                        new("Cmd_ResultsMiddle") { Command = "PlaceResultsCommand", Parameter = Grt.Core.PaneSplits.ResultsMiddle, Toggle = MenuToggle.Radio, Group = "ResultsAt", Checked = "IsResultsMiddle" },
+                        new("Cmd_ResultsRight") { Command = "PlaceResultsCommand", Parameter = Grt.Core.PaneSplits.ResultsRight, Toggle = MenuToggle.Radio, Group = "ResultsAt", Checked = "IsResultsRight" },
                     ],
                 },
                 new("Cmd_PropellantGraph") { Command = "TogglePropellantGraphCommand", Toggle = MenuToggle.CheckBox, Checked = "PropellantGraph" },

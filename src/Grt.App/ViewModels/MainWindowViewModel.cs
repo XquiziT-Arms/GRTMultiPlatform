@@ -325,6 +325,15 @@ public sealed partial class MainWindowViewModel : ObservableObject, IDisposable
     /// <summary>View ▸ Reset Window Positions: the panes go back to their default sizes too.</summary>
     public void ResetSplits() => Shell.ResetSplits();
 
+    /// <summary>View ▸ Results & diagram ▸ Column: the results column first, in the middle or last (the menu's radio marks).</summary>
+    public bool IsResultsLeft => Shell.IsResultsLeft;
+    public bool IsResultsMiddle => Shell.IsResultsMiddle;
+    public bool IsResultsRight => Shell.IsResultsRight;
+
+    /// <summary>View ▸ Results & diagram ▸ Column on the left / in the middle / on the right (PaneSplits.ResultsLeft … ResultsRight).</summary>
+    [RelayCommand]
+    void PlaceResults(int at) => Shell.PlaceResults(at);
+
     /// <summary>GRT's Arrangement_AutoRemoveInsert: a shown panel is removed, a hidden one inserted.</summary>
     [RelayCommand]
     void TogglePanel(Panels panel) => Shell.TogglePanel(panel);
