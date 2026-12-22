@@ -336,6 +336,28 @@ public sealed class DbPickerViewModelTests
         finally { Directory.Delete(dir, recursive: true); }
     }
 
+    /// <summary>A cartridge copied from Gordon's side comes without its Description/Note.</summary>
+    [Fact]
+    public async Task Copy_GrtCaliber_LeavesTheNoteBehind()
+    {
+        var dir = Directory.CreateTempSubdirectory("grtpick-").FullName;
+        try
+        {
+            using var db = ReloadingDb.Open(TestSupport.GrtTestDb.Create(dir,
+                "INSERT INTO caliber(id,cipname,standard,L6,descr,mode) VALUES(7,'6.5 Grt','CIP',70,'Database note: checked','');"));
+            using var u = new TempUserDb();
+            var vm = new DbPickerViewModel(db, u.Db, "caliber", new FakeDialogs(), () => UnitSet.Metric) { SearchText = "grt" };
+            vm.SelectedRow = vm.Rows.Single(r => r.Item != null);
+            await vm.CopyCommand.ExecuteAsync(null);
+            var e = Assert.Single(u.Db.Entries("caliber"));
+            Assert.Equal("6.5 Grt Copy1", e.Get("cipname"));
+            Assert.Equal("70", e.Get("L6"));
+            Assert.Equal("", e.Get("descr"));
+
+        }
+        finally { Directory.Delete(dir, recursive: true); }
+    }
+
     /// <summary>An imported entry with a GRT entry's maker + name + lot is renamed "… Copy1", as Copy does.</summary>
     [Fact]
     public async Task Import_AnEntryWithAGrtKey_IsRenamed()

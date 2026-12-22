@@ -2,6 +2,10 @@
 
 Newest first.
 
+## 1.1.6 (2026-12-22)
+
+- Cartridge database: Copy of a cartridge from GMP's own database no longer brings its Description/Note along, so the field is empty for your own notes (thanks, Charlie)
+
 ## 1.1.5 (2026-12-22)
 
 - NOTICE (also shown in Help ▸ About): Charlie's updated credits, with Gordon's full name, a new order, a blank line between people, and a credit for Dewey's work on the Cartridge/Caliber database

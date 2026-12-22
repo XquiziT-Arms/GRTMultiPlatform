@@ -797,14 +797,18 @@ public sealed partial class DbPickerViewModel : ObservableObject
         }
     }
 
-    /// <summary>Any entry, GRT's included, into the user's database as "… Copy1"; several selected ones in one write.</summary>
+    /// <summary>Any entry, GRT's included, into the user's database as "… Copy1"; several selected ones in one write.
+    /// A cartridge copied from Gordon's side leaves its Description/Note behind (users keep their own notes
+    /// there and had to delete the database's first).</summary>
     [RelayCommand(CanExecute = nameof(CanCopy))]
     Task CopyAsync() => Guard(() =>
     {
-        var added = _user!.AddCopies(_table, Picks().Select(i => i.User ?? _db!.Entry(_table, i.Id)).ToList());
+        var added = _user!.AddCopies(_table, Picks().Select(i => i.User ?? WithoutNote(_db!.Entry(_table, i.Id))).ToList());
         Tab = 1;
         return Task.FromResult<UserEntry?>(added[0]);
     });
+
+    UserEntry WithoutNote(UserEntry entry) => _table == "caliber" ? entry.With("descr", "") : entry;
 
     [RelayCommand(CanExecute = nameof(CanEditSelected))]
     Task EditAsync() => Guard(async () =>
