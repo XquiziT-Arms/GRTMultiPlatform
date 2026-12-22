@@ -2,6 +2,12 @@
 
 Newest first.
 
+## 1.1.0 (2026-12-21)
+
+- Ballistic calculator: click the unit beside a box (the small ruler) to switch that box alone, for example Length in inches, Zero range in metres or Station pressure in mmHg, while the rest stay in your units. The value is kept, the table follows Step's unit, and the next window remembers your choices. Thanks, badger.106, Charlie and Hackstock | Stefan
+- Ballistic calculator: the Columns… button chooses which table columns to show. An unticked column also stays out of Copy table and Export as CSV, for a tidy print-out, and the next window remembers it. Thanks, badger.106
+- Fixed: unzipping a new version over an older GMP folder left FREESHOTER's Reloading Toolkit in the Plugins menu; GMP now skips that folder
+
 ## 1.0.0 (2026-12-21)
 
 - First public release of GMP (GRTMultiPlatform), the XquiziT Arms rewrite of Gordon's Reloading Tool for Windows, macOS and Linux, with Charlie's databases built in. Thank you, Charlie

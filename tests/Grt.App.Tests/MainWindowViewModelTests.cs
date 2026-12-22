@@ -1288,6 +1288,27 @@ public sealed class MainWindowViewModelTests : IDisposable
         Assert.Null(_vm.Ballistic.State);
     }
 
+    /// <summary>The calculator's clicked units and unticked columns live in the session; a key that isn't a hideable
+    /// column (Range, or a stranger) is dropped on load.</summary>
+    [Fact]
+    public void Ballistic_UnitsAndHiddenColumns_SavedAndLoaded()
+    {
+        Assert.Null(_vm.LastOpen().BallisticUnits);
+        Assert.Null(_vm.LastOpen().BallisticHiddenColumns);
+        _vm.Ballistic.Units["length"] = "cm";
+        _vm.Ballistic.HiddenColumns.Add("energy");
+        _vm.Ballistic.HiddenColumns.Add("drop");
+        var session = _vm.LastOpen();
+        Assert.Equal("cm", session.BallisticUnits!["length"]);
+        Assert.Equal(["drop", "energy"], session.BallisticHiddenColumns);
+
+        _vm.LoadDrawingFlags(new LastOpen([], 0, BallisticHiddenColumns: ["wind", "range", "bogus", "mach"]));
+        Assert.Equal(["mach", "wind"], _vm.Ballistic.HiddenColumns.Order(StringComparer.Ordinal));
+        Assert.Empty(_vm.Ballistic.Units);
+        _vm.LoadDrawingFlags(new LastOpen([], 0));
+        Assert.Empty(_vm.Ballistic.HiddenColumns);
+    }
+
     /// <summary>OBT's "Create grtload file copy" makes the copy the active load, as GRT does.</summary>
     [SampleFact]
     public async Task Obt_CreateCopy_OpensTheCopyAsTheSelectedTab()

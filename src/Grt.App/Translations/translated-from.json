@@ -175,6 +175,8 @@
  "GMP_Ballistic.kDiameter": "Diameter",
  "GMP_Ballistic.kDragModel": "Drag model",
  "GMP_Ballistic.kExportCsv": "Export as CSV…",
+ "GMP_Ballistic.kColumns": "Columns…",
+ "GMP_Ballistic.kColumnsTip": "Choose the table's columns; an unticked one is left out of Copy table and Export as CSV too",
  "GMP_Ballistic.kG1": "G1 BC",
  "GMP_Ballistic.kG7": "G7 BC",
  "GMP_Ballistic.kHumidity": "Humidity",

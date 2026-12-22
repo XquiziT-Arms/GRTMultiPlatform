@@ -285,6 +285,45 @@ public class BallisticViewModelTests
         return d.Xml;
     }
 
+    /// <summary>badger.106: hide the columns you don't use, for a tidy table and print-out. An unticked
+    /// column is 0 wide, left out of Copy table and the CSV, and the next window remembers it; Range can't be hidden.</summary>
+    [SampleFact]
+    public async Task Columns_Unticked_LeftOutOfTheTableAndCopy_RememberedForTheNextWindow()
+    {
+        using var fx = new Fx();
+        var vm = fx.Vm();
+        Assert.Equal(BallisticViewModel.ColumnKeys, vm.Columns.Select(c => c.Key));
+        Assert.Equal(10, vm.ColumnChoices.Count());
+        Assert.DoesNotContain(vm.Columns[0], vm.ColumnChoices);
+        Assert.Equal("58,62,56,58,62,56,58,62,62,52,*", vm.TableColumns);
+        Assert.Equal("Range (m)", vm.Columns[0].Name);
+        Assert.Equal("Drop (mm)", vm.Columns[1].Name);
+
+        var changed = new List<string?>();
+        vm.PropertyChanged += (_, e) => changed.Add(e.PropertyName);
+        foreach (var key in new[] { "drop", "elevMoa", "wind", "windMoa", "energy" })
+            vm.Columns.Single(c => c.Key == key).IsShown = false;
+        Assert.Contains(nameof(vm.TableColumns), changed);
+        Assert.Equal("58,0,56,0,0,56,0,62,0,52,*", vm.TableColumns);
+        Assert.Equal(["drop", "elevMoa", "energy", "wind", "windMoa"], fx.Prefs.HiddenColumns.Order(StringComparer.Ordinal));
+
+        string? copied = null;
+        vm.CopyText = t => { copied = t; return Task.CompletedTask; };
+        await vm.CopyTableCommand.ExecuteAsync(null);
+        var lines = copied!.TrimEnd('\n').Split('\n');
+        Assert.Equal(["Range (m)", "Elev. (mil)", "Wind (mil)", "Velocity (m/s)", "Time (s)", "Mach"], lines[0].Split('\t'));
+        Assert.All(lines, l => Assert.Equal(6, l.Split('\t').Length));
+
+        var next = fx.Vm();   // the same prefs: the next window opens with them hidden
+        Assert.Equal(vm.TableColumns, next.TableColumns);
+        Assert.False(next.Columns.Single(c => c.Key == "energy").IsShown);
+        next.Columns.Single(c => c.Key == "energy").IsShown = true;
+        Assert.DoesNotContain("energy", fx.Prefs.HiddenColumns);
+
+        fx.Prefs.HiddenColumns.Add("range");   // a hand-edited session can't hide Range
+        Assert.True(fx.Vm().Columns[0].IsShown);
+    }
+
     [SampleFact]
     public async Task CopyAndExport_TheTableAsText()
     {
@@ -420,6 +459,52 @@ public class BallisticViewModelTests
         units = UnitSet.Metric;
         vm.RefreshUnits();
         Assert.Equal(("200", "", "800.0", "4.5"), (vm.Zero.Text, vm.Diameter.Text, vm.Velocity.Text, vm.WindSpeed.Text));
+    }
+
+    /// <summary>A tester and Hackstock | Stefan: a click on a box's unit switches that box only; the value
+    /// behind it stays exact (round trip gives the same text, the solver the same table), the choice is kept for the next
+    /// window and survives View ▸ Units; back at the app's unit it follows the app again.</summary>
+    [SampleFact]
+    public void ChangeUnit_SwitchesThatBoxOnly_ValueKept_RememberedForTheNextWindow()
+    {
+        using var fx = new Fx();
+        fx.Prefs.State = BallisticCalcState.Default(true);
+        var units = UnitSet.Imperial;
+        var vm = new BallisticViewModel(fx.Doc, units, S, null, fx.Prefs, fx.Dialogs) { UnitsSource = () => units };
+        var before = Shown(vm);
+        var rows = vm.Rows.Select(r => (r.ElevationMil, r.Velocity)).ToList();
+        Assert.Equal(("in", "yd", "yd", "yd", "yd", "inHg"), (vm.Length.Unit, vm.Zero.Unit, vm.RangeStart.Unit, vm.RangeStep.Unit,
+            vm.RangeMax.Unit, vm.Pressure.Unit));
+
+        vm.Length.ChangeUnit!.Execute(null);
+        vm.Zero.ChangeUnit!.Execute(null);
+        vm.Pressure.ChangeUnit!.Execute(null);
+        Assert.Equal(("mm", "m", "yd", "hPa", "ft"), (vm.Length.Unit, vm.Zero.Unit, vm.RangeStart.Unit, vm.Pressure.Unit, vm.Altitude.Unit));
+        Assert.Equal(("91", "1013.3", "yd"), (vm.Zero.Text, vm.Pressure.Text, vm.RangeUnit));   // 100 yd; only Step moves the table
+        Assert.Equal(rows, vm.Rows.Select(r => (r.ElevationMil, r.Velocity)).ToList());   // the same values solved
+        Assert.Equal(100 * 0.9144, fx.Prefs.State!.ZeroRangeM, 9);
+
+        vm.RangeStep.ChangeUnit!.Execute(null);
+        Assert.Equal(("m", "m"), (vm.RangeStep.Unit, vm.RangeUnit));
+
+        var next = new BallisticViewModel(fx.Doc, UnitSet.Imperial, S, null, fx.Prefs, fx.Dialogs);
+        Assert.Equal(("mm", "m", "hPa", "m"), (next.Length.Unit, next.Zero.Unit, next.Pressure.Unit, next.RangeStep.Unit));
+
+        units = UnitSet.Metric;   // a clicked box keeps its unit; the others follow the app
+        vm.RefreshUnits();
+        Assert.Equal(("m", "hPa", "m", "m/s"), (vm.Zero.Unit, vm.Pressure.Unit, vm.Altitude.Unit, vm.WindSpeed.Unit));
+        units = UnitSet.Imperial;
+        vm.RefreshUnits();
+
+        vm.Pressure.ChangeUnit!.Execute(null);   // hPa → mmHg → inHg, the app's again
+        Assert.Equal("mmHg", vm.Pressure.Unit);
+        vm.Pressure.ChangeUnit!.Execute(null);
+        foreach (var box in new[] { vm.Length, vm.Zero, vm.RangeStep })
+            box.ChangeUnit!.Execute(null);
+        Assert.Empty(fx.Prefs.Units);
+        Assert.Equal(before, Shown(vm));
+        Assert.Null(vm.G1.ChangeUnit);
+        Assert.Null(vm.Humidity.ChangeUnit);
     }
 
     /// <summary>Everything the window shows, as one text.</summary>

@@ -45,7 +45,9 @@ namespace Grt.Core;
 /// nowhere; missing → ▲, lowest charge first); the main window's pane splits per mode (GRT's ViewFieldArrangement /
 /// ViewFieldArrangementCompact; missing or bad → the default widths); the results diagram's trace Hermite filter and
 /// rise-time calibration (GRT's DiagramCurvePtcHermite / DiagramCurvePtcTimeCalibration; missing → off); Extras ▸ Ballistic
-/// calculator's rifle, scope and conditions (ours, GRT has none; missing → BallisticCalcState.Default); Extras ▸ Powder
+/// calculator's rifle, scope and conditions (ours, GRT has none; missing → BallisticCalcState.Default) and the boxes clicked
+/// to another unit (BallisticUnits, box key → unit symbol; missing → all follow the app's units) and the table columns
+/// unticked under Columns (BallisticHiddenColumns; missing → all shown); Extras ▸ Powder
 /// Calibration's load files (ours: Gordon's Specialist window keeps none; missing → none); Extras ▸ BNP1 model (ours: the optional second model; missing → off); View ▸ Inspector / Tool Tips (ours; missing → on); Extras ▸ Edit database… (ours: unlocked by its password, and on; missing → neither); View ▸ Explain the "user verified" boxes (ours; missing → on); the database windows' "Remember my settings" and their
 /// filters' unticked groups per window and filter (ours; the filters only while it is ticked, or
 /// through GMP's own restart; missing → off and every filter at All). Kept
@@ -78,7 +80,8 @@ public sealed record LastOpen(IReadOnlyList<string> Paths, int OnTop, string? Un
     bool? Bnp1Covolume = null, bool? ModelPerTab = null, IReadOnlyList<string>? RecentProjects = null,
     bool? VerifyNotice = null, bool? BurnRateByMaker = null, bool? DbFiltersRemember = null,
     IReadOnlyDictionary<string, IReadOnlyList<string>>? DbFilters = null,
-    string? UpdateShown = null)
+    string? UpdateShown = null, IReadOnlyDictionary<string, string>? BallisticUnits = null,
+    IReadOnlyList<string>? BallisticHiddenColumns = null)
 {
     public static readonly LastOpen None = new([], 0);
 

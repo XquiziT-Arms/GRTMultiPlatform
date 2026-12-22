@@ -619,6 +619,8 @@ public sealed partial class MainWindowViewModel : ObservableObject, IDisposable
             UnitConverter: UnitConverter.State, ObtChronoDistance: Obt.ChronoDistance, ObtHalfNodes: Obt.HalfNodes,
             BurnRateHideNote: BurnRate.HideNote ? true : null, BurnRateByMaker: BurnRate.ByMaker ? true : null, ShotGroupFolder: ShotGroups.Folder, ShotGroupPanelWidth: ShotGroups.PanelWidth,
             BlackPowder: BlackPowder.State, Ballistic: Ballistic.State,
+            BallisticUnits: Ballistic.Units.Count > 0 ? new Dictionary<string, string>(Ballistic.Units) : null,
+            BallisticHiddenColumns: Ballistic.HiddenColumns.Count > 0 ? [.. Ballistic.HiddenColumns.Order(StringComparer.Ordinal)] : null,
             CalibrationFiles: Calibration.Files.Count > 0 ? Calibration.Files.ToList() : null, DbCaseVolume: DbApply.CaseVolume, DbProjectileLength: DbApply.ProjectileLength,
             PowderSearch: SynthPrefs.Config, PowderSearchLive: SynthPrefs.LiveDiagram ? true : null,
             ExportDiagramType: ExportDiagram.Output, ExportDiagramWidth: ExportDiagram.Width, ExportDiagramHeight: ExportDiagram.Height,
@@ -782,6 +784,12 @@ public sealed partial class MainWindowViewModel : ObservableObject, IDisposable
         Translate.FindCaseSensitive = session.TranslateFindCaseSensitive == true;
         BlackPowder.Load(session.BlackPowder);
         Ballistic.State = session.Ballistic?.Checked(BallisticCalcState.Default(_ws.Units[Quantity.Length] == UnitCatalog.Inch));
+        Ballistic.Units.Clear();
+        foreach (var (key, symbol) in session.BallisticUnits ?? new Dictionary<string, string>())
+            if (!string.IsNullOrWhiteSpace(key) && !string.IsNullOrWhiteSpace(symbol)) Ballistic.Units[key] = symbol;
+        Ballistic.HiddenColumns.Clear();
+        foreach (var key in session.BallisticHiddenColumns ?? [])
+            if (BallisticViewModel.ColumnKeys.Skip(1).Contains(key)) Ballistic.HiddenColumns.Add(key);
         Calibration.Files = session.CalibrationFiles?.ToList() ?? [];
         DbApply.CaseVolume = session.DbCaseVolume;
         DbApply.ProjectileLength = session.DbProjectileLength;

@@ -1812,6 +1812,8 @@ Check the folder; anything not copied can be copied by hand.</value></data>
   <data name="Ballistic_Azimuth" xml:space="preserve"><value>Azimuth</value></data>
   <data name="Ballistic_CopyTable" xml:space="preserve"><value>Copy table</value></data>
   <data name="Ballistic_ExportCsv" xml:space="preserve"><value>Export as CSV…</value></data>
+  <data name="Ballistic_Columns" xml:space="preserve"><value>Columns…</value></data>
+  <data name="Ballistic_ColumnsTip" xml:space="preserve"><value>Choose the table's columns; an unticked one is left out of Copy table and Export as CSV too</value></data>
   <data name="Ballistic_ColRange" xml:space="preserve"><value>Range ({0})</value></data>
   <data name="Ballistic_ColDrop" xml:space="preserve"><value>Drop ({0})</value></data>
   <data name="Ballistic_ColElevMil" xml:space="preserve"><value>Elev. (mil)</value></data>

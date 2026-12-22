@@ -4,6 +4,7 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.VisualTree;
 using Avalonia.Headless;
+using Avalonia.Input;
 using Avalonia.Headless.XUnit;
 using Avalonia.Threading;
 using Grt.App.ViewModels;
@@ -136,13 +137,15 @@ public class BallisticWindowTests
         {
             var tb = fx.Get<TextBox>(box);
             var grid = (Grid)tb.Parent!;
-            var unit = grid.Children.OfType<TextBlock>().Single(t => Grid.GetRow(t) == Grid.GetRow(tb) && Grid.GetColumn(t) == 2);
+            // the unit and its ruler: a button since a click switches the box's unit
+            var unit = grid.Children.OfType<Button>().Single(t => Grid.GetRow(t) == Grid.GetRow(tb) && Grid.GetColumn(t) == 2);
+            var text = unit.GetVisualDescendants().OfType<TextBlock>().First().Text;
             var sv = grid.FindAncestorOfType<ScrollViewer>()!;
             // The scrollbar draws over the content's right edge, so the unit must end clear of it.
             var textWidth = unit.DesiredSize.Width - unit.Margin.Left - unit.Margin.Right;
             var right = unit.TranslatePoint(new Point(textWidth, 0), sv)!.Value.X;
-            Assert.True(unit.Bounds.Width >= textWidth - 0.5, $"{box} unit '{unit.Text}' squeezed to {unit.Bounds.Width}");
-            Assert.True(right <= sv.Bounds.Width - 14, $"{box} unit '{unit.Text}' ends at {right}, under the scrollbar of {sv.Bounds.Width}");
+            Assert.True(unit.Bounds.Width >= textWidth - 0.5, $"{box} unit '{text}' squeezed to {unit.Bounds.Width}");
+            Assert.True(right <= sv.Bounds.Width - 14, $"{box} unit '{text}' ends at {right}, under the scrollbar of {sv.Bounds.Width}");
         }
         var table = fx.Get<ScrollViewer>("TableScroll");
         Assert.True(table.Extent.Width <= table.Viewport.Width + 0.5, $"table {table.Extent.Width} > {table.Viewport.Width}");
@@ -155,6 +158,50 @@ public class BallisticWindowTests
         }
         Assert.All(new[] { "InputsLeft", "InputsMiddle" }, n => Assert.False(fx.Get<ScrollViewer>(n).AllowAutoHide));
         Assert.Equal(1480, new BallisticWindow().Width);
+    }
+
+    /// <summary>A tester and Hackstock | Stefan: every box with a unit has it as a button with GRT's ruler;
+    /// a mouse click on it switches that box only, and Tab still goes from box to box past it.</summary>
+    [SampleAvaloniaFact]
+    public void UnitButton_ClickSwitchesThatBoxOnly()
+    {
+        using var fx = new Fx();
+        foreach (var name in new[] { "Velocity", "Weight", "Diameter", "Length", "Twist", "PowderTemp", "SightHeight", "Zero",
+                     "RangeStart", "RangeStep", "RangeMax", "Temperature", "Pressure", "Altitude", "WindSpeed" })
+        {
+            var button = fx.Get<Button>(name + "Unit");
+            Assert.NotNull(button.Command);
+            Assert.False(button.IsTabStop);
+        }
+        var length = fx.Get<Button>("LengthUnit");
+        var at = length.TranslatePoint(new Point(length.Bounds.Width / 2, length.Bounds.Height / 2), fx.W)!.Value;
+        fx.W.MouseDown(at, MouseButton.Left);
+        fx.W.MouseUp(at, MouseButton.Left);
+        Dispatcher.UIThread.RunJobs();
+        Assert.Equal(("in", "mm", "m"), (fx.Vm.Length.Unit, fx.Vm.Diameter.Unit, fx.Vm.Zero.Unit));
+    }
+
+    /// <summary>badger.106: the Columns button lists every column but Range; an unticked one goes from the
+    /// header and the rows, and the next column moves up into its place.</summary>
+    [SampleAvaloniaFact]
+    public void ColumnsButton_UntickedColumn_GoesFromHeaderAndRows()
+    {
+        using var fx = new Fx();
+        Assert.NotNull(fx.Get<Button>("ColumnsButton").Flyout);
+        var header = fx.Get<Grid>("TableHeader");
+        TextBlock Cell(Grid g, int col) => g.Children.OfType<TextBlock>().Single(t => Grid.GetColumn(t) == col);
+        var row = fx.Get<ItemsControl>("RowList").GetVisualDescendants().OfType<Grid>().First(g => g.Classes.Contains("table"));
+        double dropLeft = Cell(header, 1).Bounds.X, elevLeft = Cell(header, 2).Bounds.X;
+        Assert.True(Cell(header, 1).IsVisible && Cell(row, 1).IsVisible);
+
+        fx.Vm.Columns[1].IsShown = false;
+        Dispatcher.UIThread.RunJobs();
+        Assert.False(Cell(header, 1).IsVisible);
+        Assert.False(Cell(row, 1).IsVisible);
+        Assert.Equal(0, header.ColumnDefinitions[1].ActualWidth);
+        Assert.Equal(0, row.ColumnDefinitions[1].ActualWidth);
+        Assert.Equal(dropLeft, Cell(header, 2).Bounds.X, 0.5);   // Elev. (mil) moved up to where Drop was
+        Assert.True(Cell(header, 2).Bounds.X < elevLeft);
     }
 
     /// <summary>The Mach column sat at the far right under the rows' scrollbar, partly hidden, and a wider window
