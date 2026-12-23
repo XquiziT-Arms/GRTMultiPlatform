@@ -2,12 +2,17 @@
 
 Newest first.
 
-## 1.1.17 (2026-12-23)
+## 1.1.18 (2026-12-23)
 
+- The same app as 1.1.17, released again under a new number: the 1.1.17 download was taken down and replaced by this one. If you already have 1.1.17, nothing changes. What 1.1.17 brought:
 - Security: each release now has a SHA256SUMS file next to its zips, and published releases can no longer be changed (GitHub immutable releases), so you can check that a download is the one we released; SECURITY.md says how. Security problems go privately to GitHub's Security tab ▸ Report a vulnerability, or by DM to an admin, never in #bugs.
 - Security: reading an Excel (.xlsx) file now also counts what each part really unpacks to, not only what the file says, so a damaged or crafted file is refused before it can use much memory.
 - Changed: the Linux Docker installer says, before it adds you to the docker group, that being in that group is the same as having admin (root) rights on the computer.
 - Removed: old database-update tools that were in the source but never part of the app (nothing changes in GMP).
+
+## 1.1.17 (2026-12-23)
+
+- Taken down the same day and replaced by 1.1.18, the same app.
 
 ## 1.1.16 (2026-12-23)
 
