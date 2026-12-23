@@ -603,6 +603,29 @@ public sealed class DbWindowTests : IDisposable
         DbColumnPrefs.Clear();
     }
 
+    /// <summary>The projectile window has only the selected entry's values on the right, no drawing or picture, so its
+    /// list starts wider (7:3) than the caliber and propellant windows' (3:2); a divider the user moved is kept per table.</summary>
+    [AvaloniaTheory]
+    [InlineData("projectile", 0.7)]
+    [InlineData("caliber", 0.6)]
+    [InlineData("propellant", 0.6)]
+    public void ListPane_StartsAtItsTablesShare_AndAMovedDividerIsKept(string table, double share)
+    {
+        DbColumnPrefs.Clear();
+        using var db = Db();
+        var w = Show(Window(db, table));
+        var split = w.FindControl<Grid>("Split")!;
+        double Share(Grid g) => g.ColumnDefinitions[0].ActualWidth / (g.ColumnDefinitions[0].ActualWidth + g.ColumnDefinitions[2].ActualWidth);
+        Assert.Equal(share, Share(split), 2);
+        w.Close();
+
+        DbColumnPrefs.Set(table + ".split", "1*,1*");   // what a drag on the divider keeps
+        var again = Show(Window(db, table));
+        Assert.Equal(0.5, Share(again.FindControl<Grid>("Split")!), 2);
+        again.Close();
+        DbColumnPrefs.Clear();
+    }
+
     /// <summary>Dragging a column's right border changes only that column; the
     /// name column keeps its width and the columns to the right move over; the last column has a handle too.</summary>
     [AvaloniaTheory]

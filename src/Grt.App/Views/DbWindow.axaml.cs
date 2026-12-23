@@ -26,6 +26,7 @@ public partial class DbWindow : Window
         // Tunnel, so the list's own key handling and the default button don't take these first.
         List.AddHandler(KeyDownEvent, OnListKeyDown, RoutingStrategies.Tunnel);
         SetUpColumns();
+        Splitter.DragCompleted += (_, _) => KeepSplit();
         List.AddHandler(ScrollViewer.ScrollChangedEvent, (_, _) => FitList());
         Opened += (_, _) => FitHeaders();
         SearchBox.AddHandler(KeyDownEvent, (_, e) => { if (e.Key == Key.Enter) RunSearch(); }, RoutingStrategies.Tunnel);
@@ -42,6 +43,7 @@ public partial class DbWindow : Window
             _vm = DataContext as DbPickerViewModel;
             if (_vm != null)
             {
+                SetUpSplit(_vm.Table);
                 _vm.DesignRequested += OnDesignRequested;
                 _vm.PropertyChanged += OnPickerChanged;
             }
@@ -231,6 +233,34 @@ public partial class DbWindow : Window
     {
         _typed++;
         if (Vm is { } vm && IsVisible) vm.SearchText = SearchBox.Text ?? "";
+    }
+
+    /// <summary>The divider between the list and the selected entry's values (GRT's WinMoverH prefs): kept per table
+    /// for the next window, as the two sides' shares. The projectile window has no drawing or picture on the right,
+    /// only the values, so its list starts wider.</summary>
+    void SetUpSplit(string table)
+    {
+        var (list, values) = SplitPrefs(table) ?? (table == "projectile" ? (7.0, 3.0) : (3.0, 2.0));
+        Split.ColumnDefinitions[0].Width = new GridLength(list, GridUnitType.Star);
+        Split.ColumnDefinitions[2].Width = new GridLength(values, GridUnitType.Star);
+    }
+
+    static string SplitKey(string table) => table + ".split";
+
+    static (double List, double Values)? SplitPrefs(string table)
+    {
+        if (DbColumnPrefs.Get(SplitKey(table)) is not { } saved) return null;
+        var parts = GridLength.ParseLengths(saved).ToList();
+        return parts is [{ IsStar: true, Value: > 0 } list, { IsStar: true, Value: > 0 } values] ? (list.Value, values.Value) : null;
+    }
+
+    /// <summary>A drag on the divider is kept for this table's next window.</summary>
+    void KeepSplit()
+    {
+        var (list, values) = (Split.ColumnDefinitions[0].ActualWidth, Split.ColumnDefinitions[2].ActualWidth);
+        if (Vm is not { } vm || list <= 0 || values <= 0) return;
+        DbColumnPrefs.Set(SplitKey(vm.Table), string.Create(System.Globalization.CultureInfo.InvariantCulture,
+            $"{Math.Round(list)}*,{Math.Round(values)}*"));
     }
 
     /// <summary>The list stops following the user's file once the window is gone.</summary>

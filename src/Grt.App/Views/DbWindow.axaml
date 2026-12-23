@@ -134,7 +134,7 @@
       <Button Content="{l:Str DbEdit_Delete}" Command="{Binding DeleteGordonsCommand}" />
       <Button Content="{l:Str DbEdit_Undo}" Command="{Binding UndoGordonsCommand}" />
     </StackPanel>
-    <Grid ColumnDefinitions="3*,Auto,2*" Margin="0,8,0,0">
+    <Grid x:Name="Split" ColumnDefinitions="3*,Auto,2*" Margin="0,8,0,0">
       <!-- Columns wider than the pane scroll sideways, the header with the rows (FitList). -->
       <DockPanel x:Name="ListPane" ClipToBounds="True">
         <!-- The diameter filter above the column headers, so the headers sit on their rows -->
@@ -299,7 +299,7 @@
           </ListBox.ItemTemplate>
         </ListBox>
       </DockPanel>
-      <GridSplitter Grid.Column="1" Width="6" ResizeDirection="Columns" Background="Transparent" />
+      <GridSplitter x:Name="Splitter" Grid.Column="1" Width="6" ResizeDirection="Columns" Background="Transparent" />
       <!-- The selected entry: its values as GRT's input fields. -->
       <!-- The top row keeps room for the tabs and the chart or drawing (KeepPictureRoom), so in
            a short window they never spill over the values; the values scroll instead. -->

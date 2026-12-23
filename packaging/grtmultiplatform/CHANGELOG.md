@@ -2,6 +2,10 @@
 
 Newest first.
 
+## 1.1.11 (2026-12-23)
+
+- Changed: the Projectile Database's table now takes most of the window width (it has no drawing or picture on the right, only the selected projectile's values), and wherever you drag the divider between the table and the values is kept for next time, in each database window. (#6, thanks, George (ZA))
+
 ## 1.1.10 (2026-12-23)
 
 - Fixed: with the Chamber tab picked under the drawing, the toolbar's drawing button opens the chamber drawing but its tip still said "Cartridge drawing". The tip now says "Chamber drawing" while the Chamber tab is picked, in every language (#5, thanks, George (ZA))
