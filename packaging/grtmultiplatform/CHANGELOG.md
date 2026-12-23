@@ -2,6 +2,10 @@
 
 Newest first.
 
+## 1.1.10 (2026-12-23)
+
+- Fixed: with the Chamber tab picked under the drawing, the toolbar's drawing button opens the chamber drawing but its tip still said "Cartridge drawing". The tip now says "Chamber drawing" while the Chamber tab is picked, in every language (#5, thanks, George (ZA))
+
 ## 1.1.9 (2026-12-22)
 
 - Fixed: Case Volume in g H₂O showed only 2 decimals, so a typed 3.5651 read 3.57. It now shows 4, like inches and in³. GMP always used the full value you typed, so results don't change (#4, thanks, Gunpowder Badger)

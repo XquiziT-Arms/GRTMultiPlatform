@@ -841,6 +841,7 @@
  <constant name="GMP_DbEdit.kUndoAsk" value="Vrátit poslední změnu na Gordonově straně?&#10;&#10;{0}&#10;({1})&#10;&#10;Její soubory se vrátí do stavu před ní." edited="false" />
  <constant name="GMP_DbEdit.kUndoChanged" value="Od té doby změněno (ručně nebo pozdější změnou vašich vlastních záznamů): {0}. Vrácení obnoví i tyto soubory, takže pozdější změny budou ztraceny." edited="false" />
  <constant name="GMP_DbEdit.kWrong" value="Špatné heslo." edited="false" />
+ <constant name="GMP_Drawing.kChamber" value="Nákres komory" edited="false" />
  <constant name="GMP_Drawing.kChamberWindowTitle" value="Nákres komory – {0}" edited="false" />
  <constant name="GMP_Drawing.kNoCaliber" value="Zatím není zvolena ráže." edited="false" />
  <constant name="GMP_Drawing.kNoChamber" value="Tato ráže zatím nemá hodnoty komory." edited="false" />

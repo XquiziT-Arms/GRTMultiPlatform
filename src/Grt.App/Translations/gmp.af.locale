@@ -841,6 +841,7 @@
  <constant name="GMP_DbEdit.kUndoAsk" value="Ontdoen die laaste verandering aan Gordon se kant?&#10;&#10;{0}&#10;({1})&#10;&#10;Sy lêers gaan terug na hoe hulle voor dit was." edited="false" />
  <constant name="GMP_DbEdit.kUndoChanged" value="Sedertdien verander (met die hand, of deur 'n latere verandering aan jou eie inskrywings): {0}. Ontdoen sit dit ook terug, so daardie latere veranderinge gaan verlore." edited="false" />
  <constant name="GMP_DbEdit.kWrong" value="Verkeerde wagwoord." edited="false" />
+ <constant name="GMP_Drawing.kChamber" value="Kamertekening" edited="false" />
  <constant name="GMP_Drawing.kChamberWindowTitle" value="Kamertekening – {0}" edited="false" />
  <constant name="GMP_Drawing.kNoCaliber" value="Nog geen kaliber gekies nie." edited="false" />
  <constant name="GMP_Drawing.kNoChamber" value="Hierdie kaliber het nog geen kamerwaardes nie." edited="false" />

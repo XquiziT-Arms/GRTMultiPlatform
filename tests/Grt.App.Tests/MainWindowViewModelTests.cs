@@ -1108,6 +1108,22 @@ public sealed class MainWindowViewModelTests : IDisposable
         Assert.All(_vm.Tabs, t => Assert.True(t.TraceHermite && t.TraceCalibrate));
     }
 
+    /// <summary>The toolbar's drawing button opens the chamber while the Chamber tab is picked, so its tip says so and
+    /// follows the tab.</summary>
+    [Fact]
+    public void DrawingTip_FollowsTheDrawingTab()
+    {
+        Assert.Equal("Cartridge drawing", _vm.DrawingTip);
+        var changed = new List<string?>();
+        _vm.PropertyChanged += (_, e) => changed.Add(e.PropertyName);
+        _vm.DrawingActive = 1;
+        Assert.Equal("Chamber drawing", _vm.DrawingTip);
+        Assert.Contains(nameof(_vm.DrawingTip), changed);
+        _vm.DrawingActive = 0;
+        Assert.Equal("Cartridge drawing", _vm.DrawingTip);
+        Assert.Contains(MenuModel.Toolbar, e => e.Key == "Cmd_CartridgeDrawing" && e.TipPath == nameof(_vm.DrawingTip));
+    }
+
     /// <summary>The Drawing pane's Cartridge | Chamber tabs, GRT's pref ViewDrawingActive (written by
     /// MainEditWin.cdiaTabs_TabChange, read by every cdiaTabs_Open, the Caliber DB window's too).</summary>
     [Fact]

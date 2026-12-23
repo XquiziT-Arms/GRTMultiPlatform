@@ -841,6 +841,7 @@
  <constant name="GMP_DbEdit.kUndoAsk" value="Anulați ultima modificare din partea lui Gordon?&#10;&#10;{0}&#10;({1})&#10;&#10;Fișierele ei revin la cum erau înainte." edited="false" />
  <constant name="GMP_DbEdit.kUndoChanged" value="Modificate între timp (manual sau printr-o modificare ulterioară a propriilor intrări): {0}. Anularea le readuce și pe acestea, deci acele modificări ulterioare se pierd." edited="false" />
  <constant name="GMP_DbEdit.kWrong" value="Parolă greșită." edited="false" />
+ <constant name="GMP_Drawing.kChamber" value="Desen cameră" edited="false" />
  <constant name="GMP_Drawing.kChamberWindowTitle" value="Desen cameră – {0}" edited="false" />
  <constant name="GMP_Drawing.kNoCaliber" value="Încă nu a fost ales niciun calibru." edited="false" />
  <constant name="GMP_Drawing.kNoChamber" value="Acest calibru nu are încă valori pentru cameră." edited="false" />

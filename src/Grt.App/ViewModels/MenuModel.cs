@@ -286,7 +286,7 @@ public static class MenuModel
         new("Cmd_Refresh") { Command = "RefreshCommand", Icon = "refresh", Gesture = "F5" },
         Sep,
         new("Cmd_ShowDatasheet") { Name = "DatasheetButton", Command = "ShowDatasheetCommand", Icon = "file_pdf", Gesture = "Ctrl+Shift+D" },
-        new("Cmd_CartridgeDrawing") { Click = "OnCartridgeDrawing", Icon = "cartridge_drawing", Gesture = "Ctrl+Shift+C", Enabled = "Selected != null" },
+        new("Cmd_CartridgeDrawing") { Click = "OnCartridgeDrawing", Icon = "cartridge_drawing", TipPath = "DrawingTip", Gesture = "Ctrl+Shift+C", Enabled = "Selected != null" },
         new("Cmd_Report") { Click = "OnReport", Icon = "textdoc_dia", Gesture = "Ctrl+Shift+R", Enabled = "Selected != null" },
         Sep,
         new("Cmd_GunDb") { Command = "OpenGunDbCommand", Icon = "gun_stg" },

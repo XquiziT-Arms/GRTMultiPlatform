@@ -841,6 +841,7 @@
  <constant name="GMP_DbEdit.kUndoAsk" value="¿Deshacer el último cambio en el lado de Gordon?&#10;&#10;{0}&#10;({1})&#10;&#10;Sus archivos vuelven a estar como antes de él." edited="false" />
  <constant name="GMP_DbEdit.kUndoChanged" value="Cambiados desde entonces (a mano o por un cambio posterior en sus propias entradas): {0}. Deshacer también los restaura, así que esos cambios posteriores se pierden." edited="false" />
  <constant name="GMP_DbEdit.kWrong" value="Contraseña incorrecta." edited="false" />
+ <constant name="GMP_Drawing.kChamber" value="Dibujo de la recámara" edited="false" />
  <constant name="GMP_Drawing.kChamberWindowTitle" value="Dibujo de la recámara – {0}" edited="false" />
  <constant name="GMP_Drawing.kNoCaliber" value="Todavía no se ha elegido ningún calibre." edited="false" />
  <constant name="GMP_Drawing.kNoChamber" value="Este calibre todavía no tiene valores de recámara." edited="false" />

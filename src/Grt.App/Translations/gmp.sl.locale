@@ -841,6 +841,7 @@
  <constant name="GMP_DbEdit.kUndoAsk" value="Razveljavim zadnjo spremembo na Gordonovi strani?&#10;&#10;{0}&#10;({1})&#10;&#10;Njene datoteke se vrnejo v stanje pred njo." edited="false" />
  <constant name="GMP_DbEdit.kUndoChanged" value="Spremenjeno od takrat (ročno ali s poznejšo spremembo vaših lastnih vnosov): {0}. Razveljavitev vrne tudi te, zato se poznejše spremembe izgubijo." edited="false" />
  <constant name="GMP_DbEdit.kWrong" value="Napačno geslo." edited="false" />
+ <constant name="GMP_Drawing.kChamber" value="Risba nabojnika" edited="false" />
  <constant name="GMP_Drawing.kChamberWindowTitle" value="Risba nabojnika – {0}" edited="false" />
  <constant name="GMP_Drawing.kNoCaliber" value="Kalibar še ni izbran." edited="false" />
  <constant name="GMP_Drawing.kNoChamber" value="Ta kalibar še nima vrednosti nabojnika." edited="false" />

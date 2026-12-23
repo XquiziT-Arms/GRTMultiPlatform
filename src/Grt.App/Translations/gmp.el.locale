@@ -841,6 +841,7 @@
  <constant name="GMP_DbEdit.kUndoAsk" value="Αναίρεση της τελευταίας αλλαγής στην πλευρά του Gordon?&#10;&#10;{0}&#10;({1})&#10;&#10;Τα αρχεία της επιστρέφουν όπως ήταν πριν από αυτήν." edited="false" />
  <constant name="GMP_DbEdit.kUndoChanged" value="Άλλαξαν έκτοτε (με το χέρι ή από μεταγενέστερη αλλαγή στις δικές σας καταχωρίσεις): {0}. Η αναίρεση επαναφέρει και αυτά, οπότε οι μεταγενέστερες αλλαγές χάνονται." edited="false" />
  <constant name="GMP_DbEdit.kWrong" value="Λάθος κωδικός." edited="false" />
+ <constant name="GMP_Drawing.kChamber" value="Σχέδιο θαλάμου" edited="false" />
  <constant name="GMP_Drawing.kChamberWindowTitle" value="Σχέδιο θαλάμου – {0}" edited="false" />
  <constant name="GMP_Drawing.kNoCaliber" value="Δεν έχει επιλεγεί ακόμη διαμέτρημα." edited="false" />
  <constant name="GMP_Drawing.kNoChamber" value="Αυτό το διαμέτρημα δεν έχει ακόμη τιμές θαλάμου." edited="false" />

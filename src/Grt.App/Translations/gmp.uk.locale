@@ -841,6 +841,7 @@
  <constant name="GMP_DbEdit.kUndoAsk" value="Скасувати останню зміну на боці Gordon?&#10;&#10;{0}&#10;({1})&#10;&#10;Її файли повернуться до стану перед нею." edited="false" />
  <constant name="GMP_DbEdit.kUndoChanged" value="Змінено відтоді (вручну або пізнішою зміною ваших власних записів): {0}. Скасування поверне й їх, тож ці пізніші зміни буде втрачено." edited="false" />
  <constant name="GMP_DbEdit.kWrong" value="Неправильний пароль." edited="false" />
+ <constant name="GMP_Drawing.kChamber" value="Креслення патронника" edited="false" />
  <constant name="GMP_Drawing.kChamberWindowTitle" value="Креслення патронника – {0}" edited="false" />
  <constant name="GMP_Drawing.kNoCaliber" value="Калібр ще не вибрано." edited="false" />
  <constant name="GMP_Drawing.kNoChamber" value="Цей калібр ще не має значень патронника." edited="false" />

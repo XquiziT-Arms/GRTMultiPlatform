@@ -137,6 +137,7 @@ public sealed partial class MainWindowViewModel : ObservableObject, IDisposable
         {
             OnPropertyChanged(nameof(DrawingKind));
             OnPropertyChanged(nameof(ZoomDrawingKind));
+            OnPropertyChanged(nameof(DrawingTip));
         }
         if (e.PropertyName == nameof(AppShell.Bnp1Model))
         {
@@ -392,6 +393,10 @@ public sealed partial class MainWindowViewModel : ObservableObject, IDisposable
 
     public DrawingKind DrawingKind => DrawingActive == 1 ? DrawingKind.ChamberPanel : DrawingKind.Cartridge;
     public DrawingKind ZoomDrawingKind => DrawingActive == 1 ? DrawingKind.Chamber : DrawingKind.Cartridge;
+
+    /// <summary>The toolbar's drawing button opens what the Drawing pane shows, so its tip names that: Cartridge drawing
+    /// or Chamber drawing.</summary>
+    public string DrawingTip => DrawingActive == 1 ? Strings.Get("Drawing_Chamber") : Strings.Plain("Cmd_CartridgeDrawing");
 
     /// <summary>The Results ladder strip's ▤▲/▼ order for every tab at once.</summary>
     public bool LadderDescending { get => Shell.LadderDescending; set => Shell.LadderDescending = value; }

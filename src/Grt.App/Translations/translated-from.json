@@ -1991,5 +1991,6 @@
  "GMP_Db.kNothingToChange": "None of the calibers listed needs this change.",
  "GMP_Cmd.kResultsLeft": "Column on the l_eft",
  "GMP_Cmd.kResultsMiddle": "Column in the _middle",
- "GMP_Cmd.kResultsRight": "Column on the _right"
+ "GMP_Cmd.kResultsRight": "Column on the _right",
+ "GMP_Drawing.kChamber": "Chamber drawing"
 }

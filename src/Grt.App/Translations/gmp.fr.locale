@@ -841,6 +841,7 @@
  <constant name="GMP_DbEdit.kUndoAsk" value="Annuler la dernière modification du côté de Gordon ?&#10;&#10;{0}&#10;({1})&#10;&#10;Ses fichiers reviennent à leur état d'avant." edited="false" />
  <constant name="GMP_DbEdit.kUndoChanged" value="Modifiés depuis (à la main, ou par une modification ultérieure de vos propres entrées) : {0}. L'annulation les rétablit aussi, ces modifications ultérieures sont donc perdues." edited="false" />
  <constant name="GMP_DbEdit.kWrong" value="Mot de passe incorrect." edited="false" />
+ <constant name="GMP_Drawing.kChamber" value="Dessin de la chambre" edited="false" />
  <constant name="GMP_Drawing.kChamberWindowTitle" value="Dessin de la chambre – {0}" edited="false" />
  <constant name="GMP_Drawing.kNoCaliber" value="Aucun calibre choisi pour l'instant." edited="false" />
  <constant name="GMP_Drawing.kNoChamber" value="Ce calibre n'a pas encore de valeurs de chambre." edited="false" />

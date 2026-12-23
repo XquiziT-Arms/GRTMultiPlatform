@@ -841,6 +841,7 @@
  <constant name="GMP_DbEdit.kUndoAsk" value="Kumotaanko viimeisin muutos Gordonin puolella?&#10;&#10;{0}&#10;({1})&#10;&#10;Sen tiedostot palautetaan sellaisiksi kuin ne olivat ennen sitä." edited="false" />
  <constant name="GMP_DbEdit.kUndoChanged" value="Muutettu sen jälkeen (käsin tai myöhemmällä omien merkintöjesi muutoksella): {0}. Kumoaminen palauttaa nämäkin, joten myöhemmät muutokset menetetään." edited="false" />
  <constant name="GMP_DbEdit.kWrong" value="Väärä salasana." edited="false" />
+ <constant name="GMP_Drawing.kChamber" value="Patruunapesän piirros" edited="false" />
  <constant name="GMP_Drawing.kChamberWindowTitle" value="Patruunapesän piirros – {0}" edited="false" />
  <constant name="GMP_Drawing.kNoCaliber" value="Kaliiperia ei ole vielä valittu." edited="false" />
  <constant name="GMP_Drawing.kNoChamber" value="Tällä kaliiperilla ei ole vielä patruunapesän arvoja." edited="false" />

@@ -160,7 +160,7 @@ public sealed class ParityManifestTests
             var tipPaths = Entries("toolbar").Where(e => e.TryGetProperty("tipPath", out _)).Select(e => e.GetProperty("at").GetInt32()).ToHashSet();
             var tips = bar.Children.Where(c => c is Button or ItemsControl).Select((c, i) => (c, i))
                 .Where(x => x.c is Button && ToolTip.GetTip(x.c) is string && !tipPaths.Contains(x.i)).Select(x => $"{ToolTip.GetTip(x.c)}@{x.i}");
-            SameSet(tips, Entries("toolbar").Where(e => Str(e, "key") is not null)
+            SameSet(tips, Entries("toolbar").Where(e => Str(e, "key") is not null && !e.TryGetProperty("tipPath", out _))
                 // a tip shows its text without the menu's Alt letter (Strings.Plain)
                 .Select(e => $"{Strings.WithoutAccessKey(Text(Str(e, "key")!))}@{e.GetProperty("at").GetInt32()}"), "toolbar buttons");
 

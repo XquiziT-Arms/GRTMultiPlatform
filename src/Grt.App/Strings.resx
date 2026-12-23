@@ -483,6 +483,7 @@ Without it the powder, bullet, caliber and gun lists can't be used. The database
   <data name="Drawing_StandardInches" xml:space="preserve"><value>Standard dimensions, all values in inches</value></data>
   <data name="Drawing_WindowTitle" xml:space="preserve"><value>Cartridge drawing – {0}</value></data>
   <data name="Drawing_ChamberWindowTitle" xml:space="preserve"><value>Chamber drawing – {0}</value></data>
+  <data name="Drawing_Chamber" xml:space="preserve"><value>Chamber drawing</value></data>
   <data name="Cad_Scale" xml:space="preserve"><value>Scale</value></data>
   <data name="Cad_Date" xml:space="preserve"><value>Date</value></data>
   <data name="Cad_RevDate" xml:space="preserve"><value>Rev. date</value></data>

@@ -841,6 +841,7 @@
  <constant name="GMP_DbEdit.kUndoAsk" value="Cofnąć ostatnią zmianę po stronie Gordona?&#10;&#10;{0}&#10;({1})&#10;&#10;Jej pliki wrócą do stanu sprzed niej." edited="false" />
  <constant name="GMP_DbEdit.kUndoChanged" value="Zmienione od tego czasu (ręcznie lub późniejszą zmianą twoich własnych wpisów): {0}. Cofnięcie przywraca także je, więc te późniejsze zmiany zostaną utracone." edited="false" />
  <constant name="GMP_DbEdit.kWrong" value="Złe hasło." edited="false" />
+ <constant name="GMP_Drawing.kChamber" value="Rysunek komory" edited="false" />
  <constant name="GMP_Drawing.kChamberWindowTitle" value="Rysunek komory – {0}" edited="false" />
  <constant name="GMP_Drawing.kNoCaliber" value="Nie wybrano jeszcze kalibru." edited="false" />
  <constant name="GMP_Drawing.kNoChamber" value="Ten kaliber nie ma jeszcze wartości komory." edited="false" />

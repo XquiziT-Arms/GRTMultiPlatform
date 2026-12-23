@@ -841,6 +841,7 @@
  <constant name="GMP_DbEdit.kUndoAsk" value="Poništiti zadnju promjenu na Gordonovoj strani?&#10;&#10;{0}&#10;({1})&#10;&#10;Njezine datoteke vraćaju se u stanje prije nje." edited="false" />
  <constant name="GMP_DbEdit.kUndoChanged" value="Promijenjeno nakon toga (ručno ili kasnijom promjenom vaših vlastitih unosa): {0}. Poništavanje vraća i njih, pa se te kasnije promjene gube." edited="false" />
  <constant name="GMP_DbEdit.kWrong" value="Pogrešna lozinka." edited="false" />
+ <constant name="GMP_Drawing.kChamber" value="Crtež ležišta metka" edited="false" />
  <constant name="GMP_Drawing.kChamberWindowTitle" value="Crtež ležišta metka – {0}" edited="false" />
  <constant name="GMP_Drawing.kNoCaliber" value="Kalibar još nije odabran." edited="false" />
  <constant name="GMP_Drawing.kNoChamber" value="Ovaj kalibar još nema vrijednosti ležišta metka." edited="false" />

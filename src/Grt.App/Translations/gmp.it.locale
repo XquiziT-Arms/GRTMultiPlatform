@@ -841,6 +841,7 @@
  <constant name="GMP_DbEdit.kUndoAsk" value="Annullare l'ultima modifica sul lato di Gordon?&#10;&#10;{0}&#10;({1})&#10;&#10;I suoi file tornano com'erano prima." edited="false" />
  <constant name="GMP_DbEdit.kUndoChanged" value="Modificati da allora (a mano o con una modifica successiva alle tue voci): {0}. Annulla ripristina anche questi, quindi le modifiche successive vanno perse." edited="false" />
  <constant name="GMP_DbEdit.kWrong" value="Password errata." edited="false" />
+ <constant name="GMP_Drawing.kChamber" value="Disegno della camera" edited="false" />
  <constant name="GMP_Drawing.kChamberWindowTitle" value="Disegno della camera – {0}" edited="false" />
  <constant name="GMP_Drawing.kNoCaliber" value="Nessun calibro ancora scelto." edited="false" />
  <constant name="GMP_Drawing.kNoChamber" value="Questo calibro non ha ancora valori della camera." edited="false" />

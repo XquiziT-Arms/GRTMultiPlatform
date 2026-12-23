@@ -841,6 +841,7 @@
  <constant name="GMP_DbEdit.kUndoAsk" value="Fortryd den sidste ændring på Gordons side?&#10;&#10;{0}&#10;({1})&#10;&#10;Dens filer går tilbage til, hvordan de var før den." edited="false" />
  <constant name="GMP_DbEdit.kUndoChanged" value="Ændret siden (manuelt eller ved en senere ændring af dine egne poster): {0}. Fortryd sætter også disse tilbage, så de senere ændringer går tabt." edited="false" />
  <constant name="GMP_DbEdit.kWrong" value="Forkert adgangskode." edited="false" />
+ <constant name="GMP_Drawing.kChamber" value="Patronlejetegning" edited="false" />
  <constant name="GMP_Drawing.kChamberWindowTitle" value="Patronlejetegning – {0}" edited="false" />
  <constant name="GMP_Drawing.kNoCaliber" value="Der er endnu ikke valgt noget kaliber." edited="false" />
  <constant name="GMP_Drawing.kNoChamber" value="Denne kaliber har endnu ingen værdier for patronlejet." edited="false" />

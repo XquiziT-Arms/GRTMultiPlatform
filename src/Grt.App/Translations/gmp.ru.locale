@@ -841,6 +841,7 @@
  <constant name="GMP_DbEdit.kUndoAsk" value="Отменить последнее изменение на стороне Gordon?&#10;&#10;{0}&#10;({1})&#10;&#10;Его файлы вернутся к состоянию до него." edited="false" />
  <constant name="GMP_DbEdit.kUndoChanged" value="Изменены с тех пор (вручную или более поздним изменением ваших собственных записей): {0}. Отмена вернёт и их, поэтому эти более поздние изменения будут потеряны." edited="false" />
  <constant name="GMP_DbEdit.kWrong" value="Неверный пароль." edited="false" />
+ <constant name="GMP_Drawing.kChamber" value="Чертёж патронника" edited="false" />
  <constant name="GMP_Drawing.kChamberWindowTitle" value="Чертёж патронника – {0}" edited="false" />
  <constant name="GMP_Drawing.kNoCaliber" value="Калибр ещё не выбран." edited="false" />
  <constant name="GMP_Drawing.kNoChamber" value="Для этого калибра ещё нет значений патронника." edited="false" />
