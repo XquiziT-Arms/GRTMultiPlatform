@@ -18,6 +18,7 @@ This works like the [[en:doku:burnratechart|burn rate chart]], but you can set h
   - **Tolerance (per mille)**: how far away from that value a powder may be.
   - **Range**: above and below, above only, or below only.
   - **Powders**: all, database powders only, or only your own.
+  - **Manufacturers**: Find searches only the manufacturers ticked in the [[en:doku:dbpropellant|Propellant Database]]'s Manufacturer filter, so you can leave out the makers you can't buy. Change that filter to search more or fewer makers; while it leaves some out, a line under the boxes says how many are searched. Tick "Remember my settings" in the database window to keep the filter for the next start.
   - Press **Find**. The matches appear in the list and the status line shows how many were found.
   - **Add to shot development** moves the selected powders over to the second tab.
 

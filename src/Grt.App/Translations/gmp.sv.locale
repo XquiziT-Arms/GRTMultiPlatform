@@ -1783,6 +1783,7 @@
  <constant name="GMP_Synth.kLiveDiagram" value="Livediagram" edited="false" />
  <constant name="GMP_Synth.kLoadFactor" value="Värde för laddningens krut" edited="false" />
  <constant name="GMP_Synth.kLv" value="Fyllnadsgrad (%25)" edited="false" />
+ <constant name="GMP_Synth.kMakersFiltered" value="Tillverkare i sökningen: {0} av {1}, enligt markeringarna i Krutdatabasens Tillverkare-filter." edited="false" />
  <constant name="GMP_Synth.kMany" value="Observera, över {0} poster har markerats. Bearbetningen kan ta mycket lång tid." edited="false" />
  <constant name="GMP_Synth.kMax" value="max" edited="false" />
  <constant name="GMP_Synth.kMin" value="min" edited="false" />

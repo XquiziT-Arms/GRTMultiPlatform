@@ -1783,6 +1783,7 @@
  <constant name="GMP_Synth.kLiveDiagram" value="Élő diagram" edited="false" />
  <constant name="GMP_Synth.kLoadFactor" value="A töltet lőporának értéke" edited="false" />
  <constant name="GMP_Synth.kLv" value="Töltési arány (%25)" edited="false" />
+ <constant name="GMP_Synth.kMakersFiltered" value="Keresett gyártók: {0} / {1}, a Lőpor-adatbázis Gyártó szűrőjében bejelöltek szerint." edited="false" />
  <constant name="GMP_Synth.kMany" value="Figyelem, több mint {0} elem van kijelölve. A feldolgozás nagyon sokáig tarthat." edited="false" />
  <constant name="GMP_Synth.kMax" value="max" edited="false" />
  <constant name="GMP_Synth.kMin" value="min" edited="false" />

@@ -1783,6 +1783,7 @@
  <constant name="GMP_Synth.kLiveDiagram" value="Live-Diagramm" edited="false" />
  <constant name="GMP_Synth.kLoadFactor" value="Wert des Pulvers der Ladung" edited="false" />
  <constant name="GMP_Synth.kLv" value="Ladeverhältnis (%25)" edited="false" />
+ <constant name="GMP_Synth.kMakersFiltered" value="Durchsuchte Hersteller: {0} von {1}, wie im Hersteller-Filter der Pulverdatenbank angehakt." edited="false" />
  <constant name="GMP_Synth.kMany" value="Achtung, es wurden über {0} Einträge ausgewählt. Die Verarbeitung kann sehr lange dauern." edited="false" />
  <constant name="GMP_Synth.kMax" value="max" edited="false" />
  <constant name="GMP_Synth.kMin" value="min" edited="false" />

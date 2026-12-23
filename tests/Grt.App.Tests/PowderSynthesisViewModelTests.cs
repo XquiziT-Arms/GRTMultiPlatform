@@ -95,6 +95,49 @@ public class PowderSynthesisViewModelTests
         Assert.Same(own, Assert.Single(vm.Powders).Row);
     }
 
+    /// <summary>Find searches only the manufacturers ticked in the Propellant Database's
+    /// Manufacturer filter (whatever their case), and says so; with nothing unticked it searches them all.</summary>
+    [SampleFact]
+    public void Find_LeavesOutTheMakersUntickedInThePropellantDatabase()
+    {
+        using var fx = new Fx();
+        var own = fx.Own();
+        var other = fx.Own(("mname", "Other Maker"), ("pname", "Twin"));   // the same powder data: found too
+        var filters = new DbFilterPrefs();
+        var vm = new PowderSynthesisViewModel(fx.Doc, () => fx.Ws.Units, S, [own, other], fx.Dialogs, fx.Prefs) { DbFilters = filters };
+        vm.ToleranceText = "10";
+        Assert.Equal("", vm.MakersText);
+        Assert.False(vm.HasMakersText);
+        vm.FindCommand.Execute(null);
+        Assert.Equal(2, vm.Found.Count);
+
+        filters.Set(PowderSynthesisViewModel.MakerFilterKey, ["OTHER MAKER"]);
+        vm.FindCommand.Execute(null);
+        Assert.Same(own, Assert.Single(vm.Found).Row);
+        Assert.Equal(Strings.Format("Synth_MakersFiltered", 1, 2), vm.MakersText);
+        Assert.True(vm.HasMakersText);
+
+        filters.Set(PowderSynthesisViewModel.MakerFilterKey, []);
+        vm.FindCommand.Execute(null);
+        Assert.Equal(2, vm.Found.Count);
+        Assert.False(vm.HasMakersText);
+    }
+
+    [SampleFact]
+    public void Opens_SayingWhichMakersTheDatabaseFilterLeavesOut()
+    {
+        using var fx = new Fx();
+        var filters = new DbFilterPrefs();
+        filters.Set(PowderSynthesisViewModel.MakerFilterKey, ["NOT HERE"]);   // a maker this list doesn't have
+        var vm = new PowderSynthesisViewModel(fx.Doc, () => fx.Ws.Units, S, [fx.Own()], fx.Dialogs, fx.Prefs) { DbFilters = filters };
+        Assert.False(vm.HasMakersText);
+
+        var off = new DbFilterPrefs();
+        off.Set(PowderSynthesisViewModel.MakerFilterKey, [fx.Own().Info.Maker.Trim().ToUpperInvariant()]);
+        vm = new PowderSynthesisViewModel(fx.Doc, () => fx.Ws.Units, S, [fx.Own()], fx.Dialogs, fx.Prefs) { DbFilters = off };
+        Assert.Equal(Strings.Format("Synth_MakersFiltered", 0, 1), vm.MakersText);
+    }
+
     [SampleFact]
     public void Find_BadTolerance_FindsNothing()
     {

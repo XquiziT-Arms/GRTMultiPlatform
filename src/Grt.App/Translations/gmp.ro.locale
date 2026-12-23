@@ -1783,6 +1783,7 @@
  <constant name="GMP_Synth.kLiveDiagram" value="Diagramă live" edited="false" />
  <constant name="GMP_Synth.kLoadFactor" value="Valoarea pulberii încărcăturii" edited="false" />
  <constant name="GMP_Synth.kLv" value="Raport de încărcare (%25)" edited="false" />
+ <constant name="GMP_Synth.kMakersFiltered" value="Producători căutați: {0} din {1}, după cum sunt bifați în filtrul Producător din Baza de date de pulberi." edited="false" />
  <constant name="GMP_Synth.kMany" value="Atenție, au fost selectate peste {0} intrări. Procesarea poate dura foarte mult." edited="false" />
  <constant name="GMP_Synth.kMax" value="max" edited="false" />
  <constant name="GMP_Synth.kMin" value="min" edited="false" />

@@ -1783,6 +1783,7 @@
  <constant name="GMP_Synth.kLiveDiagram" value="Diagram v živo" edited="false" />
  <constant name="GMP_Synth.kLoadFactor" value="Vrednost smodnika polnitve" edited="false" />
  <constant name="GMP_Synth.kLv" value="Razmerje polnitve (%25)" edited="false" />
+ <constant name="GMP_Synth.kMakersFiltered" value="Preiskani proizvajalci: {0} od {1}, kot so označeni v filtru Proizvajalec v Zbirki podatkov o smodnikih." edited="false" />
  <constant name="GMP_Synth.kMany" value="Pozor, izbranih je več kot {0} vnosov. Obdelava lahko traja zelo dolgo." edited="false" />
  <constant name="GMP_Synth.kMax" value="najv" edited="false" />
  <constant name="GMP_Synth.kMin" value="najm" edited="false" />

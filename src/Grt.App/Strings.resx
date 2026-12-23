@@ -1139,6 +1139,7 @@ IMPORTANT: This area is fixed by standards bodies (for example CIP). The value i
   <data name="Synth_SourceUser" xml:space="preserve"><value>my own only</value></data>
   <data name="Synth_Find" xml:space="preserve"><value>Find</value></data>
   <data name="Synth_FindStatus" xml:space="preserve"><value>ready ({0} powders)</value></data>
+  <data name="Synth_MakersFiltered" xml:space="preserve"><value>Manufacturers searched: {0} of {1}, as ticked in the Propellant Database's Manufacturer filter.</value></data>
   <data name="Synth_Add" xml:space="preserve"><value>Add to shot development</value></data>
   <data name="Synth_Powders" xml:space="preserve"><value>Powders to develop</value></data>
   <data name="Synth_Delete" xml:space="preserve"><value>_Delete entry</value></data>

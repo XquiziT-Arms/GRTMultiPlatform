@@ -1783,6 +1783,7 @@
  <constant name="GMP_Synth.kLiveDiagram" value="Diagramme en direct" edited="false" />
  <constant name="GMP_Synth.kLoadFactor" value="Valeur de la poudre de la charge" edited="false" />
  <constant name="GMP_Synth.kLv" value="Rapport de chargement (%25)" edited="false" />
+ <constant name="GMP_Synth.kMakersFiltered" value="Fabricants recherchés : {0} sur {1}, selon les cases cochées dans le filtre Fabricant de la Base de données des poudres." edited="false" />
  <constant name="GMP_Synth.kMany" value="Attention, plus de {0} entrées ont été sélectionnées. Le traitement peut prendre très longtemps." edited="false" />
  <constant name="GMP_Synth.kMax" value="max" edited="false" />
  <constant name="GMP_Synth.kMin" value="min" edited="false" />

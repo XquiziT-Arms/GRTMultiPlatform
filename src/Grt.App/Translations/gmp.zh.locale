@@ -1783,6 +1783,7 @@
  <constant name="GMP_Synth.kLiveDiagram" value="实时图表" edited="false" />
  <constant name="GMP_Synth.kLoadFactor" value="装药所用火药的值" edited="false" />
  <constant name="GMP_Synth.kLv" value="装填密度 (%25)" edited="false" />
+ <constant name="GMP_Synth.kMakersFiltered" value="搜索的制造商：{1} 家中的 {0} 家（按发射药数据库“制造商”筛选器中的勾选）。" edited="false" />
  <constant name="GMP_Synth.kMany" value="注意，已选择超过 {0} 个条目。处理可能需要很长时间。" edited="false" />
  <constant name="GMP_Synth.kMax" value="最大" edited="false" />
  <constant name="GMP_Synth.kMin" value="最小" edited="false" />

@@ -1783,6 +1783,7 @@
  <constant name="GMP_Synth.kLiveDiagram" value="Dijagram uživo" edited="false" />
  <constant name="GMP_Synth.kLoadFactor" value="Vrijednost baruta iz punjenja" edited="false" />
  <constant name="GMP_Synth.kLv" value="Omjer punjenja (%25)" edited="false" />
+ <constant name="GMP_Synth.kMakersFiltered" value="Pretraženi proizvođači: {0} od {1}, prema označenima u filtru Proizvođač u Bazi podataka baruta." edited="false" />
  <constant name="GMP_Synth.kMany" value="Pozor, odabrano je više od {0} unosa. Obrada može trajati vrlo dugo." edited="false" />
  <constant name="GMP_Synth.kMax" value="maks" edited="false" />
  <constant name="GMP_Synth.kMin" value="min" edited="false" />

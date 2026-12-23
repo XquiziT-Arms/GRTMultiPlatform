@@ -490,7 +490,7 @@ public sealed partial class DocumentViewModel : ObservableObject, IChartSource, 
 
     /// <summary>Extras ▸ Parametric powder search on this load, over the given powders.</summary>
     public PowderSynthesisViewModel NewPowderSynthesis(IReadOnlyList<PowderRow> rows, PowderSynthesisPrefs? prefs = null) =>
-        new(Document, () => _ws.Units, ModelSettings, rows, _dialogs, prefs) { SettingsSource = () => ModelSettings };
+        new(Document, () => _ws.Units, ModelSettings, rows, _dialogs, prefs) { SettingsSource = () => ModelSettings, DbFilters = DbFilters };
 
     /// <summary>GRT's ★ on the Pt row: Propellant Temperature Coefficients.</summary>
     public IAsyncRelayCommand PtCommand { get; }

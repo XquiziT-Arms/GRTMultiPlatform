@@ -1783,6 +1783,7 @@
  <constant name="GMP_Synth.kLiveDiagram" value="Live diagram" edited="false" />
  <constant name="GMP_Synth.kLoadFactor" value="Waarde van het kruit van de lading" edited="false" />
  <constant name="GMP_Synth.kLv" value="Laadratio (%25)" edited="false" />
+ <constant name="GMP_Synth.kMakersFiltered" value="Doorzochte fabrikanten: {0} van {1}, zoals aangevinkt in het Fabrikant-filter van de Kruitdatabase." edited="false" />
  <constant name="GMP_Synth.kMany" value="Opgelet, er zijn meer dan {0} items geselecteerd. De verwerking kan zeer lang duren." edited="false" />
  <constant name="GMP_Synth.kMax" value="max" edited="false" />
  <constant name="GMP_Synth.kMin" value="min" edited="false" />

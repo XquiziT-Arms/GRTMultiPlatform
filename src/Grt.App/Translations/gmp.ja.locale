@@ -1783,6 +1783,7 @@
  <constant name="GMP_Synth.kLiveDiagram" value="ライブダイアグラム" edited="false" />
  <constant name="GMP_Synth.kLoadFactor" value="ロードの火薬の値" edited="false" />
  <constant name="GMP_Synth.kLv" value="装填率 (%25)" edited="false" />
+ <constant name="GMP_Synth.kMakersFiltered" value="検索するメーカー: {1} 社中 {0} 社 (火薬データベースのメーカーフィルターでチェックしたもの)。" edited="false" />
  <constant name="GMP_Synth.kMany" value="注意: {0} 件を超える項目が選択されています。処理に非常に時間がかかる場合があります。" edited="false" />
  <constant name="GMP_Synth.kMax" value="最大" edited="false" />
  <constant name="GMP_Synth.kMin" value="最小" edited="false" />

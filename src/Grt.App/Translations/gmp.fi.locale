@@ -1783,6 +1783,7 @@
  <constant name="GMP_Synth.kLiveDiagram" value="Reaaliaikainen kaavio" edited="false" />
  <constant name="GMP_Synth.kLoadFactor" value="Latauksen ruudin arvo" edited="false" />
  <constant name="GMP_Synth.kLv" value="Täyttösuhde (%25)" edited="false" />
+ <constant name="GMP_Synth.kMakersFiltered" value="Haetut valmistajat: {0}/{1}, Ruutitietokannan Valmistaja-suodattimessa valittujen mukaan." edited="false" />
  <constant name="GMP_Synth.kMany" value="Huomio, valittuna on yli {0} kohdetta. Käsittely voi kestää hyvin kauan." edited="false" />
  <constant name="GMP_Synth.kMax" value="maks." edited="false" />
  <constant name="GMP_Synth.kMin" value="min" edited="false" />

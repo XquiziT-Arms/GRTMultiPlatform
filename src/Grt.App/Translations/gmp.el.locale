@@ -1783,6 +1783,7 @@
  <constant name="GMP_Synth.kLiveDiagram" value="Ζωντανό διάγραμμα" edited="false" />
  <constant name="GMP_Synth.kLoadFactor" value="Τιμή του προωθητικού της γόμωσης" edited="false" />
  <constant name="GMP_Synth.kLv" value="Λόγος πλήρωσης (%25)" edited="false" />
+ <constant name="GMP_Synth.kMakersFiltered" value="Κατασκευαστές στην αναζήτηση: {0} από {1}, όπως είναι επιλεγμένοι στο φίλτρο Κατασκευαστής της Βάσης δεδομένων προωθητικών." edited="false" />
  <constant name="GMP_Synth.kMany" value="Προσοχή, έχουν επιλεγεί πάνω από {0} εγγραφές. Η επεξεργασία μπορεί να διαρκέσει πολύ." edited="false" />
  <constant name="GMP_Synth.kMax" value="μέγ." edited="false" />
  <constant name="GMP_Synth.kMin" value="ελάχ." edited="false" />

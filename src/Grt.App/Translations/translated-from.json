@@ -1557,6 +1557,7 @@
  "GMP_Synth.kFilterZ": "Drop results where burnt powder is",
  "GMP_Synth.kFind": "Find",
  "GMP_Synth.kFindStatus": "ready ({0} powders)",
+ "GMP_Synth.kMakersFiltered": "Manufacturers searched: {0} of {1}, as ticked in the Propellant Database's Manufacturer filter.",
  "GMP_Synth.kFinished": "finished: {0} found, {1} discarded",
  "GMP_Synth.kInvalid": "invalid",
  "GMP_Synth.kLiveDiagram": "Live diagram",

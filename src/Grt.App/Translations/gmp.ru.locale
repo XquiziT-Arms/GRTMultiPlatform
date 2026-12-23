@@ -1783,6 +1783,7 @@
  <constant name="GMP_Synth.kLiveDiagram" value="Живая диаграмма" edited="false" />
  <constant name="GMP_Synth.kLoadFactor" value="Значение пороха снаряжения" edited="false" />
  <constant name="GMP_Synth.kLv" value="Коэфф. заполнения (%25)" edited="false" />
+ <constant name="GMP_Synth.kMakersFiltered" value="Производители в поиске: {0} из {1}, как отмечено в фильтре «Производитель» Базы порохов." edited="false" />
  <constant name="GMP_Synth.kMany" value="Внимание, выбрано более {0} записей. Обработка может занять очень много времени." edited="false" />
  <constant name="GMP_Synth.kMax" value="макс." edited="false" />
  <constant name="GMP_Synth.kMin" value="мин." edited="false" />

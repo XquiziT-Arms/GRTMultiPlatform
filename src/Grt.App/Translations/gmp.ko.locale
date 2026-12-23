@@ -1783,6 +1783,7 @@
  <constant name="GMP_Synth.kLiveDiagram" value="실시간 다이어그램" edited="false" />
  <constant name="GMP_Synth.kLoadFactor" value="로드 화약의 값" edited="false" />
  <constant name="GMP_Synth.kLv" value="충전율 (%25)" edited="false" />
+ <constant name="GMP_Synth.kMakersFiltered" value="검색하는 제조사: {1}곳 중 {0}곳 (화약 데이터베이스의 제조사 필터에서 선택한 대로)." edited="false" />
  <constant name="GMP_Synth.kMany" value="주의: {0}개가 넘는 항목이 선택되었습니다. 처리에 매우 오랜 시간이 걸릴 수 있습니다." edited="false" />
  <constant name="GMP_Synth.kMax" value="최대" edited="false" />
  <constant name="GMP_Synth.kMin" value="최소" edited="false" />

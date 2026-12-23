@@ -278,8 +278,50 @@ public sealed partial class PowderSynthesisViewModel : ObservableObject
     {
         if (Number(ToleranceText) is not { } t) return;
         Found.Clear();
-        foreach (var r in PowderSearch.Find(_rows, Factor, Value(_own, Factor), t, Range, Source)) Found.Add(new(r));
+        foreach (var r in PowderSearch.Find(Searched(), Factor, Value(_own, Factor), t, Range, Source)) Found.Add(new(r));
         FindStatus = Strings.Format("Synth_FindStatus", Found.Count);
+    }
+
+    // The search goes over the manufacturers the user has; which those are is set in one place,
+    // the Propellant Database's Manufacturer filter.
+
+    /// <summary>The database filters as left in this run (and the last one, with the database windows' "Remember my
+    /// settings"); the Propellant Database's Manufacturer filter limits the powders <see cref="FindCommand"/> searches.
+    /// Null: every manufacturer.</summary>
+    public DbFilterPrefs? DbFilters
+    {
+        get => _dbFilters;
+        init { _dbFilters = value; ShowMakers(); }
+    }
+    readonly DbFilterPrefs? _dbFilters;
+
+    /// <summary>Where the Propellant Database keeps its Manufacturer filter (its table and the filter's header).</summary>
+    public const string MakerFilterKey = "propellant.Db_Col_Maker";
+
+    /// <summary>A manufacturer as the database filter groups it: whatever its case.</summary>
+    static string MakerKey(PowderRow r) => r.Info.Maker.Trim().ToUpperInvariant();
+
+    IReadOnlyCollection<string> MakersOff() => _dbFilters?.Get(MakerFilterKey) is { Count: > 0 } off
+        ? off.ToHashSet(StringComparer.Ordinal) : [];
+
+    /// <summary>The powders to search: those of the manufacturers ticked in the Propellant Database.</summary>
+    IReadOnlyList<PowderRow> Searched()
+    {
+        ShowMakers();
+        var off = MakersOff();
+        return off.Count == 0 ? _rows : _rows.Where(r => !off.Contains(MakerKey(r))).ToList();
+    }
+
+    /// <summary>"Manufacturers searched: 5 of 17 …" while the Propellant Database's filter leaves some out; else empty.</summary>
+    [ObservableProperty, NotifyPropertyChangedFor(nameof(HasMakersText))] string _makersText = "";
+    public bool HasMakersText => MakersText.Length > 0;
+
+    void ShowMakers()
+    {
+        var off = MakersOff();
+        var all = _rows.Select(MakerKey).Distinct().ToList();
+        var left = all.Count(m => !off.Contains(m));
+        MakersText = left < all.Count ? Strings.Format("Synth_MakersFiltered", left, all.Count) : "";
     }
 
     void Add()

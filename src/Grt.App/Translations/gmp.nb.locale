@@ -1783,6 +1783,7 @@
  <constant name="GMP_Synth.kLiveDiagram" value="Live-diagram" edited="false" />
  <constant name="GMP_Synth.kLoadFactor" value="Verdi for ladingens krutt" edited="false" />
  <constant name="GMP_Synth.kLv" value="Ladeforhold (%25)" edited="false" />
+ <constant name="GMP_Synth.kMakersFiltered" value="Produsenter i søket: {0} av {1}, slik de er krysset av i Kruttdatabasens Produsent-filter." edited="false" />
  <constant name="GMP_Synth.kMany" value="Obs, over {0} oppføringer er valgt. Behandlingen kan ta svært lang tid." edited="false" />
  <constant name="GMP_Synth.kMax" value="maks" edited="false" />
  <constant name="GMP_Synth.kMin" value="min" edited="false" />

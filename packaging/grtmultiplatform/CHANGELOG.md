@@ -2,6 +2,10 @@
 
 Newest first.
 
+## 1.1.16 (2026-12-23)
+
+- New: the Parametric powder search's Find searches only the manufacturers ticked in the Propellant Database's Manufacturer filter, so the makers you can't buy stay out of the list. Change that filter to search more or fewer makers; a line in the search window says how many are searched while some are left out, and the database window's "Remember my settings" keeps it for the next start. (thanks, Charlie)
+
 ## 1.1.15 (2026-12-23)
 
 - New: a window you resize opens at that size the next time, as in Gordon's Reloading Tool: the Cartridge Designer, the Caliber, Projectile and Propellant Database windows (each its own), and the other resizable windows. The sizes are kept in your session, so deleting session.json starts them all at the default again; a window you never resize keeps following the text size. (thanks, Charlie)

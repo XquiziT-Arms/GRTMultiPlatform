@@ -1783,6 +1783,7 @@
  <constant name="GMP_Synth.kLiveDiagram" value="Diagrama en vivo" edited="false" />
  <constant name="GMP_Synth.kLoadFactor" value="Valor de la pólvora de la carga" edited="false" />
  <constant name="GMP_Synth.kLv" value="Relación de llenado (%25)" edited="false" />
+ <constant name="GMP_Synth.kMakersFiltered" value="Fabricantes buscados: {0} de {1}, según lo marcado en el filtro Fabricante de la Base de datos de pólvoras." edited="false" />
  <constant name="GMP_Synth.kMany" value="Atención, se han seleccionado más de {0} entradas. El procesamiento puede tardar mucho tiempo." edited="false" />
  <constant name="GMP_Synth.kMax" value="Máx" edited="false" />
  <constant name="GMP_Synth.kMin" value="Mín" edited="false" />

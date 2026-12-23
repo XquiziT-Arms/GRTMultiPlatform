@@ -94,6 +94,8 @@
               <Button x:Name="FindButton" Grid.Row="4" Grid.Column="2" Classes="dialog" Content="{l:Str Synth_Find}"
                       Command="{Binding FindCommand}" IsDefault="True" />
             </Grid>
+            <TextBlock DockPanel.Dock="Top" Margin="0,8,0,0" Text="{Binding MakersText}" IsVisible="{Binding HasMakersText}"
+                       Classes="derived" TextWrapping="Wrap" />
             <DockPanel DockPanel.Dock="Bottom" Margin="0,8,0,0">
               <Button DockPanel.Dock="Right" Classes="dialog" Content="{l:Str Synth_Add}" Command="{Binding AddCommand}" />
               <TextBlock Text="{Binding FindStatus}" VerticalAlignment="Center" Classes="derived" />

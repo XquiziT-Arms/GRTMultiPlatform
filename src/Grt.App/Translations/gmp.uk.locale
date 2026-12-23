@@ -1783,6 +1783,7 @@
  <constant name="GMP_Synth.kLiveDiagram" value="Жива діаграма" edited="false" />
  <constant name="GMP_Synth.kLoadFactor" value="Значення пороху навіски" edited="false" />
  <constant name="GMP_Synth.kLv" value="Коеф. заповнення (%25)" edited="false" />
+ <constant name="GMP_Synth.kMakersFiltered" value="Виробники в пошуку: {0} з {1}, як позначено у фільтрі «Виробник» Бази порохів." edited="false" />
  <constant name="GMP_Synth.kMany" value="Увага, вибрано понад {0} записів. Обробка може тривати дуже довго." edited="false" />
  <constant name="GMP_Synth.kMax" value="макс." edited="false" />
  <constant name="GMP_Synth.kMin" value="мін." edited="false" />
