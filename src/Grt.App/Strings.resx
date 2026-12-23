@@ -107,6 +107,7 @@ Green: user verified</value></data>
   <data name="Flag_PropellantChargeTooSmall" xml:space="preserve"><value>Propellant charge too small.</value></data>
   <data name="Flag_PressureOverMax" xml:space="preserve"><value>ATTENTION OVERPRESSURE! This charge is dangerous! DO NOT use!</value></data>
   <data name="Flag_PressureNearMax" xml:space="preserve"><value>Working pressure close to the maximum permissible gas pressure! Caution, there is a risk of overpressure due to tolerances!</value></data>
+  <data name="Flag_SpeedAhead" xml:space="preserve"><value>Your rifle is {0} {1} ({2} %) faster than the model at {3} {4}, the charges of your measured strings, so the real pressure is likely higher than shown. Calibrate the powder before you trust this figure.</value></data>
   <data name="Flag_NoBurnoutInBarrel" xml:space="preserve"><value>The propellant does not burn out in the barrel.</value></data>
   <data name="Flag_GuidedSeatingDepthTooSmall" xml:space="preserve"><value>The bullet sits too shallow in the case to be guided!</value></data>
   <data name="Ladder_Invalid" xml:space="preserve"><value>invalid</value></data>
@@ -1331,6 +1332,13 @@ The list follows the order of the powder list.</value></data>
   <data name="AutoFit_SaveAsKolbe" xml:space="preserve"><value>Kolbe's model: Use this powder saves the fitted Ba as the User line "{0}" of {1} in Kolbe's powders list and puts it in this load.</value></data>
   <data name="AutoFit_KolbeAdded" xml:space="preserve"><value>Kolbe's fitted Ba was saved as the User line "{0}" of {1}.</value></data>
   <data name="AutoFit_NoStrings" xml:space="preserve"><value>This load has no measured strings. Add your chrono strings on a Measurements tab first, then try again.</value></data>
+  <data name="AutoFit_PeakHeader" xml:space="preserve"><value>Peak ({0})</value></data>
+  <data name="AutoFit_PeakAfterHeader" xml:space="preserve"><value>Peak after ({0})</value></data>
+  <data name="AutoFit_PeakTip" xml:space="preserve"><value>Predicted peak pressure at this charge.</value></data>
+  <data name="AutoFit_TopPressure" xml:space="preserve"><value>Highest ticked charge, {0} {1}: predicted speed {2} → {3} {4}, predicted peak pressure {5} → {6} {7}.</value></data>
+  <data name="AutoFit_Caution" xml:space="preserve"><value>Careful: the speeds match better (largest gap now {0} {1}, before: {2} {1}), but this fit's pressures can't be trusted. If you use it, don't rely on its pressures when you work up a load.</value></data>
+  <data name="AutoFit_CautionMoved" xml:space="preserve"><value>The burn values moved a long way ({0}). The fit may have traded one value against another just to match the speeds.</value></data>
+  <data name="AutoFit_CautionPressure" xml:space="preserve"><value>At {0} {1} the predicted speed went up ({2} → {3} {4}) but the predicted peak pressure went down ({5} → {6} {7}). A load that is faster than predicted is at a higher pressure, not a lower one.</value></data>
   <data name="BurnRate_Title" xml:space="preserve"><value>Burn rate chart of powders - Press F1 for help!</value></data>
   <data name="BurnRate_Combined" xml:space="preserve"><value>Brisance &amp; progressivity (combined)</value></data>
   <data name="BurnRate_Progressivity" xml:space="preserve"><value>Ordered by progressivity</value></data>
@@ -2074,6 +2082,9 @@ Its files go back to how they were before it.</value></data>
   <data name="Web_SecProjectilePropellant" xml:space="preserve"><value>Projectile and propellant</value></data>
   <data name="Web_Menu" xml:space="preserve"><value>Menu</value></data>
   <data name="Web_Toolbar" xml:space="preserve"><value>Toolbar</value></data>
+  <data name="Web_DeleteRecovered" xml:space="preserve"><value>Delete all recovered copies ({0})…</value></data>
+  <data name="Web_DeleteRecoveredAsk" xml:space="preserve"><value>Delete these {0} recovered copies? This can't be undone.</value></data>
+  <data name="Web_DeleteOpen" xml:space="preserve"><value>{0} is open in a tab. Close its tab first, then delete it.</value></data>
   <data name="Cmd_Bnp1Covolume" xml:space="preserve"><value>Kolbe co_volume</value></data>
   <data name="Tip_Bnp1Covolume" xml:space="preserve"><value>On: in Kolbe's model, the molecular volume of the propellant gas is accounted for by using the Noble-Abel covolume, 0.92 cm³/g. Off: ideal gas, the burnt powder keeps its grains' own volume, the same gas law as Gordon's Reloading Tool.</value></data>
   <data name="Chart_Bnp1Covolume" xml:space="preserve"><value>Covolume</value></data>

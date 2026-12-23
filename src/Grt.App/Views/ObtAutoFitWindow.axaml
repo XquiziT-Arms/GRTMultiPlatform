@@ -6,7 +6,7 @@
         xmlns:vm="using:Grt.App.ViewModels"
         x:Class="Grt.App.Views.ObtAutoFitWindow"
         x:DataType="vm:ObtAutoFitViewModel"
-        Title="{l:Str AutoFit_Title}" Width="{l:Scaled 860}" Height="{l:Scaled 760}" WindowStartupLocation="CenterOwner">
+        Title="{l:Str AutoFit_Title}" Width="{l:Scaled 980}" Height="{l:Scaled 760}" WindowStartupLocation="CenterOwner">
   <Window.Styles>
     <Style Selector="Grid.row > TextBlock">
       <Setter Property="Margin" Value="6,2" />
@@ -82,6 +82,8 @@
                            Foreground="{DynamicResource GrtDanger}" IsVisible="{Binding !VerdictGood}" />
       <SelectableTextBlock x:Name="VerdictGood" Text="{Binding Verdict}" TextWrapping="Wrap" FontWeight="SemiBold"
                            Foreground="{DynamicResource GrtGood}" IsVisible="{Binding VerdictGood}" />
+      <TextBlock x:Name="PressureText" Text="{Binding PressureText}" TextWrapping="Wrap"
+                 IsVisible="{Binding PressureText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
       <TextBlock x:Name="RangeText" Text="{Binding RangeText}" TextWrapping="Wrap" />
       <TextBlock Text="{l:Str AutoFit_Changes}" Margin="0,4,0,0" />
       <ItemsControl x:Name="ChangeList" ItemsSource="{Binding Changes}" Margin="12,0,0,0">
@@ -112,8 +114,10 @@
           <ColumnDefinition Width="Auto" MinWidth="{l:Scaled 70}" SharedSizeGroup="c2" />
           <ColumnDefinition Width="Auto" MinWidth="{l:Scaled 70}" SharedSizeGroup="c3" />
           <ColumnDefinition Width="Auto" MinWidth="{l:Scaled 60}" SharedSizeGroup="c4" />
+          <ColumnDefinition Width="Auto" MinWidth="{l:Scaled 80}" SharedSizeGroup="p1" />
           <ColumnDefinition Width="Auto" MinWidth="{l:Scaled 70}" SharedSizeGroup="c5" />
           <ColumnDefinition Width="Auto" MinWidth="{l:Scaled 60}" SharedSizeGroup="c6" />
+          <ColumnDefinition Width="Auto" MinWidth="{l:Scaled 80}" SharedSizeGroup="p2" />
         </Grid.ColumnDefinitions>
         <TextBlock Grid.Column="0" Classes="name" Text="{l:Str AutoFit_Use_Column}" />
         <TextBlock Grid.Column="1" Classes="name" Text="{l:Str ChronoVsSim_Name}" />
@@ -121,8 +125,10 @@
         <TextBlock Grid.Column="3" Text="{Binding MuzzleHeader}" />
         <TextBlock Grid.Column="4" Text="{Binding SimHeader}" />
         <TextBlock Grid.Column="5" Text="{l:Str AutoFit_Gap}" ToolTip.Tip="{l:Str AutoFit_GapTip}" />
-        <TextBlock Grid.Column="6" Text="{Binding SimAfterHeader}" IsVisible="{Binding IsResult}" />
-        <TextBlock Grid.Column="7" Text="{l:Str AutoFit_GapAfter}" ToolTip.Tip="{l:Str AutoFit_GapTip}" IsVisible="{Binding IsResult}" />
+        <TextBlock Grid.Column="6" Text="{Binding PeakHeader}" ToolTip.Tip="{l:Str AutoFit_PeakTip}" />
+        <TextBlock Grid.Column="7" Text="{Binding SimAfterHeader}" IsVisible="{Binding IsResult}" />
+        <TextBlock Grid.Column="8" Text="{l:Str AutoFit_GapAfter}" ToolTip.Tip="{l:Str AutoFit_GapTip}" IsVisible="{Binding IsResult}" />
+        <TextBlock Grid.Column="9" Text="{Binding PeakAfterHeader}" ToolTip.Tip="{l:Str AutoFit_PeakTip}" IsVisible="{Binding IsResult}" />
       </Grid>
       <ScrollViewer Grid.Row="2" MaxHeight="{l:Scaled 220}" VerticalScrollBarVisibility="Auto">
         <ItemsControl x:Name="RowList" ItemsSource="{Binding Rows}">
@@ -136,8 +142,12 @@
                   <ColumnDefinition Width="Auto" MinWidth="{l:Scaled 70}" SharedSizeGroup="c2" />
                   <ColumnDefinition Width="Auto" MinWidth="{l:Scaled 70}" SharedSizeGroup="c3" />
                   <ColumnDefinition Width="Auto" MinWidth="{l:Scaled 60}" SharedSizeGroup="c4" />
+                  <ColumnDefinition Width="Auto" MinWidth="{l:Scaled 80}" SharedSizeGroup="p1" />
+          <ColumnDefinition Width="Auto" MinWidth="{l:Scaled 80}" SharedSizeGroup="p1" />
                   <ColumnDefinition Width="Auto" MinWidth="{l:Scaled 70}" SharedSizeGroup="c5" />
                   <ColumnDefinition Width="Auto" MinWidth="{l:Scaled 60}" SharedSizeGroup="c6" />
+                  <ColumnDefinition Width="Auto" MinWidth="{l:Scaled 80}" SharedSizeGroup="p2" />
+          <ColumnDefinition Width="Auto" MinWidth="{l:Scaled 80}" SharedSizeGroup="p2" />
                 </Grid.ColumnDefinitions>
                 <CheckBox Grid.Column="0" IsChecked="{Binding IsTicked}" IsEnabled="{Binding CanTick}" Margin="6,0"
                           AutomationProperties.Name="{Binding Name}" />
@@ -146,8 +156,10 @@
                 <TextBlock Grid.Column="3" Text="{Binding Muzzle}" />
                 <TextBlock Grid.Column="4" Text="{Binding Sim}" />
                 <TextBlock Grid.Column="5" Text="{Binding Gap}" />
-                <TextBlock Grid.Column="6" Text="{Binding SimAfter}" IsVisible="{Binding $parent[Window].((vm:ObtAutoFitViewModel)DataContext).IsResult}" />
-                <TextBlock Grid.Column="7" Text="{Binding GapAfter}" IsVisible="{Binding $parent[Window].((vm:ObtAutoFitViewModel)DataContext).IsResult}" />
+                <TextBlock Grid.Column="6" Text="{Binding Peak}" />
+                <TextBlock Grid.Column="7" Text="{Binding SimAfter}" IsVisible="{Binding $parent[Window].((vm:ObtAutoFitViewModel)DataContext).IsResult}" />
+                <TextBlock Grid.Column="8" Text="{Binding GapAfter}" IsVisible="{Binding $parent[Window].((vm:ObtAutoFitViewModel)DataContext).IsResult}" />
+                <TextBlock Grid.Column="9" Text="{Binding PeakAfter}" IsVisible="{Binding $parent[Window].((vm:ObtAutoFitViewModel)DataContext).IsResult}" />
               </Grid>
             </DataTemplate>
           </ItemsControl.ItemTemplate>

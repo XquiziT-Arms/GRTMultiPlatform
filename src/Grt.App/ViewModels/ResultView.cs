@@ -205,6 +205,17 @@ public static class ResultView
         return keys.Select(Strings.Get).ToList();
     }
 
+    /// <summary>The speed caution beside the pressure warnings (<see cref="ChronoVsSim.Ahead(ChronoVsSimResult, double)"/>): how
+    /// much faster the measured strings are than the model, at which charges, in the display units.</summary>
+    public static string SpeedAheadText(SpeedAhead a, UnitSet u)
+    {
+        var (vel, mass) = (u.Result(Quantity.Velocity), u["charge", Quantity.Mass]);
+        var charges = a.MaxChargeKg - a.MinChargeKg < 1e-9 ? ChargeNumber(a.MinChargeKg, mass)
+            : ChargeNumber(a.MinChargeKg, mass) + "–" + ChargeNumber(a.MaxChargeKg, mass);
+        return Strings.Format("Flag_SpeedAhead", vel.FromBase(a.MeanGapMs).ToString("0", Inv), vel.Label,
+            a.MeanPercent.ToString("0.0", Inv), charges, mass.Label);
+    }
+
     /// <summary>One row per ladder step plus the load itself, smallest charge first as GRT's strip reads
     /// (the load in its place); empty when the ladder is off.</summary>
     public static IReadOnlyList<LadderRow> Ladder(ComputeOutcome o, UnitSet u)

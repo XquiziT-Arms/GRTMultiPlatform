@@ -1360,6 +1360,8 @@ public sealed partial class DocumentViewModel : ObservableObject, IChartSource, 
         if (!headline.SequenceEqual(Headline)) Headline = headline;
         var messages = ResultView.Messages(shown, o.MaxAllowedPressure);
         if (o.Note != null) messages = [.. messages, o.Note];
+        if (o.Ahead is { } ahead && ResultView.HasNumbers(shown))   // the rifle runs well ahead of the model
+            messages = [.. messages, ResultView.SpeedAheadText(ahead, u)];
         if (!messages.SequenceEqual(Messages)) Messages = messages;
         PressureLevel = ResultView.Level(shown, o.MaxAllowedPressure);
         Markers = ChartSeries.Markers(shown, u, Axis);

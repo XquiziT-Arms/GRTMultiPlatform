@@ -22,7 +22,7 @@ public class ChronoVsSimTests
         var load = Load006();
         var ladder = LadderDriver.Compute(load, S);
         var step = ladder.Steps[1];
-        var r = ChronoVsSim.Compute(load, S, [C("A", step.ChargeKg, 800, 810, 805)]);
+        var r = ChronoVsSim.Compute(load, S, [C("A", step.ChargeKg, 800, 810, 805)], TestContext.Current.CancellationToken);
         var row = Assert.Single(r.Rows);
         Assert.Equal(step.Result.MuzzleVelocity, row.SimMs!.Value, 9);
         Assert.Equal(805, row.MeasuredMs, 9);
@@ -38,7 +38,7 @@ public class ChronoVsSimTests
         var load = Load006();
         var mc = LadderDriver.Compute(load, S).MainChargeKg;
         var r = ChronoVsSim.Compute(load, S,
-            [C("A", mc, 800, 820), C("B", mc - 1e-4, 790, 792), C("One", mc - 2e-4, 780)]);
+            [C("A", mc, 800, 820), C("B", mc - 1e-4, 790, 792), C("One", mc - 2e-4, 780)], TestContext.Current.CancellationToken);
         Assert.Equal(3, r.Rows.Count);
         Assert.Equal("B", r.Best?.Name);   // "One" has no SD
         Assert.Equal(3, r.Matched);
@@ -51,7 +51,7 @@ public class ChronoVsSimTests
         var load = Load006();
         var mc = LadderDriver.Compute(load, S).MainChargeKg;
         var excluded = new Charge("X", mc, "", true, [new Shot("1", 800, 0, ""), new Shot("2", 900, 0, "", Excluded: true)]);
-        var r = ChronoVsSim.Compute(load, S, [C("NoMass", 0, 800, 810), C("NoShots", mc), C("Zero", mc, 0), excluded]);
+        var r = ChronoVsSim.Compute(load, S, [C("NoMass", 0, 800, 810), C("NoShots", mc), C("Zero", mc, 0), excluded], TestContext.Current.CancellationToken);
         var row = Assert.Single(r.Rows);
         Assert.Equal(("X", 1, 800.0), (row.Name, row.Shots, row.MeasuredMs));
         Assert.Null(row.SdMs);
@@ -63,7 +63,7 @@ public class ChronoVsSimTests
     {
         var load = Load006();
         var mc = LadderDriver.Compute(load, S).MainChargeKg;
-        var r = ChronoVsSim.Compute(load, S, [C("Ok", mc, 800, 810), C("Tiny", 0.1 * 6.479891e-5, 300)]);
+        var r = ChronoVsSim.Compute(load, S, [C("Ok", mc, 800, 810), C("Tiny", 0.1 * 6.479891e-5, 300)], TestContext.Current.CancellationToken);
         Assert.Equal(2, r.Rows.Count);
         var tiny = r.Rows.Single(x => x.Name == "Tiny");
         Assert.Null(tiny.SimMs);
@@ -75,7 +75,7 @@ public class ChronoVsSimTests
     [Fact]
     public void NoCharges_EmptyResult()
     {
-        var r = ChronoVsSim.Compute(new XDocument(), S, []);
+        var r = ChronoVsSim.Compute(new XDocument(), S, [], TestContext.Current.CancellationToken);
         Assert.Empty(r.Rows);
         Assert.Null(r.MeanOffsetMs);
         Assert.Equal(0, r.Matched);

@@ -12,8 +12,9 @@ namespace Grt.App.ViewModels;
 /// <summary>Where Auto Fit's starting powder came from.</summary>
 public enum AutoFitOrigin { Database, UserDb, Load }
 
-/// <summary>One chrono string in the Auto Fit table: the tick box and the numbers in the display units. Sim and gap
-/// before the fit (original powder) and after it (fitted powder); "" while not run or when the run failed.</summary>
+/// <summary>One chrono string in the Auto Fit table: the tick box and the numbers in the display units. Sim, gap and
+/// predicted peak pressure before the fit (original powder) and after it (fitted powder); "" while not run or when the
+/// run failed.</summary>
 public sealed partial class AutoFitRow : ObservableObject
 {
     readonly Action _changed;
@@ -31,6 +32,8 @@ public sealed partial class AutoFitRow : ObservableObject
     [ObservableProperty] string _gap = "";
     [ObservableProperty] string _simAfter = "";
     [ObservableProperty] string _gapAfter = "";
+    [ObservableProperty] string _peak = "";
+    [ObservableProperty] string _peakAfter = "";
     /// <summary>The string is used in the fit (untick strings shot with another lot, barrel or temperature).</summary>
     [ObservableProperty] bool _isTicked;
     /// <summary>The tick box can be changed (step 1 only).</summary>
@@ -66,10 +69,15 @@ public sealed partial class ObtAutoFitViewModel : ObservableObject
         public AutoFitCheck? Before, After;
         public PowderModel? Fitted;
         public Bnp1Powder? Start, FittedKolbe;
-        public string Verdict = "";
+        public string Verdict = "", Pressure = "";
         public bool Good, CanUse;
+        public AutoFitCaution? Caution;
         public IReadOnlyList<string> Changes = [];
-        public void Clear() { After = null; Fitted = null; FittedKolbe = null; Verdict = ""; Good = CanUse = false; Changes = []; }
+        public void Clear()
+        {
+            After = null; Fitted = null; FittedKolbe = null; Verdict = Pressure = ""; Good = CanUse = false; Caution = null;
+            Changes = [];
+        }
     }
 
     readonly XDocument _load;
@@ -78,7 +86,7 @@ public sealed partial class ObtAutoFitViewModel : ObservableObject
     readonly Func<Settings> _settings;
     readonly Func<AutoFitAccept, Task<bool>> _accept;
     readonly AutoFitKolbe? _kolbe;
-    readonly UnitDef _vel, _mass;
+    readonly UnitDef _vel, _mass, _pres;
     readonly Func<DateTime> _today;
     readonly Run _gordons = new(), _kolbes = new();
     CancellationTokenSource _cts = new();
@@ -98,6 +106,7 @@ public sealed partial class ObtAutoFitViewModel : ObservableObject
         _today = today ?? (() => DateTime.Today);
         _vel = units.Result(Quantity.Velocity);
         _mass = units["charge", Quantity.Mass];
+        _pres = units.Result(Quantity.Pressure);
         var powder = original.Key.ToString();
         OriginText = origin switch
         {
@@ -118,6 +127,8 @@ public sealed partial class ObtAutoFitViewModel : ObservableObject
     public string MuzzleHeader => Strings.Format("AutoFit_MuzzleHeader", _vel.Label);
     public string SimHeader => Strings.Format("AutoFit_SimHeader", _vel.Label);
     public string SimAfterHeader => Strings.Format("AutoFit_SimAfterHeader", _vel.Label);
+    public string PeakHeader => Strings.Format("AutoFit_PeakHeader", _pres.Label);
+    public string PeakAfterHeader => Strings.Format("AutoFit_PeakAfterHeader", _pres.Label);
     public string ChargeUnit => _mass.Label;
     public string VelocityUnit => _vel.Label;
     public string OriginText { get; }
@@ -166,6 +177,10 @@ public sealed partial class ObtAutoFitViewModel : ObservableObject
     /// <summary>Step 3: the shown model's verdict and what changed; the checked range and what Use saves.</summary>
     [ObservableProperty] string _verdict = "";
     [ObservableProperty] bool _verdictGood;
+    /// <summary>Step 3: speed and peak pressure before and after the fit at the top ticked charge.</summary>
+    [ObservableProperty] string _pressureText = "";
+    /// <summary>Step 3: the shown model's fit tripped the safety guard (<see cref="ObtAutoFit.Caution(PowderModel, PowderModel, AutoFitCheck, AutoFitCheck, IReadOnlySet{int})"/>).</summary>
+    [ObservableProperty] bool _cautioned;
     [ObservableProperty] string _rangeText = "";
     [ObservableProperty] IReadOnlyList<string> _changes = [];
     [ObservableProperty] string _saveText = "";
@@ -258,13 +273,17 @@ public sealed partial class ObtAutoFitViewModel : ObservableObject
             var p = run.Before.Points[i];
             Rows[i].Sim = p.SimMs is { } s ? Speed(s) : "";
             Rows[i].Gap = Gap(p.GapMs);
+            Rows[i].Peak = Pressure(p);
             var a = run.After?.Points[i];
             Rows[i].SimAfter = a?.SimMs is { } sa ? Speed(sa) : "";
             Rows[i].GapAfter = Gap(a?.GapMs);
+            Rows[i].PeakAfter = Pressure(a);
         }
         Points = PointsOf((run.After ?? run.Before).Points);
         Verdict = run.Verdict;
         VerdictGood = run.Good;
+        PressureText = run.Pressure;
+        Cautioned = run.Caution?.Any == true;
         Changes = run.Changes;
     }
 
@@ -357,6 +376,10 @@ public sealed partial class ObtAutoFitViewModel : ObservableObject
     void ShowResult(HashSet<int> ticked)
     {
         _fittedTicks = ticked;
+        if (_gordons is { After: { } ga, Before: { } gb, Fitted: { } gm })
+            _gordons.Caution = ObtAutoFit.Caution(_original, gm, gb, ga, ticked);
+        if (_kolbes is { After: { } ka, Before: { } kb })
+            _kolbes.Caution = ObtAutoFit.Caution(kb, ka, ticked, []);   // Ba alone: nothing to trade it against
         Judge(_gordons, ticked);
         Judge(_kolbes, ticked);
         _gordons.Changes = _gordons.Fitted is { } m ? ObtAutoFit.Changes(_original, m)
@@ -382,13 +405,26 @@ public sealed partial class ObtAutoFitViewModel : ObservableObject
         ShowRuns();
     }
 
-    /// <summary>The verdict of one fitted model: close, better or worse than the original.</summary>
+    /// <summary>The verdict of one fitted model: close, better or worse than the original; a fit that would be close or
+    /// better but tripped the safety guard gets the caution instead (Use stays, the user decides), never "Good fit".</summary>
     void Judge(Run run, HashSet<int> ticked)
     {
         if (run.After is not { } after || run.Before is null) return;
         var before = ObtAutoFit.Stats(run.Before.Points, ticked);
         double was = Math.Abs(before.LargestGapMs ?? double.PositiveInfinity), now = Math.Abs(after.LargestGapMs ?? double.PositiveInfinity);
-        if (after.Close)
+        run.Pressure = TopPressure(run.Caution);
+        if (run.Caution is { Any: true } caution && (after.Close || now < was))
+        {
+            var lines = new List<string> { Strings.Format("AutoFit_Caution", Gap(after.LargestGapMs), _vel.Label, Gap(before.LargestGapMs)) };
+            if (caution.MovedFar)
+                lines.Add(Strings.Format("AutoFit_CautionMoved",
+                    string.Join(", ", caution.FarMoves.Select(m => $"{m.Name} {Percent(m.Before, m.After)}"))));
+            if (caution.PressureFellAsSpeedRose)
+                lines.Add(Strings.Format("AutoFit_CautionPressure", TopNumbers(caution)));
+            run.Verdict = string.Join("\n", lines);
+            (run.Good, run.CanUse) = (false, true);
+        }
+        else if (after.Close)
         {
             run.Verdict = Strings.Format("AutoFit_Close", Speed(after.ToleranceMs), _vel.Label, Gap(before.LargestGapMs));
             (run.Good, run.CanUse) = (true, true);
@@ -459,6 +495,22 @@ public sealed partial class ObtAutoFitViewModel : ObservableObject
         _closing = true;
         _cts.Cancel();
     }
+
+    /// <summary>"At the top ticked charge …: speed a → b, peak pressure c → d", or "" when it didn't run both times.</summary>
+    string TopPressure(AutoFitCaution? c) =>
+        c is { TopBefore.SimBar: not null, TopAfter.SimBar: not null } ? Strings.Format("AutoFit_TopPressure", TopNumbers(c)) : "";
+
+    /// <summary>The charge and its unit, speed before → after and unit, pressure before → after and unit ({0}–{7}).</summary>
+    object[] TopNumbers(AutoFitCaution c) =>
+    [
+        ResultView.ChargeNumber(c.TopBefore!.String.ChargeKg, _mass), _mass.Label,
+        Speed(c.TopBefore.SimMs!.Value), Speed(c.TopAfter!.SimMs!.Value), _vel.Label,
+        Pressure(c.TopBefore), Pressure(c.TopAfter), _pres.Label,
+    ];
+
+    /// <summary>The point's predicted peak pressure in the user's pressure unit; "" when the run failed.</summary>
+    string Pressure(AutoFitPoint? p) =>
+        p?.SimBar is { } bar ? _pres.FromBase(bar).ToString("0", Inv) : "";   // as the results show pressures
 
     IReadOnlyList<ChronoVsSimPoint> PointsOf(IReadOnlyList<AutoFitPoint> points) => points
         .Select(p => new ChronoVsSimPoint(p.String.Name, _mass.FromBase(p.String.ChargeKg), _vel.FromBase(p.String.MuzzleMs),

@@ -13,9 +13,10 @@ public sealed record LadderStep(int Index, double ChargeKg, Result Result, Resul
 /// the ladder is off); Note explains why steps were not computed. MaxAllowedPressure is the
 /// load's caliber pMaxZul in bar (0 = not set); MainChargeKg is the load's own charge; Compare is GRT's result for
 /// the load, only in BNP1 mode with Compare with GRT on and a GRT result with numbers (else null); each ladder step
-/// carries its own.</summary>
+/// carries its own. Ahead is the speed caution (<see cref="ChronoVsSim.Ahead(XDocument, Settings, CancellationToken)"/>):
+/// set by the workspace's compute when the load's measured strings run well ahead of the model, else null.</summary>
 public sealed record ComputeOutcome(Result Main, IReadOnlyList<LadderStep> Steps, string? Note = null,
-    double MaxAllowedPressure = 0, double MainChargeKg = 0, Result? Compare = null);
+    double MaxAllowedPressure = 0, double MainChargeKg = 0, Result? Compare = null, SpeedAhead? Ahead = null);
 
 /// <summary>Port of InnerBallistikCore.Compute: when laddercnt ≥ 2 and
 /// laddermc > 0, one run per ladder step (the load's saved &lt;laddersteps&gt; gaps, else laddermc each)

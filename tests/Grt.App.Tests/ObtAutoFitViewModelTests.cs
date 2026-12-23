@@ -171,6 +171,10 @@ public class ObtAutoFitViewModelTests
         Assert.True(f.Vm.VerdictGood, f.Vm.Verdict);
         Assert.True(f.Vm.CanUse);
         Assert.All(f.Vm.Rows, r => Assert.NotEqual("", r.SimAfter));
+        Assert.All(f.Vm.Rows, r => Assert.NotEqual("", r.Peak));
+        Assert.All(f.Vm.Rows, r => Assert.NotEqual("", r.PeakAfter));
+        Assert.False(f.Vm.Cautioned);   // a small fit: no guard
+        Assert.NotEqual("", f.Vm.PressureText);
         Assert.All(f.Vm.Rows, r => Assert.False(r.CanTick));
         Assert.NotEmpty(f.Vm.Changes);
         Assert.Contains("(fitted 2026-12-02)", f.Vm.SaveText);
@@ -184,6 +188,31 @@ public class ObtAutoFitViewModelTests
         Assert.Null(a.Kolbe);
         Assert.Same(a.Gordons, f.Vm.Used);
         Assert.True(closed);
+    }
+
+    /// <summary>The outside review's 7 Creedmoor: the suggested strings fit to within the goal only by
+    /// moving Ba and a0 a long way, and the peak pressure falls as the speed rises. The verdict is the caution, never
+    /// "Good fit" or "You can use it"; Use stays, the user decides.</summary>
+    [SampleFact(Timeout = 300000)]
+    public async Task SevenCreedmoor_RunawayFit_ShowsTheCaution_NotGoodFit()
+    {
+        var load = SevenCreedmoorFixture.Load(Samples.Load("000 6.5 CM 144 H4350"));
+        var vm = new ObtAutoFitViewModel(load, PowderModel.From(load), AutoFitOrigin.Database, ObtAutoFit.Strings(load, 0, 0, 0),
+            () => S, UnitSet.Metric, _ => Task.FromResult(true), null, () => Day);
+        await vm.Ready;
+        Assert.All(vm.Rows, r => Assert.NotEqual("", r.Peak));
+        await vm.FitCommand.ExecuteAsync(null);
+        Assert.True(vm.IsResult, vm.Warning);
+        Assert.True(vm.Cautioned);
+        Assert.False(vm.VerdictGood, vm.Verdict);
+        Assert.True(vm.CanUse);
+        var head = Strings.Get("AutoFit_Caution");
+        Assert.StartsWith(head[..head.IndexOf('{')], vm.Verdict);
+        Assert.DoesNotContain(Strings.Get("AutoFit_Close")[..8], vm.Verdict);
+        var pressureLine = Strings.Get("AutoFit_CautionPressure");
+        Assert.Contains(pressureLine[pressureLine.LastIndexOf('}')..][1..], vm.Verdict);
+        Assert.Contains("a0 +", vm.Verdict);
+        Assert.NotEqual("", vm.PressureText);
     }
 
     [SampleFact(Timeout = 180000)]

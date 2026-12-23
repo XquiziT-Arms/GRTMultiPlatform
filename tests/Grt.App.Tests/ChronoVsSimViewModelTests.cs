@@ -32,7 +32,7 @@ public class ChronoVsSimViewModelTests
         var load = Load();
         var vm = new ChronoVsSimViewModel(load, S, charges, units, "m.grtload");
         await vm.Ready;
-        return (vm, ChronoVsSim.Compute(Load(), S, charges));
+        return (vm, ChronoVsSim.Compute(Load(), S, charges, TestContext.Current.CancellationToken));
     }
 
     /// <summary>Everything the window shows in units, as one text.</summary>

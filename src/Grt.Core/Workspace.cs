@@ -32,9 +32,18 @@ public sealed class Workspace : IDisposable
 
     public Workspace(Settings settings, TimeSpan? debounce = null, Func<XDocument, Settings, ComputeOutcome>? compute = null)
         : this(settings, debounce, compute is null
-            ? (x, s, ct) => LadderDriver.Compute(x, s, null, ct)
+            ? Default
             : (x, s, _) => compute(x, s))
     {
+    }
+
+    /// <summary>The app's compute: the load and its ladder, then the speed caution from its measured strings at the
+    /// load's charge (a strings problem leaves the caution out, never the result).</summary>
+    public static ComputeOutcome Default(XDocument load, Settings settings, CancellationToken ct)
+    {
+        var o = LadderDriver.Compute(load, settings, null, ct);
+        try { return o with { Ahead = ChronoVsSim.Ahead(load, settings, o.MainChargeKg, ct) }; }
+        catch (Exception e) when (e is not OperationCanceledException) { return o; }
     }
 
     /// <summary><paramref name="compute"/> gets a token that a newer edit, Close or Dispose cancels.</summary>

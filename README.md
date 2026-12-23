@@ -51,7 +51,7 @@ The apps are not signed or notarised, so Windows and macOS warn the first time.
 
   1. Unzip it and put the `GRTMultiPlatform` folder where you want to keep it.
   2. Open **Terminal** (press Cmd+Space, type `Terminal`, press Return).
-  3. Type this, with a space at the end, and don't press Return yet:
+  3. Type this, with a space at the end, and **don't press Return yet**:
 
      ```
      xattr -dr com.apple.quarantine 
