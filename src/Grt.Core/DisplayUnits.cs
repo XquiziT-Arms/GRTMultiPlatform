@@ -208,8 +208,21 @@ public sealed class UnitSet
     public UnitSet With(string key, UnitDef unit) =>
         new(_systemName, _system, new Dictionary<string, string>(_keys, StringComparer.OrdinalIgnoreCase) { [key] = unit.Symbol });
 
-    /// <summary>The ruler: <paramref name="key"/>'s next unit of <paramref name="q"/>, in UnitCatalog order.</summary>
-    public UnitSet Cycle(string key, Quantity q) => With(key, UnitCatalog.Next(this[key, q]));
+    /// <summary>The ruler: <paramref name="key"/>'s next unit of <paramref name="q"/>, in UnitCatalog order. Linked keys
+    /// take the same unit (<see cref="Linked"/>).</summary>
+    public UnitSet Cycle(string key, Quantity q)
+    {
+        var next = UnitCatalog.Next(this[key, q]);
+        var set = With(key, next);
+        return Linked.TryGetValue(key, out var other) ? set.With(other, next) : set;
+    }
+
+    /// <summary>The cartridge's Max. allowed pressure and the results' pressure show in one unit, so a ruler on either
+    /// changes both (Gordon's keeps them apart).</summary>
+    static readonly IReadOnlyDictionary<string, string> Linked = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
+    {
+        ["pMaxZul"] = "pressure", ["pressure"] = "pMaxZul",
+    };
 
     /// <summary>GRT's unit keys for the result values and the results diagram, the ones its Change Units ▸ menu
     /// cycles. Length is the barrel length field's key.</summary>

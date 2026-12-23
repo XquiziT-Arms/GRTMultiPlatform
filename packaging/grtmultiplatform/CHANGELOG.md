@@ -2,6 +2,10 @@
 
 Newest first.
 
+## 1.1.12 (2026-12-23)
+
+- Changed: the cartridge's Max. allowed pressure and the results' pressures now share one unit: change either one's unit (the ruler next to the value; on a result row it shows while the mouse is over it) and the other follows, so psi there means psi in the results too. (#7, thanks, George (ZA))
+
 ## 1.1.11 (2026-12-23)
 
 - Changed: the Projectile Database's table now takes most of the window width (it has no drawing or picture on the right, only the selected projectile's values), and wherever you drag the divider between the table and the values is kept for next time, in each database window. (#6, thanks, George (ZA))

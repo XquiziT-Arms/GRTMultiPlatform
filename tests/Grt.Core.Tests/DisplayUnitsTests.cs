@@ -44,6 +44,24 @@ public class DisplayUnitsTests
         Near(0.0044482216152605, Kilonewton.FromBase(PoundForce.ToBase(1)));
     }
 
+    /// <summary>The Max. allowed pressure field and the results' pressure follow each other's ruler; other pressure
+    /// fields keep their own unit.</summary>
+    [Fact]
+    public void MaxAllowedPressure_AndResultPressure_ShareTheirUnit()
+    {
+        var u = UnitSet.Metric;
+        Assert.Same(Bar, u.Result(Quantity.Pressure));
+        u = u.Cycle("pMaxZul", Quantity.Pressure);
+        Assert.Same(Psi, u["pMaxZul", Quantity.Pressure]);
+        Assert.Same(Psi, u.Result(Quantity.Pressure));
+        Assert.Same(Bar, u["gpressure", Quantity.Pressure]);
+        u = u.CycleResult(Quantity.Pressure);
+        Assert.Same(Bar, u.Result(Quantity.Pressure));
+        Assert.Same(Bar, u["pMaxZul", Quantity.Pressure]);
+        var v = UnitSet.Metric.Cycle("velocity", Quantity.Velocity);   // unlinked keys change alone
+        Assert.Same(Bar, v["pMaxZul", Quantity.Pressure]);
+    }
+
     [Fact]
     public void ImpulseAndForce_GrtsSymbolsMasksAndCycle()   // Ns↔lbsec, N→kN→lbf→N; masks
     {
