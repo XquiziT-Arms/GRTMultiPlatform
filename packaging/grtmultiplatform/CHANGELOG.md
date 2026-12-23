@@ -2,6 +2,10 @@
 
 Newest first.
 
+## 1.1.13 (2026-12-23)
+
+- Changed: the toolbar's Gun Database button shows its rifle in a lighter gunmetal grey, so it stands out on the dark look's buttons too (it was nearly the button's own colour); the light look keeps a clear rifle. (thanks, George (ZA))
+
 ## 1.1.12 (2026-12-23)
 
 - Changed: the cartridge's Max. allowed pressure and the results' pressures now share one unit: change either one's unit (the ruler next to the value; on a result row it shows while the mouse is over it) and the other follows, so psi there means psi in the results too. (#7, thanks, George (ZA))

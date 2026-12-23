@@ -62,6 +62,7 @@ INK = (34, 34, 34)           # mono set: one dark grey, shown through its alpha
 BLUE, ORANGE, GREEN, RED = (41, 121, 214), (235, 125, 35), (52, 168, 83), (212, 60, 55)
 BRASS, COPPER, STEEL, STEEL_L = (214, 164, 60), (196, 108, 70), (96, 108, 124), (176, 186, 198)
 DARK, WHITE, DBBLUE, BLUE_L = (52, 60, 72), (255, 255, 255), (66, 96, 150), (178, 208, 240)
+GUNMETAL = (118, 130, 146)    # at least 3:1 on the dark theme's toolbar (#2B313A) and on white
 SS = 16
 
 
@@ -247,7 +248,7 @@ def gun_stg(mono):
          (27.4, 4.7), (28.4, 4.7), (28.8, 7.6), (31, 7.6), (31, 9.9), (27.6, 9.9), (27.6, 11.3), (19, 11.3), (18.2, 12),
          (15.4, 12), (16.4, 19.4), (13.4, 19.9), (11.4, 12.2), (9.4, 12.2), (8.4, 18.6), (5.4, 18.6), (6.2, 11.8), (5, 11.8),
          (3.4, 13.3), (1, 13.3)]
-    cv.poly(r, DARK)
+    cv.poly(r, GUNMETAL)                                                     # mid-tone: reads on dark and light toolbars
     cv.rect(11.8, 8.3, 16.4, 9.2, WHITE, r=0.4, m="cut")                    # ejection port
     cv.line([(20, 8.9), (26, 8.9)], 0.8, STEEL_L, m="cut", caps=False)
     db_badge(cv)
