@@ -11,6 +11,11 @@ Copyright © 2026 XquiziT Arms; our code is under the GNU General Public License
 Running it
   Windows: double-click GRTMultiPlatform.exe. If SmartScreen warns you, choose "More info" and
            then "Run anyway".
+           If the app closes at once with nothing shown, Windows 11's Smart App Control may be
+           blocking it: it only runs code-signed apps, and this one isn't. Turn it off in
+           Windows Security > App & browser control > Smart App Control settings (on many
+           Windows 11 builds it can't be turned back on without resetting Windows), or use
+           GMP Web in your browser: https://xquizit-arms.github.io/GMPWeb/
   macOS:   do this once for each new version, before you open the app:
              1. Put this GRTMultiPlatform folder where you want to keep it.
              2. Open Terminal (press Cmd+Space, type Terminal, press Return).

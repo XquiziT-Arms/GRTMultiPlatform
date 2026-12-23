@@ -43,7 +43,10 @@ Charlie's database: <https://xquizit-arms.github.io/GMPWeb/>. It all runs on you
 The apps are not signed or notarised, so Windows and macOS warn the first time.
 
 - **Windows:** double-click `GRTMultiPlatform.exe`. If SmartScreen warns you, choose **More info**, then
-  **Run anyway**.
+  **Run anyway**. If the app closes at once with nothing shown, Windows 11's **Smart App Control** may be
+  blocking it: it only runs code-signed apps, and this one isn't. Turn it off in **Windows Security > App &
+  browser control > Smart App Control settings** (on many Windows 11 builds it can't be turned back on
+  without resetting Windows), or use [GMP Web](https://xquizit-arms.github.io/GMPWeb/) in your browser.
 - **macOS:** do this once for each new version, before you open the app:
 
   1. Unzip it and put the `GRTMultiPlatform` folder where you want to keep it.
