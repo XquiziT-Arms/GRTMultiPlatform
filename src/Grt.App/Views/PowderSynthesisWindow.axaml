@@ -15,6 +15,9 @@
     </Style>
     <Style Selector="Grid.inputs > TextBox">
       <Setter Property="HorizontalContentAlignment" Value="Right" />
+      <!-- as the main window's boxes: Enter takes the value, Enter again reopens it; a click selects it -->
+      <Setter Property="v:FieldKeys.EnterCommits" Value="True" />
+      <Setter Property="v:FieldKeys.SelectOnClick" Value="True" />
     </Style>
     <Style Selector="TextBlock.derived">
       <Setter Property="Foreground" Value="{DynamicResource GrtDerived}" />

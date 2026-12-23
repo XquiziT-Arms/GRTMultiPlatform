@@ -2,6 +2,10 @@
 
 Newest first.
 
+## 1.1.14 (2026-12-23)
+
+- Fixed: in the Parametric powder search, a value typed in a box (tolerance, shot development targets and limits) is now taken when you press Enter, as in the main window; it waited until you clicked another box. Enter again reopens the same box with its value selected. (#9, reported by Desert-Wind)
+
 ## 1.1.13 (2026-12-23)
 
 - Changed: the toolbar's Gun Database button shows its rifle in a lighter gunmetal grey, so it stands out on the dark look's buttons too (it was nearly the button's own colour); the light look keeps a clear rifle. (thanks, George (ZA))

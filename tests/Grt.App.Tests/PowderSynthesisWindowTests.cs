@@ -2,7 +2,9 @@
 
 using System.Globalization;
 using Avalonia.Controls;
+using Avalonia.Headless;
 using Avalonia.Threading;
+using Avalonia.VisualTree;
 using Grt.App.ViewModels;
 using Grt.App.Views;
 using Grt.Core;
@@ -161,5 +163,60 @@ public class PowderSynthesisWindowTests
         fx.Wait(() => !fx.Vm.Busy);
         Assert.True(fx.Vm.Results.Count < 6);
         Assert.Equal(Strings.Get("Synth_Cancelled"), fx.Vm.ProgressText);
+    }
+
+    static TextBox Box(Fx fx, string helpKey, string name) => fx.W.GetVisualDescendants().OfType<TextBox>().First(b =>
+        Avalonia.Automation.AutomationProperties.GetName(b) == name
+        && (helpKey == "" || Avalonia.Automation.AutomationProperties.GetHelpText(b) == Strings.Get(helpKey)));
+
+    static void Enter(Window w)
+    {
+        w.KeyPress(Avalonia.Input.Key.Enter, Avalonia.Input.RawInputModifiers.None, Avalonia.Input.PhysicalKey.Enter, null);
+        Dispatcher.UIThread.RunJobs();
+    }
+
+    // A value typed and ended with Enter is taken at once, as in the main window; it waited until focus left the box.
+    [SampleAvaloniaFact]
+    public void Target_Enter_CommitsTheValue()
+    {
+        using var fx = new Fx();
+        fx.Vm.P.Enabled = true;
+        fx.Get<TabControl>("Tabs").SelectedIndex = 1;   // the shot development tab
+        Dispatcher.UIThread.RunJobs();
+        var box = Box(fx, "Synth_Target", fx.Vm.P.Label);
+        box.Focus();
+        box.Text = "3000";
+        Enter(fx.W);
+        Assert.Equal("3000", fx.Vm.P.TargetText);
+        Assert.False(box.IsFocused);
+    }
+
+    [SampleAvaloniaFact]
+    public void Tolerance_Enter_CommitsTheValue()
+    {
+        using var fx = new Fx();
+        var box = Box(fx, "", Strings.Get("Synth_Tolerance"));
+        box.Focus();
+        box.Text = "777";
+        Enter(fx.W);
+        Assert.Equal("777", fx.Vm.ToleranceText);
+        Assert.False(box.IsFocused);
+    }
+
+    // Enter again opens the same box, selected, so the next value replaces it.
+    [SampleAvaloniaFact]
+    public void Target_EnterAgain_ReopensTheBoxSelected()
+    {
+        using var fx = new Fx();
+        fx.Vm.P.Enabled = true;
+        fx.Get<TabControl>("Tabs").SelectedIndex = 1;   // the shot development tab
+        Dispatcher.UIThread.RunJobs();
+        var box = Box(fx, "Synth_Min", fx.Vm.P.Label);
+        box.Focus();
+        box.Text = "2900";
+        Enter(fx.W);
+        Enter(fx.W);
+        Assert.True(box.IsFocused);
+        Assert.Equal(box.Text!.Length, box.SelectionEnd - box.SelectionStart);
     }
 }

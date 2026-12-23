@@ -5,7 +5,7 @@
     <RootNamespace>Grt.App</RootNamespace>
     <BuiltInComInteropSupport>true</BuiltInComInteropSupport>
     <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
-    <Version>1.1.13</Version>
+    <Version>1.1.14</Version>
     <Product>GRTMultiPlatform</Product>
     <ApplicationIcon>Assets\GRTMultiPlatform.ico</ApplicationIcon>
   </PropertyGroup>
