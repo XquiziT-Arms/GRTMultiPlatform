@@ -2,6 +2,11 @@
 
 Newest first.
 
+## 1.1.19 (2026-12-23)
+
+- Added: Help ▸ Questions and answers has "Where does GMP Web keep my loads?": the browser version keeps your loads in that browser on that device only, so another browser, phone or computer starts empty; File ▸ Download .grtload and Upload .grtload… move a load between them.
+- Added: GMP Web says the same once, the first time you save a load in the browser version (26 languages).
+
 ## 1.1.18 (2026-12-23)
 
 - The same app as 1.1.17, released again under a new number: the 1.1.17 download was taken down and replaced by this one. If you already have 1.1.17, nothing changes. What 1.1.17 brought:

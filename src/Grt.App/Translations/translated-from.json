@@ -1730,6 +1730,7 @@
  "GMP_Web.kOtherTab": "GMP Web is already open in another tab or window of this browser. Use that one, or close it and reload this page.",
  "GMP_Web.kLacks": "This browser can't run GMP Web. It lacks:",
  "GMP_Web.kNotRunning": "GMP Web isn't running in this browser. Open its page, then try again.",
+ "GMP_Web.kOtherDevice": "Another browser, phone or computer starts empty. To use a load there, download it as a .grtload file and open that file there. Keep a file of every load you want to keep.",
  "GMP_Web.kStoredHere": "GMP Web keeps the database and your loads in this browser, on this computer. Nothing is sent anywhere. Clearing this site's data in the browser deletes them.",
  "GMP_Web.kImportRestart": "The page starts again to use them.",
  "GMP_Web.kChooseDb": "Choose GordonsReloadingTool.db…",

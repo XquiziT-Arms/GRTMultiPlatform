@@ -1945,6 +1945,7 @@ and open the app again.</value></data>
   <data name="Web_Lacks" xml:space="preserve"><value>This browser can't run GMP Web. It lacks:</value></data>
   <data name="Web_NotRunning" xml:space="preserve"><value>GMP Web isn't running in this browser. Open its page, then try again.</value></data>
   <data name="Web_StoredHere" xml:space="preserve"><value>GMP Web keeps the database and your loads in this browser, on this computer. Nothing is sent anywhere. Clearing this site's data in the browser deletes them.</value></data>
+  <data name="Web_OtherDevice" xml:space="preserve"><value>Another browser, phone or computer starts empty. To use a load there, download it as a .grtload file and open that file there. Keep a file of every load you want to keep.</value></data>
   <data name="Web_ImportRestart" xml:space="preserve"><value>The page starts again to use them.</value></data>
   <data name="Web_ChooseDb" xml:space="preserve"><value>Choose GordonsReloadingTool.db…</value></data>
   <data name="Web_NoDatasheets" xml:space="preserve"><value>In the browser, the datasheet folder beside the file isn't imported.</value></data>
