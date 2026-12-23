@@ -161,6 +161,8 @@ if ! docker info >/dev/null 2>&1; then
     sudo docker info >/dev/null 2>&1 || die "Docker is installed but not running. Start it (sudo systemctl start docker) and run this again."
     if ! id -nG "${USER:-$(id -un)}" | grep -qw docker; then
       say "To start GRTMultiPlatform without a password, you need to be in the docker group."
+      say "Note: anyone in the docker group can control Docker, which is the same as having root (admin) rights on"
+      say "this computer. Only say yes if you're the only person who uses this account, or you trust everyone who does."
       ask "Add ${USER:-$(id -un)} to the docker group now?" || die "Without it the launcher can't start Docker. Run this again when you're ready."
       sudo usermod -aG docker "${USER:-$(id -un)}"
     fi

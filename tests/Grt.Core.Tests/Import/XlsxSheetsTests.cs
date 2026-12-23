@@ -195,6 +195,30 @@ public class XlsxSheetsTests
         Assert.True(s.Taken <= XlsSheets.MaxBytes + (1 << 20), $"{s.Taken} bytes read");
     }
 
+    /// <summary>A part whose zip header claims a few bytes but holds 20 MB is refused, not read past its claim: the
+    /// header's size is not trusted (.NET stops at it today; XlsxSheets also counts what it is given).</summary>
+    [Fact(Timeout = 30_000)]
+    public void PartUnpackingPastItsDeclaredSize_Damaged()
+    {
+        var ms = new MemoryStream();
+        using (var zip = new ZipArchive(ms, ZipArchiveMode.Create, leaveOpen: true))
+        {
+            using var w = new StreamWriter(zip.CreateEntry("xl/workbook.xml", CompressionLevel.Optimal).Open(), new UTF8Encoding(false));
+            w.Write($"<workbook xmlns=\"{Main}\"><sheets/>");
+            w.Write(new string(' ', 20 << 20));
+            w.Write("</workbook>");
+        }
+        var bytes = ms.ToArray();
+        // Make the local and central headers claim 100 bytes unpacked.
+        for (var i = 0; i + 4 <= bytes.Length; i++)
+        {
+            var sig = BitConverter.ToUInt32(bytes, i);
+            if (sig == 0x04034b50) BitConverter.TryWriteBytes(bytes.AsSpan(i + 22, 4), 100u);
+            else if (sig == 0x02014b50) BitConverter.TryWriteBytes(bytes.AsSpan(i + 24, 4), 100u);
+        }
+        Assert.Throws<InvalidDataException>(() => XlsxSheets.Read(new MemoryStream(bytes)));
+    }
+
     [Fact]
     public void NotAWorkbook_GivesNoSheets()
     {

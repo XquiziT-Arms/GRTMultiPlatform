@@ -123,7 +123,13 @@ public static class XlsxSheets
     {
         if (zip.GetEntry(path) is not { } entry) return null;
         if (entry.Length > MaxPart || (left -= entry.Length) < 0) throw Damaged();
+        // Count what is really unpacked too: the header's size is the file's own claim.
         using var s = entry.Open();
-        return GrtXml.Load(s);
+        var data = new MemoryStream();
+        var buffer = new byte[81920];
+        for (int n; (n = s.Read(buffer)) > 0; data.Write(buffer, 0, n))
+            if (data.Length + n > entry.Length) throw Damaged();
+        data.Position = 0;
+        return GrtXml.Load(data);
     }
 }
