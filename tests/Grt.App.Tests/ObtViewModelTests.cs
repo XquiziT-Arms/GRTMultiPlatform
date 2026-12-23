@@ -100,6 +100,26 @@ public class ObtViewModelTests
         Assert.EndsWith(" gr)", vm.VelocityLabel);
     }
 
+    /// <summary>A result unit picked on its own over the diagram (the velocity ruler) is the one
+    /// the tool shows, not the View ▸ Units system's.</summary>
+    [SampleTheory]
+    [InlineData(false, "m/s")]
+    [InlineData(true, "ft/s")]
+    public void Velocity_InTheUnitPickedOverTheDiagram(bool metric, string unit)
+    {
+        var units = metric ? UnitSet.Metric.With("velocity", UnitCatalog.FootPerSecond) : UnitSet.Imperial.With("velocity", UnitCatalog.MetrePerSecond);
+        using var fx = new Fx(units);
+        Assert.Equal(unit, fx.Vm().VelocityUnit);
+    }
+
+    [SampleFact]
+    public async Task Summary_PressureInTheUnitPickedOverTheDiagram()
+    {
+        using var fx = new Fx(UnitSet.Metric.With("pressure", UnitCatalog.Psi));
+        var vm = await Computed(fx);
+        Assert.EndsWith(" " + UnitCatalog.Psi.Label, vm.Summary.Single(r => r.Label == "Maximum pressure").Value);
+    }
+
     /// <summary>The selected ladder box's charge is the one measured, and the one calibrated.</summary>
     [SampleFact]
     public void LadderStep_ItsChargeIsTheLoads()

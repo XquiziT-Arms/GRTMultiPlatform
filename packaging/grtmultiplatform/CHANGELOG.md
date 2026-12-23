@@ -2,6 +2,11 @@
 
 Newest first.
 
+## 1.1.15 (2026-12-23)
+
+- New: a window you resize opens at that size the next time, as in Gordon's Reloading Tool: the Cartridge Designer, the Caliber, Projectile and Propellant Database windows (each its own), and the other resizable windows. The sizes are kept in your session, so deleting session.json starts them all at the default again; a window you never resize keeps following the text size. (thanks, Charlie)
+- Fixed: the Optimal Barrel Time (OBT) and Propellant Temperature Coefficients windows showed velocity (and the OBT summary pressure) in the View ▸ Units system's unit, even when you had clicked that unit over the diagram to pick another one; they now use the same units as the main window's results. (#10, reported by TITI.4600)
+
 ## 1.1.14 (2026-12-23)
 
 - Fixed: in the Parametric powder search, a value typed in a box (tolerance, shot development targets and limits) is now taken when you press Enter, as in the main window; it waited until you clicked another box. Enter again reopens the same box with its value selected. (#9, reported by Desert-Wind)

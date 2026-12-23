@@ -132,7 +132,7 @@ public sealed partial class ObtViewModel : ObservableObject
         BarrelLengthUnit = xe.Label;
         _feet = xe == UnitCatalog.Inch;
         ChronoUnit = _feet ? "ft" : "m";
-        _vel = _units[Quantity.Velocity];
+        _vel = _units.Result(Quantity.Velocity);   // The unit over the diagram, a ruler click included
         VelocityUnit = _vel.Label;
         VelocityLabel = Strings.Format("Obt_Velocity", ResultView.Charge(_chargeKg, _units));
         foreach (var name in new[] { nameof(BarrelLengthText), nameof(BarrelLengthUnit), nameof(ChronoUnit), nameof(VelocityUnit), nameof(VelocityLabel) })
@@ -417,7 +417,7 @@ public sealed partial class ObtViewModel : ObservableObject
     IReadOnlyList<SummaryRow> SummaryOf(Result r, double chargeKg)
     {
         var c = _cal!;
-        var p = _units[Quantity.Pressure];
+        var p = _units.Result(Quantity.Pressure);
         static string Pct(double f) => (f * 100).ToString("0.0", Inv) + " %";
         string dev = (c.Factor * 100).ToString("+0.000;-0.000;+0.000", Inv) + " %";
         return

@@ -626,6 +626,53 @@ public sealed class DbWindowTests : IDisposable
         DbColumnPrefs.Clear();
     }
 
+    /// <summary>Each database window opens at the size it last had (GRT's CaliberWin/ProjectileWin/
+    /// PropellantWin Width and Height), kept per table in the session; the other tables keep their own.</summary>
+    [AvaloniaTheory]
+    [InlineData("caliber", "projectile")]
+    [InlineData("projectile", "propellant")]
+    [InlineData("propellant", "caliber")]
+    public void WindowSize_IsKeptPerTable(string table, string other)
+    {
+        KeptWindowSize.Enabled = true;
+        DbColumnPrefs.Clear();
+        using var db = Db();
+        var w = Show(Window(db, table));
+        var start = w.ClientSize;
+        w.Width = 900;
+        w.Height = 500;
+        Dispatcher.UIThread.RunJobs();
+        w.Close();
+        Assert.Equal("900,500", DbColumnPrefs.Get(table + ".size"));
+
+        var again = Show(Window(db, table));
+        Assert.Equal(new Size(900, 500), again.ClientSize);
+        again.Close();
+        var fresh = Show(Window(db, other));
+        Assert.Equal(start, fresh.ClientSize);
+        fresh.Close();
+        KeptWindowSize.Enabled = false;
+        DbColumnPrefs.Clear();
+    }
+
+    /// <summary>A kept size too small to use (a hand-edited session) opens at the default instead.</summary>
+    [AvaloniaFact]
+    public void WindowSize_TooSmall_OpensAtTheDefault()
+    {
+        KeptWindowSize.Enabled = true;
+        DbColumnPrefs.Clear();
+        using var db = Db();
+        var w = Show(Window(db, "caliber"));
+        var start = w.ClientSize;
+        w.Close();
+        DbColumnPrefs.Set("caliber.size", "40,30");
+        var again = Show(Window(db, "caliber"));
+        Assert.Equal(start, again.ClientSize);
+        again.Close();
+        KeptWindowSize.Enabled = false;
+        DbColumnPrefs.Clear();
+    }
+
     /// <summary>Dragging a column's right border changes only that column; the
     /// name column keeps its width and the columns to the right move over; the last column has a handle too.</summary>
     [AvaloniaTheory]

@@ -25,6 +25,7 @@ public partial class App : Application
 
     public override void OnFrameworkInitializationCompleted()
     {
+        KeptWindowSize.Register();   // a resized window opens at that size next time; before ScreenFit, which fits it
         ScreenFit.Register();   // every window opens fully on its screen
         MenuFit.Register();   // no menu a pixel too short for its last item
         if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)

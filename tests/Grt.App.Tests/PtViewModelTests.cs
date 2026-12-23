@@ -66,6 +66,14 @@ public class PtViewModelTests
         Assert.Equal(("-4", "70", "140"), (vm.ColdTempText, vm.NormalTempText, vm.HotTempText));
     }
 
+    /// <summary>The velocity in the unit picked on its own over the diagram, not the system's.</summary>
+    [SampleFact]
+    public void Velocity_InTheUnitPickedOverTheDiagram()
+    {
+        using var fx = new Fx(UnitSet.Imperial.With("velocity", UnitCatalog.MetrePerSecond));
+        Assert.Equal(("°F", "m/s"), (fx.Vm().TempUnit, fx.Vm().VelocityUnit));
+    }
+
     [SampleFact]
     public void RedRules_Velocity()
     {

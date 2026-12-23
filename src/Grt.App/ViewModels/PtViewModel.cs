@@ -36,7 +36,7 @@ public sealed partial class PtViewModel : ObservableObject
         ModelLabel = ResultView.ModelText(settings);
         _hasResult = outcome is { } o && ResultView.HasNumbers(o.Main) && o.Main.MuzzleVelocity > 0;
         _temp = tcc.Units["pt", Quantity.Temperature];
-        _vel = tcc.Units[Quantity.Velocity];
+        _vel = tcc.Units.Result(Quantity.Velocity);   // As the results, a ruler click included
         TempUnit = FileUnits.Pretty(_temp.Symbol);
         VelocityUnit = FileUnits.Pretty(_vel.Symbol);
         _coldTempText = ShowTemp(-20);
