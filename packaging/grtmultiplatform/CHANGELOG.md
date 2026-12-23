@@ -2,6 +2,10 @@
 
 Newest first.
 
+## 1.1.9 (2026-12-22)
+
+- Fixed: Case Volume in g H₂O showed only 2 decimals, so a typed 3.5651 read 3.57. It now shows 4, like inches and in³. GMP always used the full value you typed, so results don't change (#4, thanks, Gunpowder Badger)
+
 ## 1.1.8 (2026-12-22)
 
 - Expert view: the results and diagram column can sit on the left, in the middle (between the cartridge column and the projectile and powder column) or on the right: View ▸ Results & diagram ▸ Column on the left / in the middle / on the right. Each column keeps its width and can still be resized; Expert and Compact mode each remember their own choice, and View ▸ Reset Window Positions puts the results back on the right (thanks, Gunpowder Badger)

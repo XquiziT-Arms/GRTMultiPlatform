@@ -37,8 +37,9 @@ public static class UnitCatalog
     /// cm3 values GRT saved for round grain-H2O entries; also its unit converter's cm³ H2O → grain H2O.</summary>
     public const double GrainH2OPerCm3 = 15.40135474;
     public static readonly UnitDef GrainH2O = new(Quantity.Volume, "grain H2O", 1e-6 / GrainH2OPerCm3, 2);
-    /// <summary>Grams of water at the same density as grain H2O.</summary>
-    public static readonly UnitDef GramH2O = new(Quantity.Volume, "g H2O", GrainH2O.Factor * 0.001 / EngineUnits.Grain, 2);
+    /// <summary>Grams of water at the same density as grain H2O. 4 decimals: a gram is ~15.4 grains, so 2 cut a
+    /// typed 3.5651 to 3.57, far coarser than grain H2O's 0.01.</summary>
+    public static readonly UnitDef GramH2O = new(Quantity.Volume, "g H2O", GrainH2O.Factor * 0.001 / EngineUnits.Grain, 4);
     public static readonly UnitDef CubicMillimetre = new(Quantity.Volume, "mm3", 1e-9, 0);
     public static readonly UnitDef CubicInch = new(Quantity.Volume, "in3", 0.0254 * 0.0254 * 0.0254, 4);
 

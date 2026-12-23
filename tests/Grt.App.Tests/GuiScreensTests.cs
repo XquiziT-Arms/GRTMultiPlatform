@@ -68,6 +68,19 @@ public sealed class GuiScreensTests : IDisposable
         Assert.Equal("72.65", caselen.Text);   // mm keep 2
     }
 
+    /// <summary>Case volume in g H2O shows 4 decimals: 3.5651 stayed 3.5651, not 3.57 (grain H2O keeps 2).</summary>
+    [Fact]
+    public void CaseVolumeInGramsOfWater_ShowsFourDecimals()
+    {
+        var vm = Vm(_ws.New());
+        _ws.SetUnits(UnitSet.Metric.With("casevol", UnitCatalog.GramH2O));
+        var casevol = Field(vm, "caliber", "casevol");
+        casevol.Text = "3.5651";
+        Assert.Equal("3.5651", casevol.Text);
+        _ws.SetUnits(UnitSet.Metric.With("casevol", UnitCatalog.GrainH2O));
+        Assert.Equal("55.02", casevol.Text);
+    }
+
     /// <summary>U4: switching units changes no load (units are an app preference, as in Gordon's Reloading Tool), so
     /// Refresh straight after reloads without asking about changes.</summary>
     [SampleFact]

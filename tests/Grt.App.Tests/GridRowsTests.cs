@@ -381,7 +381,7 @@ public sealed class GridRowsTests : IDisposable
         var casevol = Field(vm, "caliber", "casevol");
         casevol.Text = "51.7";   // grain H2O
         while (casevol.UnitLabel != "g H₂O") casevol.ChangeUnit!.Execute(null);
-        Assert.Equal("3.35", casevol.Text);
+        Assert.Equal("3.3501", casevol.Text);   // 4 decimals, as typed values keep them
     }
 
     [SampleFact]
