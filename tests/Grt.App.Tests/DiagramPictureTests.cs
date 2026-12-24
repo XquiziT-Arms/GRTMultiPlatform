@@ -83,6 +83,21 @@ public sealed class DiagramPictureTests : IDisposable
         Assert.Equal(ChartAxis.Time, vm.Axis);
     }
 
+    /// <summary>The dark picture's text is all light: the result line's projectile and propellant and the summary rows
+    /// without a colour of their own (spin, load ratio, burnt share) came out black on the dark background, since the
+    /// picture's window is never shown and the theme's text colour never reached it.</summary>
+    [SampleAvaloniaFact]
+    public async Task Png_Dark_HasNoBlackText()
+    {
+        var png = DiagramPicture.Png(await Computed(), DiagramOutput.Complete, 900, 700, light: false);
+        using var bmp = SKBitmap.Decode(png);
+        int black = 0;
+        for (int y = 0; y < bmp.Height; y++)
+            for (int x = 0; x < bmp.Width; x++)
+                if (bmp.GetPixel(x, y) is var c && c.Red < 12 && c.Green < 12 && c.Blue < 12) black++;
+        Assert.Equal(0, black);   // the background is #1E2229; nothing drawn on it is darker
+    }
+
     /// <summary>A size the dialog refuses is an IOException (the export shows it as an error), not a 1.6 GB surface.</summary>
     [SampleAvaloniaTheory]
     [InlineData(20000, 20000)]

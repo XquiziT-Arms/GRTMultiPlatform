@@ -1165,7 +1165,7 @@ IMPORTANT: This area is fixed by standards bodies (for example CIP). The value i
   <data name="Synth_Progress" xml:space="preserve"><value>{0} of {1}: {2}</value></data>
   <data name="Synth_Finished" xml:space="preserve"><value>finished: {0} found, {1} discarded</value></data>
   <data name="Synth_Cancelled" xml:space="preserve"><value>cancelled</value></data>
-  <data name="Synth_NoTarget" xml:space="preserve"><value>Set at least one target: pressure, velocity, BT or BLT.</value></data>
+  <data name="Synth_NoTarget" xml:space="preserve"><value>Set at least one target: pressure, velocity, BT or BLT, with both a min and a max.</value></data>
   <data name="Synth_Shotshell" xml:space="preserve"><value>Synthesis for shotshells not supported!</value></data>
   <data name="Synth_Many" xml:space="preserve"><value>Attention, over {0} entries have been selected. The processing can take a very long time.</value></data>
   <data name="Synth_BltInvalid" xml:space="preserve"><value>BLT is not valid: the initial pressure is above 10% Pmax</value></data>

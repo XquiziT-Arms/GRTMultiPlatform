@@ -4,6 +4,7 @@ using System.Globalization;
 using System.Xml.Linq;
 using Avalonia.Controls;
 using Avalonia.Threading;
+using Avalonia.VisualTree;
 using Grt.App.ViewModels;
 using Grt.App.Views;
 using Grt.Core;
@@ -254,6 +255,31 @@ public class ObtAutoFitViewModelTests
         Dispatcher.UIThread.RunJobs();
         Assert.False(w.IsVisible);
         Assert.Null(f.Vm.Used);
+    }
+
+    /// <summary>Each string's row has the header's columns, so every value sits under its own heading: two extra
+    /// pressure columns in the row put "Peak after" under "Gap after" and pushed the gap past the right edge.</summary>
+    [SampleAvaloniaFact]
+    public void Window_RowColumns_MatchTheHeader()
+    {
+        var f = Make();
+        var w = new ObtAutoFitWindow { DataContext = f.Vm };
+        w.Show();
+        Worker.Wait(f.Vm.Ready);
+        Dispatcher.UIThread.RunJobs();
+
+        var grids = w.GetVisualDescendants().OfType<Grid>().Where(g => g.Classes.Contains("row")).ToList();
+        var head = Assert.Single(grids, g => g.Classes.Contains("head"));
+        var rows = grids.Where(g => !g.Classes.Contains("head")).ToList();
+        Assert.Equal(3, rows.Count);
+        static string Groups(Grid g) => string.Join(",", g.ColumnDefinitions.Select(c => c.SharedSizeGroup ?? "*"));
+        foreach (var row in rows)
+        {
+            Assert.Equal(Groups(head), Groups(row));
+            for (int i = 0; i < head.ColumnDefinitions.Count; i++)
+                Assert.Equal(head.ColumnDefinitions[i].ActualWidth, row.ColumnDefinitions[i].ActualWidth, 0.5);
+        }
+        w.Close();
     }
 
     [SampleFact]

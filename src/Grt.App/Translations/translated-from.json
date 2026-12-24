@@ -1575,7 +1575,7 @@
  "GMP_Synth.kMax": "max",
  "GMP_Synth.kMin": "min",
  "GMP_Synth.kNoCaseVolume": "Chamber volume is invalid (calculated automatically); check case volume and length, bullet length and tail, seating depth, and overall length",
- "GMP_Synth.kNoTarget": "Set at least one target: pressure, velocity, BT or BLT.",
+ "GMP_Synth.kNoTarget": "Set at least one target: pressure, velocity, BT or BLT, with both a min and a max.",
  "GMP_Synth.kOpenConfig": "_Open configuration…",
  "GMP_Synth.kPowders": "Powders to develop",
  "GMP_Synth.kPressure": "Pressure (Pmax)",

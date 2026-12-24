@@ -137,4 +137,25 @@ public sealed class HelpContentTests
     [InlineData("doku:devteam")]
     [InlineData("faq:faq-translation")]
     public void LeavesOut(string id) => Assert.Null(Pages.Read(id));
+
+    /// <summary>The review: the OBT page called half-nodes "the points halfway between nodes", but a
+    /// half-node is N + ½ in Long's formula (EngineUnitTests pins the times).</summary>
+    [Fact]
+    public void ObtPage_HalfNodes_AreNotCalledHalfway()
+    {
+        var page = File.ReadAllText(Path.Combine(Root, "doku", "obtconcept.txt"));
+        Assert.DoesNotContain("halfway between nodes", page);
+        Assert.Contains("N + ½ in Long's formula", page);
+    }
+
+    /// <summary>The review: a typed target was ignored without a word. A pressure, velocity, BT or BLT
+    /// target counts only with both limits (SynthTargets.Normalized, as Gordon's); the page and the message say so.</summary>
+    [Fact]
+    public void PowderSearchPage_SaysATargetNeedsBothLimits()
+    {
+        var page = File.ReadAllText(Path.Combine(Root, "doku", "ppsearch.txt"));
+        Assert.Contains("fill in both a minimum and a maximum", page);
+        Assert.Contains("A target without both limits is ignored", page);
+        Assert.Contains("min and a max", Strings.Get("Synth_NoTarget"));
+    }
 }

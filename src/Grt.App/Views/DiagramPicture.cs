@@ -23,6 +23,10 @@ public static class DiagramPicture
         var content = Content(doc, output, light, propellantGraph);
         var bg = light ? ChartPainter.Light.FigureBg : ChartPainter.Dark.FigureBg;
         var surface = new Border { Background = new SolidColorBrush(Avalonia.Media.Color.Parse(bg.ToHex())), Child = content };
+        // the host window is never shown, so the theme's text colour never reaches it: text without its own colour
+        // (result-line parts, neutral summary rows) would come out black, unreadable on the dark picture
+        surface[!Avalonia.Controls.Documents.TextElement.ForegroundProperty] =
+            new Avalonia.Markup.Xaml.MarkupExtensions.DynamicResourceExtension("GrtText");
         var host = new Window
         {
             RequestedThemeVariant = light ? ThemeVariant.Light : ThemeVariant.Dark,

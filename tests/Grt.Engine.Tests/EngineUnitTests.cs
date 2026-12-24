@@ -56,6 +56,22 @@ public sealed class EngineUnitTests
         Assert.Equal(half.Min(n => Math.Abs(n.Deviation)), Math.Abs(best.Deviation));
     }
 
+    /// <summary>A half-node is N + ½ in Long's formula with the constants of the node below, as Gordon's works it
+    /// out, not the time halfway between its neighbours (600 mm: node 4 1.0848, node 4½ 1.1356, node 5 1.2091 ms; the
+    /// midpoint would be 1.1469). The help says so.</summary>
+    [Fact]
+    public void ObtHalfNode_IsLongsFormulaAtNPlusHalf_NotTheMidpoint()
+    {
+        var half = Obt.Nodes(0.6, 1, true);
+        double T(double n) => half.Single(x => x.Number == n).Time;
+        double L = 0.6 / 0.0254;
+        Assert.Equal(0.0439015873 + 4.5 * -0.002401881 + L * (0.0268380952 + 4.5 * 0.00440803571), T(4.5), 12);
+        Assert.Equal(1.0848, T(4), 4);
+        Assert.Equal(1.1356, T(4.5), 4);
+        Assert.Equal(1.2091, T(5), 4);
+        Assert.True(Math.Abs(T(4.5) - (T(4) + T(5)) / 2) > 0.01);
+    }
+
     // No gas (mc 0) or no/negative muzzle pressure gives no outflow, not NaN/Infinity
     [Theory]
     [InlineData(0.0, 85e5)]

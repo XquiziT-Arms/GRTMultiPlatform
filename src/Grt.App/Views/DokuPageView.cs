@@ -262,7 +262,7 @@ public sealed class DokuPageView : StackPanel
                 DokuAlign.Right => TextAlignment.Right,
                 _ => TextAlignment.Left,
             };
-            var border = new Border
+            var border = new DokuCell
             {
                 [!Border.BorderBrushProperty] = Brush("GrtDokuTableBorder"),
                 BorderThickness = new Thickness(0.5),
@@ -358,6 +358,18 @@ public sealed class FloatPanel : Panel
         _picture.Arrange(new Rect(_right ? final.Width - p.Width : 0, 0, p.Width, p.Height));
         _next.Arrange(new Rect(_right ? 0 : p.Width + Gap, 0, nextWidth, n.Height));
         return final;
+    }
+}
+
+/// <summary>A table cell. It asks for a pixel more than its text measured: in an Auto column that is exactly as wide
+/// as its widest cell, a cell ending in a bold-italic letter (the drawing-letter pages' **//L3//**) still came up a
+/// fraction short with the app's font, so its last word wrapped onto a second line the one-line row hid.</summary>
+public sealed class DokuCell : Border
+{
+    protected override Size MeasureOverride(Size availableSize)
+    {
+        var size = base.MeasureOverride(availableSize);
+        return size.WithWidth(Math.Min(Math.Ceiling(size.Width) + 1, availableSize.Width));
     }
 }
 

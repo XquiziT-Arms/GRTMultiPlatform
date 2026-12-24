@@ -143,11 +143,9 @@
                   <ColumnDefinition Width="Auto" MinWidth="{l:Scaled 70}" SharedSizeGroup="c3" />
                   <ColumnDefinition Width="Auto" MinWidth="{l:Scaled 60}" SharedSizeGroup="c4" />
                   <ColumnDefinition Width="Auto" MinWidth="{l:Scaled 80}" SharedSizeGroup="p1" />
-          <ColumnDefinition Width="Auto" MinWidth="{l:Scaled 80}" SharedSizeGroup="p1" />
                   <ColumnDefinition Width="Auto" MinWidth="{l:Scaled 70}" SharedSizeGroup="c5" />
                   <ColumnDefinition Width="Auto" MinWidth="{l:Scaled 60}" SharedSizeGroup="c6" />
                   <ColumnDefinition Width="Auto" MinWidth="{l:Scaled 80}" SharedSizeGroup="p2" />
-          <ColumnDefinition Width="Auto" MinWidth="{l:Scaled 80}" SharedSizeGroup="p2" />
                 </Grid.ColumnDefinitions>
                 <CheckBox Grid.Column="0" IsChecked="{Binding IsTicked}" IsEnabled="{Binding CanTick}" Margin="6,0"
                           AutomationProperties.Name="{Binding Name}" />
