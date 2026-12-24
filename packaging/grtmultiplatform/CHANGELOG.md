@@ -2,6 +2,10 @@
 
 Newest first.
 
+## 1.1.21 (2026-12-23)
+
+- Faster: Kolbe's model runs about 5 times faster (it now calculates in time steps of 0.1 µs instead of 0.02 µs). Results move by less than 0.003 % in speed and 0.01 % in pressure over GMP's 104 test loads, and no load changed between valid and invalid. Loads with a ladder and measured strings feel the difference most, in GMP Web above all.
+
 ## 1.1.20 (2026-12-23)
 
 - New: OBT Auto Fit shows the predicted peak pressure before and after the fit, in each row and for the highest ticked charge. When the fit moves Ba, a0 or k a long way (Ba over 25 %, 1+a0 over 50 %, k over 3 %), or when the predicted speed goes up while the predicted pressure goes down, it no longer says "Good fit": it says the speeds match better but the fit's pressures can't be trusted, and why. Use this powder still works.

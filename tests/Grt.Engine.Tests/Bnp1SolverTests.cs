@@ -367,7 +367,7 @@ public sealed class Bnp1SolverTests
     public void Options_KeepTheirDefaults()
     {
         var o = new Bnp1Options();
-        Assert.Equal((1.0, 0.02, 2e-8), (o.HeatLoss, o.TimeLimit, o.Step));
+        Assert.Equal((1.0, 0.02, 1e-7), (o.HeatLoss, o.TimeLimit, o.Step));
         Assert.Equal(1.0, new Settings().Bnp1HeatLoss);
         Assert.Equal(1e-5, new Bnp1Options(TimeLimit: 1e-5).TimeLimit);
         Assert.Equal(new Bnp1Options(), new Bnp1Options());

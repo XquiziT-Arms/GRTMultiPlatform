@@ -134,12 +134,13 @@ public sealed class ResultPoint
 /// and <see cref="Settings.Bnp1Covolume"/>).
 /// Covolume off means η = 1/ρ. HeatLoss scales P-Max's heat loss to the barrel: 1 = P-Max's model (the default), 0 = none;
 /// it must be from 0 to 1. TimeLimit and Step in s, each finite and greater than 0 (a 0, negative or non-finite one would
-/// never end the time loop).
+/// never end the time loop). Step 1e-7 (was 2e-8 until 1.1.21): about 5× faster, and over
+/// the 104 validation loads muzzle velocity moved at most 0.0022 % and peak pressure 0.009 %, no load changed validity.
 /// PressureExponent is n in the burn-rate law Ba·f(z)·Pb·(Pb/Pref)^(n−1), Pref = <see cref="Bnp1Model.ReferencePressure"/>
 /// (<see cref="Bnp1Model.DefaultPressureExponent"/>, 0.9, BNP1; 1 = P-Max's linear
 /// law); it must be from 0.5 to 1.5. BritishRatio uses Φ = 1/(1 + C·z/2W) (the default); off, the full
 /// ratio with the v·Λ term, as P-Max. <see cref="PMax"/> is P-Max's form (n = 1, full ratio) for the reference tests.</summary>
-public sealed record Bnp1Options(double HeatLoss = 1, bool Covolume = true, bool Friction = true, bool ShotStart = true, double TimeLimit = 0.02, double Step = 2e-8,
+public sealed record Bnp1Options(double HeatLoss = 1, bool Covolume = true, bool Friction = true, bool ShotStart = true, double TimeLimit = 0.02, double Step = 1e-7,
     double PressureExponent = Bnp1Model.DefaultPressureExponent, bool BritishRatio = true)
 {
     /// <summary>P-Max's burn law and pressure ratio: n = 1 and the full ratio; everything else at the defaults.</summary>
