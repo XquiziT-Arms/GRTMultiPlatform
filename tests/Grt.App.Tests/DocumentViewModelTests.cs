@@ -1125,7 +1125,7 @@ public sealed class DocumentViewModelTests : IDisposable
     // A name field clicked while the load's entry is not in either database exactly (GRT's OpenFind "No exact match").
 
     [SampleFact]
-    public async Task Pick_NoExactMatch_Asks_CancelOpensNothing()
+    public async Task Pick_NoExactMatch_Asks_CancelOpensTheWholeList_SavesNothing()   // as Gordon's: its window stays open
     {
         using var u = new TempUserDb();
         var dialogs = new FakeDialogs();
@@ -1134,7 +1134,9 @@ public sealed class DocumentViewModelTests : IDisposable
         var vm = new DocumentViewModel(_ws, doc, _noDb, u.Db, dialogs, Inline);
         await vm.PickCommand.ExecuteAsync(Projectile(vm));
         Assert.Equal(Strings.Format("Db_NoMatch", doc.Get("projectile", "pname")!), Assert.Single(dialogs.Asked));
-        Assert.Null(dialogs.LastPicker);
+        var picker = dialogs.LastPicker!;
+        Assert.Equal("", picker.SearchText);
+        Assert.Null(picker.Selected);
         Assert.Empty(u.Db.Entries("projectile"));
     }
 

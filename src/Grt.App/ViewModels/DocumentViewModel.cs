@@ -1402,7 +1402,8 @@ public sealed partial class DocumentViewModel : ObservableObject, IChartSource, 
     /// <summary>A name field clicked. When the load's entry is not in either database exactly, GRT's OpenFind asks
     /// first: Add to DB opens the editor and, once saved, the load takes the entry's
     /// maker, name and lot, so it can be renamed; Show similar opens the list searched on the name; Show all opens
-    /// the whole list as on a new load; Cancel does nothing. A blank name or an exact match opens the list at once;
+    /// the whole list as on a new load; Cancel opens the whole list too, as Gordon's database window stays
+    /// open after its Cancel, so another entry can be picked without saving this one. A blank name or an exact match opens the list at once;
     /// a projectile or propellant matches only with its values too (see <see cref="Holds"/>).</summary>
     async Task PickAsync(FieldGroupViewModel? group)
     {
@@ -1416,9 +1417,9 @@ public sealed partial class DocumentViewModel : ObservableObject, IChartSource, 
             {
                 switch (await _dialogs.AskNoMatchAsync(name))
                 {
-                    case DuplicateChoice.Cancel: return;
-                    case DuplicateChoice.ShowSimilar: await PickAsync(group, name); return;
+                    case DuplicateChoice.Cancel:
                     case DuplicateChoice.ShowAll: await PickAsync(group, "", all: true); return;
+                    case DuplicateChoice.ShowSimilar: await PickAsync(group, name); return;
                 }
                 if (await SaveEntryAsync(table, entry, taken) is { } added)
                     DbEntry.Apply(table, added.Get, Document, c => c is "mname" or "lotid" || c == DbEntry.NameColumn(table));

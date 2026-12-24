@@ -2,6 +2,10 @@
 
 Newest first.
 
+## 1.1.23 (2026-12-24)
+
+- Changed: Cancel in the "No exact match" question (asked when you click a caliber, projectile or powder name that is in neither database exactly) now opens the whole list, as in Gordon's Reloading Tool, so you can pick another entry without saving this one first. Before, Cancel closed the question and nothing opened.
+
 ## 1.1.22 (2026-12-23)
 
 - Fixed: the Initial pressure row is now the load's own initial pressure, the value the calculation uses, as in Gordon's Reloading Tool. Before, the row showed the bullet's initial pressure, so a load could run at 0 while the row said 250 bar, and typing the shown value back saved nothing. A gun picked from the Gun Database no longer changes it (#11, reported by Gunpowder Badger, found by Charlie).
