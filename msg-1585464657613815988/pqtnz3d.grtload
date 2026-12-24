@@ -1,0 +1,214 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes" ?>
+<GordonsReloadingTool version="2021.2030-NIGHTLY">
+  <InnerBallistikInput>
+    <title>.308%20Win.%20%28308%20Winchester%2C%207%2C62%20x%2051%29%20Hornady%2C%20BTHP%20M%2030715%2C%200.308%2C%20178.00%20grain%20Vihtavuori%20N150</title>
+    <config name="CurveFocusIdx" value="0" unit="" type="integer" descr="selected ladder curve for display" />
+    <caliber>
+      <input name="CaliberName" value=".308%20Win.%20%28308%20Winchester%2C%207%2C62%20x%2051%29" unit="" type="string" descr="caliber name" />
+      <input name="oal" value="72.135999999999996" unit="mm" type="decimal" descr="cartridge overall length" />
+      <input name="caselen" value="50.926999999999992" unit="mm" type="decimal" descr="case length" />
+      <input name="casevol" value="3.572276703898132" unit="cm3" type="decimal" descr="case volume" />
+      <input name="Dz" value="7.823199999999999" unit="mm" type="decimal" descr="groove caliber" />
+      <input name="Aeff" value="47.509999999999998" unit="mm2" type="decimal" descr="effektive area" />
+      <input name="pMaxZul" value="4150.0233623306594" unit="bar" type="decimal" descr="maximum allowed pressure" />
+      <input name="method" value="Piezo CIP" unit="" type="string" descr="cartridge test method" />
+      <input name="sebert" value="0.5" unit="" type="decimal" descr="Sebert factor" />
+      <input name="ps" value="250.00389945026618" unit="bar" type="decimal" descr="initial gas pressure" />
+      <input name="shotshell" value="false" unit="" type="boolean" descr="true if shotshell" />
+      <input name="oal_measured" value="72.135999999999996" unit="" type="string" descr="oal as the user verified it (GMP only)" />
+      <input name="casevol_measured" value="3.572276703898132" unit="" type="string" descr="casevol as the user verified it (GMP only)" />
+      <input name="caselen_measured" value="50.926999999999992" unit="" type="string" descr="caselen as the user verified it (GMP only)" />
+      <input name="Dz_measured" value="7.823199999999999" unit="" type="string" descr="Dz as the user verified it (GMP only)" />
+    </caliber>
+    <caliberfile>
+      <var name="cipname" value=".308%20Win." />
+      <var name="altname" value="308%20Winchester%2C%207%2C62%20x%2051" />
+      <var name="standard" value="CIP" />
+      <var name="ciporigin" value="US" />
+      <var name="ciptype" value="1%20rimless" />
+      <var name="cipdate" value="1984-06-14" />
+      <var name="ciprevdate" value="2008-09-23" />
+      <var name="cippdf" value="https%3A%2F%2Fbobp.cip-bobp.org%2Fuploads%2Ftdcc%2Ftab-i%2Ftabical-en-page125.pdf" />
+      <var name="L0" value="0.00" />
+      <var name="L1" value="39.62" />
+      <var name="L2" value="43.48" />
+      <var name="L3" value="51.18" />
+      <var name="L4" value="0.00" />
+      <var name="L5" value="0.00" />
+      <var name="L6" value="71.12" />
+      <var name="R" value="1.37" />
+      <var name="R1" value="12.01" />
+      <var name="R3" value="0.00" />
+      <var name="E" value="3.85" />
+      <var name="E1" value="10.39" />
+      <var name="Emin" value="1.40" />
+      <var name="delta" value="36.00" />
+      <var name="FG" value="0.00" />
+      <var name="beta" value="35.00" />
+      <var name="P0" value="0.00" />
+      <var name="P1" value="11.96" />
+      <var name="P2" value="11.53" />
+      <var name="alpha" value="40.00" />
+      <var name="S" value="55.46" />
+      <var name="r1min" value="0.76" />
+      <var name="r2" value="3.18" />
+      <var name="H1" value="8.72" />
+      <var name="H2" value="8.72" />
+      <var name="G1" value="7.85" />
+      <var name="G2" value="0.00" />
+      <var name="f" value="0.38" />
+      <var name="L3G" value="58.16" />
+      <var name="Pmax" value="4150.00" />
+      <var name="PK" value="4773.00" />
+      <var name="PE" value="5190.00" />
+      <var name="EE" value="3920.00" />
+      <var name="V" value="56.30" />
+      <var name="M" value="25.00" />
+      <var name="sebert" value="0.50" />
+      <var name="c_alpha" value="40.00" />
+      <var name="c_alpha1" value="71.42" />
+      <var name="c_E" value="3.85" />
+      <var name="c_G" value="6.98" />
+      <var name="c_G1" value="7.87" />
+      <var name="c_H1" value="8.79" />
+      <var name="c_H2" value="8.74" />
+      <var name="c_h_" value="0.60" />
+      <var name="c_i_" value="1.75" />
+      <var name="c_L0" value="0.00" />
+      <var name="c_L1" value="39.48" />
+      <var name="c_L2" value="43.28" />
+      <var name="c_L3" value="51.44" />
+      <var name="c_P0" value="0.00" />
+      <var name="c_P1" value="11.99" />
+      <var name="c_P2" value="11.56" />
+      <var name="c_R" value="0.00" />
+      <var name="c_R1" value="12.03" />
+      <var name="c_r1max" value="0.76" />
+      <var name="c_R2" value="0.00" />
+      <var name="c_r2_" value="3.68" />
+      <var name="c_R3" value="0.00" />
+      <var name="c_r_" value="0.00" />
+      <var name="c_S" value="55.36" />
+      <var name="c_s_" value="2.89" />
+      <var name="c_w_" value="0.00" />
+      <var name="c_F" value="7.62" />
+      <var name="c_Z" value="7.82" />
+      <var name="c_b_" value="4.47" />
+      <var name="c_N" value="4.00" />
+      <var name="c_u_" value="285.75" />
+      <var name="c_Q" value="47.51" />
+      <var name="c_delta" value="0.00" />
+      <var name="c_Fe" value="0.10" />
+      <var name="c_Fe_proof" value="0.00" />
+      <var name="c_Fe_auto" value="0.00" />
+      <var name="cdate" value="2021-10-08" />
+      <var name="cby" value="GRT" />
+      <var name="mdate" value="" />
+      <var name="mby" value="" />
+      <var name="type" value="" />
+      <var name="mode" value="" />
+      <var name="status" value="" />
+      <var name="origin" value="cip-bobp.org" />
+      <var name="descr" value="" />
+    </caliberfile>
+    <gun>
+      <input name="GunName" value="KS1500%20.308WIN%2026%22" unit="" type="string" descr="gun name" />
+      <input name="xe" value="660.39999999999998" unit="mm" type="decimal" descr="barrel length" />
+      <input name="twistlen" value="285.75" unit="mm" type="decimal" descr="twist length" />
+      <input name="mgun" value="0" unit="kg" type="decimal" descr="gun weight" />
+      <input name="gjump" value="0" unit="mm" type="decimal" descr="bullet jump distance" />
+      <input name="gjumpUnlock" value="false" unit="" type="boolean" descr="unlocked bullet jump" />
+      <input name="xe_measured" value="660.39999999999998" unit="" type="string" descr="xe as the user verified it (GMP only)" />
+      <input name="roundcount" value="50" unit="" type="decimal" descr="rounds the barrel had fired when this load was shot (GMP only)" />
+    </gun>
+    <projectile>
+      <input name="ProjectileName" value="Hornady%2C%20BTHP%20M%2030715%20%28G7%20from%20AB%29%2C%200.308%2C%20178.00%20grain" unit="" type="string" descr="projectile name" />
+      <input name="mname" value="Hornady" unit="" type="string" descr="projectile manufacturer" />
+      <input name="pname" value="BTHP%20M%2030715%20%28G7%20from%20AB%29" unit="" type="string" descr="projectile product name" />
+      <input name="lotid" value="" unit="" type="string" descr="projectile lot-id" />
+      <input name="Dbul" value="7.823200000000001" unit="mm" type="decimal" descr="projectile diameter" />
+      <input name="mp" value="11.534205979999998" unit="g" type="decimal" descr="projectile weight" />
+      <input name="gdepth" value="12.83208000000001" unit="mm" type="decimal" descr="bullet seating depth" />
+      <input name="glen" value="34.041080000000001" unit="mm" type="decimal" descr="projectile overall length" />
+      <input name="gpressure" value="250.00389945026618" unit="bar" type="decimal" descr="initial gas pressure" />
+      <input name="gtailh" value="5.2705" unit="mm" type="decimal" descr="projectile tail length" />
+      <input name="gTailDiaA" value="7.823200000000001" unit="mm" type="decimal" descr="projectile tail diameter A" />
+      <input name="gTailDiaB" value="5.7785" unit="mm" type="decimal" descr="projectile tail diameter B" />
+      <input name="gTailType" value="2" unit="" type="decimal" descr="projectile base type" />
+      <input name="g1bc" value="0.53" unit="" type="decimal" descr="G1 ballistic coefficient" />
+      <input name="g7bc" value="0.257" unit="" type="decimal" descr="G7 ballistic coefficient" />
+      <input name="gUBCS" value="S2H1B2S4N4" unit="" type="string" descr="UBCS-Code (Universal Bullet Classification Scheme)" />
+      <input name="gfriction" value="0" unit="bar" type="decimal" descr="special bullet resistance inside the barrel" />
+      <input name="gfrictionUnlock" value="false" unit="" type="boolean" descr="unlocked friction" />
+      <input name="mode" value="0" unit="" type="string" descr="" />
+      <input name="Dbul_measured" value="7.823200000000001" unit="" type="string" descr="Dbul as the user verified it (GMP only)" />
+      <input name="glen_measured" value="34.041080000000001" unit="" type="string" descr="glen as the user verified it (GMP only)" />
+    </projectile>
+    <propellant>
+      <input name="mname" value="Vihtavuori" unit="" type="string" descr="propellant manufacturer" />
+      <input name="pname" value="N150%20%28calibrated%202026-12-23%29" unit="" type="string" descr="propellant product name" />
+      <input name="lotid" value="2021-11-13" unit="" type="string" descr="propellant lot-id" />
+      <input name="Ba" value="0.48645004740075676" unit="" type="decimal" descr="vivacity coefficient" />
+      <input name="Qex" value="3790" unit="kJ/kg" type="decimal" descr="specific explosive heat" />
+      <input name="k" value="1.2553056690934108" unit="" type="decimal" descr="ratio of the specific heat of the powder gases" />
+      <input name="a0" value="3.081791420962791" unit="" type="decimal" descr="prog/deg coefficient" />
+      <input name="a1" value="0" unit="" type="decimal" descr="prog/deg coefficient" />
+      <input name="z1" value="0.4697" unit="" type="decimal" descr="burn-up limit z1" />
+      <input name="z2" value="0.8169" unit="" type="decimal" descr="burn-up limit z2" />
+      <input name="eta" value="1" unit="cm3/kg" type="decimal" descr="covolume of the powder gases" />
+      <input name="pc" value="1580" unit="kg/m3" type="decimal" descr="material density" />
+      <input name="pcd" value="890" unit="kg/m3" type="decimal" descr="bulk density" />
+      <input name="pt" value="21" unit="Cel" type="decimal" descr="temperature normal" />
+      <input name="tcc" value="0" unit="" type="decimal" descr="cold temperature coefficient" />
+      <input name="tch" value="0" unit="" type="decimal" descr="hot temperature coefficient" />
+      <input name="mc" value="2.656755309989917" unit="g" type="decimal" descr="propellant mass" />
+      <input name="laddercnt" value="3" unit="" type="decimal" descr="ladder steps (1 to 10, below 2: disabled)" />
+      <input name="laddermc" value="0.032399454999877" unit="g" type="decimal" descr="ladder step propellant mass" />
+      <input name="imageUuid" value="15532220b22859495281db5b12036173" unit="" type="string" descr="propellant picture uuid" />
+      <input name="imageDetailUuid" value="44f45be4e866fdbdfdafe462b37aee9b" unit="" type="string" descr="propellant detail picture uuid" />
+      <input name="primer" value="Rem%209%201%2F2" unit="" type="string" descr="primer and type used for this load (GMP only)" />
+      <input name="brass" value="Federal" unit="" type="string" descr="cases and type used for this load (GMP only)" />
+      <input name="bnp1loadbase" value="Single" unit="" type="string" descr="" />
+      <input name="bnp1loadba" value="0.6043564218235524" unit="" type="decimal" descr="" />
+      <input name="bnp1loadsrc" value="fitted" unit="" type="string" descr="" />
+      <input name="bnp1loadpowder" value="vihtavuori%7Cn150%20q%20calibrated%20%28fitted%202026-12-23%29" unit="" type="string" descr="" />
+      <input name="bnp1loadname" value="Auto%20Fit%202026-12-23" unit="" type="string" descr="" />
+    </propellant>
+    <appendix>
+      <Measurement index="2" showinreport="false" title="Measurement">
+        <charge name="N150%20400%2017%202026-12-19%2011-39%202" showinreport="true" expanded="false" expandedstats="true" note="AVG-E%3D2506.57%20SD%3D9.42%20ES%3D16.80%20MIN%3D2495.70%20MAX%3D2512.50%20UNIT%3Dft%2Fs" value="0.00259195639999" menu="" menuvalue="" menuunit="" source="Chronograph%20Import" sourceoptions="%7B%7D">
+          <shot name="" velocity="765.79999999999995" pressure="0" note="PF%3D--%20TIME%3D11%3A41%3A41" />
+          <shot name="" velocity="765.5" pressure="0" note="PF%3D--%20TIME%3D11%3A42%3A28" />
+          <shot name="" velocity="760.70000000000005" pressure="0" note="PF%3D--%20TIME%3D11%3A43%3A28" />
+        </charge>
+        <charge name="N150%20405%2017%202026-12-19%2011-44%203" showinreport="true" expanded="false" expandedstats="true" note="AVG-E%3D2521.27%20SD%3D2.91%20ES%3D5.60%20MIN%3D2518.00%20MAX%3D2523.60%20UNIT%3Dft%2Fs" value="0.00262435585499" menu="" menuvalue="" menuunit="" source="Chronograph%20Import" sourceoptions="%7B%7D">
+          <shot name="" velocity="769.20000000000005" pressure="0" note="PF%3D--%20TIME%3D11%3A45%3A43" />
+          <shot name="" velocity="768.79999999999995" pressure="0" note="PF%3D--%20TIME%3D11%3A46%3A24" />
+          <shot name="" velocity="767.5" pressure="0" note="PF%3D--%20TIME%3D11%3A46%3A39" />
+        </charge>
+        <charge name="N150%20400%2017%202026-12-19%2011-47%204" showinreport="true" expanded="false" expandedstats="true" note="AVG-E%3D2507.67%20SD%3D21.20%20ES%3D41.90%20MIN%3D2488.60%20MAX%3D2530.50%20UNIT%3Dft%2Fs" value="0.00259195639999" menu="" menuvalue="" menuunit="" source="Chronograph%20Import" sourceoptions="%7B%7D">
+          <shot name="" velocity="771.29999999999995" pressure="0" note="PF%3D--%20TIME%3D11%3A49%3A19" />
+          <shot name="" velocity="763.20000000000005" pressure="0" note="PF%3D--%20TIME%3D11%3A49%3A49" />
+          <shot name="" velocity="758.5" pressure="0" note="PF%3D--%20TIME%3D11%3A50%3A03" />
+        </charge>
+        <charge name="N150%20405%2017%202026-12-19%2011-50%205" showinreport="true" expanded="false" expandedstats="true" note="AVG-E%3D2543.60%20SD%3D29.31%20ES%3D57.90%20MIN%3D2512.00%20MAX%3D2569.90%20UNIT%3Dft%2Fs" value="0.00262435585499" menu="" menuvalue="" menuunit="" source="Chronograph%20Import" sourceoptions="%7B%7D">
+          <shot name="" velocity="783.29999999999995" pressure="0" note="PF%3D--%20TIME%3D11%3A51%3A34" />
+          <shot name="" velocity="765.70000000000005" pressure="0" note="PF%3D--%20TIME%3D11%3A51%3A53" />
+          <shot name="" velocity="776.89999999999998" pressure="0" note="PF%3D--%20TIME%3D11%3A52%3A09" />
+        </charge>
+        <charge name="N150%20410%2017%202026-12-19%2011-52%206" showinreport="true" expanded="false" expandedstats="true" note="AVG-E%3D2570.00%20SD%3D26.28%20ES%3D52.40%20MIN%3D2545.00%20MAX%3D2597.40%20UNIT%3Dft%2Fs" value="0.00265675531" menu="" menuvalue="" menuunit="" source="Chronograph%20Import" sourceoptions="%7B%7D">
+          <shot name="" velocity="791.70000000000005" pressure="0" note="PF%3D--%20TIME%3D11%3A53%3A40" />
+          <shot name="" velocity="775.70000000000005" pressure="0" note="PF%3D--%20TIME%3D11%3A53%3A59" />
+          <shot name="" velocity="782.60000000000002" pressure="0" note="PF%3D--%20TIME%3D11%3A54%3A15" />
+        </charge>
+        <charge name="N150%20410%2017%202026-12-19%2011-54%207" showinreport="true" expanded="false" expandedstats="true" note="AVG-E%3D2589.07%20SD%3D13.23%20ES%3D28.30%20MIN%3D2580.40%20MAX%3D2608.70%20UNIT%3Dft%2Fs" value="0.00265675531" menu="" menuvalue="" menuunit="" source="Chronograph%20Import" sourceoptions="%7B%7D">
+          <shot name="" velocity="795.10000000000002" pressure="0" note="PF%3D--%20TIME%3D11%3A56%3A04" />
+          <shot name="" velocity="787.89999999999998" pressure="0" note="PF%3D--%20TIME%3D11%3A56%3A32" />
+          <shot name="" velocity="787" pressure="0" note="PF%3D--%20TIME%3D11%3A57%3A08" />
+          <shot name="" velocity="786.5" pressure="0" note="PF%3D--%20TIME%3D11%3A57%3A40" />
+        </charge>
+      </Measurement>
+      <note index="3" hasfocus="false" showinreport="false" reporttemplate="false" title="GMP%20fields" text="GRTMultiPlatform%20fields.%20Gordon%27s%20Reloading%20Tool%20doesn%27t%20keep%20these%20when%20it%20saves%20a%20load%3B%20GMP%20puts%20them%20back%20from%20this%20note.%0D%0A%0D%0APrimer%3A%20Rem%209%201%2F2%0D%0ABrass%3A%20Federal%0D%0ABarrel%20round%20count%3A%2050%0D%0ALoad%27s%20Kolbe%20base%3A%20Single%0D%0ALoad%27s%20Kolbe%20Ba%3A%200.6043564218235524%0D%0ALoad%27s%20Kolbe%20Ba%20source%3A%20fitted%0D%0ALoad%27s%20Kolbe%20Ba%20powder%3A%20vihtavuori%7Cn150%20q%20calibrated%20%28fitted%202026-12-23%29%0D%0ALoad%27s%20Kolbe%20Ba%20name%3A%20Auto%20Fit%202026-12-23" />
+    </appendix>
+  </InnerBallistikInput>
+</GordonsReloadingTool>
