@@ -15,30 +15,25 @@
       <!-- No scroll bar square in a row-high box (see TextBox.cell in GrtTheme) -->
       <Setter Property="ScrollViewer.VerticalScrollBarVisibility" Value="Disabled" />
     </Style>
-    <!-- an input to measure with the user's own gun and components (Measured): red unverified (the value red
-         too), orange typed in by the user, green verified by the user; a bad value's red outline wins -->
-    <!-- The 2 px outline is drawn on the template's frame only. The box keeps its plain 1 px
-         underline for layout, so the text has a plain box's room; a 2 px BorderThickness on the box itself took 3 px
-         of a row-high box and cut the digits and the decimal point, worst at small text. Kept on hover and focus. -->
+    <!-- an input to measure with the user's own gun and components (Measured): red unverified, orange typed
+         in by the user, green verified by the user. Feature request: the value's text takes the colour,
+         no frame round the box, so the box keeps a plain value's underline that shows on hover. -->
     <Style Selector="TextBox.unverified">
       <Setter Property="Foreground" Value="{DynamicResource GrtDanger}" />
+    </Style>
+    <Style Selector="TextBox.entered">
+      <Setter Property="Foreground" Value="{DynamicResource GrtMeasure}" />
+    </Style>
+    <Style Selector="TextBox.verified">
+      <Setter Property="Foreground" Value="{DynamicResource GrtGood}" />
     </Style>
     <!-- A text input with the pencil Edit.. takes the unit column too, up to the 22 px pencil -->
     <Style Selector="TextBox.cell.edit">
       <Setter Property="Margin" Value="{l:ScaledThickness '0,0,22,0'}" />
     </Style>
-    <Style Selector="TextBox.unverified /template/ Border#PART_BorderElement">
-      <Setter Property="BorderBrush" Value="{DynamicResource GrtDanger}" />
-      <Setter Property="BorderThickness" Value="2" />
-    </Style>
-    <Style Selector="TextBox.entered /template/ Border#PART_BorderElement">
-      <Setter Property="BorderBrush" Value="{DynamicResource GrtMeasure}" />
-      <Setter Property="BorderThickness" Value="2" />
-    </Style>
-    <Style Selector="TextBox.verified /template/ Border#PART_BorderElement">
-      <Setter Property="BorderBrush" Value="{DynamicResource GrtGood}" />
-      <Setter Property="BorderThickness" Value="2" />
-    </Style>
+    <!-- a bad value keeps its red outline. The 2 px outline is drawn on the template's frame only; the
+         box keeps its plain 1 px underline for layout, so the text has a plain box's room (a 2 px BorderThickness on
+         the box itself cut the digits and the decimal point). Kept on hover and focus. -->
     <Style Selector="TextBox.invalid /template/ Border#PART_BorderElement">
       <Setter Property="BorderBrush" Value="{DynamicResource GrtDanger}" />
       <Setter Property="BorderThickness" Value="2" />

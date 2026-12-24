@@ -2,6 +2,10 @@
 
 Newest first.
 
+## 1.1.26 (2026-12-24)
+
+- Changed: a value you measure yourself shows red (unverified), orange (entered by you) or green (verified by you) in the colour of its text, in place of the thick coloured frame round its box. The box looks like any other value's, with the same line under it that shows when the mouse is over it. A wrong value keeps its red frame. Suggested by Scotty-B.
+
 ## 1.1.25 (2026-12-24)
 
 - Fixed: OBT Auto Fit's table showed each string's values under the wrong headings since 1.1.20 ("Peak after" under "Gap after"), and the gap after the fit was cut off at the right edge, however wide the window. Every value now sits under its own heading.
