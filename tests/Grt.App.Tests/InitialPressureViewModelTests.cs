@@ -47,6 +47,18 @@ public class InitialPressureViewModelTests
         Assert.Equal(["Standard", "Magnum"], fx.Vm.Primers);
     }
 
+    /// <summary>Gordon's Reloading Tool's base value is the bullet's gpressure, which it keeps equal to ps: a file's
+    /// other gpressure (validation load 002 has 172 bar beside ps 250) is not it.</summary>
+    [SampleFact]
+    public void BaseValue_IsThePs_NotAnotherBulletPressure()
+    {
+        using var fx = new Fx(UnitSet.Metric);
+        fx.Doc.SetNumber("projectile", "gpressure", 172, "bar");
+        Assert.Equal("250", new InitialPressureViewModel(fx.Ps, fx.Gp, fx.Doc).BaseValueText);
+        fx.Doc.SetNumber("caliber", "ps", 0, "bar");   // none: GRT's default for ciptype 1
+        Assert.Equal("250", new InitialPressureViewModel(fx.Ps, fx.Gp, fx.Doc).BaseValueText);
+    }
+
     [SampleFact]
     public void BaseValue_InPsi()
     {

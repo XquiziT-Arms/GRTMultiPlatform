@@ -21,8 +21,9 @@ public sealed partial class InitialPressureViewModel : ObservableObject
         _gpressure = gpressure;
         _unit = ps.DisplayUnit!;
         Unit = _unit.Symbol;
+        // GRT shows the bullet's gpressure, which its open and every edit keep equal to ps: here that is ps
         BaseValueText = Shown(InitialPressureAssist.BaseValueBar(
-            doc.GetNumber("projectile", "gpressure"), doc.GetVar("caliberfile", "ciptype")));
+            doc.GetNumber("caliber", "ps"), doc.GetVar("caliberfile", "ciptype")));
     }
 
     public string Unit { get; }

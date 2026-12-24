@@ -34,6 +34,11 @@ public static class InitialPressureAssist
     public static double PrimerBar(CaliberKind kind, bool magnum) =>
         !magnum ? 0 : kind switch { CaliberKind.Rifle => 110, CaliberKind.Pistol => 50, _ => 20 };
 
+    /// <summary>The initial pressure a bullet pick sets (GRT's SetValuesFromProjectile): the bullet's gpressure, and for
+    /// one of exactly 0 80 bar when Val(ciptype) is 4 or 7, else 250 (no ciptype included).</summary>
+    public static double PickedBar(double gpressureBar, string? ciptype) =>
+        gpressureBar != 0 ? gpressureBar : GrtLoad.Val(ciptype ?? "") is 4 or 7 ? 80 : 250;
+
     /// <summary>The projectile's gpressure, or GRT's GetDefaultInitialPressure when gpressure &lt;= 0:
     /// 0 with no ciptype, 80 bar for Val(ciptype) 4 or 7, else 250.</summary>
     public static double BaseValueBar(double gpressureBar, string? ciptype)

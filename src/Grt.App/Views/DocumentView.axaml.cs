@@ -6,6 +6,7 @@ using Avalonia.Controls.Primitives;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Threading;
+using Avalonia.VisualTree;
 using System.ComponentModel;
 using Grt.App.Services;
 using Grt.App.ViewModels;
@@ -76,8 +77,17 @@ public partial class DocumentView : UserControl
     /// its arrangement's widths and heights).</summary>
     void OnSplitDragged(object? sender, VectorEventArgs e)
     {
-        if (e.Source is not GridSplitter || _vm is null) return;
+        if (_vm is null) return;
         var s = _vm.Splits;
+        if (e.Source is Thumb { Name: "ValueSplit" } line && line.FindAncestorOfType<PropertyGrid>() is { } list)
+        {
+            var w = list.ValueWidth / ViewLook.Current.Sizes.Gui;   // kept at 100 % text size
+            var dragged = list == CompactGrid ? s with { CompactValue = w } : list == LeftGrid ? s with { CaliberValue = w }
+                : list == ProjectileGrid ? s with { ProjectileValue = w } : list == PropellantGrid ? s with { PropellantValue = w } : s;
+            (TopLevel.GetTopLevel(this)?.DataContext as MainWindowViewModel)?.KeepSplits(PaneSplits.Checked(dragged));
+            return;
+        }
+        if (e.Source is not GridSplitter) return;
         double[] cols = [s.Compact, s.Left, s.Middle, s.Results];
         Control[] panels = [CompactGrid, LeftColumn, MiddleColumn, ResultsColumn];
         var shown = Enumerable.Range(0, 4).Where(i => panels[i].IsVisible).ToArray();
@@ -85,7 +95,11 @@ public partial class DocumentView : UserControl
         for (int k = 0; k < shown.Length; k++) cols[shown[k]] = sized[k];
         var (lt, lb) = Rows(LeftGrid, DrawingPane, s.LeftTop, s.LeftBottom);
         var (mt, mb) = Rows(ProjectileGrid, PropellantGrid, s.MiddleTop, s.MiddleBottom);
-        var kept = PaneSplits.Checked(new PaneSplits(cols[0], cols[1], cols[2], cols[3], lt, lb, mt, mb, s.ResultsAt));
+        var kept = PaneSplits.Checked(s with
+        {
+            Compact = cols[0], Left = cols[1], Middle = cols[2], Results = cols[3],
+            LeftTop = lt, LeftBottom = lb, MiddleTop = mt, MiddleBottom = mb,
+        });
         (TopLevel.GetTopLevel(this)?.DataContext as MainWindowViewModel)?.KeepSplits(kept);
     }
 
@@ -109,6 +123,10 @@ public partial class DocumentView : UserControl
     void ApplyPanels(Panels shown, PaneSplits sizes)
     {
         var gui = _appliedGui = ViewLook.Current.Sizes.Gui;
+        CompactGrid.ValueWidth = sizes.CompactValue * gui;   // 0: the theme's width
+        LeftGrid.ValueWidth = sizes.CaliberValue * gui;
+        ProjectileGrid.ValueWidth = sizes.ProjectileValue * gui;
+        PropellantGrid.ValueWidth = sizes.PropellantValue * gui;
         bool caliber = shown.HasFlag(Panels.Caliber), drawing = shown.HasFlag(Panels.Drawing);
         bool projectile = shown.HasFlag(Panels.Projectile), propellant = shown.HasFlag(Panels.Propellant);
         Stack(LeftColumn, LeftGrid, LeftSplit, DrawingPane, caliber, drawing, sizes.LeftTop, sizes.LeftBottom);

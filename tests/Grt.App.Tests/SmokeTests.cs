@@ -174,7 +174,7 @@ public class SmokeTests
         // GRT's white line goes unseen, so ours is in its own colour
         Assert.Equal(Color.Parse("#F2C94C"), Assert.IsAssignableFrom<ISolidColorBrush>(info.Foreground).Color);
         var label = r.W.GetVisualDescendants<TextBlock>()
-            .First(t => t.Classes.Contains("label") && t.DataContext is FieldViewModel { Def.Name: "gpressure" });
+            .First(t => t.Classes.Contains("label") && t.DataContext is FieldViewModel { Def.Name: "ps" });
         r.W.MouseMove(Center(label, r.W));
         Rest(info);
         Assert.StartsWith("The initial gas pressure (ps)", info.Text);
@@ -202,7 +202,7 @@ public class SmokeTests
         var oneLine = r.W.GetVisualDescendants<TextBlock>().First(t => t.Classes.Contains("label")).Bounds.Height;
         Assert.True(height > oneLine * 1.5, $"{height} vs {oneLine}: room for two lines with no help shown");
 
-        r.W.MouseMove(HoverPoint(r, "gpressure"));
+        r.W.MouseMove(HoverPoint(r, "ps"));
         Rest(info);
         Assert.False(string.IsNullOrEmpty(info.Text));
         Assert.Equal(TextWrapping.Wrap, info.TextWrapping);
@@ -241,12 +241,12 @@ public class SmokeTests
         Assert.True(bar.IsVisible);
         var top = panels.TranslatePoint(default, r.W)!.Value.Y;
 
-        r.W.MouseMove(HoverPoint(r, "gpressure"));
+        r.W.MouseMove(HoverPoint(r, "ps"));
         Dispatcher.UIThread.RunJobs();
         Assert.True(string.IsNullOrEmpty(info.Text), "no help while the mouse has not rested yet");
         Rest(info);
         Assert.StartsWith("The initial gas pressure (ps)", info.Text);
-        r.W.MouseMove(HoverPoint(r, "gpressure") + new Point(1, 0));   // a nudge within the row keeps it
+        r.W.MouseMove(HoverPoint(r, "ps") + new Point(1, 0));   // a nudge within the row keeps it
         Dispatcher.UIThread.RunJobs();
         Assert.StartsWith("The initial gas pressure (ps)", info.Text);
 
@@ -263,7 +263,7 @@ public class SmokeTests
         Assert.True(string.IsNullOrEmpty(info.Text));
         var upTop = panels.TranslatePoint(default, r.W)!.Value.Y;
         Assert.True(upTop < top - 20, $"{upTop} vs {top}: the panels take the line's room");
-        r.W.MouseMove(HoverPoint(r, "gpressure"));
+        r.W.MouseMove(HoverPoint(r, "ps"));
         Rest(info, TimeSpan.FromMilliseconds(DocumentView.InfoSettle.TotalMilliseconds * 2));
         Assert.True(string.IsNullOrEmpty(info.Text), "no help with the Inspector off");
 
@@ -331,9 +331,9 @@ public class SmokeTests
         Assert.Equal(Panels.None, r.Vm.ShownPanels);
     }
 
-    /// <summary>GRT shows the projectile's initial pressure and bullet resistance red, as max. allowed pressure.</summary>
+    /// <summary>GRT shows the initial pressure (caliber ps) and bullet resistance red, as max. allowed pressure.</summary>
     [SampleAvaloniaTheory]
-    [InlineData("gpressure")]
+    [InlineData("ps")]
     [InlineData("gfriction")]
     public void InitialPressureAndBulletResistance_UseDangerColor(string name)
     {
@@ -380,7 +380,7 @@ public class SmokeTests
     {
         using var r = new Rig();
         Dispatcher.UIThread.RunJobs();
-        var box = r.W.GetVisualDescendants<TextBox>().First(t => t.DataContext is FieldViewModel f && f.Def.Name == "gpressure");
+        var box = r.W.GetVisualDescendants<TextBox>().First(t => t.DataContext is FieldViewModel f && f.Def.Name == "ps");
         var text = box.GetVisualDescendants<Avalonia.Controls.Presenters.TextPresenter>().Single();
         Assert.Equal(20, box.Bounds.Height);
         var top = text.TranslatePoint(new Point(0, 0), box)!.Value.Y;
@@ -791,6 +791,80 @@ public class SmokeTests
         r.W.MouseMove(title.TranslatePoint(new Point(4, title.Bounds.Height / 2), r.W)!.Value);
         Dispatcher.UIThread.RunJobs();
         Assert.All(Row("Result_MaxPressure").List.Children.OfType<Button>(), b => Assert.False(b.IsVisible));
+    }
+
+    /// <summary>As in Gordon's, the whole value text and its ruler are one target: the mouse over the value gets the
+    /// hand cursor, a click on the number or the unit changes that quantity's unit; a value without a changeable
+    /// unit (Burnt propellant) stays plain.</summary>
+    [SampleAvaloniaFact]
+    public void Results_ClickingTheValueText_ChangesItsUnit_LikeTheRuler()
+    {
+        using var r = new Rig();
+        Dispatcher.UIThread.RunJobs();
+        var vm = r.Vm.Selected!;
+        var velocity = r.Ws.Units.Result(Quantity.Velocity);
+        var pressure = r.Ws.Units.Result(Quantity.Pressure);
+        var next = UnitCatalog.Next(velocity);
+        Assert.NotEqual(velocity, next);
+
+        TextBlock Value(string key)
+        {
+            var label = Named<ItemsControl>(r.W, "SummaryColumns").GetVisualDescendants<TextBlock>()
+                .Single(t => t.Text == Strings.Get(key) + ":");
+            var list = (SummaryList)label.Parent!;
+            return (TextBlock)list.Children[list.Children.IndexOf(label) + 1];
+        }
+        Point At(TextBlock t, double x) => t.TranslatePoint(new Point(x, t.Bounds.Height / 2), r.W)!.Value;
+
+        // a value without a changeable unit: no hand, a click changes nothing
+        AvaloniaHeadlessPlatform.ForceRenderTimerTick();
+        var burnt = Value("Result_Burnt");
+        r.W.MouseMove(At(burnt, 4));
+        Dispatcher.UIThread.RunJobs();
+        Assert.Null(((SummaryList)burnt.Parent!).Cursor);
+
+        // the muzzle velocity's number: the hand cursor shows
+        var mv = Value("Result_MuzzleVelocity");
+        Assert.EndsWith(" " + velocity.Label, mv.Text);
+        r.W.MouseMove(At(mv, 4));
+        Dispatcher.UIThread.RunJobs();
+        Assert.NotNull(((SummaryList)mv.Parent!).Cursor);
+
+        // a click on the unit text (the value's right end, not the ruler): m/s -> ft/s; pressure stays
+        AvaloniaHeadlessPlatform.ForceRenderTimerTick();
+        var unit = At(mv, mv.DesiredSize.Width - 3);
+        r.W.MouseMove(unit);
+        r.W.MouseDown(unit, MouseButton.Left);
+        r.W.MouseUp(unit, MouseButton.Left);
+        var deadline = DateTime.UtcNow.AddSeconds(10);
+        while (!Value("Result_MuzzleVelocity").Text!.EndsWith(" " + next.Label) && DateTime.UtcNow < deadline)
+            Dispatcher.UIThread.RunJobs();
+        Dispatcher.UIThread.RunJobs();
+        Assert.Equal(next, r.Ws.Units.Result(Quantity.Velocity));
+        Assert.Equal(pressure, r.Ws.Units.Result(Quantity.Pressure));
+        Assert.EndsWith(" " + next.Label, Value("Result_MuzzleVelocity").Text);
+
+        // a click on the number toggles it back
+        AvaloniaHeadlessPlatform.ForceRenderTimerTick();
+        var number = At(Value("Result_MuzzleVelocity"), 4);
+        r.W.MouseMove(number);
+        r.W.MouseDown(number, MouseButton.Left);
+        r.W.MouseUp(number, MouseButton.Left);
+        deadline = DateTime.UtcNow.AddSeconds(10);
+        while (!Value("Result_MuzzleVelocity").Text!.EndsWith(" " + velocity.Label) && DateTime.UtcNow < deadline)
+            Dispatcher.UIThread.RunJobs();
+        Assert.Equal(velocity, r.Ws.Units.Result(Quantity.Velocity));
+
+        // a click on a value without a changeable unit changes nothing
+        AvaloniaHeadlessPlatform.ForceRenderTimerTick();
+        var plain = At(Value("Result_Burnt"), 4);
+        r.W.MouseMove(plain);
+        r.W.MouseDown(plain, MouseButton.Left);
+        r.W.MouseUp(plain, MouseButton.Left);
+        Dispatcher.UIThread.RunJobs();
+        Assert.Equal(velocity, r.Ws.Units.Result(Quantity.Velocity));
+        Assert.Equal(pressure, r.Ws.Units.Result(Quantity.Pressure));
+        Assert.Same(vm, r.Vm.Selected);
     }
 
     [SampleAvaloniaFact]
@@ -1434,7 +1508,7 @@ public class SmokeTests
 
     [SampleAvaloniaTheory]
     [InlineData("propellant", "mc")]
-    [InlineData("projectile", "gpressure")]
+    [InlineData("caliber", "ps")]
     public void StarButton_IsClickable_NotCoveredByTheLabel(string section, string name)
     {
         using var r = new Rig();
@@ -1521,7 +1595,7 @@ public class SmokeTests
     public void StarButton_OnInitialPressure_OpensTheInitialPressureAssistant()
     {
         using var r = new Rig();
-        Star(r, "projectile", "gpressure").Command!.Execute(null);
+        Star(r, "caliber", "ps").Command!.Execute(null);
         var deadline = DateTime.UtcNow.AddSeconds(5);
         while (r.Dialogs.InitialPressures.Count == 0 && DateTime.UtcNow < deadline) { Dispatcher.UIThread.RunJobs(); Thread.Sleep(10); }
         var vm = Assert.Single(r.Dialogs.InitialPressures);

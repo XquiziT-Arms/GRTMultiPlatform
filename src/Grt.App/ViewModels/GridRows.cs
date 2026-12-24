@@ -124,7 +124,7 @@ public static class GridRows
             GuidedSeatingDepth(f("projectile", "gdepth"), tail, f("projectile", "gtailh"), f("caliber", "caselen"),
                 f("caliber", "oal"), f("projectile", "glen")),
             .. Folded(tail, f("projectile", "gtailh"), f("projectile", "gTailDiaA"), f("projectile", "gTailDiaB")),
-            f("projectile", "gpressure"), f("projectile", "gfriction"),
+            f("caliber", "ps"), f("projectile", "gfriction"),
             Optional(), f("projectile", "gUBCS"), f("projectile", "g1bc"), f("projectile", "g7bc"), f("projectile", "bbto"),
             SectionalDensity(f("projectile", "mp"), f("projectile", "Dbul")),
         ];
@@ -172,7 +172,7 @@ public static class GridRows
             f("caliber", "casevol"), f("caliber", "oal"), f("caliber", "sebert"), f("gun", "xe"),
             new SearchRow(groups.Single(g => g.Def.Section == "projectile"), NoGun(actions)),
             f("projectile", "Dbul"), f("projectile", "mp"), f("projectile", "glen"), f("projectile", "gdepth"),
-            .. Family(tail), f("projectile", "gpressure"), f("projectile", "gfriction"),
+            .. Family(tail), f("caliber", "ps"), f("projectile", "gfriction"),
             new SearchRow(groups.Single(g => g.Def.Section == "propellant"), NoGun(actions)),
             .. Family(f("propellant", "pt")),
             f("propellant", "mc"), f("propellant", "laddercnt"), f("propellant", "laddermc"),
@@ -193,13 +193,14 @@ public static class GridRows
 
     /// <summary>The inputs the BNP1 model never reads (Bnp1Solver.Setup), listed by GRT's panes: GRT's powder constants
     /// (Qex, k, Ba, a0, z1, z2, Pc, GMP's pressure exponent pn; BNP1 takes its gas from its base and burns with its own Ba),
-    /// and the projectile's Initial pressure and Bullet resistance (BNP1 has its own shot-start pressure and bore friction).
+    /// and the projectile pane's Initial pressure (caliber ps, as in GRT) and Bullet resistance (BNP1 has its own shot-start
+    /// pressure and bore friction).
     /// BNP1 reads the charge, the bulk density Pcd (load ratio), the powder temperature and its coefficients (tcc, tch),
     /// the barrel, case and projectile sizes. Hidden while BNP1 runs alone.</summary>
     public static readonly IReadOnlySet<(string Section, string Name)> Bnp1Unused = new HashSet<(string, string)>
     {
         ("propellant", "Qex"), ("propellant", "k"), ("propellant", "Ba"), ("propellant", "a0"), ("propellant", "z1"),
-        ("propellant", "z2"), ("propellant", "pn"), ("propellant", "pc"), ("projectile", "gpressure"), ("projectile", "gfriction"),
+        ("propellant", "z2"), ("propellant", "pn"), ("propellant", "pc"), ("caliber", "ps"), ("projectile", "gfriction"),
     };
 
     /// <summary>The powder values of a database entry that only Gordon's model reads: the ones above, and the two the panes

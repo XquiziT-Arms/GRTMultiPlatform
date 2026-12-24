@@ -118,7 +118,7 @@
     <!-- rows follow View ▸ Text size: GrtRowHeight and the unit column scale with the text -->
     <!-- the column header is quiet and the sections stand out: small gray text over a line -->
     <Border DockPanel.Dock="Top" BorderBrush="{DynamicResource GrtBorder}" BorderThickness="0,0,0,1">
-    <Grid Height="{DynamicResource GrtRowHeight}">
+    <Grid x:Name="HeaderGrid" Height="{DynamicResource GrtRowHeight}">
       <Grid.ColumnDefinitions>
         <ColumnDefinition /><ColumnDefinition Width="{DynamicResource GrtValueColumnWidth}" /><ColumnDefinition Width="{DynamicResource GrtUnitColumnWidth}" />
       </Grid.ColumnDefinitions>
@@ -127,6 +127,19 @@
                  Foreground="{DynamicResource GrtDerived}" />
       <TextBlock Grid.Column="1" Classes="small" Text="{l:Str Grid_Value}" Margin="4,0" VerticalAlignment="Center" LetterSpacing="0.4"
                  Foreground="{DynamicResource GrtDerived}" />
+      <!-- GRT's list headers let the line between two columns be dragged: here the one between the names and the
+           values, in the narrow-value grids (the main window's lists). The width is kept with the mode's splits
+           (DocumentView); View ▸ Reset Window Positions puts it back. -->
+      <Thumb x:Name="ValueSplit" Grid.Column="1" HorizontalAlignment="Left" Width="7" Margin="-3,0,0,0"
+             Cursor="SizeWestEast" IsVisible="False" DragDelta="OnValueSplitDelta">
+        <Thumb.Template>
+          <ControlTemplate>
+            <Border Background="Transparent">
+              <Border Width="1" Margin="0,3" HorizontalAlignment="Center" Background="{DynamicResource GrtBorder}" />
+            </Border>
+          </ControlTemplate>
+        </Thumb.Template>
+      </Thumb>
     </Grid>
     </Border>
     <!-- the scroll bar takes its own column, not over the unit column's rulers: the taller rows make

@@ -182,6 +182,31 @@ public class GunDataTests
         Assert.True(GunData.Matches(gun, load));
     }
 
+    static GunSettings GunWithPs(string ps)
+    {
+        var gunLoad = Load();
+        gunLoad.Set("caliber", "ps", ps, "bar", "decimal");
+        return GunData.Read(GunData.FromLoad(gunLoad, "G"))!;
+    }
+
+    /// <summary>Gordon's Reloading Tool's gun pick (SetValuesFromGun) never sets the initial pressure: a gun's ps,
+    /// 0 included (a gun with ps 0 ran the load at 0 bar), is neither carried to the load nor compared.</summary>
+    [SampleTheory]
+    [InlineData("0")]
+    [InlineData("")]
+    [InlineData("300")]
+    public void ApplyTo_NeverSetsTheInitialPressure_ThenMatches(string ps)
+    {
+        var gun = GunWithPs(ps);
+        var load = Load30();
+        double before = load.GetNumber("caliber", "ps"), gpressure = load.GetNumber("projectile", "gpressure");
+        Assert.True(before > 0);
+        GunData.ApplyTo(gun, load);
+        Assert.Equal(before, load.GetNumber("caliber", "ps"));
+        Assert.Equal(gpressure, load.GetNumber("projectile", "gpressure"));
+        Assert.True(GunData.Matches(gun, load));
+    }
+
     [SampleFact]
     public void ApplyTo_IsOneUndoStep_RestoringTheLoadExactly()
     {

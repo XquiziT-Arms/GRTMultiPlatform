@@ -413,13 +413,32 @@ public sealed class DbEntryTests : IDisposable
         Assert.Equal(250, doc.GetNumber("caliber", "ps"));
     }
 
-    [Fact]
-    public void Apply_Projectile_WithoutInitialPressure_LeavesPs()
+    /// <summary>Gordon's Reloading Tool's pick (SetValuesFromProjectile): a bullet without an initial pressure sets
+    /// ps to 80 bar for CIP caliber types 4 and 7, else 250; the bullet's own gpressure stays 0.</summary>
+    [Theory]
+    [InlineData(null, 250)]
+    [InlineData("1", 250)]
+    [InlineData("4", 80)]
+    [InlineData("7", 80)]
+    public void Apply_Projectile_WithoutInitialPressure_SetsGordonsDefault(string? ciptype, double want)
     {
         var doc = LoadDocument.CreateNew();
         doc.SetNumber("caliber", "ps", 150, "bar");
+        if (ciptype != null) doc.SetVar("caliberfile", "ciptype", ciptype);
         DbEntry.Apply("projectile", UserEntry.FromValues([("mname", "A"), ("pname", "B")]).Get, doc);
-        Assert.Equal(150, doc.GetNumber("caliber", "ps"));
+        Assert.Equal(want, doc.GetNumber("caliber", "ps"));
+        Assert.Equal(0, doc.GetNumber("projectile", "gpressure"));
+    }
+
+    /// <summary>A bullet added to the database from a load takes the load's ps, the Initial pressure row's value
+    /// (Gordon's keeps the bullet's gpressure equal to it).</summary>
+    [Fact]
+    public void FromLoad_Projectile_InitialPressureIsTheLoadsPs()
+    {
+        var doc = LoadDocument.CreateNew();
+        doc.SetNumber("caliber", "ps", 300, "bar");
+        doc.SetNumber("projectile", "gpressure", 172, "bar");
+        Assert.Contains(("gpressure", "300"), DbEntry.FromLoad("projectile", doc));
     }
 
     static LoadDocument WithBbto(string mname, string pname, string bbto, string unit = "mm") => new(XDocument.Parse(

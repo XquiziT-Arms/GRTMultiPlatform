@@ -87,7 +87,7 @@ public static class FieldCatalog
             Q("caliber", "Dz", Quantity.Length, "mm"), Q("caliber", "Aeff", Quantity.Area, "mm2") with { Tone = FieldTone.Dim },
             Q("caliber", "pMaxZul", Quantity.Pressure, "bar") with { Tone = FieldTone.Danger },
             N("caliber", "sebert") with { Tone = FieldTone.Good, Min = 0, Max = 1 },
-            Q("caliber", "ps", Quantity.Pressure, "bar"), F("caliber", "shotshell"),
+            Q("caliber", "ps", Quantity.Pressure, "bar") with { Tone = FieldTone.Danger }, F("caliber", "shotshell"),
         ]) { NameFields = ["CaliberName"] },
         new("gun", "Group_gun", null,
         [

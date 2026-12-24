@@ -91,8 +91,8 @@ public sealed class GridRowsTests : IDisposable
         var vm = Vm(_ws.Open(Samples.First));
         var shown = All(vm).OfType<FieldViewModel>().Select(f => $"{f.Def.Section}.{f.Def.Name}").ToHashSet();
         var hidden = vm.Groups.SelectMany(g => g.Fields).Select(f => $"{f.Def.Section}.{f.Def.Name}").Where(n => !shown.Contains(n));
-        Assert.Equal(new[] { "caliber.CaliberName", "caliber.ps", "caliber.shotshell", "gun.GunName",
-            "projectile.ProjectileName", "projectile.mname", "projectile.pname", "projectile.lotid",
+        Assert.Equal(new[] { "caliber.CaliberName", "caliber.shotshell", "gun.GunName",
+            "projectile.ProjectileName", "projectile.mname", "projectile.pname", "projectile.lotid", "projectile.gpressure",
             "propellant.mname", "propellant.pname", "propellant.lotid", "propellant.a1", "propellant.eta" }, hidden);
     }
 
@@ -403,7 +403,9 @@ public sealed class GridRowsTests : IDisposable
         var vm = Vm(_ws.Open(Samples.First));
         string[] Sections(IReadOnlyList<object> rows) => rows.OfType<FieldViewModel>().Select(f => f.Def.Section).Distinct().ToArray();
         Assert.Equal(new[] { "caliber", "gun" }, Sections(vm.LeftRows.Where(r => r is not FieldViewModel { Def.Name: "cbto" }).ToList()));
-        Assert.Equal(new[] { "projectile" }, Sections(vm.ProjectileRows));
+        // GRT's projectile list shows the caliber's ps as its Initial pressure row
+        Assert.Equal(new[] { "projectile" }, Sections(vm.ProjectileRows.Where(r => r is not FieldViewModel { Def.Name: "ps" }).ToList()));
+        Assert.Contains(vm.ProjectileRows, r => r is FieldViewModel { Def: { Section: "caliber", Name: "ps" } });
         Assert.Equal(new[] { "propellant" }, Sections(vm.PropellantRows));
     }
 

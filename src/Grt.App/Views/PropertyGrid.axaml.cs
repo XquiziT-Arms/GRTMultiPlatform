@@ -32,10 +32,21 @@ public partial class PropertyGrid : UserControl
     public static readonly StyledProperty<string?> HeadingProperty =
         AvaloniaProperty.Register<PropertyGrid, string?>(nameof(Heading));
 
+    /// <summary>The value column's width dragged at the header's name/value line, in pixels; 0 is the theme's
+    /// GrtValueColumnWidth. Only for <see cref="NarrowValues"/> grids. The names and the values keep
+    /// <see cref="MinNameWidth"/> and <see cref="MinValueWidth"/> (scaled with the text) however narrow the grid.</summary>
+    public static readonly StyledProperty<double> ValueWidthProperty =
+        AvaloniaProperty.Register<PropertyGrid, double>(nameof(ValueWidth));
+
+    /// <summary>The smallest name and value columns at 100 % text size, so a drag or a narrow panel never hides
+    /// either.</summary>
+    internal const double MinNameWidth = 60, MinValueWidth = 40;
+
     public PropertyGrid()
     {
         InitializeComponent();
         Resources["GrtValueColumnWidth"] = GridLength.Star;
+        SizeChanged += (_, _) => ApplyValueWidth();
         AddHandler(ContextRequestedEvent, OnContextRequestedTunnel, RoutingStrategies.Tunnel);
         AddHandler(PointerPressedEvent, OnPointerPressedTunnel, RoutingStrategies.Tunnel);
     }
@@ -62,19 +73,51 @@ public partial class PropertyGrid : UserControl
         set => SetValue(NarrowValuesProperty, value);
     }
 
+    public double ValueWidth
+    {
+        get => GetValue(ValueWidthProperty);
+        set => SetValue(ValueWidthProperty, value);
+    }
+
     protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
     {
         base.OnPropertyChanged(change);
         if (change.Property == RowsProperty) RowsHost.ItemsSource = Rows;
         else if (change.Property == HeadingProperty)
             HeadingText.Text = Heading ?? Strings.Plain("Grid_Property");
-        else if (change.Property == NarrowValuesProperty)
-        {
-            // narrow: the grid's own Star gives way to the app's width
-            if (NarrowValues) Resources.Remove("GrtValueColumnWidth");
-            else Resources["GrtValueColumnWidth"] = GridLength.Star;
-        }
+        else if (change.Property == NarrowValuesProperty || change.Property == ValueWidthProperty) ApplyValueWidth();
     }
+
+    /// <summary>Narrow: the dragged width, or the app's (the grid's own key removed); wide: the grid's own Star.</summary>
+    void ApplyValueWidth()
+    {
+        ValueSplit.IsVisible = NarrowValues;
+        GridLength? width = !NarrowValues ? GridLength.Star
+            : ValueWidth > 0 ? new GridLength(FitValueWidth(ValueWidth)) : null;
+        var had = Resources.TryGetValue("GrtValueColumnWidth", out var was) ? was as GridLength? : null;
+        if (had == width) return;   // a resize that leaves the width: no round of every row's resources
+        if (width is { } w) Resources["GrtValueColumnWidth"] = w;
+        else Resources.Remove("GrtValueColumnWidth");
+    }
+
+    /// <summary>The text factor (View ▸ Size of text and toolbar) the minimum widths grow with.</summary>
+    static double Gui => ViewLook.Current.Sizes.Gui;
+
+    /// <summary><paramref name="width"/> held between the smallest value column and the widest that still leaves the
+    /// names theirs, in the grid's present width. Before the grid has a width only the smallest applies.</summary>
+    internal double FitValueWidth(double width)
+    {
+        var least = MinValueWidth * Gui;
+        var unit = this.TryFindResource("GrtUnitColumnWidth", out var u) && u is GridLength g ? g.Value : 88 * Gui;
+        var room = RowsHost.Bounds.Width > 0 ? RowsHost.Bounds.Width : Bounds.Width;
+        var most = room > 0 ? room - unit - MinNameWidth * Gui : double.PositiveInfinity;
+        return Math.Max(least, Math.Min(width, most));
+    }
+
+    /// <summary>Dragging the line right gives the names more room, left the values. The new width is kept when the
+    /// drag ends (DocumentView, with the splits). The thumb moves with the line, so its delta is from where the line is now.</summary>
+    void OnValueSplitDelta(object? sender, VectorEventArgs e) =>
+        ValueWidth = FitValueWidth(HeaderGrid.ColumnDefinitions[1].ActualWidth - e.Vector.X);
 
     /// <summary>A row without Add to DB (the gun editor's) has no menu to show: its context request is handled
     /// on the way down, before the button's menu sees it.</summary>

@@ -57,9 +57,10 @@ public sealed partial class DocumentViewModel : ObservableObject, IChartSource, 
         PowderMassCommand = new AsyncRelayCommand(PowderMassAsync);
         Field("propellant", "mc").Assist = PowderMassCommand;
         InitialPressureCommand = new AsyncRelayCommand(InitialPressureAsync);
-        Field("projectile", "gpressure").Assist = InitialPressureCommand;
-        var ps = Field("caliber", "ps");   // Typing must reach the solver
-        Field("projectile", "gpressure").AfterWrite = () => { if (Field("projectile", "gpressure").BaseValue is { } v) ps.SetBase(v); };
+        // GRT's Initial pressure row is caliber ps, the solver's; its SetValue writes the bullet's gpressure too
+        var ps = Field("caliber", "ps");
+        ps.Assist = InitialPressureCommand;
+        ps.AfterWrite = () => { if (ps.BaseValue is { } v) Field("projectile", "gpressure").SetBase(v); };
         Field("caliber", "oal").AfterWrite = OalTyped;   // OAL and seating depth move together
         Field("projectile", "gdepth").AfterWrite = OalFromSeating;
         Field("projectile", "glen").AfterWrite = KeepLengths;   // a longer bullet or case keeps the OAL (or CBTO)
@@ -264,7 +265,7 @@ public sealed partial class DocumentViewModel : ObservableObject, IChartSource, 
             OnPropertyChanged(nameof(CompactShownRows));
             OnPropertyChanged(nameof(ProjectileShownRows));
         }
-        foreach (var f in (FieldViewModel[])[Field("projectile", "gpressure"), Field("projectile", "gfriction")])
+        foreach (var f in (FieldViewModel[])[Field("caliber", "ps"), Field("projectile", "gfriction")])
         {
             f.IsMuted = unused;
             f.UnavailableTip = unused ? Strings.Get("Field_Bnp1NotUsed") : null;
@@ -330,7 +331,7 @@ public sealed partial class DocumentViewModel : ObservableObject, IChartSource, 
     internal PowderMassViewModel NewPowderMass() =>
         new(Field("propellant", "mc"), Document, ModelSettings, _ws.StateOf(Document)?.Outcome) { SettingsSource = () => ModelSettings };
 
-    /// <summary>GRT's ★ on the Initial pressure row (projectile gpressure; caliber ps is not listed): Assist - Initial Pressure.</summary>
+    /// <summary>GRT's ★ on the Initial pressure row (caliber ps): Assist - Initial Pressure.</summary>
     public IAsyncRelayCommand InitialPressureCommand { get; }
 
     Task InitialPressureAsync() =>

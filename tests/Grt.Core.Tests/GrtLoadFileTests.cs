@@ -275,8 +275,36 @@ public sealed class GrtLoadFileTests : IDisposable
     public void Open_WithPs_KeepsIt()
     {
         var path = Path.Combine(_tmp, "ps.grtload");
+        File.WriteAllText(path, Xml("<input name=\"ps\" value=\"300\" unit=\"bar\" type=\"decimal\" descr=\"\" />"));
+        Assert.Equal(300, GrtLoadFile.Open(path).GetNumber("caliber", "ps"));
+    }
+
+    /// <summary>Gordon's Reloading Tool shows and runs a file's ps, 0 included, whatever the bullet's gpressure says
+    /// (its XmlImport sets gpressure from ps): GMP opens such a file unchanged, so both tools give the same result.</summary>
+    [Theory]
+    [InlineData("0", 0)]
+    [InlineData("-5", -5)]
+    [InlineData("", 0)]
+    public void Open_PsZero_KeepsItLikeGordons(string ps, double want)
+    {
+        var path = Path.Combine(_tmp, "ps0.grtload");
+        File.WriteAllText(path, Xml($"<input name=\"ps\" value=\"{ps}\" unit=\"bar\" type=\"decimal\" descr=\"initial gas pressure\" />"));
+        var doc = GrtLoadFile.Open(path);
+        Assert.Equal(want, doc.GetNumber("caliber", "ps"));
+        Assert.Equal(250, doc.GetNumber("projectile", "gpressure"));   // the file's, kept for a round trip
+        Assert.False(doc.CanUndo);
+        Assert.False(doc.Changed);
+    }
+
+    [Fact]
+    public void Reload_PsZero_KeepsIt()
+    {
+        var path = Path.Combine(_tmp, "ps0reload.grtload");
+        File.WriteAllText(path, Xml("<input name=\"ps\" value=\"250\" unit=\"bar\" type=\"decimal\" descr=\"\" />"));
+        var doc = GrtLoadFile.Open(path);
         File.WriteAllText(path, Xml("<input name=\"ps\" value=\"0\" unit=\"bar\" type=\"decimal\" descr=\"\" />"));
-        Assert.Equal(0, GrtLoadFile.Open(path).GetNumber("caliber", "ps"));
+        GrtLoadFile.Reload(doc);
+        Assert.Equal(0, doc.GetNumber("caliber", "ps"));
     }
 
     /// <summary>A .grtload is read through BoundedFile like every other user file: a huge one is refused, not parsed

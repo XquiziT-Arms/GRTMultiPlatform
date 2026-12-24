@@ -22,7 +22,7 @@ public class FieldViewModelTests
 
     /// <summary>GRT's hover help for the input (its en.mo kInfo_* text), shown on the document's info line.</summary>
     [SampleTheory]
-    [InlineData("projectile", "gpressure", "The initial gas pressure (ps) is what it takes to get the bullet moving.")]
+    [InlineData("caliber", "ps", "The initial gas pressure (ps) is what it takes to get the bullet moving.")]
     [InlineData("caliber", "Aeff", "The effective cross section is the bullet area")]
     [InlineData("propellant", "a1", "The burn progression factors (a0/a1)")]
     [InlineData("projectile", "gTailDiaB", "For a bullet with a shaped tail")]

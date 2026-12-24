@@ -92,21 +92,85 @@ public sealed class DocumentViewModelTests : IDisposable
         Assert.DoesNotContain("*", vm.Header);
     }
 
+    /// <summary>Gordon's Reloading Tool's Initial pressure row is the caliber's ps, the solver's input (its projectile
+    /// and compact lists name "ps"), in both of GMP's lists.</summary>
+    static FieldViewModel InitialPressureRow(DocumentViewModel vm)
+    {
+        var row = Assert.Single(vm.ProjectileRows.OfType<FieldViewModel>(), f => f.Label == Strings.Get("Field_caliber_ps"));
+        Assert.Equal(("caliber", "ps"), (row.Def.Section, row.Def.Name));
+        Assert.Contains(row, vm.CompactRows);
+        Assert.DoesNotContain(vm.ProjectileRows.Concat(vm.CompactRows), r => r is FieldViewModel { Def.Name: "gpressure" });
+        return row;
+    }
+
     [SampleFact]
-    public async Task TypingInitialPressure_AlsoWritesPs_SoTheResultsChange()
+    public async Task TypingInitialPressure_WritesPs_SoTheResultsChange()
     {
         var doc = _ws.Open(Samples.Load(Samples.Ladder));   // 006: ps = gpressure = 250 bar
         var vm = new DocumentViewModel(_ws, doc, _noDb, TestUserDb.Unused(), new FakeDialogs(), Inline);
         await Applied(vm);
         var before = vm.Summary[0].Value;
-        var ip = vm.Groups.SelectMany(g => g.Fields).Single(f => f.Def.Section == "projectile" && f.Def.Name == "gpressure");
+        var ip = InitialPressureRow(vm);
         await Computed(doc, () => ip.Text = ip.ShowBase(400));
         Assert.Equal(400, doc.GetNumber("caliber", "ps"), 6);   // the solver's input (W.ps), stored in bar
-        Assert.Equal(400, doc.GetNumber("projectile", "gpressure"), 6);
+        Assert.Equal(400, doc.GetNumber("projectile", "gpressure"), 6);   // GRT's SetValue writes both
         Assert.NotEqual(before, vm.Summary[0].Value);
         doc.Undo();   // one step undoes both
         Assert.Equal(250, doc.GetNumber("caliber", "ps"), 2);
         Assert.Equal(250, doc.GetNumber("projectile", "gpressure"), 2);
+    }
+
+    /// <summary>Typing the Initial pressure and saving left ps in the file as it was. The row the user types
+    /// in is the one the save writes, in bar and in psi, also when ps differed from the bullet's gpressure (a ps of 0
+    /// from a gun, the row showing the bullet's 250 bar / 3626 psi, and the user typing that same number).</summary>
+    [SampleTheory]
+    [InlineData(false, null, "400", 400.0)]
+    [InlineData(true, null, "5000", 0.0)]
+    [InlineData(false, "0", "250", 250.0)]
+    [InlineData(true, "0", "3626", 0.0)]
+    public async Task InitialPressureRow_TypedThenSaved_WritesPsToTheFile(bool psi, string? startPs, string typed, double wantBar)
+    {
+        var src = Samples.Load(Samples.Ladder);   // 006: ps = gpressure = 250 bar
+        var dir = Directory.CreateTempSubdirectory("grt-ip-row-").FullName;
+        try
+        {
+            var path = Path.Combine(dir, "load.grtload");
+            var xml = System.Xml.Linq.XDocument.Load(src);
+            if (startPs != null)
+                xml.Descendants("input").Single(e => (string?)e.Attribute("name") == "ps").SetAttributeValue("value", startPs);
+            xml.Save(path);
+            _ws.SetUnits(psi ? UnitSet.Imperial : UnitSet.Metric);
+            var doc = _ws.Open(path);
+            var vm = new DocumentViewModel(_ws, doc, _noDb, TestUserDb.Unused(), new FakeDialogs(), Inline);
+            await Applied(vm);
+            var ip = InitialPressureRow(vm);
+            Assert.Equal(psi ? "psi" : "bar", ip.DisplayUnit!.Symbol);
+            Assert.Equal(startPs ?? ip.ShowBase(250.0039), ip.Text);   // the row shows ps, 0 included
+            if (psi) wantBar = UnitSet.Imperial[Quantity.Pressure].ToBase(double.Parse(typed, System.Globalization.CultureInfo.InvariantCulture));
+            await Computed(doc, () => ip.Text = typed);
+            GrtLoadFile.Save(doc, path);
+
+            var saved = System.Xml.Linq.XDocument.Load(path);
+            double In(string section, string name) => GrtLoad.Val((string?)saved.Descendants(section).Single().Elements("input")
+                .Single(e => (string?)e.Attribute("name") == name).Attribute("value") ?? "");
+            Assert.Equal(wantBar, In("caliber", "ps"), 6);
+            Assert.Equal(wantBar, In("projectile", "gpressure"), 6);
+            Assert.Equal(wantBar, GrtLoadFile.Open(path).GetNumber("caliber", "ps"), 6);
+        }
+        finally { Directory.Delete(dir, true); }
+    }
+
+    /// <summary>Validation load 002 has ps 250 bar and a bullet gpressure of 172: Gordon's Reloading Tool shows and runs
+    /// 250, and so does GMP. A ps of 0 shows 0, as it runs.</summary>
+    [SampleFact]
+    public void InitialPressureRow_ShowsPs_NotTheBulletsGpressure()
+    {
+        var doc = _ws.Open(Samples.Load("002 6.5_cm_120_heldm_imr4166_2.80_oal_2x2_1"));
+        Assert.Equal(172, doc.GetNumber("projectile", "gpressure"));
+        var vm = new DocumentViewModel(_ws, doc, _noDb, TestUserDb.Unused(), new FakeDialogs(), Inline);
+        Assert.Equal("250", InitialPressureRow(vm).Text);
+        doc.SetNumber("caliber", "ps", 0, "bar");
+        Assert.Equal("0", InitialPressureRow(vm).Text);
     }
 
     static FieldViewModel F(DocumentViewModel vm, string section, string name) =>

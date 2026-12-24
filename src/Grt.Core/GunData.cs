@@ -55,14 +55,16 @@ public static class GunData
 
     /// <summary>Sets the gun's caliber inputs, caliberfile, GunName, barrel length, twist, gun weight and gas leakage on the load
     /// (through Set/ReplaceSection, so the load is marked changed and recomputes). Bullet jump, projectile,
-    /// propellant and charge stay as they are.</summary>
+    /// propellant and charge stay as they are, and so does the load's initial pressure (caliber ps): Gordon's
+    /// Reloading Tool's gun pick (SetValuesFromGun) never sets it.</summary>
     public static void ApplyTo(GunSettings gun, LoadDocument load)
     {
         using var step = load.UndoStep();   // applying a gun is one undo step
         var root = Root(gun.Data.Snapshot());
         foreach (var i in Find(root, "caliber")?.Elements("input") ?? [])   // with the user's marks (Measured)
-            load.Set("caliber", Attr(i, "name"), Uri.UnescapeDataString(Attr(i, "value")), Attr(i, "unit"),
-                Attr(i, "type") is { Length: > 0 } t ? t : "string");
+            if (!IsPs(i))   // a gun's ps 0 ran a load at 0 bar
+                load.Set("caliber", Attr(i, "name"), Uri.UnescapeDataString(Attr(i, "value")), Attr(i, "unit"),
+                    Attr(i, "type") is { Length: > 0 } t ? t : "string");
         if (Find(root, "caliberfile") is { } file) load.ReplaceSection(file);
         if (Leaks(root) is { } leaks) load.SetElement("gun", leaks);
         else load.RemoveElement("gun", "leakagegroup");   // GRT copies the gun's group, none included
@@ -74,7 +76,7 @@ public static class GunData
                 if (gun.Data.Get("gun", mark) is { } m) load.Set("gun", mark, m);
     }
 
-    /// <summary>True when the load already has this gun: the same gun name, caliber inputs (numbers compared as GRT
+    /// <summary>True when the load already has this gun: the same gun name, caliber inputs but ps (numbers compared as GRT
     /// reads them), caliberfile, barrel length, twist, gun weight and gas leakage (the gun's group, or none). Like ApplyTo, only what the gun carries is
     /// compared: a caliber input, number or caliberfile the gun lacks is not (ApplyTo left the load's).</summary>
     public static bool Matches(GunSettings gun, LoadDocument load) =>
@@ -84,7 +86,7 @@ public static class GunData
     public static bool SameValues(GunSettings gun, LoadDocument load)
     {
         var root = Root(gun.Data.Snapshot());
-        foreach (var i in Find(root, "caliber")?.Elements("input").Where(i => !Measured.IsMark(Attr(i, "name"))) ?? [])
+        foreach (var i in Find(root, "caliber")?.Elements("input").Where(i => !Measured.IsMark(Attr(i, "name")) && !IsPs(i)) ?? [])
         {
             var value = Uri.UnescapeDataString(Attr(i, "value"));
             if (load.Get("caliber", Attr(i, "name")) is not { } mine) return false;
@@ -122,6 +124,10 @@ public static class GunData
         GrtLoad.ReadLeakage(group).Select(l => (l.Type, l.Name, l.Descr, l.Position, l.Width, l.Height));
 
     static string Attr(XElement e, string name) => (string?)e.Attribute(name) ?? "";
+
+    /// <summary>The caliber's initial pressure: a gun's data holds it (the load it was saved from), but a gun neither
+    /// sets nor compares it, as in Gordon's Reloading Tool.</summary>
+    static bool IsPs(XElement input) => Attr(input, "name").Equals("ps", StringComparison.OrdinalIgnoreCase);
 
     static IEnumerable<(string, string)> Vars(XElement? file) =>
         file?.Elements("var").Select(v => (Attr(v, "name"), Attr(v, "value"))) ?? [];

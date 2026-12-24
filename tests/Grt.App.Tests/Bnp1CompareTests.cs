@@ -205,7 +205,7 @@ public sealed class Bnp1CompareTests : IDisposable
         await vm.OpenPathAsync(Samples.First);
         var tab = Assert.Single(vm.Tabs);
         var fields = tab.Groups.SelectMany(g => g.Fields)
-            .Where(f => f.Def is { Section: "projectile", Name: "gpressure" or "gfriction" }).ToList();
+            .Where(f => f.Def is { Section: "caliber", Name: "ps" } or { Section: "projectile", Name: "gfriction" }).ToList();
         Assert.Equal(2, fields.Count);
         var other = tab.Groups.SelectMany(g => g.Fields).Single(f => f.Def is { Section: "projectile", Name: "mp" });
         Assert.All(fields, f => Assert.False(f.IsMuted));
@@ -219,7 +219,8 @@ public sealed class Bnp1CompareTests : IDisposable
         vm.CompareGrt = false;
         Assert.All(fields, f => Assert.True(f.IsMuted));
         await vm.OpenPathAsync(Samples.Load(Samples.Ladder));   // a tab opened while BNP1 mode is on
-        Assert.All(vm.Tabs.Last().Groups.SelectMany(g => g.Fields).Where(f => f.Def is { Section: "projectile", Name: "gpressure" or "gfriction" }),
+        Assert.All(vm.Tabs.Last().Groups.SelectMany(g => g.Fields)
+                .Where(f => f.Def is { Section: "caliber", Name: "ps" } or { Section: "projectile", Name: "gfriction" }),
             f => Assert.True(f.IsMuted));
         vm.Bnp1Model = false;
         Assert.All(fields, f => Assert.False(f.IsMuted));

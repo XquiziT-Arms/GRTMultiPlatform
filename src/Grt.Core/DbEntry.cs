@@ -173,10 +173,12 @@ public static class DbEntry
         }
         if (table == "projectile")
         {
-            // GRT's pick writes ps too: the solver reads caliber/ps, never the bullet's gpressure (a new load
-            // picked its bullet but ran at ps 0)
-            if ((only == null || only("gpressure")) && Num(get("gpressure")) is > 0 and var bar)
-                doc.SetNumber("caliber", "ps", bar, FileUnit(doc, "caliber", "ps", "bar"));
+            // GRT's pick (SetValuesFromProjectile) sets ps, the solver's input and the Initial pressure row: the
+            // bullet's gpressure, or for a bullet without one 80 bar for CIP types 4 and 7, else 250 (a new
+            // load picked its bullet but ran at ps 0)
+            if (only == null || only("gpressure"))
+                doc.SetNumber("caliber", "ps", InitialPressureAssist.PickedBar(Num(get("gpressure")),
+                    doc.GetVar("caliberfile", "ciptype")), FileUnit(doc, "caliber", "ps", "bar"));
             doc.Set("projectile", "ProjectileName", string.Create(CultureInfo.InvariantCulture,
                 $"{get("mname")}, {get("pname")}, {Num(get("gdia")) / 25.4:0.000}, {Num(get("gmass")):0.00} grain"));
         }
@@ -221,6 +223,10 @@ public static class DbEntry
                 : doc.Get(table, f.Input) ?? ""));
         if (table == "projectile")
         {
+            // the bullet's initial pressure is the load's ps, which the Initial pressure row edits: GRT's gpressure
+            // follows ps (XmlImport, SetValue), so a file's other gpressure is not what the user sees
+            int i = list.FindIndex(c => c.Item1 == "gpressure");
+            if (i >= 0) list[i] = ("gpressure", ToDb(doc.GetNumber("caliber", "ps"), "bar", "bar"));
             var mm = doc.GetNumber("projectile", "Dbul");   // mm whatever the unit attribute says
             list.Add(("caliber", (mm / 25.4).ToString(".000", CultureInfo.InvariantCulture)));
         }

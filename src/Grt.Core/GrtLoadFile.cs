@@ -38,7 +38,8 @@ public static class GrtLoadFile
 
     /// <summary>A load saved by an older GMP could have the bullet's initial pressure but no caliber/ps, the one the
     /// solver reads, so it ran at 0 bar. Such a file gets ps from gpressure; Gordon's Reloading Tool always
-    /// writes ps, so its files are untouched.</summary>
+    /// writes ps, so its files are untouched. A ps the file has is kept as it is, 0 included: Gordon's Reloading Tool
+    /// shows and runs the file's ps, whatever the bullet's gpressure says (its XmlImport sets gpressure from ps).</summary>
     internal static void FillMissingPs(XDocument xml)
     {
         var root = xml.Root?.Element("InnerBallistikInput");

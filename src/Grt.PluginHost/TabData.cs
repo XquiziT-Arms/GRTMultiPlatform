@@ -82,7 +82,7 @@ public static class TabData
                 ["gdepthmax"] = N(V("projectile", "gdepthmax"), "mm"),
                 ["glen"] = N(w.gLen, "m"),
                 ["gsd"] = N(gsd, "g/mm²"),
-                ["gpressure"] = N(V("projectile", "gpressure"), "bar"),
+                ["gpressure"] = N(w.ps, "bar"),   // GRT keeps the bullet's gpressure equal to ps (open, every edit)
                 ["gfriction"] = N(w.gfriction, "bar"),
                 ["gtailh"] = N(w.gtailh, "m"),
                 ["gTailDiaA"] = N(w.gtaildiaA, "m"),

@@ -2,6 +2,14 @@
 
 Newest first.
 
+## 1.1.22 (2026-12-23)
+
+- Fixed: the Initial pressure row is now the load's own initial pressure, the value the calculation uses, as in Gordon's Reloading Tool. Before, the row showed the bullet's initial pressure, so a load could run at 0 while the row said 250 bar, and typing the shown value back saved nothing. A gun picked from the Gun Database no longer changes it (#11, reported by Gunpowder Badger, found by Charlie).
+- Note: a load saved with an initial pressure of 0 now shows 0 in the row, as Gordon's Reloading Tool does; type the value you want there (Gordon's default is 250 bar, 3626 psi). The row follows the general pressure unit setting.
+- New: click anywhere on a result value above the diagram (the number or its unit) to change its unit, as in Gordon's Reloading Tool; the mouse over it shows a hand and a highlight.
+- New: the line between names and values in the property lists can be dragged, as in Gordon's Reloading Tool. Each list keeps its width, and View ▸ Reset Window Positions puts it back.
+- Changed: the unit ruler stands upright, as in Gordon's Reloading Tool.
+
 ## 1.1.21 (2026-12-23)
 
 - Faster: Kolbe's model runs about 5 times faster (it now calculates in time steps of 0.1 µs instead of 0.02 µs). Results move by less than 0.003 % in speed and 0.01 % in pressure over GMP's 104 test loads, and no load changed between valid and invalid. Loads with a ladder and measured strings feel the difference most, in GMP Web above all.

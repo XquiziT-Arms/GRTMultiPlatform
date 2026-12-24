@@ -37,7 +37,7 @@ public sealed class Bnp1PaneRowsTests : IDisposable
     })];
 
     static readonly string[] Hidden = ["propellant.Qex", "propellant.k", "propellant.Ba", "propellant.a0", "propellant.z1",
-        "propellant.z2", "propellant.pn", "propellant.pc", "projectile.gpressure", "projectile.gfriction"];
+        "propellant.z2", "propellant.pn", "propellant.pc", "caliber.ps", "projectile.gfriction"];
 
     [SampleFact]
     public void Bnp1Alone_PropellantPane_ShowsOnlyWhatBnp1Reads()
@@ -110,7 +110,7 @@ public sealed class Bnp1PaneRowsTests : IDisposable
         foreach (var h in Hidden)
         {
             var f = vm.Groups.SelectMany(g => g.Fields).Single(x => x.Def.Section + "." + x.Def.Name == h);
-            Assert.Contains(f, h.StartsWith("projectile") ? vm.ProjectileShownRows : vm.PropellantShownRows);
+            Assert.Contains(f, h.StartsWith("propellant") ? vm.PropellantShownRows : vm.ProjectileShownRows);
             Assert.Equal(before[h], doc.Get(f.Def.Section, f.Def.Name));
         }
     }

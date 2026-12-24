@@ -143,6 +143,88 @@ public sealed class PaneSizesTests : IDisposable
         Assert.InRange(Width("MiddleColumn"), left - 2, left + 2);
     }
 
+    /// <summary>A property list's value column, in its header and in its first field row.</summary>
+    (double Header, double Row) ValueColumn(string list)
+    {
+        var grid = (PropertyGrid)Named(list);
+        var header = grid.GetVisualDescendants().OfType<Grid>().Single(g => g.Name == "HeaderGrid");
+        var row = grid.GetVisualDescendants().OfType<Grid>()
+            .First(g => g.ColumnDefinitions.Count == 3 && g.DataContext is FieldViewModel && g.Bounds.Width > 0);
+        return (header.ColumnDefinitions[1].ActualWidth, row.ColumnDefinitions[1].ActualWidth);
+    }
+
+    void DragValueLine(string list, double by)
+    {
+        var line = ((PropertyGrid)Named(list)).GetVisualDescendants().OfType<Control>().Single(c => c.Name == "ValueSplit");
+        Assert.True(line.IsEffectivelyVisible);
+        var w = _w!;
+        var p = line.TranslatePoint(new Point(line.Bounds.Width / 2, line.Bounds.Height / 2), w)!.Value;
+        w.MouseDown(p, MouseButton.Left);
+        w.MouseMove(p + new Vector(by / 2, 0));
+        w.MouseMove(p + new Vector(by, 0));
+        w.MouseUp(p + new Vector(by, 0), MouseButton.Left);
+        Pump();
+    }
+
+    [SampleAvaloniaFact]
+    public void ValueLine_Drags_TheListsNameValueSplit_AndIsKeptInTheSession()
+    {
+        Open();
+        var (was, row) = ValueColumn("ProjectileGrid");
+        Assert.Equal(was, row, 1);
+        var other = ValueColumn("PropellantGrid").Header;
+        DragValueLine("ProjectileGrid", -30);   // left: the values get wider
+        Assert.Equal(was + 30, ValueColumn("ProjectileGrid").Header, 1);
+        Assert.Equal(was + 30, ValueColumn("ProjectileGrid").Row, 1);
+        Assert.Equal(other, ValueColumn("PropellantGrid").Header, 1);   // each list its own
+        Assert.Equal((was + 30) / ViewLook.Current.Sizes.Gui, _vm!.ExpertSplits.ProjectileValue, 1);
+
+        Toggle(Panels.Propellant);   // laid out again: the width stays
+        Toggle(Panels.Propellant);
+        Assert.Equal(was + 30, ValueColumn("ProjectileGrid").Header, 1);
+
+        var session = _vm.LastOpen();
+        _w!.Close();
+        _vm.Dispose();
+        _w = null;
+        Open(session);
+        Assert.Equal(was + 30, ValueColumn("ProjectileGrid").Header, 1);
+    }
+
+    [SampleAvaloniaFact]
+    public void ValueLine_KeepsTheNamesAndValuesVisible()
+    {
+        Open();
+        var gui = ViewLook.Current.Sizes.Gui;
+        DragValueLine("LeftGrid", 2000);   // right as far as it goes: the values keep their smallest width
+        Assert.Equal(PropertyGrid.MinValueWidth * gui, ValueColumn("LeftGrid").Header, 1);
+        DragValueLine("LeftGrid", -2000);   // left as far as it goes: the names keep theirs
+        var grid = (PropertyGrid)Named("LeftGrid");
+        var header = grid.GetVisualDescendants().OfType<Grid>().Single(g => g.Name == "HeaderGrid");
+        Assert.True(header.ColumnDefinitions[0].ActualWidth >= PropertyGrid.MinNameWidth * gui - 1);
+        Assert.True(ValueColumn("LeftGrid").Row > PropertyGrid.MinValueWidth * gui);
+    }
+
+    [SampleAvaloniaFact]
+    public void ValueLine_ResetWindowPositions_AndTheOtherMode()
+    {
+        Open();
+        var was = ValueColumn("LeftGrid").Header;
+        DragValueLine("LeftGrid", 25);
+        Assert.Equal(was - 25, ValueColumn("LeftGrid").Header, 1);
+        _vm!.ExpertMode = false;   // compact keeps its own
+        Pump();
+        Assert.Equal(0, _vm.CompactSplits.CaliberValue);
+        _vm.ExpertMode = true;
+        Pump();
+        Assert.Equal(was - 25, ValueColumn("LeftGrid").Header, 1);
+        var reset = _w!.GetLogicalDescendants().OfType<MenuItem>().Single(m => (string?)m.Header == Strings.Get("Cmd_ResetWindows"));
+        reset.RaiseEvent(new RoutedEventArgs(MenuItem.ClickEvent));
+        Pump();
+        Assert.Equal(PaneSplits.Default, _vm.ExpertSplits);
+        Assert.Equal(was, ValueColumn("LeftGrid").Header, 1);
+    }
+
     double X(string name) => Named(name).TranslatePoint(new Point(0, 0), _w!)!.Value.X;
 
     [SampleAvaloniaFact]
@@ -218,7 +300,14 @@ public sealed class PaneSizesTests : IDisposable
         Assert.Equal(PaneSplits.Default, PaneSplits.Checked(null));
         Assert.Equal(PaneSplits.Default, PaneSplits.Checked(PaneSplits.Default with { Left = 0 }));
         Assert.Equal(PaneSplits.Default, PaneSplits.Checked(PaneSplits.Default with { MiddleTop = double.NaN }));
-        var ok = PaneSplits.Default with { Left = 33.5 };
+        var ok = PaneSplits.Default with { Left = 33.5, CaliberValue = 120 };
         Assert.Equal(ok, PaneSplits.Checked(ok));
+        // a bad value column width goes back to the theme's, the panes' splits stay
+        Assert.Equal(ok with { CaliberValue = 0 }, PaneSplits.Checked(ok with { CaliberValue = double.NaN }));
+        Assert.Equal(ok with { CaliberValue = 0 }, PaneSplits.Checked(ok with { CaliberValue = -5 }));
+        var json = System.Text.Json.JsonSerializer.Serialize(PaneSplits.Default);
+        var old = json.Replace(",\"CompactValue\":0,\"CaliberValue\":0,\"ProjectileValue\":0,\"PropellantValue\":0", "");
+        Assert.NotEqual(json, old);
+        Assert.Equal(PaneSplits.Default, System.Text.Json.JsonSerializer.Deserialize<PaneSplits>(old));   // older sessions
     }
 }

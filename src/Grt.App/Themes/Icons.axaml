@@ -14,7 +14,8 @@
   <StreamGeometry x:Key="IconExpert">M7,1 L17,1 L18,7 L23,8 L23,10 L1,10 L1,8 L6,7 Z M5,11 L19,11 L19,13 A7,8 0 0 1 5,13 Z M8,17 L16,17 A5,3 0 0 1 8,17 Z</StreamGeometry>
   <StreamGeometry x:Key="IconSearch">M10,2 A8,8 0 1 0 10,18 A8,8 0 1 0 10,2 Z M10,5 A5,5 0 1 1 10,15 A5,5 0 1 1 10,5 Z M15.5,14 L22,20.5 L20.5,22 L14,15.5 Z</StreamGeometry>
   <StreamGeometry x:Key="IconRifle">M1,10 L13,10 L13,9 L23,9 L23,11 L15,11 L13.5,14 L11,14 L11.8,12 L7,12 L4.5,16 L1.5,16 L2.5,12 L1,12 Z</StreamGeometry>
-  <StreamGeometry x:Key="IconRuler">M0,4 H16 V12 H0 Z M3,4 H4.2 V8.5 H3 Z M6,4 H7.2 V6.5 H6 Z M9,4 H10.2 V8.5 H9 Z M12,4 H13.2 V6.5 H12 Z</StreamGeometry>
+  <!-- the unit ruler stands upright as GRT's does (our own drawing): a bar with notches cut in from the left -->
+  <StreamGeometry x:Key="IconRuler">M4,0 H12 V16 H4 Z M4,3 H8.5 V4.2 H4 Z M4,6 H6.5 V7.2 H4 Z M4,9 H8.5 V10.2 H4 Z M4,12 H6.5 V13.2 H4 Z</StreamGeometry>
   <StreamGeometry x:Key="IconStar">M12,2 L14.9,8.6 L22,9.3 L16.6,14 L18.2,21 L12,17.3 L5.8,21 L7.4,14 L2,9.3 L9.1,8.6 Z</StreamGeometry>
   <StreamGeometry x:Key="IconTrash">M9,3 L15,3 L15,5 L20,5 L20,7 L4,7 L4,5 L9,5 Z M6,8 L18,8 L17,21 L7,21 Z</StreamGeometry>
   <StreamGeometry x:Key="IconTakeCurrent">M2,10 L14,10 L14,5 L22,12 L14,19 L14,14 L2,14 Z</StreamGeometry>

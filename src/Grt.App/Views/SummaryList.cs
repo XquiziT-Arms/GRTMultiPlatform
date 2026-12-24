@@ -14,8 +14,10 @@ namespace Grt.App.Views;
 /// When the list is narrower than it wants, the labels give up room first (cut with "…", full text in the tooltip),
 /// so the numbers stay whole (a long label like "Bullet Lead Time 10% pmax (BLT)" cut every value to "525…").
 /// A row with a changeable unit (pressure, velocity, energy, impulse, force) has GRT's ruler after its value, shown
-/// only while the mouse is over that row; a click cycles that quantity's result unit through <see
-/// cref="ChangeUnit"/>.</summary>
+/// only while the mouse is over that row; a click cycles that quantity's result unit through <see cref="ChangeUnit"/>.
+/// As in Gordon's (paintTextList keeps a switchUnit rect per such row: the value column, widest value, plus the ruler;
+/// EventMouseMove/EventMouseDown hit it), the whole value and its ruler are one target: the mouse over it gets a hand
+/// cursor and a highlight, and a click anywhere on it changes the unit.</summary>
 public sealed class SummaryList : Panel
 {
     public const double LabelGap = 8, RightMargin = 16, MinRowHeight = 17, RulerWidth = 16;
@@ -45,7 +47,9 @@ public sealed class SummaryList : Panel
     public SummaryList() => Background = Brushes.Transparent;
 
     double _label, _value, _row;   // the widest label and value and the row height, from the last measure
+    double _hotLeft, _hotRight;   // the value-and-ruler target's left and right edges, from the last arrange
     int _hover = -1;   // the row under the mouse, -1 for none
+    int _hot = -1;   // the row whose value-and-ruler target the mouse is over, -1 for none
 
     protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
     {
@@ -76,6 +80,8 @@ public sealed class SummaryList : Panel
             Children[at + 2].Tag = r.Unit;
         }
         Hover(_hover);   // new rows (a changed unit) under a resting mouse keep their ruler
+        if (_hot >= 0 && (_hot * Cells + Cells - 1 >= Children.Count || Children[_hot * Cells + Cells - 1] is not Button)) Hot(-1);
+        else Tint();
     }
 
     static TextBlock Cell(string part)
@@ -115,17 +121,65 @@ public sealed class SummaryList : Panel
             if (Children[i] is Button b) b.IsVisible = i / Cells == row;
     }
 
+    /// <summary>The row whose value or ruler is at <paramref name="p"/> when that row has a ruler, else -1.</summary>
+    int HotRow(Point p)
+    {
+        if (_row <= 0 || p.Y < 0 || p.X < _hotLeft || p.X >= _hotRight) return -1;
+        int row = (int)(p.Y / _row), ruler = row * Cells + Cells - 1;
+        return ruler < Children.Count && Children[ruler] is Button ? row : -1;
+    }
+
+    /// <summary>Gordon's highlight: the hand cursor, and the value and ruler of <paramref name="row"/> on a tint.</summary>
+    void Hot(int row)
+    {
+        if (row == _hot) return;
+        _hot = row;
+        Cursor = row >= 0 ? new Cursor(StandardCursorType.Hand) : null;
+        Tint();
+    }
+
+    /// <summary>The hot row's value and ruler get the accent tint, every other row's none.</summary>
+    void Tint()
+    {
+        var tint = _hot >= 0 && this.TryFindResource("GrtAccentSoft", ActualThemeVariant, out var f) ? f as IBrush : null;
+        for (int i = 0; i + Cells - 1 < Children.Count; i += Cells)
+        {
+            var brush = i / Cells == _hot ? tint : null;
+            ((TextBlock)Children[i + 1]).Background = brush;
+            if (Children[i + Cells - 1] is Button b) b.Background = brush ?? Brushes.Transparent;
+        }
+    }
+
+    /// <summary>Changes the unit of <paramref name="row"/>'s quantity, as its ruler does.</summary>
+    void Change(int row)
+    {
+        if (Children[row * Cells + Cells - 1].Tag is Quantity q && ChangeUnit is { } c && c.CanExecute(q)) c.Execute(q);
+    }
+
     protected override void OnPointerMoved(PointerEventArgs e)
     {
         base.OnPointerMoved(e);
-        var y = e.GetPosition(this).Y;
-        Hover(_row > 0 && y >= 0 ? (int)(y / _row) : -1);
+        var p = e.GetPosition(this);
+        Hover(_row > 0 && p.Y >= 0 ? (int)(p.Y / _row) : -1);
+        Hot(HotRow(p));
     }
 
     protected override void OnPointerExited(PointerEventArgs e)
     {
         base.OnPointerExited(e);
         Hover(-1);
+        Hot(-1);
+    }
+
+    // a press on the value text (the ruler handles its own) changes the unit, as Gordon's EventMouseDown does
+    protected override void OnPointerPressed(PointerPressedEventArgs e)
+    {
+        base.OnPointerPressed(e);
+        if (e.Handled || !e.GetCurrentPoint(this).Properties.IsLeftButtonPressed) return;
+        int row = HotRow(e.GetPosition(this));
+        if (row < 0) return;
+        e.Handled = true;
+        Change(row);
     }
 
     /// <summary>The label and value column widths for a list whose widest label and value are
@@ -181,13 +235,15 @@ public sealed class SummaryList : Panel
         var (lw, _) = Split(_label, _value, final.Width, margin);
         double x = lw + LabelGap, vw = Math.Max(0, final.Width - x - margin);
         double rx = x + Math.Min(vw, _value);   // the ruler right after the widest value, in the margin
+        _hotLeft = x;
+        _hotRight = rx + ruler;
         for (int i = 0; i < Children.Count; i++)
         {
             double y = i / Cells * _row;
             Children[i].Arrange((i % Cells) switch
             {
                 0 => new Rect(0, y, lw, _row),
-                1 => new Rect(x, y, vw, _row),
+                1 => new Rect(x, y, Math.Min(vw, _value), _row),   // no wider than the widest value: its tint meets the ruler
                 _ => new Rect(rx, y, ruler, _row),
             });
         }

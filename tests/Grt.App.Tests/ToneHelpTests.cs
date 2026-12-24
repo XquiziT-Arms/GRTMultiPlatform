@@ -35,7 +35,7 @@ public sealed class ToneHelpTests
         Assert.Null(plain.ToneHelp);
         Assert.Equal(plain.Tip, plain.HelpText);   // a plain row: its tip alone, as before
 
-        var muted = Field(doc, "projectile", "gpressure");
+        var muted = Field(doc, "caliber", "ps");
         var raised = new List<string?>();
         muted.PropertyChanged += (_, e) => raised.Add(e.PropertyName);
         muted.IsMuted = true;
