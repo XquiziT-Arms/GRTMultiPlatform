@@ -9,15 +9,15 @@
 # 1200-R and 2400 are not in the book; base and names from bnp1-extra-powders.csv.
 maker,powder,vivacity,ref_bar
 Alliant,1200-R,63.81,2500
-Alliant,2000-MR,47.31,2500
+Alliant,2000-MR,47.30,2500
 Alliant,2400,106.86,2500
 Alliant,AR Comp,55.15,2500
 Alliant,RL 15,49.56,2500
 Alliant,RL 15.5,50.94,2500
-Alliant,RL 16,44.78,2500
+Alliant,RL 16,44.79,2500
 Alliant,RL 17,42.78,2500
 Alliant,RL 19,38.73,2500
 Alliant,RL 22,37.08,2500
 Alliant,RL 23,38.09,2500
-Alliant,RL 26,35.47,2500
+Alliant,RL 26,35.46,2500
 Alliant,RL10X,60.14,2500

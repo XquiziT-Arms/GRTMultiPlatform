@@ -9,12 +9,12 @@
 # S040-01 is not in the book; base and names from bnp1-extra-powders.csv.
 maker,powder,vivacity,ref_bar
 Lovex,D063,78.21,2500
-Lovex,D073.4,54.52,2500
+Lovex,D073.4,54.51,2500
 Lovex,D073.5,53.93,2500
 Lovex,D073.6,49.89,2500
-Lovex,S040-01,150.84,2500
-Lovex,S053,103.19,2500
-Lovex,S060,65.76,2500
+Lovex,S040-01,150.83,2500
+Lovex,S053,103.18,2500
+Lovex,S060,65.75,2500
 Lovex,S062,51.72,2500
 Lovex,S065,49.11,2500
 Lovex,S070,40.92,2500
