@@ -36,6 +36,9 @@
       <Setter Property="BorderBrush" Value="{DynamicResource GrtDanger}" />
       <Setter Property="BorderThickness" Value="2" />
     </Style>
+    <Style Selector="Image.up">
+      <Setter Property="RenderTransform" Value="rotate(180deg)" />
+    </Style>
     <Style Selector="Image.pen">
       <Setter Property="Source" Value="/Assets/Icons/icn_pen_narrow_8x16.png" />
       <Setter Property="Width" Value="8" />
@@ -81,16 +84,14 @@
         <TextBox AutomationProperties.Name="{l:Str Picker_Col_Name}" x:Name="TitleBox" IsReadOnly="{Binding !CanEdit}" FontWeight="Bold"
                  MinWidth="160" VerticalAlignment="Center" />
         <CheckBox Content="{l:Str Appendix_ShowInReport}" IsChecked="{Binding ShowInReport}" />
-        <StackPanel Orientation="Horizontal" Spacing="2" VerticalAlignment="Center">
-          <Button x:Name="FoldAllButton" Padding="6,3" MinWidth="0" Command="{Binding FoldAllCommand}"
-                  ToolTip.Tip="{l:Str Meas_FoldAll}" AutomationProperties.Name="{l:Str Meas_FoldAll}">
-            <Image Source="/Assets/Icons/icnPfeilR.png" Width="16" Height="16" />
-          </Button>
-          <Button x:Name="UnfoldAllButton" Padding="6,3" MinWidth="0" Command="{Binding UnfoldAllCommand}"
-                  ToolTip.Tip="{l:Str Meas_UnfoldAll}" AutomationProperties.Name="{l:Str Meas_UnfoldAll}">
-            <Image Source="/Assets/Icons/icnPfeilB.png" Width="16" Height="16" />
-          </Button>
-        </StackPanel>
+        <!-- one button, as each charge's arrow: the arrow points the way the lines go (down = expand, up = collapse) -->
+        <Button x:Name="ToggleAllButton" Padding="6,3" MinWidth="0" VerticalAlignment="Center" Command="{Binding ToggleAllCommand}"
+                ToolTip.Tip="{Binding ToggleAllTip}" AutomationProperties.Name="{Binding ToggleAllTip}">
+          <Panel Width="16" Height="16">
+            <Image Source="/Assets/Icons/icnPfeilB.png" IsVisible="{Binding AllCollapsed}" />
+            <Image Classes="up" Source="/Assets/Icons/icnPfeilB.png" IsVisible="{Binding !AllCollapsed}" />
+          </Panel>
+        </Button>
       </StackPanel>
     </Border>
     <TabControl x:Name="SubTabs" Padding="0">
@@ -140,8 +141,9 @@
                         <Button Classes="flat icon" IsVisible="{Binding HasToggle}" HorizontalAlignment="Center" ToolTip.Tip="{Binding ToggleTip}"
                                 Command="{Binding #Table.((vm:MeasurementTabViewModel)DataContext).ToggleCommand}" CommandParameter="{Binding}">
                           <Panel Width="16" Height="16">
-                            <Image Classes="down" Source="/Assets/Icons/icnPfeilB.png" IsVisible="{Binding IsExpanded}" />
-                            <Image Classes="right" Source="/Assets/Icons/icnPfeilR.png" IsVisible="{Binding !IsExpanded}" />
+                            <!-- the way the lines will go: down = expand, up = collapse -->
+                            <Image Classes="down" Source="/Assets/Icons/icnPfeilB.png" IsVisible="{Binding !IsExpanded}" />
+                            <Image Classes="up" Source="/Assets/Icons/icnPfeilB.png" IsVisible="{Binding IsExpanded}" />
                           </Panel>
                         </Button>
                       </Border>

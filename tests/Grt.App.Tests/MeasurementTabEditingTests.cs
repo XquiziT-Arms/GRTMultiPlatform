@@ -827,15 +827,15 @@ public class MeasurementTabEditingTests
     }
 
     [SampleFact]
-    public void FoldAll_UnfoldAll_EveryCharge_OneUndoStepEach()
+    public void CollapseAll_ExpandAll_EveryCharge_OneUndoStepEach()
     {
         var before = _vm.Rows.ToList();
         _vm.ToggleCommand.Execute(Charge(1));   // a mix
-        _vm.FoldAllCommand.Execute(null);
+        _vm.CollapseAllCommand.Execute(null);
         Assert.Equal([MeasurementRowKind.Header, MeasurementRowKind.Charge, MeasurementRowKind.Charge, MeasurementRowKind.Charge],
             _vm.Rows.Select(r => r.Kind));
         Assert.All(Stored.Charges, c => Assert.True(c.Folded));
-        _vm.UnfoldAllCommand.Execute(null);
+        _vm.ExpandAllCommand.Execute(null);
         Assert.Equal(before, _vm.Rows);
         Assert.All(Stored.Charges, c => Assert.False(c.Folded));
 
@@ -845,14 +845,31 @@ public class MeasurementTabEditingTests
         Assert.Equal(4, _vm.Rows.Count);
     }
 
+    // one button: while any charge is open it collapses them all, when all are collapsed it expands them
     [SampleFact]
-    public void FoldAll_NothingToDo_NoUndoStep_LockedOnlyTheView()
+    public void ToggleAll_CollapsesWhileAnyIsOpen_ThenExpands()
     {
-        _vm.UnfoldAllCommand.Execute(null);
+        Assert.False(_vm.AllCollapsed);
+        Assert.Equal(Strings.Get("Meas_CollapseAll"), _vm.ToggleAllTip);
+        _vm.ToggleCommand.Execute(Charge(1));   // a mix: still "collapse all"
+        Assert.False(_vm.AllCollapsed);
+        _vm.ToggleAllCommand.Execute(null);
+        Assert.True(_vm.AllCollapsed);
+        Assert.All(Stored.Charges, c => Assert.True(c.Folded));
+        Assert.Equal(Strings.Get("Meas_ExpandAll"), _vm.ToggleAllTip);
+        _vm.ToggleAllCommand.Execute(null);
+        Assert.False(_vm.AllCollapsed);
+        Assert.All(Stored.Charges, c => Assert.False(c.Folded));
+    }
+
+    [SampleFact]
+    public void CollapseAll_NothingToDo_NoUndoStep_LockedOnlyTheView()
+    {
+        _vm.ExpandAllCommand.Execute(null);
         Assert.False(_doc.CanUndo);
         _doc.Locked = true;
         _vm.Refresh();
-        _vm.FoldAllCommand.Execute(null);
+        _vm.CollapseAllCommand.Execute(null);
         Assert.Equal(4, _vm.Rows.Count);
         _vm.Refresh();
         Assert.Equal(4, _vm.Rows.Count);   // kept

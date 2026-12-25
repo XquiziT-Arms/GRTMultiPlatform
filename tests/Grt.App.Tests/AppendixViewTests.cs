@@ -607,7 +607,8 @@ public sealed class AppendixViewTests : IDisposable
 
         var charge = RowOf(m.Rows[1]);
         Assert.Single(Images(charge, "table"));
-        Assert.Single(Images(charge, "down"));
+        Assert.Single(Images(charge, "up"));     // an open charge: its arrow points up, the way Collapse goes
+        Assert.Empty(Images(charge, "down"));
         Assert.Equal(3, Images(charge, "pen").Count());   // name, mass, note
         var shot = RowOf(m.Rows[2]);
         Assert.Equal(3, Images(shot, "pen").Count());     // velocity, pressure, note
@@ -928,7 +929,7 @@ public sealed class AppendixViewTests : IDisposable
     }
 
     [SampleAvaloniaFact]
-    public void MeasurementLine_ShiftClick_SelectsTheRange_FoldButtonsFoldAll()
+    public void MeasurementLine_ShiftClick_SelectsTheRange_OneButtonExpandsOrCollapsesAll()
     {
         OpenMeasurement();
         var m = (MeasurementTabViewModel)_vm.Selected!.AppendixTabs[0];
@@ -950,14 +951,22 @@ public sealed class AppendixViewTests : IDisposable
         Assert.Null(OpenBox);
         Assert.Equal(3, m.Selection.Count);
 
-        var fold = view.FindControl<Button>("FoldAllButton")!;
-        Assert.Equal(Strings.Get("Meas_FoldAll"), ToolTip.GetTip(fold));
-        Click(fold);
+        // one Expand/Collapse button: collapses all while any charge is open, then expands them all
+        var all = view.FindControl<Button>("ToggleAllButton")!;
+        bool Arrow(string name) => all.GetVisualDescendants<Image>().Any(i => i.IsEffectivelyVisible && i.Classes.Contains(name));
+        Assert.Equal(Strings.Get("Meas_CollapseAll"), ToolTip.GetTip(all));
+        Assert.True(Arrow("up"));
+        Click(all);
         Pump();
         Assert.All(m.Rows.Skip(1), r => Assert.True(r.IsCharge && !r.IsExpanded));
-        Click(view.FindControl<Button>("UnfoldAllButton")!);
+        Assert.Equal(Strings.Get("Meas_ExpandAll"), ToolTip.GetTip(all));
+        Assert.False(Arrow("up"));
+        var charge = view.GetVisualDescendants<Grid>().First(g => g.Classes.Contains("row") && Equals(g.DataContext, m.Rows[1]));
+        Assert.Single(charge.GetVisualDescendants<Image>(), i => i.IsEffectivelyVisible && i.Classes.Contains("down"));
+        Click(all);
         Pump();
         Assert.Contains(m.Rows, r => r.IsShot);
+        Assert.Equal(Strings.Get("Meas_CollapseAll"), ToolTip.GetTip(all));
     }
 
     // (a screenshot of GRT): the first click selects the whole line (blue), the second opens the cell (the

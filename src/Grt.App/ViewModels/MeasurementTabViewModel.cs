@@ -152,6 +152,8 @@ public sealed partial class MeasurementTabViewModel : AppendixTabViewModel
     // differ, and the extra ones added or removed there. A change of most lines (units, a sort) is one reset.
     void Show(List<MeasurementRow> rows)
     {
+        OnPropertyChanged(nameof(AllCollapsed));
+        OnPropertyChanged(nameof(ToggleAllTip));
         var old = _rows;
         int head = 0, tail = 0;
         while (head < old.Count && head < rows.Count && old[head].Equals(rows[head])) head++;
@@ -521,8 +523,14 @@ public sealed partial class MeasurementTabViewModel : AppendixTabViewModel
         }
     }
 
-    [RelayCommand] void FoldAll() => SetAllFolded(true);
-    [RelayCommand] void UnfoldAll() => SetAllFolded(false);
+    [RelayCommand] void CollapseAll() => SetAllFolded(true);
+    [RelayCommand] void ExpandAll() => SetAllFolded(false);
+
+    /// <summary>Every charge is collapsed: the one button next to "Show in report" then expands them all, otherwise it
+    /// collapses them all, as each charge's own arrow does.</summary>
+    public bool AllCollapsed => _folded.Count > 0 && _folded.All(f => f);
+    public string ToggleAllTip => Strings.Get(AllCollapsed ? "Meas_ExpandAll" : "Meas_CollapseAll");
+    [RelayCommand] void ToggleAll() => SetAllFolded(!AllCollapsed);
 
     // Every charge of the tab in one undo step; a locked file only changes the view
     void SetAllFolded(bool fold)
