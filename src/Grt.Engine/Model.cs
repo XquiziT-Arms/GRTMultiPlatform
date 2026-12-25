@@ -102,6 +102,7 @@ public sealed class Propellant
 
     public void AutoCompute_zb()
     {
+        zb = 0;   // GRT starts the search from 0 each time, so a reused propellant never keeps an older, larger zb
         z1 = Math.Min(0.99, z1);
         if (z1 > 0)
         {
@@ -229,6 +230,10 @@ public sealed class Result
     public bool PropellantChargeTooHigh, PropellantChargeTooSmall, pLossFullBeforeMuzzle;
     /// <summary>GRT's inspector warning "Guided seating depth of the bullet too small!" (gdepthc &lt; Dbul/3).</summary>
     public bool GuidedSeatingDepthTooSmall;
+    /// <summary>GRT's other notes for the user on a valid result: friction energy below zero (GRT's error note), a shot
+    /// shell (experimental), a compressed charge (load ratio over 1.03), a fill that can't be done (1.15 or more) and
+    /// under 85 % of the powder burnt (not for shot shells). They don't change the numbers.</summary>
+    public bool FrictionTooLow, ShotShell, CompressedCharge, ImpossibleFill, PoorBurn;
     /// <summary>GRT's "Load ratio": propellant bulk volume over the seated case volume (W.Lv); 1 = full.</summary>
     public double LoadRatio;
     /// <summary>Copies of the leaks without an error, Index = place in the group; fn_pLoss sets their XsTime/XeTime (ms).</summary>

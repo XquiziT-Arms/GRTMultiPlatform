@@ -89,9 +89,10 @@ public class ObtToolTests
         Assert.Equal(GrtLoad.Val(Input(load, "Ba")), c.Ba0);
     }
 
+    /// <summary>−12 % made this load "charge too small" from 1.1.34 (no result, as Gordon's), so the slow side is −5 %.</summary>
     [SampleTheory]
     [InlineData(0.05)]
-    [InlineData(-0.12)]
+    [InlineData(-0.05)]
     [InlineData(0)]
     public void Calibrate_BothDirections(double factor)
     {

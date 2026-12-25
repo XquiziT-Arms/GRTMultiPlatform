@@ -85,7 +85,7 @@ public sealed record PowderSearchReport(SynthReportHeader Header, IReadOnlyList<
                 case PressureLevel.OverMax: notes.Add(Strings.Get("SynthRep_OverMax")); danger = true; break;
                 case PressureLevel.NearMax: notes.Add(Strings.Get("SynthRep_NearMax")); break;
             }
-            if (r.LoadRatio > 1.05) notes.Add(Strings.Get("SynthRep_Press"));
+            if (r.LoadRatio > 1.03) notes.Add(Strings.Get("SynthRep_Press"));
             if (bltInvalid) notes.Add(Strings.Get("Synth_BltInvalid"));
             if (arrow) notes.Add(Strings.Get("SynthRep_OutOfSpec"));
         }

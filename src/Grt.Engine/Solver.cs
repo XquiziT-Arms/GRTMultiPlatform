@@ -169,9 +169,11 @@ public sealed class Solver
         // GRT's inspector note; set before the invalid-data return (GRT's notes also cover sebert < 0)
         R.GuidedSeatingDepthTooSmall = Geometry.GuidedSeatingDepthTooSmall(
             Geometry.GuidedSeatingDepth(W.gdepth, W.gtailtype, W.gtailh), W.Dbul);
-        R.invalidData = R.Points.Count == 0 || R.PointIdxBurnout < 0 || R.PointIdxPmax < 0
+        // GRT: a charge too small or too high gives no result, and an invalid run reports no peak (PointIdxPmax -1)
+        R.invalidData = R.PropellantChargeTooSmall || R.PropellantChargeTooHigh
+                        || R.Points.Count == 0 || R.PointIdxBurnout < 0 || R.PointIdxPmax < 0
                         || R.invalidPropellant || W.sebert < 0;
-        if (R.invalidData) return;
+        if (R.invalidData) { R.PointIdxPmax = -1; return; }
 
         var last = R.Points[^1];
         R.BurnoutInBarrel = R.PointIdxBurnout < R.Points.Count - 1 && !R.pLossFullBeforeMuzzle;
@@ -189,6 +191,13 @@ public sealed class Solver
         if (!R.Points.All(pt => double.IsFinite(pt.velocity) && double.IsFinite(pt.pressure))
             || !double.IsFinite(R.MuzzleEnergy) || !double.IsFinite(R.MaxPressure)) { R.invalidData = true; return; }
         Summarize(R, W, P.k, W.mc, W.Vr + W.Vb, S.HalfNodes);
+        if (R.invalidData) return;
+        // GRT's notes for the user on a valid result (its InspectorNotes): numbers stay, the app words them
+        R.FrictionTooLow = R.MuzzleEfriction < 0;   // GRT: Efriction < -EfrictionInternal(1)
+        R.ShotShell = W.isShotShell;
+        R.CompressedCharge = W.Lv > 1.03;
+        R.ImpossibleFill = !(W.Lv < 1.15);
+        R.PoorBurn = !W.isShotShell && R.z < 0.85;
     }
 
     /// <summary>The values both models derive from a finished run: IPSC/MIP factors, muzzle RPM, the 10 %-of-peak

@@ -105,6 +105,32 @@ public class FieldViewModelTests
         Assert.Equal(value, doc.GetNumber("caliber", "sebert"), 1e-12);
     }
 
+    /// <summary>GRT's own input limits on typed values (in the file unit): barrel at most 2 m, twist 0 or more, Ba
+    /// 0.1–15, k 1.0001–1.5, powder temperature −20–60 °C. A value outside is refused; the load keeps its last good one.</summary>
+    [SampleTheory]
+    [InlineData("gun", "xe", "2001", false)]
+    [InlineData("gun", "xe", "2000", true)]
+    [InlineData("gun", "twistlen", "-1", false)]
+    [InlineData("gun", "twistlen", "0", true)]
+    [InlineData("propellant", "Ba", "0.09", false)]
+    [InlineData("propellant", "Ba", "15.1", false)]
+    [InlineData("propellant", "Ba", "0.5", true)]
+    [InlineData("propellant", "k", "1", false)]
+    [InlineData("propellant", "k", "1.6", false)]
+    [InlineData("propellant", "k", "1.23", true)]
+    [InlineData("propellant", "pt", "-21", false)]
+    [InlineData("propellant", "pt", "61", false)]
+    [InlineData("propellant", "pt", "-20", true)]
+    public void GrtInputLimits_RefuseTypedValuesOutside(string section, string name, string text, bool ok)
+    {
+        var (doc, vm) = Field(section, name);
+        var before = doc.Get(section, name);
+        vm.Text = text;
+        Assert.Equal(!ok, vm.IsInvalid);
+        if (ok) Assert.Equal(double.Parse(text, System.Globalization.CultureInfo.InvariantCulture), doc.GetNumber(section, name), 1e-9);
+        else Assert.Equal(before, doc.Get(section, name));
+    }
+
     /// <summary>GRT's solver reads every input but mp in its fixed unit whatever the attribute says (a foreign
     /// file's casevol unit="grain H2O" is cm³ to it), so the box shows that number, and the results match it.</summary>
     [Fact]

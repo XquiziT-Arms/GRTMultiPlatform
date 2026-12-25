@@ -110,6 +110,11 @@ Green: user verified</value></data>
   <data name="Flag_SpeedAhead" xml:space="preserve"><value>Your rifle is {0} {1} ({2} %) faster than the model at {3} {4}, the charges of your measured strings, so the real pressure is likely higher than shown. Calibrate the powder before you trust this figure.</value></data>
   <data name="Flag_NoBurnoutInBarrel" xml:space="preserve"><value>The propellant does not burn out in the barrel.</value></data>
   <data name="Flag_GuidedSeatingDepthTooSmall" xml:space="preserve"><value>The bullet sits too shallow in the case to be guided!</value></data>
+  <data name="Flag_FrictionTooLow" xml:space="preserve"><value>The friction energy comes out below zero, so these inputs don't fit together. Check the bullet, barrel and powder data.</value></data>
+  <data name="Flag_ShotShell" xml:space="preserve"><value>Shot shell loads are experimental in this model. Use these results with care.</value></data>
+  <data name="Flag_CompressedCharge" xml:space="preserve"><value>Compressed charge: the load ratio is over 103 %.</value></data>
+  <data name="Flag_ImpossibleFill" xml:space="preserve"><value>A load ratio of 115 % or more will hardly fit in the case.</value></data>
+  <data name="Flag_PoorBurn" xml:space="preserve"><value>Less than 85 % of the powder burns before the bullet leaves the barrel.</value></data>
   <data name="Ladder_Invalid" xml:space="preserve"><value>invalid</value></data>
   <data name="Ladder_Load" xml:space="preserve"><value>Load</value></data>
   <data name="Ladder_Step" xml:space="preserve"><value>Step</value></data>

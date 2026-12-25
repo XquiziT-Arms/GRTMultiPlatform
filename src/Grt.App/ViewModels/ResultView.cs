@@ -185,7 +185,9 @@ public static class ResultView
 
     /// <summary>Every set validity flag (errors first), as text, plus GRT's warning when the peak pressure
     /// is near or over maxAllowedPressure (see Level). ThruPressureMax is not a warning: it only says the
-    /// propellant was still burning at peak pressure. Last, GRT's inspector note on a too short guided seating depth.</summary>
+    /// propellant was still burning at peak pressure. Then GRT's other notes on a valid result, in GMP's words (friction
+    /// energy below zero, under 85 % burnt, load ratio over 103 % and 115 % or more, shot shell) and last its note on a
+    /// too short guided seating depth.</summary>
     public static IReadOnlyList<string> Messages(Result r, double maxAllowedPressure = 0)
     {
         var keys = new List<string>();
@@ -194,6 +196,7 @@ public static class ResultView
         if (r.invalidPropellant) keys.Add("Flag_invalidPropellant");
         if (r.PropellantChargeTooHigh) keys.Add("Flag_PropellantChargeTooHigh");
         if (r.PropellantChargeTooSmall) keys.Add("Flag_PropellantChargeTooSmall");
+        if (r.FrictionTooLow) keys.Add("Flag_FrictionTooLow");   // an error in GRT's notes; the numbers stay
         switch (Level(r, maxAllowedPressure))
         {
             case PressureLevel.OverMax: keys.Add("Flag_PressureOverMax"); break;
@@ -201,6 +204,10 @@ public static class ResultView
         }
         if (r.Bnp1FastPowder) keys.Add("Flag_Bnp1FastPowder");
         if (HasNumbers(r) && !r.BurnoutInBarrel) keys.Add("Flag_NoBurnoutInBarrel");
+        if (r.PoorBurn) keys.Add("Flag_PoorBurn");
+        if (r.CompressedCharge) keys.Add("Flag_CompressedCharge");
+        if (r.ImpossibleFill) keys.Add("Flag_ImpossibleFill");
+        if (r.ShotShell) keys.Add("Flag_ShotShell");
         if (r.GuidedSeatingDepthTooSmall) keys.Add("Flag_GuidedSeatingDepthTooSmall");   // GRT's inspector note
         return keys.Select(Strings.Get).ToList();
     }

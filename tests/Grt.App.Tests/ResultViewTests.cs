@@ -187,6 +187,19 @@ public class ResultViewTests
         Assert.Equal(new[] { Strings.Get("Flag_invalidData"), "The bullet sits too shallow in the case to be guided!" }, ResultView.Messages(r));
     }
 
+    /// <summary>GRT's other notes on a valid result, in GMP's words: friction with the errors, the rest after the
+    /// burnout line, both load-ratio notes as GRT shows them; the numbers stay.</summary>
+    [Fact]
+    public void GrtNotes_InGmpsWords_KeepNumbers()
+    {
+        var r = new Result { MaxPressure = 1234, FrictionTooLow = true, PoorBurn = true, CompressedCharge = true,
+            ImpossibleFill = true, ShotShell = true, GuidedSeatingDepthTooSmall = true };
+        Assert.True(ResultView.HasNumbers(r));
+        Assert.Equal(new[] { "Flag_FrictionTooLow", "Flag_NoBurnoutInBarrel", "Flag_PoorBurn", "Flag_CompressedCharge",
+            "Flag_ImpossibleFill", "Flag_ShotShell", "Flag_GuidedSeatingDepthTooSmall" }.Select(Strings.Get), ResultView.Messages(r));
+        Assert.Equal("Compressed charge: the load ratio is over 103 %.", Strings.Get("Flag_CompressedCharge"));
+    }
+
     [Fact]
     public void PressureUnderTheMax_NoWarning_EvenThroughPressureMax()
     {

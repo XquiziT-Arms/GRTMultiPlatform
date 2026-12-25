@@ -91,7 +91,9 @@ public static class FieldCatalog
         ]) { NameFields = ["CaliberName"] },
         new("gun", "Group_gun", null,
         [
-            T("gun", "GunName"), Q("gun", "xe", Quantity.Length, "mm"), Q("gun", "twistlen", Quantity.Length, "mm"),
+            // Typed-value limits (Min/Max, in the file unit) follow GRT's own input limits: barrel at most 2 m, twist
+            // 0 or more, Ba 0.1–15, k 1.0001–1.5, powder temperature −20–60 °C. Values already in a file are kept.
+            T("gun", "GunName"), Q("gun", "xe", Quantity.Length, "mm") with { Max = 2000 }, Q("gun", "twistlen", Quantity.Length, "mm") with { Min = 0 },
             Q("gun", "mgun", Quantity.GunMass, "kg"),
             Q("gun", "gjump", Quantity.Length, "mm"),
             // GMP's own: the load's barrel round count and tuner setting; the gun database leaves them out
@@ -114,12 +116,12 @@ public static class FieldCatalog
         new("propellant", "Group_propellant", "propellant",
         [
             T("propellant", "mname"), T("propellant", "pname"), T("propellant", "lotid"),
-            N("propellant", "Ba", decimals: ConstantDecimals), N("propellant", "Qex", "kJ/kg"), N("propellant", "k", decimals: ConstantDecimals),
+            N("propellant", "Ba", decimals: ConstantDecimals) with { Min = 0.1, Max = 15 }, N("propellant", "Qex", "kJ/kg"), N("propellant", "k", decimals: ConstantDecimals) with { Min = 1.0001, Max = 1.5 },
             N("propellant", "a0", decimals: ConstantDecimals), N("propellant", "a1"),
             N("propellant", "z1", decimals: ConstantDecimals), N("propellant", "z2", decimals: ConstantDecimals),
             N("propellant", "pn") with { Standard = 1 },   // GMP's own: pressure exponent
             N("propellant", "eta", "cm3/kg"), Q("propellant", "pc", Quantity.Density, "kg/m3"), Q("propellant", "pcd", Quantity.Density, "kg/m3"),
-            Q("propellant", "pt", Quantity.Temperature, "Cel") with { Tone = FieldTone.Good }, N("propellant", "tcc") with { Standard = Solver.DefaultTcc },
+            Q("propellant", "pt", Quantity.Temperature, "Cel") with { Tone = FieldTone.Good, Min = -20, Max = 60 }, N("propellant", "tcc") with { Standard = Solver.DefaultTcc },
             N("propellant", "tch") with { Standard = Solver.DefaultTch },
             Q("propellant", "mc", Quantity.Mass, "g") with { KeepsGrainZeros = true }, LadderCount,
             Q("propellant", "laddermc", Quantity.Mass, "g") with { KeepsGrainZeros = true },
