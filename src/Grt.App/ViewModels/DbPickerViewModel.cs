@@ -1169,14 +1169,40 @@ public sealed partial class DbPickerViewModel : ObservableObject
     [RelayCommand(CanExecute = nameof(CanWrite))]
     Task ImportAsync() => Guard(async () =>
     {
-        bool bullets = _table == "projectile";
-        var paths = await _dialogs!.OpenUserFilesAsync(bullets);
-        var lists = bullets ? paths.Where(QuickLoadBullets.IsBulletList).ToList() : [];
+        bool bullets = _table == "projectile", calibers = _table == "caliber";
+        var paths = await _dialogs!.OpenUserFilesAsync(bullets, calibers);
+        var lists = bullets ? paths.Where(QuickLoadBullets.IsBulletList).ToList()
+            : calibers ? paths.Where(QuickLoadCalibers.IsCaliberList).ToList() : [];
         await ImportFiles(_dialogs!, paths.Except(lists).ToList(), path => _user!.Import(path, takenKeys: GrtKeys));
+        if (lists.Count > 0)   // The note on imported data comes first, as in Gordon's
+            await _dialogs!.ShowAlertAsync(Strings.Get("QlImport_Title"),
+                Strings.Get("QlImport_Intro") + "\n\n" + Strings.Get("QlImport_Units"), Strings.Get("Ok"));
         foreach (var path in lists)
-            if (!await ImportBulletList(path)) break;   // Cancel ends the import
+            if (!await (bullets ? ImportBulletList(path) : ImportCaliberList(path))) break;   // Cancel ends the import
         return null;
     });
+
+    /// <summary>A QuickLOAD caliber list: its calibers in a tick list, then the ticked ones into the user's
+    /// entries. One the GMP Database already has by name is shown but not ticked. False when the user cancelled.</summary>
+    async Task<bool> ImportCaliberList(string path)
+    {
+        var items = (_db?.SearchCalibers("", int.MaxValue) ?? []).Where(i => !i.IsUser).ToList();
+        static bool Is(string a, string b) => string.Equals(a.Trim(), b.Trim(), StringComparison.OrdinalIgnoreCase);
+        string? InGmp(string name) => items.FirstOrDefault(i => Is(i.Name, name) || Is(i.LotId, name))?.Name;
+        var taken = items.Select(i => DbEntry.Key("caliber", "", i.Name, "")).ToHashSet();
+        var list = QuickLoadCalibers.Read(path, taken.Contains);
+        var file = Path.GetFileName(path);
+        if (list.Calibers.Count == 0)
+        {
+            await _dialogs!.ShowErrorAsync(Strings.Format("CaliberList_Empty", file));
+            return true;
+        }
+        var vm = new ImportBulletListViewModel(file, list, _user!.Entries("caliber"), InGmp);
+        if (!await _dialogs!.ShowImportBulletListAsync(vm)) return false;
+        var s = _user.Import(vm.Chosen.Select(e => ("caliber", _user.Created(e))).ToList(), "caliber", takenKeys: GrtKeys);
+        await _dialogs.ShowInfoAsync(Strings.Format("UserDb_Imported", s.Added, s.Skipped, s.Renamed));
+        return true;
+    }
 
     /// <summary>A QuickLOAD bullet list: its bullets in a tick list, then the ticked ones into the user's
     /// entries, named with the maker's own product code (no "… CopyN"). False when the user cancelled.</summary>

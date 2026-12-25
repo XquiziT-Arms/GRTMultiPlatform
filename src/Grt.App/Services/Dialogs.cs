@@ -16,7 +16,9 @@ public sealed class Dialogs : IDialogs
     internal static readonly FilePickerFileType GrtLoad = new(Strings.Get("FileType_GrtLoad")) { Patterns = LoadPatterns };
     static readonly FilePickerFileType GrtProject = new(Strings.Get("FileType_GrtProject")) { Patterns = ["*.grtproject"] };
     /// <summary>GRT's Open filter "Compatible Formats": a load or a project.</summary>
-    static readonly FilePickerFileType Compatible = new(Strings.Get("FileType_Compatible")) { Patterns = [.. LoadPatterns, "*.grtproject"] };
+    static readonly FilePickerFileType Compatible = new(Strings.Get("FileType_Compatible")) { Patterns = [.. LoadPatterns, "*.grtproject", "*.dat", "*.DAT"] };
+    /// <summary>A QuickLOAD load, opened as a new load.</summary>
+    static readonly FilePickerFileType QuickLoadLoad = new(Strings.Get("FileType_QuickLoadLoad")) { Patterns = ["*.dat", "*.DAT"] };
     /// <summary>Both cases: Linux pickers match case-sensitively and MagnetoSpeed writes ".CSV".</summary>
     internal static readonly IReadOnlyList<FilePickerFileType> ImportFilter =
     [
@@ -76,6 +78,12 @@ public sealed class Dialogs : IDialogs
     static readonly FilePickerFileType UserFilesOrBulletLists = new(Strings.Get("FileType_UserDbOrBulletList"))
     {
         Patterns = ["*.projectile", "*.xml", "*.bul", "*.BUL"],
+    };
+
+    /// <summary>The Caliber Database's import also takes QuickLOAD caliber lists.</summary>
+    static readonly FilePickerFileType UserFilesOrCaliberLists = new(Strings.Get("FileType_UserDbOrCaliberList"))
+    {
+        Patterns = ["*.caliber", "*.xml", "*.vol", "*.VOL"],
     };
 
     readonly Func<Window> _owner;
@@ -170,7 +178,7 @@ public sealed class Dialogs : IDialogs
         {
             Title = Strings.Plain("Cmd_Open"),
             // All files: a load saved with no extension can still be found and opened
-            FileTypeFilter = [Compatible, GrtLoad, GrtProject, new(Strings.Get("FileType_All")) { Patterns = ["*"] }],
+            FileTypeFilter = [Compatible, GrtLoad, GrtProject, QuickLoadLoad, new(Strings.Get("FileType_All")) { Patterns = ["*"] }],
             SuggestedStartLocation = await Folder(storage, startFolder),
             AllowMultiple = many,
         });
@@ -1033,12 +1041,13 @@ public sealed class Dialogs : IDialogs
     public Task EditPageAsync(PageEditViewModel editor) =>
         new PageEditWindow { DataContext = editor }.ShowDialog<bool>(Top());
 
-    public async Task<IReadOnlyList<string>> OpenUserFilesAsync(bool bulletLists = false)
+    public async Task<IReadOnlyList<string>> OpenUserFilesAsync(bool bulletLists = false, bool caliberLists = false)
     {
         var files = await Top().StorageProvider.OpenFilePickerAsync(new FilePickerOpenOptions
         {
             Title = Strings.Plain("Picker_Import"),
-            FileTypeFilter = bulletLists ? [UserFilesOrBulletLists, UserFiles] : [UserFiles],
+            FileTypeFilter = bulletLists ? [UserFilesOrBulletLists, UserFiles]
+                : caliberLists ? [UserFilesOrCaliberLists, UserFiles] : [UserFiles],
             AllowMultiple = true,   // Ctrl/Shift-click (Cmd on macOS) picks several files at once
         });
         return files.Select(f => f.TryGetLocalPath()).OfType<string>().ToList();

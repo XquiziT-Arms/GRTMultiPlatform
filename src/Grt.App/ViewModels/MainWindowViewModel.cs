@@ -565,7 +565,7 @@ public sealed partial class MainWindowViewModel : ObservableObject, IDisposable
 
     /// <summary>The loads and projects among files dragged from a file manager (other files are not ours).</summary>
     public static IReadOnlyList<string> Openable(IEnumerable<string> paths) => paths
-        .Where(p => GrtLoadFile.IsLoadPath(p) || IsProject(p)).ToList();
+        .Where(p => GrtLoadFile.IsLoadPath(p) || IsProject(p) || QuickLoadLoads.IsLoadFile(p)).ToList();
 
     /// <summary>Files dropped on the window open like File ▸ Open, in order; other files are left alone.</summary>
     public Task OpenDroppedAsync(IEnumerable<string> paths) => OpenPathsAsync(Openable(paths));
@@ -592,6 +592,7 @@ public sealed partial class MainWindowViewModel : ObservableObject, IDisposable
     /// <paramref name="opened"/>.</summary>
     async Task<LoadDocument?> OpenPathAsync(string path, List<(MainWindowViewModel Window, LoadDocument Doc)> opened)
     {
+        if (QuickLoadLoads.IsLoadFile(path)) return await ImportQuickLoadAsync(path, opened);
         if (!IsProject(path)) return await OpenFileAsync(path, remember: true, opened);
         await OpenProjectFileAsync(path, opened);
         return null;

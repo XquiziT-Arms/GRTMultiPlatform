@@ -206,9 +206,11 @@ public sealed class FakeDialogs : IDialogs
     /// <summary>Several files picked in one import dialog; when empty, UserFileOpens gives one file.</summary>
     public Queue<string[]> UserFilesOpens { get; } = new();
     public List<bool> UserFilesBulletLists { get; } = new();
-    public Task<IReadOnlyList<string>> OpenUserFilesAsync(bool bulletLists = false)
+    public List<bool> UserFilesCaliberLists { get; } = new();
+    public Task<IReadOnlyList<string>> OpenUserFilesAsync(bool bulletLists = false, bool caliberLists = false)
     {
         UserFilesBulletLists.Add(bulletLists);
+        UserFilesCaliberLists.Add(caliberLists);
         return Task.FromResult<IReadOnlyList<string>>(UserFilesOpens.Count > 0 ? UserFilesOpens.Dequeue()
             : UserFileOpens.Count > 0 && UserFileOpens.Dequeue() is { } one ? [one] : []);
     }

@@ -331,6 +331,18 @@ public static class QuickLoadBullets
         return (fileMaker, name);
     }
 
+    /// <summary>A QuickLOAD bullet name's maker and name (".264, 140, Hornady BTHP 26335" → Hornady, "BTHP 26335"): the
+    /// caliber and weight come off its front; the maker is a known maker it begins with, else its first word (Gordon's).</summary>
+    public static (string Maker, string Name) NameOf(string text, IEnumerable<string>? makers = null)
+    {
+        var name = Collapse(text.Trim().TrimEnd(','));
+        if (Prefix.Match(name) is { Success: true } m) name = Collapse(m.Groups["rest"].Value.Trim());
+        var known = (makers ?? []).Where(k => !string.IsNullOrWhiteSpace(k)).OrderByDescending(k => k.Length).ToList();
+        int space = name.IndexOf(' ');
+        var first = space > 0 ? name[..space].Trim(',') : name;
+        return MakerOf(name, first, known) is var (maker, rest) && rest.Length > 0 ? (maker, rest) : (first, name);
+    }
+
     /// <summary>The file's maker: the GMP Database maker of the same letters ("sellier_bellot.bul" → "Sellier-Bellot"),
     /// else the file name with spaces for underscores and a capital first letter (Gordon's: "berger.bul" → "Berger").</summary>
     public static string FileMaker(string fileName, IEnumerable<string> makers)

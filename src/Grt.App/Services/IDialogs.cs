@@ -216,7 +216,7 @@ public interface IDialogs
     /// <summary>The report page editor, modal over the report window.</summary>
     Task EditPageAsync(PageEditViewModel editor);
     /// <summary>The GRT user files to import (several may be picked); empty when canceled.</summary>
-    Task<IReadOnlyList<string>> OpenUserFilesAsync(bool bulletLists = false);
+    Task<IReadOnlyList<string>> OpenUserFilesAsync(bool bulletLists = false, bool caliberLists = false);
     /// <summary>Where to export the <paramref name="table"/> entries, or null when canceled; <paramref name="title"/> is
     /// the window's, "Export all your own entries…" when not given.</summary>
     Task<string?> SaveUserFileAsync(string table, string suggestedName, string? title = null);

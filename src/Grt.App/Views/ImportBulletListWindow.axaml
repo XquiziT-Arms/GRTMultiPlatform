@@ -5,10 +5,10 @@
         xmlns:vm="using:Grt.App.ViewModels"
         x:Class="Grt.App.Views.ImportBulletListWindow"
         x:DataType="vm:ImportBulletListViewModel"
-        Title="{l:Str BulletList_Title}" Width="{l:Scaled 980}" Height="{l:Scaled 600}" WindowStartupLocation="CenterOwner">
+        Title="{Binding Title}" Width="{l:Scaled 980}" Height="{l:Scaled 600}" WindowStartupLocation="CenterOwner">
   <DockPanel Margin="10">
     <TextBlock DockPanel.Dock="Top" Text="{Binding From}" TextWrapping="Wrap" FontWeight="SemiBold" />
-    <TextBlock DockPanel.Dock="Top" Text="{l:Str BulletList_Descr}" TextWrapping="Wrap" Margin="0,6,0,0" />
+    <TextBlock DockPanel.Dock="Top" Text="{Binding Descr}" TextWrapping="Wrap" Margin="0,6,0,0" />
     <TextBlock DockPanel.Dock="Top" Text="{Binding LeftOut}" IsVisible="{Binding HasLeftOut}" TextWrapping="Wrap" Margin="0,6,0,0" />
     <DockPanel DockPanel.Dock="Bottom" Margin="0,10,0,0">
       <StackPanel Orientation="Horizontal" Spacing="8">
@@ -23,8 +23,8 @@
     </DockPanel>
     <Grid DockPanel.Dock="Top" ColumnDefinitions="32,4*,1*,4*,3*" Margin="0,8,0,2">
       <TextBlock Grid.Column="1" Text="{l:Str BringBack_Name}" FontWeight="SemiBold" />
-      <TextBlock Grid.Column="2" Text="{l:Str BringBack_Caliber}" FontWeight="SemiBold" />
-      <TextBlock Grid.Column="3" Text="{l:Str BulletList_Values}" FontWeight="SemiBold" />
+      <TextBlock Grid.Column="2" Text="{Binding CaliberHeader}" FontWeight="SemiBold" />
+      <TextBlock Grid.Column="3" Text="{Binding ValuesHeader}" FontWeight="SemiBold" />
       <TextBlock Grid.Column="4" Text="{l:Str BringBack_Change}" FontWeight="SemiBold" />
     </Grid>
     <Border BorderBrush="{DynamicResource GrtBorder}" BorderThickness="1">

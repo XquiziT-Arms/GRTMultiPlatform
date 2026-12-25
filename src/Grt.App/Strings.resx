@@ -2026,6 +2026,26 @@ Its files go back to how they were before it.</value></data>
   <data name="BulletList_InYours" xml:space="preserve"><value>Already in your entries</value></data>
   <data name="BulletList_InGmp" xml:space="preserve"><value>In the GMP Database: {0}</value></data>
   <data name="BulletList_Values" xml:space="preserve"><value>∅, weight, length, BC</value></data>
+  <data name="FileType_QuickLoadLoad" xml:space="preserve"><value>QuickLOAD load</value></data>
+  <data name="QlImport_Title" xml:space="preserve"><value>Importing QuickLOAD data</value></data>
+  <data name="QlImport_Intro" xml:space="preserve"><value>Please check what was brought in before you rely on it.</value></data>
+  <data name="QlImport_Units" xml:space="preserve"><value>Units: QuickLOAD files use inches, grains and MPa. GMP converts them to its own units, so small rounding differences can appear. Compare the values with your real ones (case capacity, case length, overall length, seating depth).</value></data>
+  <data name="QlImport_Caliber" xml:space="preserve"><value>Caliber: GMP looks for the caliber by its name in your entries and the GMP Database. If none is found, or the wrong one, pick the caliber again (only its name and bore matter). The file's own case values are kept.</value></data>
+  <data name="QlImport_Powder" xml:space="preserve"><value>Powder: QuickLOAD's powder data doesn't fit GMP's powder model and is never brought in. If no powder is found above, pick it yourself.</value></data>
+  <data name="QlLoad_Caliber" xml:space="preserve"><value>Caliber: {0}</value></data>
+  <data name="QlLoad_Bullet" xml:space="preserve"><value>Bullet: {0}</value></data>
+  <data name="QlLoad_Powder" xml:space="preserve"><value>Powder: {0}</value></data>
+  <data name="QlLoad_NotFound" xml:space="preserve"><value>not found ({0})</value></data>
+  <data name="QlLoad_SaveCaliber" xml:space="preserve"><value>The caliber "{0}" isn't in your entries or the GMP Database. Save it as your own caliber, so other loads can use it?</value></data>
+  <data name="QlLoad_SaveYes" xml:space="preserve"><value>Save as my caliber</value></data>
+  <data name="QlLoad_SaveNo" xml:space="preserve"><value>Not now</value></data>
+  <data name="FileType_UserDbOrCaliberList" xml:space="preserve"><value>Gordon's Reloading Tool user database or QuickLOAD caliber list</value></data>
+  <data name="CaliberList_Title" xml:space="preserve"><value>Import QuickLOAD calibers</value></data>
+  <data name="CaliberList_Descr" xml:space="preserve"><value>Ticked calibers come into your entries with the values shown. A caliber you already have, or one the GMP Database already holds by that name, is not ticked. The case drawing isn't brought in.</value></data>
+  <data name="CaliberList_Values" xml:space="preserve"><value>Case capacity, case length, ∅, overall length, max pressure</value></data>
+  <data name="CaliberList_Standard" xml:space="preserve"><value>Standard</value></data>
+  <data name="CaliberList_LeftOut" xml:space="preserve"><value>Left out, without a case capacity, case length or diameter: {0}</value></data>
+  <data name="CaliberList_Empty" xml:space="preserve"><value>{0} holds no calibers with a case capacity, case length and diameter.</value></data>
   <data name="BulletList_Empty" xml:space="preserve"><value>{0} holds no bullets with a weight, length and diameter.</value></data>
   <data name="BringBack_Newer" xml:space="preserve"><value>Changed there later</value></data>
   <data name="BringBack_Older" xml:space="preserve"><value>Changed here later</value></data>

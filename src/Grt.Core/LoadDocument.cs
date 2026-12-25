@@ -763,6 +763,9 @@ public sealed partial class LoadDocument
     }
 
     /// <summary>Fields put back on open: the document then differs from its file, so it is Changed (nothing to undo).</summary>
+    /// <summary>A load made from another program's file (a QuickLOAD load): unsaved, so closing it asks to save.</summary>
+    internal void MarkImported() => Changed = true;
+
     internal void MarkRestored(IReadOnlyList<string> fields)
     {
         if (fields.Count == 0) return;
