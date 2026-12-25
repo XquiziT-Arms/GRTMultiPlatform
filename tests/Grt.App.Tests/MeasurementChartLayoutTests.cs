@@ -179,6 +179,54 @@ public class MeasurementChartLayoutTests
         Assert.Equal(-1, L(ChartMode.VP, 0, new ChartCharge(0, 0.0026, [S(800)])).ClusterAt(new Point(260, 180)));   // none in a charge view
     }
 
+    [Theory]
+    [InlineData(ChartMode.VP)]
+    [InlineData(ChartMode.VSpreadP)]
+    [InlineData(ChartMode.V)]
+    [InlineData(ChartMode.P)]
+    public void Markers_CarryTheirShotsIndex_AlsoPastAShotWithoutAValue(ChartMode mode)
+    {
+        var l = L(mode, -1, new ChartCharge(0, 0.0026, [S(800, 3000), S(0), S(820, 3200)]));
+        foreach (var pressure in new[] { false, true })
+        {
+            var shots = l.Markers.Where(m => m.IsPressure == pressure).Select(m => m.Shot).ToList();
+            var drawn = pressure ? mode != ChartMode.V : mode != ChartMode.P;
+            Assert.Equal(drawn ? [0, 2] : [], shots);
+        }
+    }
+
+    [Fact]
+    public void Markers_CarryTheirShotsIndex_InTheChargeView()
+    {
+        var l = L(ChartMode.VP, 0, new ChartCharge(0, 0.0026, [S(800, 3000), S(0), S(820, 3200)]));
+        Assert.Equal([(0, false), (0, true), (2, false), (2, true)], l.Markers.Select(m => (m.Shot, m.IsPressure)));
+    }
+
+    [Fact]
+    public void MarkerAt_TheNearestWithinReach_NullOffMarkers()
+    {
+        var l = Two(ChartMode.VSpreadP);
+        foreach (var m in l.Markers)
+        {
+            Assert.Equal(m, l.MarkerAt(m.At));
+            Assert.Equal(m, l.MarkerAt(m.At + new Vector(5, -5)));
+        }
+        Assert.Null(l.MarkerAt(l.Markers[0].At + new Vector(0, 7)));
+        Assert.Null(l.MarkerAt(new Point(20, 180)));
+        Assert.Null(Two(focus: 1).MarkerAt(new Point(61, 31)));
+    }
+
+    [Fact]
+    public void InfoBox_AtThePlotsTopLeft_ASecondOneBesideIt_KeptOnThePlot()
+    {
+        var plot = Two().Plot;
+        var box = new Size(120, 90);
+        var first = MeasurementChartLayout.InfoBoxAt(plot, box, Size);
+        Assert.Equal(new Point(68, 38), first);
+        Assert.Equal(new Point(196, 38), MeasurementChartLayout.InfoBoxAt(plot, box, Size, new Rect(first, box)));
+        Assert.Equal(new Point(340, 38), MeasurementChartLayout.InfoBoxAt(plot, box, Size, new Rect(300, 38, 120, 90)));
+    }
+
     [Fact]
     public void Readout_InTheChargeView_ValuesUnderThePointer()
     {

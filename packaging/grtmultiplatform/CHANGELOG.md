@@ -2,6 +2,11 @@
 
 Newest first.
 
+## 1.1.35 (2026-12-25)
+
+- Changed: Measurements: on the Chart tab the shot table now opens at the top left of the chart, like Gordon's Reloading Tool, so it no longer covers the average line between charge steps. A thin dotted line leads from the table to its shots.
+- New: Measurements: point at a shot on the chart and its velocity or pressure is framed in the table, with a dotted line to the shot, like Gordon's Reloading Tool.
+
 ## 1.1.34 (2026-12-25)
 
 - Changed: a charge too small or too high now gives no result, as in Gordon's Reloading Tool: the warning shows, the numbers and charts stay blank. Before, GMP showed numbers next to the warning. Loads at their own charge are not affected; light ladder steps and Auto calibration targets that fall in this range now come out blank.

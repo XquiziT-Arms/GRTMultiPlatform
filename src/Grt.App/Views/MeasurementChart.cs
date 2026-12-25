@@ -15,8 +15,9 @@ namespace Grt.App.Views;
 /// <summary>GRT's Measurement chart: title, dotted grid, velocity on the left, pressure (red) on the right, charge mass
 /// along the bottom (the shot number in a charge's view); squares per shot (hollow when excluded), the shots joined in v~p and a charge's view, dash-dot average lines (their
 /// value at the end in a charge's view), brackets in v~p. Geometry comes
-/// from <see cref="MeasurementChartLayout"/>. Hovering a charge's markers shows its info box and a click pins it (a
-/// click elsewhere unpins); in a charge's view a box by the pointer reads out shot, velocity and pressure. The wheel
+/// from <see cref="MeasurementChartLayout"/>. Hovering a charge's markers shows its info box at the plot's top left and a
+/// click pins it (a click elsewhere unpins); on a marker the box frames that shot's value and a dotted line leads to the
+/// marker, otherwise to the charge's markers; in a charge's view a box by the pointer reads out shot, velocity and pressure. The wheel
 /// zooms (Shift only y, Ctrl only x); zoomed, a drag pans and the edge arrows scroll while held.</summary>
 public sealed class MeasurementChart : Control, IPresetColourKeys
 {
@@ -135,14 +136,18 @@ public sealed class MeasurementChart : Control, IPresetColourKeys
             _zoom = pan.Start.Pan(at - pan.From, l.Plot.Size);
             if (_zoom != zoom) l = Layout();
         }
-        var hover = l?.ClusterAt(at) ?? -1;
-        // repaint only for a new info box, a pan, or the readout (it follows the pointer)
-        var repaint = hover != _hover || _zoom != zoom || ShowsReadout(l, before) || ShowsReadout(l, at);
+        var hover = l == null ? -1 : ChargeAt(l, at);
+        // repaint only for a new info box or hovered marker, a pan, or the readout (it follows the pointer)
+        var repaint = hover != _hover || _zoom != zoom || ShowsReadout(l, before) || ShowsReadout(l, at)
+            || l?.MarkerAt(at) != (before is { } b ? l?.MarkerAt(b) : null);
         _hover = hover;
         // GRT's open hand over a zoomed plot; Avalonia has no hand cursors, so the move cursor
         Cursor = l != null && _zoom.IsZoomed && l.Plot.Contains(at) && l.ArrowAt(at) == null ? Move : null;
         if (repaint) InvalidateVisual();
     }
+
+    // the marker's charge first: where charges crowd, the nearest cluster may be another's
+    static int ChargeAt(MeasurementChartLayout l, Point at) => l.MarkerAt(at)?.Charge ?? l.ClusterAt(at);
 
     /// <summary>Whether <see cref="Render"/> draws the pointer readout with the pointer at <paramref name="at"/>.</summary>
     static bool ShowsReadout(MeasurementChartLayout? l, Point? at) =>
@@ -190,7 +195,7 @@ public sealed class MeasurementChart : Control, IPresetColourKeys
             e.Pointer.Capture(this);
             return;
         }
-        _pinned = l.ClusterAt(at);
+        _pinned = ChargeAt(l, at);
         if (_zoom.IsZoomed && l.Plot.Contains(at))
         {
             _pan = (at, _zoom);
@@ -279,8 +284,9 @@ public sealed class MeasurementChart : Control, IPresetColourKeys
         }
         foreach (var a in l.Arrows) Arrow(ctx, a);
 
-        if (_pinned >= 0) InfoBox(ctx, p, l, _pinned);
-        if (_hover >= 0 && _hover != _pinned) InfoBox(ctx, p, l, _hover);
+        var over = _pointer is { } on ? l.MarkerAt(on) : null;
+        var pinned = _pinned >= 0 ? InfoBox(ctx, p, l, _pinned, over, null) : null;
+        if (_hover >= 0 && _hover != _pinned) InfoBox(ctx, p, l, _hover, over, pinned);
         if (_pointer is { } at && l.ArrowAt(at) == null && l.ReadoutAt(at) is { } r) Readout(ctx, p, l, at, r);
     }
 
@@ -319,11 +325,13 @@ public sealed class MeasurementChart : Control, IPresetColourKeys
         ctx.DrawGeometry(Ink, null, g);
     }
 
-    // The charge's markers outlined larger, and its info box beside its cluster (left of it when it would not fit).
-    void InfoBox(DrawingContext ctx, MeasurementChartPicture p, MeasurementChartLayout l, int charge)
+    // The charge's markers outlined larger, and its info box at the plot's top left (right of the box beside). The
+    // hovered marker's value is framed and joined to it; without one a line leads to the charge's markers.
+    Rect? InfoBox(DrawingContext ctx, MeasurementChartPicture p, MeasurementChartLayout l, int charge,
+        Views.ChartMarker? over, Rect? beside)
     {
         if (l.Clusters.FirstOrDefault(c => c.Charge == charge) is not { } cluster
-            || MeasurementChartLayout.Info(p, charge) is not { } info) return;
+            || MeasurementChartLayout.Info(p, charge) is not { } info) return null;
         const double s = MeasurementChartLayout.Square + 4;
         foreach (var m in l.Markers.Where(m => m.Charge == charge))
             ctx.DrawRectangle(null, PresetBrushes.Pen(m.IsPressure ? Red : Velocity, 1.5), new Rect(m.At.X - s / 2, m.At.Y - s / 2, s, s));
@@ -335,22 +343,40 @@ public sealed class MeasurementChart : Control, IPresetColourKeys
         var lineH = title.Height;
         var w = Math.Max(title.Width, widths.Sum() + 2 * gap) + 2 * pad;
         var h = (cells.Count + 1) * lineH + 2 * pad;
-        var x = cluster.Bounds.Right + 8;
-        if (x + w > Bounds.Width) x = Math.Max(0, cluster.Bounds.Left - 8 - w);
-        var y = Math.Clamp(cluster.Bounds.Top, 0, Math.Max(0, Bounds.Height - h));
-        Box(ctx, new Rect(x, y, w, h));
+        var box = new Rect(MeasurementChartLayout.InfoBoxAt(l.Plot, new Size(w, h), Bounds.Size, beside), new Size(w, h));
+        var (x, y) = (box.X, box.Y);
+        Box(ctx, box);
         ctx.DrawText(title, new Point(x + pad, y + pad));
+        Rect? framed = null;
         for (var r = 0; r < cells.Count; r++)
         {
             var cx = x + pad;
             for (var i = 0; i < 3; i++)
             {
+                var top = y + pad + (r + 1) * lineH;
                 // the number column left-aligned, values right-aligned
-                ctx.DrawText(cells[r][i], new Point(i == 0 ? cx : cx + widths[i] - cells[r][i].Width, y + pad + (r + 1) * lineH));
+                ctx.DrawText(cells[r][i], new Point(i == 0 ? cx : cx + widths[i] - cells[r][i].Width, top));
+                // row 0 is the header; column 1 velocity, 2 pressure
+                if (over?.Charge == charge && r == over.Shot + 1 && i == (over.IsPressure ? 2 : 1))
+                    framed = new Rect(cx - 2, top, widths[i] + 4, lineH);
                 cx += widths[i] + gap;
             }
         }
+        var leader = PresetBrushes.Pen(Ink, 1, Dotted);
+        if (framed is { } f)
+        {
+            ctx.DrawRectangle(null, PresetBrushes.Pen(Ink, 1), f);
+            ctx.DrawLine(leader, Nearest(f, over!.At), over.At);
+        }
+        else if (!box.Intersects(cluster.Bounds))
+        {
+            var to = Nearest(cluster.Bounds, Nearest(box, cluster.Bounds.Center));
+            using (ctx.PushClip(l.Plot)) ctx.DrawLine(leader, Nearest(box, to), to);
+        }
+        return box;
     }
+
+    static Point Nearest(Rect r, Point p) => new(Math.Clamp(p.X, r.Left, r.Right), Math.Clamp(p.Y, r.Top, r.Bottom));
 
     // GRT's pointer readout in a charge's view: 24 px right of and 12 px below the pointer, flipped to stay on the plot.
     static void Readout(DrawingContext ctx, MeasurementChartPicture p, MeasurementChartLayout l, Point at, ChartReadout r)

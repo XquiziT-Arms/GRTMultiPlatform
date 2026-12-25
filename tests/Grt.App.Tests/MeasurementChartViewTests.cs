@@ -54,6 +54,28 @@ public class MeasurementChartViewTests
     }
 
     [SampleAvaloniaFact]
+    public void HoveredMarker_FramesItsValueInTheBoxAtThePlotsTopLeft()
+    {
+        var (w, chart) = Show();
+        Pixels(w);   // lay the window out first
+        var l = MeasurementChartLayout.Of(chart.Picture!, chart.Bounds.Size);
+        var bounds = l.Clusters[0].Bounds;
+        var between = Enumerable.Range(1, (int)bounds.Height - 1).Select(dy => new Point(bounds.Center.X, bounds.Top + dy))
+            .First(at => l.MarkerAt(at) == null);
+        w.MouseMove(between);   // the charge's cluster, on no marker
+        var cluster = Pixels(w);
+        using (var bmp = SkiaSharp.SKBitmap.Decode(cluster))
+            Assert.Equal(SkiaSharp.SKColor.Parse(PresetColours.DefaultDark.Hex("color_diagram_mousetip_bg")),
+                bmp.GetPixel((int)l.Plot.Left + 10, (int)l.Plot.Top + 10));
+        w.MouseMove(l.Markers[0].At);   // same charge, now on a shot
+        var first = Pixels(w);
+        Assert.NotEqual(cluster, first);
+        w.MouseMove(l.Markers.First(m => m.Charge == 0 && m.Shot == 1).At);
+        Assert.NotEqual(first, Pixels(w));
+        w.Close();
+    }
+
+    [SampleAvaloniaFact]
     public void ClickPinsTheInfoBox_ClickElsewhereUnpins()
     {
         var (w, chart) = Show();

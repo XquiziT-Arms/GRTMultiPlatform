@@ -8,7 +8,8 @@ using Grt.Core;
 namespace Grt.App.Views;
 
 public sealed record ChartTick(double Value, double At, string Label);
-public sealed record ChartMarker(int Charge, Point At, bool IsPressure, bool Hollow);
+/// <summary>One plotted value: <paramref name="Shot"/> is the shot's index within its charge, from 0.</summary>
+public sealed record ChartMarker(int Charge, int Shot, Point At, bool IsPressure, bool Hollow);
 public sealed record ChartBracket(int Charge, double Left, double Right, double Y, string Label);
 /// <summary>A charge's markers on the plot, inflated by a marker: hovering it shows the charge's info box.</summary>
 public sealed record ChartCluster(int Charge, Rect Bounds);
@@ -222,6 +223,26 @@ public sealed class MeasurementChartLayout
     public int ClusterAt(Point at) => !Plot.Contains(at) ? -1 :
         Clusters.Where(c => c.Bounds.Contains(at)).OrderBy(c => Math.Abs(c.Bounds.Center.X - at.X)).FirstOrDefault()?.Charge ?? -1;
 
+    // how far from a marker's centre, across or down, the pointer still counts as on it
+    const double MarkerReach = Square / 2 + 3;
+
+    /// <summary>The marker under the pointer, the nearest of those within reach; null when none (and off the plot).</summary>
+    public ChartMarker? MarkerAt(Point at) => !Plot.Contains(at) ? null :
+        Markers.Where(m => Plot.Contains(m.At) && Math.Abs(m.At.X - at.X) <= MarkerReach && Math.Abs(m.At.Y - at.Y) <= MarkerReach)
+            .OrderBy(m => ((Vector)(m.At - at)).SquaredLength).FirstOrDefault();
+
+    // the info box's distance from the plot's top left corner, and between two boxes
+    const double InfoInset = 8;
+
+    /// <summary>Where an info box of size <paramref name="box"/> goes: the plot's top left, or right of the box
+    /// <paramref name="beside"/>; kept on the plot, and inside a chart of <paramref name="chart"/>.</summary>
+    public static Point InfoBoxAt(Rect plot, Size box, Size chart, Rect? beside = null)
+    {
+        var x = beside is { } b ? Math.Min(b.Right + InfoInset, plot.Right - box.Width) : plot.Left + InfoInset;
+        return new(Math.Clamp(x, 0, Math.Max(0, chart.Width - box.Width)),
+            Math.Clamp(plot.Top + InfoInset, 0, Math.Max(0, chart.Height - box.Height)));
+    }
+
     /// <summary>The scroll arrow under the pointer, or null.</summary>
     public char? ArrowAt(Point at) => Arrows.FirstOrDefault(a => a.At.Contains(at))?.Side;
 
@@ -302,8 +323,8 @@ public sealed class MeasurementChartLayout
             for (var k = 0; k < n; k++)
             {
                 var s = c.Shots[k];
-                if (vel != null && s.VelocityMs > 0) Add(new(c.Index, new Point(Sx(k), Yv(s.VelocityMs)), false, s.Excluded));
-                if (pres != null && s.PressureBar > 0) Add(new(c.Index, new Point(Sx(k), Yp(s.PressureBar)), true, s.Excluded));
+                if (vel != null && s.VelocityMs > 0) Add(new(c.Index, k, new Point(Sx(k), Yv(s.VelocityMs)), false, s.Excluded));
+                if (pres != null && s.PressureBar > 0) Add(new(c.Index, k, new Point(Sx(k), Yp(s.PressureBar)), true, s.Excluded));
             }
             if (spread && drawn)
             {
@@ -359,8 +380,8 @@ public sealed class MeasurementChartLayout
         for (var k = 0; k < c.Shots.Count; k++)
         {
             var s = c.Shots[k];
-            if (vel != null && s.VelocityMs > 0) markers.Add(new(c.Index, new Point(Xs(k), Yv(s.VelocityMs)), false, s.Excluded));
-            if (pres != null && s.PressureBar > 0) markers.Add(new(c.Index, new Point(Xs(k), Yp(s.PressureBar)), true, s.Excluded));
+            if (vel != null && s.VelocityMs > 0) markers.Add(new(c.Index, k, new Point(Xs(k), Yv(s.VelocityMs)), false, s.Excluded));
+            if (pres != null && s.PressureBar > 0) markers.Add(new(c.Index, k, new Point(Xs(k), Yp(s.PressureBar)), true, s.Excluded));
         }
         var lines = new List<ChartShotLine>();
         if (vel != null) AddLine(lines, c, false, s => s.VelocityMs, Xs, Yv);
