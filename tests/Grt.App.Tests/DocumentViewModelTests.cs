@@ -833,6 +833,28 @@ public sealed class DocumentViewModelTests : IDisposable
         Assert.EndsWith(" (Loading ladder)", vm.ResultLine1[^1].Tail);
     }
 
+    /// <summary>The strip's charges follow the Powder mass field's unit and decimals, not the "charge" key's.</summary>
+    [SampleFact]
+    public async Task Ladder_TabCharges_FollowThePowderMassUnit()
+    {
+        _ws.SetUnits(UnitSet.Default);   // grain everywhere
+        var (vm, _, o) = await Ladder();
+        var mc = vm.Groups.SelectMany(g => g.Fields).Single(f => f.Def.Section == "propellant" && f.Def.Name == "mc");
+        var kg = o.Steps.Select(s => s.ChargeKg).Append(o.MainChargeKg).Order().ToList();
+        string[] Tabs() => vm.LadderRows.Select(r => r.Charge).ToArray();
+        string[] In(UnitDef unit) => kg.Select(k => ResultView.Charge(k, unit)).ToArray();
+        Assert.Equal(In(UnitCatalog.Grain), Tabs());
+
+        mc.ChangeUnit!.Execute(null);   // the field's ruler: grain → g
+        Assert.Equal(UnitCatalog.Gram, mc.DisplayUnit);
+        Assert.Equal(In(UnitCatalog.Gram), Tabs());
+        Assert.Matches(@"^\d+\.\d{3}$", vm.LadderRows[0].Amount);
+        Assert.EndsWith(" g", vm.ResultLine1[^1].Value);
+
+        mc.ChangeUnit!.Execute(null);   // and back
+        Assert.Equal(In(UnitCatalog.Grain), Tabs());
+    }
+
     /// <summary>Clicking a box of the strip shows that step as GRT does: its numbers, its charge, its curve on top.</summary>
     [SampleFact]
     public async Task Ladder_SelectingAStep_ShowsItsResults()
@@ -1646,13 +1668,13 @@ public sealed class DocumentViewModelTests : IDisposable
         Assert.Equal(0, doc.CurveFocusIdx);
     }
 
-    /// <summary>The summary's charge and the ladder's use GRT's `charge` key, for the load and a step alike, so
-    /// the unit doesn't flip when a box is clicked.</summary>
+    /// <summary>The heading's charge and the ladder's use the Powder mass field's unit (not the "charge" key's),
+    /// for the load and a step alike, so the unit doesn't flip when a box is clicked.</summary>
     [SampleFact]
-    public async Task Charge_FollowsTheChargeKey_ForTheLoadAndAStep()
+    public async Task Charge_FollowsThePowderMassUnit_ForTheLoadAndAStep()
     {
         var (vm, _, o) = await Ladder();
-        _ws.SetUnits(UnitSet.Metric.With("charge", UnitCatalog.Grain));
+        _ws.SetUnits(UnitSet.Metric.With("mc", UnitCatalog.Grain));   // "charge" stays g
         Assert.EndsWith(" gr", vm.ResultLine1[^1].Value);
         Assert.All(vm.LadderRows, r => Assert.EndsWith(" gr", r.Charge));
         vm.SelectedLadderRow = vm.LadderRows.Single(r => r.Run == o.Steps[0].Index);

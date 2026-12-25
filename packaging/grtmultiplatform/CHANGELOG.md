@@ -2,6 +2,10 @@
 
 Newest first.
 
+## 1.1.36 (2026-12-25)
+
+- Fixed: Results: the charges on the loading ladder's tabs, and the charge in the results heading, now use the unit chosen for Powder mass (grains or grams) and change with it. Before, they stayed in the other unit (#14, reported by Charlie)
+
 ## 1.1.35 (2026-12-25)
 
 - Changed: Measurements: on the Chart tab the shot table now opens at the top left of the chart, like Gordon's Reloading Tool, so it no longer covers the average line between charge steps. A thin dotted line leads from the table to its shots.

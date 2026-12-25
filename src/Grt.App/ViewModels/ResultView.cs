@@ -228,6 +228,7 @@ public static class ResultView
     public static IReadOnlyList<LadderRow> Ladder(ComputeOutcome o, UnitSet u)
     {
         if (o.Steps.Count == 0) return [];
+        var mass = LoadChargeUnit(u);
         return o.Steps.Select(s => (Step: (s.Index + 1).ToString(Inv), Kg: s.ChargeKg, Result: s.Result, Run: s.Index))
             .Append((Step: Strings.Get("Ladder_Load"), Kg: o.MainChargeKg, Result: o.Main, Run: -1))
             .OrderBy(s => s.Kg)   // stable: equal charges keep step order, the load after its steps
@@ -235,19 +236,23 @@ public static class ResultView
             .ToList();
 
         LadderRow Row(string step, double kg, Result r, int run) => HasNumbers(r)
-            ? new(step, Charge(kg, u), (r.LoadRatio * 100).ToString("0.0", Inv) + " %",
+            ? new(step, Charge(kg, mass), (r.LoadRatio * 100).ToString("0.0", Inv) + " %",
                 Q(r.MaxPressure, u.Result(Quantity.Pressure), "0"),
                 Q(r.MuzzleVelocity, u.Result(Quantity.Velocity), "0.0"),
                 Q(r.MuzzleEnergy, u.Result(Quantity.Energy), "0"),
                 (r.z * 100).ToString("0.0", Inv) + " %",
                 Level(r, o.MaxAllowedPressure) != PressureLevel.Ok, run < 0, run,
                 Hazard: Level(r, o.MaxAllowedPressure) == PressureLevel.OverMax)
-            : new(step, Charge(kg, u), Strings.Get("Ladder_Invalid"), "", "", "", "", false, run < 0, run);   // "invalid" says it; no pressure mark
+            : new(step, Charge(kg, mass), Strings.Get("Ladder_Invalid"), "", "", "", "", false, run < 0, run);   // "invalid" says it; no pressure mark
     }
 
-    /// <summary>Charge (engine kg) in the mass display unit: two decimals in grain as GRT shows it (45.10),
-    /// three in g so 0.4 gr ladder steps (0.026 g) stay distinct.</summary>
-    /// <summary>A charge as a result: GRT's `charge` key (the ladder and the summary's charge).</summary>
+    /// <summary>The unit of the load's charge on Results (the ladder boxes and the heading): the Powder mass
+    /// field's, so both follow its ruler and the unit doesn't flip when a box is clicked.</summary>
+    public static UnitDef LoadChargeUnit(UnitSet u) => u["mc", Quantity.Mass];
+
+    /// <summary>A charge (engine kg) as a result elsewhere (chart legend, exports, tools), in GRT's `charge`
+    /// key's unit: two decimals in grain as GRT shows it (45.10), three in g so 0.4 gr ladder steps (0.026 g)
+    /// stay distinct.</summary>
     public static string Charge(double kg, UnitSet u) => Charge(kg, u["charge", Quantity.Mass]);
 
     public static string Charge(double kg, UnitDef mass) =>

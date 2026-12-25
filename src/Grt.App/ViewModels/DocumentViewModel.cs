@@ -865,7 +865,7 @@ public sealed partial class DocumentViewModel : ObservableObject, IChartSource, 
             var step = o?.Steps.FirstOrDefault(s => s.Index == _run);
             var lot = Name("propellant", "lotid") is { Length: > 0 } l ? $" ({l})" : "";
             var charge = (step?.ChargeKg ?? Field("propellant", "mc").BaseValue) is { } kg
-                ? ResultView.Charge(kg, _ws.Units) : Shown("propellant", "mc");
+                ? ResultView.Charge(kg, ResultView.LoadChargeUnit(_ws.Units)) : Shown("propellant", "mc");
             return
             [
                 new(Strings.Get("Result_Projectile"), ResultProjectile, ", "),
