@@ -6,7 +6,7 @@ Newest first.
 
 - New: Measurements: the arrow next to a charge now folds it down to its name line, as in Gordon's Reloading Tool; unfold it and the shots and summary show as Show shots / Show summary say. The fold is saved with the load.
 - New: Measurements: two buttons next to "Show in report" fold or unfold every charge at once.
-- New: Measurements: Shift+click selects every charge, or every shot, from the last one you clicked to this one, as in other programs. Ctrl/Cmd+click still adds or removes one.
+- New: Measurements: Shift+click selects every charge, or every shot, from the last one you clicked to this one, as in other programs. Ctrl/Cmd+click still adds or removes one (all three asked for by titi, approved by Charlie)
 
 ## 1.1.29 (2026-12-24)
 
