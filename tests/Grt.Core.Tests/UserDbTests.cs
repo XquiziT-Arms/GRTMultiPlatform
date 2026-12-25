@@ -305,6 +305,20 @@ public sealed class UserDbTests : IDisposable
         Assert.Equal([("projectile", "Grts"), ("projectile", "Free")], asked);
     }
 
+    /// <summary>Entries handed in (a QuickLOAD bullet list's ticked bullets): one write, the same rules as a file.</summary>
+    [Fact]
+    public void Import_Entries_StampedOnce_DuplicatesSkipped_TakenRenamed()
+    {
+        var db = Db();
+        var have = db.Add("projectile", Bullet("Have"));
+        var s = db.Import([("projectile", have), ("projectile", db.Created(Bullet("New"))), ("projectile", db.Created(Bullet("Grts")))],
+            "projectile", takenKeys: (t, name) => name == "Grts" ? [DbEntry.Key(t, Bullet("Grts"))] : []);
+        Assert.Equal(new ImportSummary(2, 1, 1), s);
+        Assert.Equal(new[] { "Have", "New", "Grts Copy1" }, db.Entries("projectile").Select(e => e.Get("pname")));
+        Assert.Equal("2026-10-09", db.Entries("projectile")[1].Get("cdate"));
+        Assert.Equal("userfile", db.Entries("projectile")[1].Get("mode"));
+    }
+
     [Fact]
     public void Import_NotAGrtFile_Throws_NothingWritten()
     {

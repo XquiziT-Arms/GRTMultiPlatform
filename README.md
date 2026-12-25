@@ -94,7 +94,7 @@ Join the GRTMultiPlatform Discord: **https://discord.gg/ngujG5n2au**
 - Bugs: #bugs. One problem per post, with the app version (in the window title), your OS, the steps, and the
   .grtload file if you can. Each post becomes a public issue in this repo, with your Discord name on it.
 - Ideas: #feature-requests
-- New versions are announced in #releases.
+- New versions are announced in #gmp-releases (GMP Web: #gmp-web-releases, Ogive: #ogive-releases).
 
 How to help: [CONTRIBUTING](CONTRIBUTING.md). Security problems: [SECURITY](SECURITY.md).
 

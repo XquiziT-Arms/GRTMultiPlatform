@@ -205,9 +205,13 @@ public sealed class FakeDialogs : IDialogs
     }
     /// <summary>Several files picked in one import dialog; when empty, UserFileOpens gives one file.</summary>
     public Queue<string[]> UserFilesOpens { get; } = new();
-    public Task<IReadOnlyList<string>> OpenUserFilesAsync() => Task.FromResult<IReadOnlyList<string>>(
-        UserFilesOpens.Count > 0 ? UserFilesOpens.Dequeue()
-        : UserFileOpens.Count > 0 && UserFileOpens.Dequeue() is { } one ? [one] : []);
+    public List<bool> UserFilesBulletLists { get; } = new();
+    public Task<IReadOnlyList<string>> OpenUserFilesAsync(bool bulletLists = false)
+    {
+        UserFilesBulletLists.Add(bulletLists);
+        return Task.FromResult<IReadOnlyList<string>>(UserFilesOpens.Count > 0 ? UserFilesOpens.Dequeue()
+            : UserFileOpens.Count > 0 && UserFileOpens.Dequeue() is { } one ? [one] : []);
+    }
     /// <summary>The names the user-file export dialog suggested.</summary>
     public List<string> UserFileNames { get; } = new();
     /// <summary>The titles given to that dialog; null for its usual one.</summary>
@@ -317,6 +321,9 @@ public sealed class FakeDialogs : IDialogs
     /// <summary>Kolbe powders' User line import: what the window does before it closes (untick rows); true = Import.</summary>
     public Func<ImportUserLinesViewModel, bool> UserLineAnswer { get; set; } = _ => true;
     public Task<bool> ShowImportUserLinesAsync(ImportUserLinesViewModel vm) { UserLineImports.Add(vm); return Task.FromResult(UserLineAnswer(vm)); }
+    public List<ImportBulletListViewModel> BulletListImports { get; } = new();
+    public Func<ImportBulletListViewModel, bool> BulletListAnswer { get; set; } = _ => true;
+    public Task<bool> ShowImportBulletListAsync(ImportBulletListViewModel vm) { BulletListImports.Add(vm); return Task.FromResult(BulletListAnswer(vm)); }
     public List<UnitConverterViewModel> UnitConverters { get; } = new();
     public void ShowUnitConverter(UnitConverterViewModel vm) => UnitConverters.Add(vm);
     public List<BurnRateChartViewModel> BurnRateCharts { get; } = new();

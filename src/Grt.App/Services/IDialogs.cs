@@ -126,6 +126,9 @@ public interface IDialogs
     /// <summary>Kolbe powders ▸ Import… of a User lines file: the tick list; true when Import was pressed.</summary>
     Task<bool> ShowImportUserLinesAsync(ImportUserLinesViewModel vm);
 
+    /// <summary>Projectile Database ▸ Import… of a QuickLOAD bullet list: the tick list; true when Import was pressed.</summary>
+    Task<bool> ShowImportBulletListAsync(ImportBulletListViewModel vm);
+
     /// <summary>Extras ▸ Unit converter: modeless and single (a second call brings the open window back).</summary>
     void ShowUnitConverter(UnitConverterViewModel vm);
 
@@ -213,7 +216,7 @@ public interface IDialogs
     /// <summary>The report page editor, modal over the report window.</summary>
     Task EditPageAsync(PageEditViewModel editor);
     /// <summary>The GRT user files to import (several may be picked); empty when canceled.</summary>
-    Task<IReadOnlyList<string>> OpenUserFilesAsync();
+    Task<IReadOnlyList<string>> OpenUserFilesAsync(bool bulletLists = false);
     /// <summary>Where to export the <paramref name="table"/> entries, or null when canceled; <paramref name="title"/> is
     /// the window's, "Export all your own entries…" when not given.</summary>
     Task<string?> SaveUserFileAsync(string table, string suggestedName, string? title = null);

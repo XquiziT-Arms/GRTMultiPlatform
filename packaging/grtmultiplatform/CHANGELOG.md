@@ -2,6 +2,10 @@
 
 Newest first.
 
+## 1.1.27 (2026-12-24)
+
+- New: Projectiles Database ▸ Import… also opens bullet lists (.bul). A window lists the file's bullets with the values GMP will use; tick the ones you want. Bullets you already have, or that the GMP Database already holds, start unticked. Names keep the maker's product code, and a value the list leaves out gets a default that the bullet's note mentions.
+
 ## 1.1.26 (2026-12-24)
 
 - Changed: a value you measure yourself shows red (unverified), orange (entered by you) or green (verified by you) in the colour of its text, in place of the thick coloured frame round its box. The box looks like any other value's, with the same line under it that shows when the mouse is over it. A wrong value keeps its red frame. Suggested by Scotty-B.

@@ -72,6 +72,12 @@ public sealed class Dialogs : IDialogs
         Patterns = ["*.projectile", "*.propellant", "*.caliber", "*.gun", "*.xml"],
     };
 
+    /// <summary>The Projectile Database's import also takes QuickLOAD bullet lists.</summary>
+    static readonly FilePickerFileType UserFilesOrBulletLists = new(Strings.Get("FileType_UserDbOrBulletList"))
+    {
+        Patterns = ["*.projectile", "*.xml", "*.bul", "*.BUL"],
+    };
+
     readonly Func<Window> _owner;
     string? _importFolder;   // the last import folder of this session
 
@@ -441,6 +447,9 @@ public sealed class Dialogs : IDialogs
 
     public Task<bool> ShowImportUserLinesAsync(ImportUserLinesViewModel vm) =>
         new ImportUserLinesWindow { DataContext = vm }.ShowDialog<bool>(Top());
+
+    public Task<bool> ShowImportBulletListAsync(ImportBulletListViewModel vm) =>
+        new ImportBulletListWindow { DataContext = vm }.ShowDialog<bool>(Top());
 
     UnitConverterWindow? _unitConverter;
 
@@ -1024,12 +1033,12 @@ public sealed class Dialogs : IDialogs
     public Task EditPageAsync(PageEditViewModel editor) =>
         new PageEditWindow { DataContext = editor }.ShowDialog<bool>(Top());
 
-    public async Task<IReadOnlyList<string>> OpenUserFilesAsync()
+    public async Task<IReadOnlyList<string>> OpenUserFilesAsync(bool bulletLists = false)
     {
         var files = await Top().StorageProvider.OpenFilePickerAsync(new FilePickerOpenOptions
         {
             Title = Strings.Plain("Picker_Import"),
-            FileTypeFilter = [UserFiles],
+            FileTypeFilter = bulletLists ? [UserFilesOrBulletLists, UserFiles] : [UserFiles],
             AllowMultiple = true,   // Ctrl/Shift-click (Cmd on macOS) picks several files at once
         });
         return files.Select(f => f.TryGetLocalPath()).OfType<string>().ToList();

@@ -1169,9 +1169,36 @@ public sealed partial class DbPickerViewModel : ObservableObject
     [RelayCommand(CanExecute = nameof(CanWrite))]
     Task ImportAsync() => Guard(async () =>
     {
-        await ImportFiles(_dialogs!, await _dialogs!.OpenUserFilesAsync(), path => _user!.Import(path, takenKeys: GrtKeys));
+        bool bullets = _table == "projectile";
+        var paths = await _dialogs!.OpenUserFilesAsync(bullets);
+        var lists = bullets ? paths.Where(QuickLoadBullets.IsBulletList).ToList() : [];
+        await ImportFiles(_dialogs!, paths.Except(lists).ToList(), path => _user!.Import(path, takenKeys: GrtKeys));
+        foreach (var path in lists)
+            if (!await ImportBulletList(path)) break;   // Cancel ends the import
         return null;
     });
+
+    /// <summary>A QuickLOAD bullet list: its bullets in a tick list, then the ticked ones into the user's
+    /// entries, named with the maker's own product code (no "… CopyN"). False when the user cancelled.</summary>
+    async Task<bool> ImportBulletList(string path)
+    {
+        var items = _db?.SearchProjectiles("", null, int.MaxValue) ?? [];
+        var known = items.Where(i => i.Bullet != null).Select(i => new QuickLoadBullets.KnownBullet(i.Maker, i.Name,
+            i.Bullet!.Diameter, i.Bullet.Grain, () => QuickLoadBullets.Number(_db!.Entry("projectile", i.Id).Get("glen")) ?? 0)).ToList();
+        var keys = items.Select(i => DbEntry.RowKey("projectile", i.Maker, i.Name, i.LotId)).ToHashSet();
+        var list = QuickLoadBullets.Read(path, known.Select(k => k.Maker), keys.Contains);
+        var file = Path.GetFileName(path);
+        if (list.Bullets.Count == 0)
+        {
+            await _dialogs!.ShowErrorAsync(Strings.Format("BulletList_Empty", file));
+            return true;
+        }
+        var vm = new ImportBulletListViewModel(file, list, _user!.Entries("projectile"), known);
+        if (!await _dialogs!.ShowImportBulletListAsync(vm)) return false;
+        var s = _user.Import(vm.Chosen.Select(e => ("projectile", _user.Created(e))).ToList(), "projectile", takenKeys: GrtKeys);
+        await _dialogs.ShowInfoAsync(Strings.Format("UserDb_Imported", s.Added, s.Skipped, s.Renamed));
+        return true;
+    }
 
     /// <summary>Imports each picked user file in turn (several at once) and shows one summary of them all.
     /// A file failing stops the rest; what the earlier files brought in stays and is summed up before the error.</summary>

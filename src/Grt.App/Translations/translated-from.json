@@ -249,7 +249,7 @@
  "GMP_Bnp1.kBaPositive": "Ba must be greater than 0",
  "GMP_Bnp1.kBookTip": "{0}: vivacity from Table A4.1 of Geoffrey Kolbe's \"Classical Internal Ballistics\", used with permission. Type a Ba to use your own.",
  "GMP_Bnp1.kGasTip": "What Kolbe's model runs with: the isentropic exponent γ from the base, as Kolbe's book gives it (single base {0}, double base {1}), and the pressure exponent n {2}. The Isentropic exponent (k) and Pressure exponent rows belong to the model of Gordon's Reloading Tool.",
- "GMP_Bnp1.kHodgdonTip":"{0}: vivacity fitted to the muzzle speeds in Hodgdon's load data. Type a Ba to use your own.",
+ "GMP_Bnp1.kHodgdonTip": "{0}: vivacity fitted to the muzzle speeds in Hodgdon's load data. Type a Ba to use your own.",
  "GMP_Bnp1.kVihtavuoriTip": "{0}: vivacity fitted to the muzzle speeds of maximum loads in Vihtavuori's 2026 load data. Type a Ba to use your own.",
  "GMP_Bnp1.kNoEntryYet": "This powder has no Kolbe values yet; they are set by the first calculation with Kolbe's model",
  "GMP_BurnRate.kAgainst": "vs. {0}",
@@ -2005,5 +2005,13 @@
  "GMP_Cmd.kResultsLeft": "Column on the l_eft",
  "GMP_Cmd.kResultsMiddle": "Column in the _middle",
  "GMP_Cmd.kResultsRight": "Column on the _right",
- "GMP_Drawing.kChamber": "Chamber drawing"
+ "GMP_Drawing.kChamber": "Chamber drawing",
+ "GMP_FileType.kUserDbOrBulletList": "Gordon's Reloading Tool user database or QuickLOAD bullet list",
+ "GMP_BulletList.kTitle": "Import QuickLOAD bullets",
+ "GMP_BulletList.kDescr": "Ticked bullets come into your entries with the values shown. A bullet you already have, or one the GMP Database already holds, is not ticked. Values the list leaves out get defaults, and the bullet's note says so.",
+ "GMP_BulletList.kLeftOut": "Left out, without a weight, length or diameter: {0}",
+ "GMP_BulletList.kInYours": "Already in your entries",
+ "GMP_BulletList.kInGmp": "In the GMP Database: {0}",
+ "GMP_BulletList.kValues": "∅, weight, length, BC",
+ "GMP_BulletList.kEmpty": "{0} holds no bullets with a weight, length and diameter."
 }

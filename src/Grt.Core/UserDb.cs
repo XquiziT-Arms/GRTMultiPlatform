@@ -313,6 +313,15 @@ public sealed class UserDb
     {
         var incoming = UserDbFile.Read(path);
         if (incoming.Any(e => e.Entry.Has("id"))) throw new GordonsSideFileException(path);
+        return Import(incoming, table, adding, takenKeys);
+    }
+
+    /// <summary>Imports entries read some other way (a QuickLOAD bullet list) as <see cref="Import(string, string?,
+    /// Func{UserEntry, UserEntry}?, Func{string, string, IEnumerable{string}}?)"/> does a file's: the same entry again is
+    /// skipped, a taken key gets "… CopyN", each table in one write.</summary>
+    public ImportSummary Import(IReadOnlyList<(string Table, UserEntry Entry)> incoming, string? table = null,
+        Func<UserEntry, UserEntry>? adding = null, Func<string, string, IEnumerable<string>>? takenKeys = null)
+    {
         var tables = (table == null ? Tables : [Check(table)]).Where(t => incoming.Any(e => e.Table == t)).ToList();
         foreach (var t in tables) ReadAll(t);
         int added = 0, skipped = 0, renamed = 0;
@@ -496,7 +505,8 @@ public sealed class UserDb
         }
     }
 
-    UserEntry Created(UserEntry e) =>
+    /// <summary>An entry as the user's own new one: today's date and the user as its author.</summary>
+    public UserEntry Created(UserEntry e) =>
         e.With("cdate", Today()).With("cby", UserName).With("mdate", "").With("mby", "").With("mode", "userfile");
 
     string Today() => _clock().ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);

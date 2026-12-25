@@ -2019,6 +2019,14 @@ Its files go back to how they were before it.</value></data>
   <data name="BringBack_File" xml:space="preserve"><value>File</value></data>
   <data name="BringBack_Load" xml:space="preserve"><value>Load</value></data>
   <data name="BringBack_New" xml:space="preserve"><value>New</value></data>
+  <data name="FileType_UserDbOrBulletList" xml:space="preserve"><value>Gordon's Reloading Tool user database or QuickLOAD bullet list</value></data>
+  <data name="BulletList_Title" xml:space="preserve"><value>Import QuickLOAD bullets</value></data>
+  <data name="BulletList_Descr" xml:space="preserve"><value>Ticked bullets come into your entries with the values shown. A bullet you already have, or one the GMP Database already holds, is not ticked. Values the list leaves out get defaults, and the bullet's note says so.</value></data>
+  <data name="BulletList_LeftOut" xml:space="preserve"><value>Left out, without a weight, length or diameter: {0}</value></data>
+  <data name="BulletList_InYours" xml:space="preserve"><value>Already in your entries</value></data>
+  <data name="BulletList_InGmp" xml:space="preserve"><value>In the GMP Database: {0}</value></data>
+  <data name="BulletList_Values" xml:space="preserve"><value>∅, weight, length, BC</value></data>
+  <data name="BulletList_Empty" xml:space="preserve"><value>{0} holds no bullets with a weight, length and diameter.</value></data>
   <data name="BringBack_Newer" xml:space="preserve"><value>Changed there later</value></data>
   <data name="BringBack_Older" xml:space="preserve"><value>Changed here later</value></data>
   <data name="BringBack_Changed" xml:space="preserve"><value>Changed (same day)</value></data>
