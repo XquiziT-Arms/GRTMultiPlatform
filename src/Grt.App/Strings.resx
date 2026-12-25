@@ -798,6 +798,8 @@ Quit program closes every window, and they all open again at the next start. Clo
   <data name="Meas_Cut" xml:space="preserve"><value>_Cut</value></data>
   <data name="Meas_Copy" xml:space="preserve"><value>C_opy</value></data>
   <data name="Meas_Paste" xml:space="preserve"><value>_Paste</value></data>
+  <data name="Meas_PasteMerge" xml:space="preserve"><value>Paste and merge shots i_nto "{0}"</value></data>
+  <data name="Meas_Merge" xml:space="preserve"><value>Mer_ge charges</value></data>
   <data name="Meas_DeleteCharge" xml:space="preserve"><value>Delete {0} and its {1} shots?</value></data>
   <data name="Meas_DeleteCharges" xml:space="preserve"><value>Delete {0} charges and their {1} shots?</value></data>
   <data name="Meas_Import" xml:space="preserve"><value>Import</value></data>

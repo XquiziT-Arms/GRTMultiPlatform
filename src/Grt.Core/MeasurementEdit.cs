@@ -123,6 +123,42 @@ public static class MeasurementEdit
         }
     });
 
+    /// <summary>Whether two charge masses (kg) are the same charge, so their shots can be merged. The margin (about
+    /// 0.0015 gr) only covers rounding between units. A charge without a mass (0) matches none.</summary>
+    public static bool SameChargeMass(double a, double b) => a > 0 && b > 0 && Math.Abs(a - b) <= 1e-7;
+
+    /// <summary>Copies of what <paramref name="charges"/> hold (their shots, any trace file), in order, into charge c:
+    /// the shots after its last one. Charge c's own attributes stay.</summary>
+    public static XElement AppendShots(XElement tab, int c, IEnumerable<XElement> charges) =>
+        Edit(tab, t => MoveInto(ChargeAt(t, c), charges));
+
+    /// <summary>One charge from several: the first of <paramref name="positions"/> in table order takes the others'
+    /// shots (and any trace file), in table order, and the others are removed.</summary>
+    public static XElement MergeCharges(XElement tab, IEnumerable<int> positions) => Edit(tab, t =>
+    {
+        var charges = positions.Distinct().Order().Select(c => ChargeAt(t, c)).ToList();
+        if (charges.Count < 2) return;
+        MoveInto(charges[0], charges.Skip(1));
+        foreach (var charge in charges.Skip(1)) charge.Remove();
+    });
+
+    static void MoveInto(XElement target, IEnumerable<XElement> charges)
+    {
+        var last = Shots(target).LastOrDefault();
+        foreach (var child in charges.SelectMany(c => c.Elements()))
+        {
+            var copy = new XElement(child);
+            if (!copy.Name.LocalName.Equals("shot", StringComparison.OrdinalIgnoreCase))
+            {
+                target.Add(copy);
+                continue;
+            }
+            if (last != null) last.AddAfterSelf(copy);
+            else target.AddFirst(copy);
+            last = copy;
+        }
+    }
+
     /// <summary>A charge with GRT's attributes, mass 0 and no shots (+Charge, the importers).</summary>
     internal static XElement NewCharge(string name, string source = "", string note = "") => new("charge",
         new XAttribute("name", Text(name)),

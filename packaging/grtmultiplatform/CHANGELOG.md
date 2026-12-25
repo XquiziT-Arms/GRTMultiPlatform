@@ -2,6 +2,12 @@
 
 Newest first.
 
+## 1.1.31 (2026-12-24)
+
+- New: Measurements: Paste works on the blank part of a tab that already has charges (or its header row), not only on a charge's name line. The copied charges are added after the last one.
+- New: Measurements: with charges copied, right-click a charge of the same mass and choose "Paste and merge shots into …": the copied shots join that charge, no new charge, and its summary counts them all.
+- New: Measurements: select two or more charges of the same mass and choose Merge charges: their shots go into the first one and the others are removed. One Undo puts them back. No more zero-velocity placeholder shot (asked for by Charlie)
+
 ## 1.1.30 (2026-12-24)
 
 - New: Measurements: the arrow next to a charge now folds it down to its name line, as in Gordon's Reloading Tool; unfold it and the shots and summary show as Show shots / Show summary say. The fold is saved with the load.

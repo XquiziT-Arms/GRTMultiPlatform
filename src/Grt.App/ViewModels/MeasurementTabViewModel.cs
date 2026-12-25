@@ -833,28 +833,19 @@ public sealed partial class MeasurementTabViewModel : AppendixTabViewModel
     }
 
     /// <summary>A stored charge goes after the row's charge; a stored shot after the row's shot, or after the last shot
-    /// of the row's charge (charge and stats rows). The pasted charge, or the charge given a shot, shows its shots. In an
-    /// empty tab a stored charge becomes the first charge.</summary>
+    /// of the row's charge (charge and stats rows). The pasted charge, or the charge given a shot, shows its shots. On
+    /// empty space or the header row, or in an empty tab, stored charges go after the last charge.</summary>
     [RelayCommand]
     void Paste(MeasurementRow? row)
     {
         if (!CanEdit || _clipboard.Items is not { Count: > 0 } items) return;
         var n = items.Count;
-        if (_tab!.Charges.Count == 0)
-        {
-            // an empty tab: the stored charges become its first; a shot has no charge to go in
-            if (_clipboard.IsCharge && (row == null || Rows.Contains(row)))
-                Write(t => InsertCharges(t, -1, items), () =>
-                {
-                    Focus = -1;
-                    _shots.InsertRange(0, Enumerable.Repeat(true, n));
-                    _summary.InsertRange(0, Enumerable.Repeat(true, n));
-                    _folded.InsertRange(0, Enumerable.Repeat(false, n));
-                });
-            return;
-        }
-        if (row is not { ChargeIndex: >= 0, IsChargePart: false } || !Rows.Contains(row) || row.ChargeIndex >= _shots.Count) return;
-        int c = row.ChargeIndex;
+        // no charge under the pointer (an empty tab, empty space, the header): stored charges go at the end; a shot
+        // has no charge to go in
+        var end = _tab!.Charges.Count == 0 || row is null or { IsHeader: true };
+        if (row != null && !Rows.Contains(row) && _tab.Charges.Count > 0) return;
+        if (!end && (row is not { ChargeIndex: >= 0, IsChargePart: false } || row.ChargeIndex >= _shots.Count)) return;
+        int c = end ? _tab.Charges.Count - 1 : row!.ChargeIndex;
         if (_clipboard.IsCharge)
             Write(t => InsertCharges(t, c, items), () =>
             {
@@ -864,12 +855,77 @@ public sealed partial class MeasurementTabViewModel : AppendixTabViewModel
                 _folded.InsertRange(c + 1, Enumerable.Repeat(false, n));
                 _tracks.Clear();
             });
-        else if (_clipboard.IsShot)
+        else if (_clipboard.IsShot && !end && row != null)
             Write(t => Opened(InsertShots(t, c, row.IsShot ? row.ShotIndex : -1, items), c), () =>
             {
                 Opened(c);
                 _tracks.Clear();
             });
+    }
+
+    // The stored charges with the same charge mass as charge c: the ones "merge" takes
+    List<(XElement Element, Charge Charge)> Mergeable(int c)
+    {
+        if (!_clipboard.IsCharge || _clipboard.Items is not { } items || c >= (_tab?.Charges.Count ?? 0)) return [];
+        var mass = _tab!.Charges[c].MassKg;
+        return items.Select(e => (Element: e, Charge: (LoadAppendix.Parse(new XElement("Measurement", new XElement(e))) as MeasurementTab)?.Charges[0]))
+            .Where(x => x.Charge != null && MeasurementEdit.SameChargeMass(mass, x.Charge.MassKg))
+            .Select(x => (x.Element, x.Charge!)).ToList();
+    }
+
+    // A LabRadar series shows one velocity column: a shot that has a velocity must still have one there, or it would
+    // drop out of the summary unseen
+    static bool KeepsVelocities(Charge into, IEnumerable<Charge> from) =>
+        from.All(f => f.Shots.All(s => f.Velocity(s) == null || into.Velocity(s) != null));
+
+    /// <summary>On a charge row: the shots of the stored charges with that row's charge mass go into the charge, after
+    /// its own, in one undo step. Stored charges of another mass are not pasted.</summary>
+    [RelayCommand]
+    void PasteMerge(MeasurementRow? row)
+    {
+        if (!CanEdit || row is not { IsCharge: true } || !Rows.Contains(row) || row.ChargeIndex >= _shots.Count) return;
+        int c = row.ChargeIndex;
+        var from = Mergeable(c);
+        if (from.Count == 0 || !KeepsVelocities(_tab!.Charges[c], from.Select(x => x.Charge))) return;
+        Write(t => Opened(MeasurementEdit.AppendShots(t, c, from.Select(x => x.Element)), c), () =>
+        {
+            Opened(c);
+            _tracks.Clear();
+        });
+    }
+
+    // Whether these selected lines are charges that can become one
+    bool CanMerge(List<MeasurementRow> rows)
+    {
+        if (rows.Count < 2 || !rows.All(r => r.IsCharge && r.ChargeIndex < (_tab?.Charges.Count ?? 0))) return false;
+        var charges = rows.Select(r => _tab!.Charges[r.ChargeIndex]).ToList();
+        return charges.Skip(1).All(x => MeasurementEdit.SameChargeMass(charges[0].MassKg, x.MassKg))
+            && KeepsVelocities(charges[0], charges.Skip(1));
+    }
+
+    /// <summary>On one of several selected charges of the same charge mass: the first in the table takes the others'
+    /// shots and the others go, in one undo step.</summary>
+    [RelayCommand]
+    void Merge(MeasurementRow? row)
+    {
+        if (!CanEdit || row is not { IsCharge: true } || !Rows.Contains(row)) return;
+        var rows = Targets(row);
+        if (!CanMerge(rows) || rows.Any(r => r.ChargeIndex >= _shots.Count)) return;
+        var positions = rows.Select(r => r.ChargeIndex).Order().ToList();
+        var first = positions[0];
+        Write(t => Opened(MeasurementEdit.MergeCharges(t, positions), first), () =>
+        {
+            Focus = -1;
+            foreach (var c in positions.Skip(1).Reverse())
+            {
+                _shots.RemoveAt(c);
+                _summary.RemoveAt(c);
+                _folded.RemoveAt(c);
+            }
+            Opened(first);
+            _tracks.Clear();
+            SelectOnly(null);
+        });
     }
 
     // The stored charges, in their order, after charge `after` (−1: before the first, or into an empty tab)
@@ -971,8 +1027,7 @@ public sealed partial class MeasurementTabViewModel : AppendixTabViewModel
         }
     }
 
-    /// <summary>GRT's right-click menu for a row. Empty space (null) and the header row get sorting only; in an empty
-    /// tab also Paste. Import ▸ (adds into this tab) and Chrono vs Sim.. come last on every menu.</summary>
+    /// <summary>GRT's right-click menu for a row. Empty space (null) and the header row get sorting and Paste (charges). Import ▸ (adds into this tab) and Chrono vs Sim.. come last on every menu.</summary>
     public IReadOnlyList<MeasurementMenuItem> MenuFor(MeasurementRow? row)
     {
         List<MeasurementMenuItem> sort =
@@ -980,7 +1035,7 @@ public sealed partial class MeasurementTabViewModel : AppendixTabViewModel
             new(Strings.Get("Meas_SortAsc"), SortAscendingCommand, row, CanEdit),
             new(Strings.Get("Meas_SortDesc"), SortDescendingCommand, row, CanEdit),
         ];
-        if (_tab is { Charges.Count: 0 })
+        if (_tab is { Charges.Count: 0 } || _tab != null && row is null or { IsHeader: true })
             return [.. sort, new(Strings.Get("Meas_Paste"), PasteCommand, row, CanEdit && _clipboard.IsCharge), .. Tail()];
         if (_tab == null || row is not { ChargeIndex: >= 0 } || row.ChargeIndex >= _shots.Count) return [.. sort, .. Tail()];
         var c = row.ChargeIndex;
@@ -1012,6 +1067,16 @@ public sealed partial class MeasurementTabViewModel : AppendixTabViewModel
         menu.Add(new(Strings.Get("Meas_Cut"), CutCommand, row, CanEdit));
         menu.Add(new(Strings.Get("Meas_Copy"), CopyCommand, row));
         menu.Add(new(Strings.Get("Meas_Paste"), PasteCommand, row, CanEdit && _clipboard.Item != null));
+        if (row.IsCharge)
+        {
+            // Offered only where the stored charges have this charge's mass; Merge charges on several selected ones
+            var from = Mergeable(c);
+            if (from.Count > 0)
+                menu.Add(new(Strings.Format("Meas_PasteMerge", name), PasteMergeCommand, row,
+                    CanEdit && KeepsVelocities(charge, from.Select(x => x.Charge))));
+            var picked = Targets(row);
+            if (picked.Count > 1) menu.Add(new(Strings.Get("Meas_Merge"), MergeCommand, row, CanEdit && CanMerge(picked)));
+        }
         menu.Add(new(Strings.Get("Meas_Delete"), DeleteCommand, row, CanEdit));
         menu.AddRange(Tail());
         return menu;

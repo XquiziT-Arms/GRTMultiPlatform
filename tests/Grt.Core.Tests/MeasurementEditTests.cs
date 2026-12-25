@@ -72,6 +72,34 @@ public class MeasurementEditTests
     }
 
     [Fact]
+    public void SameChargeMass_AllowsRoundingOnly_NeverAMissingMass()
+    {
+        Assert.True(MeasurementEdit.SameChargeMass(0.00259195641, 0.002592));   // 40 gr typed as 2.592 g
+        Assert.False(MeasurementEdit.SameChargeMass(0.00259195641, 0.0025984));   // 40.0 and 40.1 gr
+        Assert.False(MeasurementEdit.SameChargeMass(0, 0));
+    }
+
+    [Fact]
+    public void MergeCharges_MovesShotsAndTraceFilesIntoTheFirst_InTableOrder()
+    {
+        var tab = XElement.Parse("<Measurement><charge name='a' value='1'><shot name='1'/><PressureTraceFile name='x'/></charge>"
+            + "<charge name='b' value='1'><shot name='2'/></charge><charge name='c' value='1' note='n'><shot name='3'/><PressureTraceFile name='y'/></charge></Measurement>");
+        var e = MeasurementEdit.MergeCharges(tab, [2, 0]);
+        Assert.Equal(["a", "b"], e.Elements("charge").Select(c => A(c, "name")!));
+        Assert.Equal(["shot:1", "shot:3", "PressureTraceFile:x", "PressureTraceFile:y"], Names(C(e, 0)));
+        Assert.Null(A(C(e, 0), "note"));
+        Assert.Equal(3, tab.Elements().Count());   // the input is untouched
+    }
+
+    [Fact]
+    public void AppendShots_IntoAChargeWithoutShots_PutsThemBeforeItsTraceFile()
+    {
+        var tab = XElement.Parse("<Measurement><charge><PressureTraceFile name='x'/></charge></Measurement>");
+        var from = XElement.Parse("<charge><shot name='1'/><shot name='2'/></charge>");
+        Assert.Equal(["shot:1", "shot:2", "PressureTraceFile:x"], Names(C(MeasurementEdit.AppendShots(tab, 0, [from]), 0)));
+    }
+
+    [Fact]
     public void SetChargeMass_WritesTheInvariantNumber()
     {
         var e = MeasurementEdit.SetChargeMass(Tab, 0, 0.0026);

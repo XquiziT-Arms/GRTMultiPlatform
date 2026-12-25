@@ -1779,6 +1779,8 @@
  "GMP_Field.kThousandsComma": "Type {0} without the comma, or {1} if you meant a decimal",
  "GMP_Meas.kExpand": "Expand",
  "GMP_Meas.kCollapse": "Collapse",
+ "GMP_Meas.kPasteMerge": "Paste and merge shots i_nto \"{0}\"",
+ "GMP_Meas.kMerge": "Mer_ge charges",
  "GMP_Meas.kFoldAll": "Fold all charges",
  "GMP_Meas.kUnfoldAll": "Unfold all charges",
  "GMP_Tab.kUnsaved": "unsaved changes",

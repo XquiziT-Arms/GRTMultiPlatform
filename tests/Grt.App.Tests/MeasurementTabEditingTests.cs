@@ -361,7 +361,7 @@ public class MeasurementTabEditingTests
     [SampleFact]
     public void Menus_PerRow()
     {
-        string[] sort = ["Sort ascending", "Sort descending", "Import", "Chrono vs. simulation…"];
+        string[] sort = ["Sort ascending", "Sort descending", "Paste", "Import", "Chrono vs. simulation…"];
         Assert.Equal(sort, _vm.MenuFor(null).Select(i => AltText.Plain(i.Header)));
         Assert.Equal(sort, _vm.MenuFor(_vm.Rows[0]).Select(i => AltText.Plain(i.Header)));
         var charge = _vm.MenuFor(_vm.Rows[1]);

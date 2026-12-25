@@ -490,7 +490,7 @@ public sealed class AppendixViewTests : IDisposable
         var menu = _w.GetVisualDescendants<MeasurementTabView>().Single().FindControl<ContextMenu>("RowMenu")!;
         Click(Cell(Strings.Get("Appendix_Results")), MouseButton.Right);
         Assert.True(menu.IsOpen);
-        Assert.Equal(["Sort ascending", "Sort descending", "Import", "Chrono vs. simulation…"], menu.Items.OfType<MenuItem>().Select(i => AltText.Plain(i.Header)));
+        Assert.Equal(["Sort ascending", "Sort descending", "Paste", "Import", "Chrono vs. simulation…"], menu.Items.OfType<MenuItem>().Select(i => AltText.Plain(i.Header)));
         menu.Close();
         Pump();
         Click(Cell("40.0 gr"), MouseButton.Right);
@@ -658,7 +658,7 @@ public sealed class AppendixViewTests : IDisposable
         _w.MouseUp(p, MouseButton.Right);
         Pump();
         Assert.True(menu.IsOpen);
-        Assert.Equal(["Sort ascending", "Sort descending", "Import", "Chrono vs. simulation…"], menu.Items.OfType<MenuItem>().Select(i => AltText.Plain(i.Header)));
+        Assert.Equal(["Sort ascending", "Sort descending", "Paste", "Import", "Chrono vs. simulation…"], menu.Items.OfType<MenuItem>().Select(i => AltText.Plain(i.Header)));
         menu.Close();
     }
 

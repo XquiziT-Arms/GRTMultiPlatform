@@ -337,6 +337,148 @@ public class MeasurementTabClipboardTests
         Assert.False(_doc.CanUndo);
     }
 
+    static IEnumerable<string> Headers(IReadOnlyList<MeasurementMenuItem> menu) => menu.Select(i => AltText.Plain(i.Header));
+
+    [SampleTheory]
+    [InlineData(true)]    // empty space
+    [InlineData(false)]   // the header row
+    public void PasteCharge_OnEmptySpaceOrTheHeader_GoesAfterTheLastCharge(bool blank)
+    {
+        _vm.CopyCommand.Execute(Row("40.0 gr"));
+        var row = blank ? null : _vm.Rows[0];
+        var paste = _vm.MenuFor(row).Single(i => AltText.Plain(i.Header) == "Paste");
+        Assert.True(paste.IsEnabled);
+        paste.Command!.Execute(paste.Parameter);
+        Assert.Equal(["40.0 gr", "39.5 gr", "Charge 3", "40.0 gr"], Names);
+        Assert.Equal([800.0, 810.0, 900.0], Velocities(3));
+        Assert.True(ShotsShown(Charge(3)));
+        Assert.False(ShotsShown(Charge(1)));   // the others keep their view state
+        _doc.Undo();
+        _vm.Refresh();
+        Assert.Equal(["40.0 gr", "39.5 gr", "Charge 3"], Names);   // one undo step
+    }
+
+    [SampleFact]
+    public void PasteOnEmptySpace_GreyWithoutCharges_AndWhenLocked()
+    {
+        Assert.False(_vm.MenuFor(null).Single(i => AltText.Plain(i.Header) == "Paste").IsEnabled);
+        _vm.CopyCommand.Execute(Shot(0, 0));
+        Assert.False(_vm.MenuFor(null).Single(i => AltText.Plain(i.Header) == "Paste").IsEnabled);
+        _vm.PasteCommand.Execute(null);
+        Assert.False(_doc.CanUndo);
+        _vm.CopyCommand.Execute(Row("40.0 gr"));
+        _doc.Locked = true;
+        _vm.Refresh();
+        Assert.False(_vm.MenuFor(null).Single(i => AltText.Plain(i.Header) == "Paste").IsEnabled);
+        _vm.PasteCommand.Execute(null);
+        _doc.Locked = false;
+        Assert.False(_doc.CanUndo);
+    }
+
+    const string PasteMerge = "Paste and merge shots into \"40.0 gr\"";
+
+    [SampleFact]
+    public void PasteMerge_PutsTheShotsIntoTheChargeOfTheSameMass()
+    {
+        _vm.CopyCommand.Execute(Row("40.0 gr"));
+        _vm.PasteCommand.Execute(null);
+        Assert.True(_vm.Commit(Charge(3), MeasurementField.Name, "second"));
+        _vm.CopyCommand.Execute(Charge(3));
+        var before = Xml;
+        var item = Item(Charge(0), PasteMerge);
+        Assert.True(item.IsEnabled);
+        item.Command!.Execute(item.Parameter);
+        Assert.Equal(["40.0 gr", "39.5 gr", "Charge 3", "second"], Names);   // no new charge
+        Assert.Equal([800.0, 810.0, 900.0, 800.0, 810.0, 900.0], Velocities(0));
+        Assert.Equal(Stored.Charges[3].Note, Stored.Charges[0].Note);
+        Assert.Contains(_vm.Rows, r => r.IsStat && r.ChargeIndex == 0);
+        _doc.Undo();
+        _vm.Refresh();
+        Assert.Equal(before, Xml);   // one undo step
+    }
+
+    [SampleFact]
+    public void PasteMerge_OnlyOnAChargeOfTheSameMass_AndTakesOnlyThose()
+    {
+        _vm.CopyCommand.Execute(Row("39.5 gr"));
+        Assert.DoesNotContain(PasteMerge, Headers(_vm.MenuFor(Charge(0))));
+        _vm.PasteMergeCommand.Execute(Charge(0));
+        Assert.False(_doc.CanUndo);
+        _vm.CopyCommand.Execute(Shot(0, 0));
+        Assert.DoesNotContain(PasteMerge, Headers(_vm.MenuFor(Charge(0))));
+        // of two stored charges, only the one with this mass goes in
+        _vm.SelectOnly(MeasurementTabViewModel.Key(Charge(0)));
+        _vm.ToggleInSelection(Charge(1));
+        _vm.CopyCommand.Execute(Charge(0));
+        Assert.DoesNotContain(PasteMerge, Headers(_vm.MenuFor(Shot(0, 0))));   // the name line only
+        _vm.PasteMergeCommand.Execute(Charge(0));
+        Assert.Equal(["40.0 gr", "39.5 gr", "Charge 3"], Names);
+        Assert.Equal([800.0, 810.0, 900.0, 800.0, 810.0, 900.0], Velocities(0));
+        Assert.Equal([790.0, 794.0], Velocities(1));
+    }
+
+    [SampleFact]
+    public void MergeCharges_FirstInTheTableTakesTheShots_OneUndoStep()
+    {
+        _vm.CopyCommand.Execute(Row("40.0 gr"));
+        _vm.PasteCommand.Execute(null);
+        Assert.True(_vm.Commit(Charge(3), MeasurementField.Name, "second"));
+        var before = Xml;
+        _vm.SelectOnly(MeasurementTabViewModel.Key(Charge(3)));   // picked last first: table order counts
+        _vm.ToggleInSelection(Charge(0));
+        var item = Item(Charge(3), "Merge charges");
+        Assert.True(item.IsEnabled);
+        item.Command!.Execute(item.Parameter);
+        Assert.Equal(["40.0 gr", "39.5 gr", "Charge 3"], Names);
+        Assert.Equal([800.0, 810.0, 900.0, 800.0, 810.0, 900.0], Velocities(0));
+        Assert.Empty(_vm.Selection);
+        Assert.False(ShotsShown(Charge(1)));
+        var avg = _vm.Rows.First(r => r.IsStat && r.ChargeIndex == 0);
+        _vm.Refresh();
+        Assert.Contains(avg, _vm.Rows);
+        Assert.Equal(6, Stored.Charges[0].Shots.Count);   // no placeholder shot
+        _doc.Undo();
+        _vm.Refresh();
+        Assert.Equal(before, Xml);   // one undo step
+    }
+
+    [SampleFact]
+    public void MergeCharges_OfDifferentMassesOrLocked_IsGrey_AndAbsentOnOneCharge()
+    {
+        Assert.DoesNotContain("Merge charges", Headers(_vm.MenuFor(Charge(0))));
+        _vm.SelectOnly(MeasurementTabViewModel.Key(Charge(0)));
+        _vm.ToggleInSelection(Charge(1));
+        Assert.False(Item(Charge(0), "Merge charges").IsEnabled);
+        _vm.MergeCommand.Execute(Charge(0));
+        Assert.False(_doc.CanUndo);
+        Assert.DoesNotContain("Merge charges", Headers(_vm.MenuFor(Charge(2))));   // not one of the selected
+
+        _vm.CopyCommand.Execute(Row("40.0 gr"));
+        _vm.PasteCommand.Execute(null);
+        _vm.SelectOnly(MeasurementTabViewModel.Key(Charge(0)));
+        _vm.ToggleInSelection(Charge(3));
+        Assert.True(Item(Charge(0), "Merge charges").IsEnabled);
+        _doc.Locked = true;
+        _vm.Refresh();
+        Assert.False(Item(Charge(0), "Merge charges").IsEnabled);
+        Assert.False(Item(Charge(0), PasteMerge.Replace("40.0 gr", Stored.Charges[0].Name)).IsEnabled);
+    }
+
+    [SampleFact]
+    public void Merge_IsGrey_WhenAShotWouldHaveNoVelocityInTheSeriesColumn()
+    {
+        var doc = AppendixFixture.Doc(Samples.Load(Samples.Ladder), "<appendix><Measurement title='m'>"
+            + "<charge name='radar' value='0.0026' menu='V0%3BV20' menuvalue='V20'><shot velocity='800' V0='800' V20='790'/></charge>"
+            + "<charge name='typed' value='0.0026'><shot velocity='801'/></charge></Measurement></appendix>");
+        var vm = Vm(doc, UnitSet.Imperial);
+        MeasurementRow C(int c) => vm.Rows.First(r => r.IsCharge && r.ChargeIndex == c);
+        vm.SelectOnly(MeasurementTabViewModel.Key(C(0)));
+        vm.ToggleInSelection(C(1));
+        Assert.False(vm.MenuFor(C(0)).Single(i => AltText.Plain(i.Header) == "Merge charges").IsEnabled);
+        vm.MergeCommand.Execute(C(0));
+        Assert.False(doc.CanUndo);
+    }
+
     // the charge's "Show Shots" tick (IsExpanded says whether the charge is folded)
     bool ShotsShown(MeasurementRow charge) => _vm.MenuFor(charge).Single(i => i.Command == _vm.ToggleShotsCommand).IsChecked == true;
 }
