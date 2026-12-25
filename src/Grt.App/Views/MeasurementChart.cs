@@ -13,7 +13,8 @@ using Grt.App.ViewModels;
 namespace Grt.App.Views;
 
 /// <summary>GRT's Measurement chart: title, dotted grid, velocity on the left, pressure (red) on the right, charge mass
-/// along the bottom (the shot number in a charge's view); squares per shot (hollow when excluded), dash-dot average lines, brackets in v~p. Geometry comes
+/// along the bottom (the shot number in a charge's view); squares per shot (hollow when excluded), the shots joined in v~p and a charge's view, dash-dot average lines (their
+/// value at the end in a charge's view), brackets in v~p. Geometry comes
 /// from <see cref="MeasurementChartLayout"/>. Hovering a charge's markers shows its info box and a click pins it (a
 /// click elsewhere unpins); in a charge's view a box by the pointer reads out shot, velocity and pressure. The wheel
 /// zooms (Shift only y, Ctrl only x); zoomed, a drag pans and the edge arrows scroll while held.</summary>
@@ -261,16 +262,19 @@ public sealed class MeasurementChart : Control, IPresetColourKeys
         {
             Polyline(ctx, l.VelocityLine, PresetBrushes.Pen(Velocity, 1, DashDot));
             Polyline(ctx, l.PressureLine, PresetBrushes.Pen(Red, 1, DashDot));
-            var tick = p.Mode == ChartMode.VP;
+            foreach (var line in l.ShotLines)
+                Polyline(ctx, line.Points, PresetBrushes.Pen(line.IsPressure ? Red : Velocity, 2));
+            foreach (var a in l.AverageLabels) AverageLabel(ctx, l.Plot, a);
+            var tick = p.Mode == ChartMode.VP && !l.IsShotView;
             foreach (var marker in l.Markers) Marker(ctx, marker, tick);
             foreach (var b in l.Brackets)
             {
                 var pen = PresetBrushes.Pen(Ink, 1);
-                ctx.DrawLine(pen, new Point(b.Left, b.Y - 3), new Point(b.Left, b.Y));
+                ctx.DrawLine(pen, new Point(b.Left, b.Y - MeasurementChartLayout.BracketTick), new Point(b.Left, b.Y));
                 ctx.DrawLine(pen, new Point(b.Left, b.Y), new Point(b.Right, b.Y));
-                ctx.DrawLine(pen, new Point(b.Right, b.Y), new Point(b.Right, b.Y - 3));
+                ctx.DrawLine(pen, new Point(b.Right, b.Y), new Point(b.Right, b.Y - MeasurementChartLayout.BracketTick));
                 var f = Text(b.Label, Ink);
-                ctx.DrawText(f, new Point((b.Left + b.Right - f.Width) / 2, b.Y + 1));
+                ctx.DrawText(f, new Point((b.Left + b.Right - f.Width) / 2, b.Y + 3));
             }
         }
         foreach (var a in l.Arrows) Arrow(ctx, a);
@@ -278,6 +282,18 @@ public sealed class MeasurementChart : Control, IPresetColourKeys
         if (_pinned >= 0) InfoBox(ctx, p, l, _pinned);
         if (_hover >= 0 && _hover != _pinned) InfoBox(ctx, p, l, _hover);
         if (_pointer is { } at && l.ArrowAt(at) == null && l.ReadoutAt(at) is { } r) Readout(ctx, p, l, at, r);
+    }
+
+    // GRT's small filled box with the average, centred on the end of its line and kept on the plot.
+    static void AverageLabel(DrawingContext ctx, Rect plot, ChartAverageLabel a)
+    {
+        var t = Text(a.Text, Ink);
+        const double pad = 4;
+        var w = t.Width + 2 * pad;
+        var x = Math.Clamp(a.At.X - w / 2, plot.Left + 1, Math.Max(plot.Left + 1, plot.Right - w - 1));
+        var box = new Rect(x, a.At.Y - t.Height / 2 - 2, w, t.Height + 4);
+        Box(ctx, box);
+        ctx.DrawText(t, new Point(x + pad, box.Y + 2));
     }
 
     // ◀ ▶ ▲ ▼ in a small framed square

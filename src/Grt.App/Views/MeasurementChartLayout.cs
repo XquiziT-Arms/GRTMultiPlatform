@@ -16,6 +16,10 @@ public sealed record ChartCluster(int Charge, Rect Bounds);
 public sealed record ChartReadout(double Shot, double? Velocity, double? Pressure);
 /// <summary>A charge's info box: its mass, then rows of cells: a header, one per shot (excluded in brackets), the averages.</summary>
 public sealed record ChartInfo(string Title, IReadOnlyList<string[]> Rows);
+/// <summary>One charge's shots joined in shot order, velocity or pressure.</summary>
+public sealed record ChartShotLine(int Charge, bool IsPressure, IReadOnlyList<Point> Points);
+/// <summary>The value at the left (velocity) or right (pressure) end of an average line in a charge's view, centred At.</summary>
+public sealed record ChartAverageLabel(bool IsPressure, Point At, string Text);
 /// <summary>A scroll arrow on the plot's edge: Side 'L', 'R', 'T' or 'B'.</summary>
 public sealed record ChartArrow(char Side, Rect At);
 
@@ -79,8 +83,57 @@ public sealed record MeasurementChartAxis(double Min, double Max, double Step, b
         return new(lo, hi, RoundStep((hi - lo) / 5));
     }
 
-    /// <summary>Shot numbers 1 … n, half a shot each side, on whole steps.</summary>
-    public static MeasurementChartAxis Shots(int n) => new(0.5, n + 0.5, ShotStep(n), true);
+    // GRT's axis rules, per quantity: a step that is a whole multiple of a base step for the unit, and room beyond the
+    // data. All of them are null without values.
+
+    /// <summary>The velocity axis: steps of 50 ft/s (5 m/s), at most 12 across the values, one to two steps of room
+    /// below and above them.</summary>
+    public static MeasurementChartAxis? Velocity(IEnumerable<double> values, UnitDef unit) =>
+        Around(values, unit.Symbol == "ft/s" ? 50 : 5, 12);
+
+    /// <summary>The pressure axis: steps of 5000 psi (250 bar), at most 10 across the values, room as the velocity's.</summary>
+    public static MeasurementChartAxis? Pressure(IEnumerable<double> values, UnitDef unit) =>
+        Around(values, unit.Symbol == "psi" ? 5000 : 250, 10);
+
+    static MeasurementChartAxis? Around(IEnumerable<double> values, double stepBase, int cells)
+    {
+        if (Range(values) is not var (lo, hi)) return null;
+        var step = Multiple(stepBase, hi - lo, cells);
+        return new(Math.Max(0, step * Math.Floor(lo / step) - step), step * Math.Floor(hi / step) + 2 * step, step);
+    }
+
+    /// <summary>The charge mass axis over <paramref name="charges"/> charges: at least half a step beyond the values,
+    /// and one step more on each side when there are several charges.</summary>
+    public static MeasurementChartAxis? Masses(IEnumerable<double> values, UnitDef unit, int charges)
+    {
+        if (Range(values) is not var (lo, hi)) return null;
+        var span = hi - lo;
+        var grain = unit.Symbol == "grain";
+        var stepBase = grain
+            ? span < 0.5 - 1e-9 ? 0.05 : span < 2.5 - 1e-9 ? 0.1 : 0.25
+            : span < 0.05 - 1e-9 ? 0.001 : span < 0.15 - 1e-9 ? 0.005 : 0.015;
+        var step = Multiple(stepBase, span, 10);
+        var min = step * Math.Floor((lo - step / 2) / step + 1e-9);
+        var max = step * Math.Ceiling((hi + step / 2) / step - 1e-9);
+        if (charges > 1)
+        {
+            min -= step;
+            max += step;
+        }
+        return new(Math.Max(0, min), max, step);
+    }
+
+    static (double Lo, double Hi)? Range(IEnumerable<double> values)
+    {
+        var finite = values.Where(double.IsFinite).ToList();
+        return finite.Count == 0 ? null : (finite.Min(), finite.Max());
+    }
+
+    static double Multiple(double stepBase, double span, int cells) =>
+        stepBase * Math.Max(1, Math.Ceiling(span / (stepBase * cells) - 1e-9));
+
+    /// <summary>Shot numbers 1 … n on whole steps, with a whole shot of room before the first and after the last.</summary>
+    public static MeasurementChartAxis Shots(int n) => new(0, n + 1, ShotStep(n), true);
 
     static double ShotStep(double span) => Math.Max(1, RoundStep(span / 8));
 
@@ -123,17 +176,27 @@ public sealed record MeasurementChartAxis(double Min, double Max, double Step, b
     public double Unmap(double at, double from, double to) => Min + (at - from) / (to - from) * (Max - Min);
 
     /// <summary>As many decimals as the step needs.</summary>
-    public string Label(double v) =>
-        v.ToString("F" + Math.Max(0, -(int)Math.Floor(Math.Log10(Step) + 1e-9)), CultureInfo.InvariantCulture);
+    public string Label(double v) => v.ToString("F" + Decimals(Step), CultureInfo.InvariantCulture);
+
+    static int Decimals(double step)
+    {
+        var d = 0;
+        while (d < 6 && Math.Abs(step * Math.Pow(10, d) - Math.Round(step * Math.Pow(10, d))) > 1e-6) d++;
+        return d;
+    }
 }
 
 /// <summary>The Measurement chart's geometry in pixels: x = charge mass, left axis velocity, right axis pressure.
 /// Plotted are charges with a mass and at least one shot; values of 0 are not plotted. Excluded shots are hollow and
-/// out of the average lines. With a focused charge (GRT's charge view) x is the shot number instead, only that
-/// charge's shots are drawn, velocity and pressure both, and the average lines run flat across.</summary>
+/// out of the average lines and the shot lines. In v~p each charge's shots are spread side by side and joined in shot
+/// order. With a focused charge (GRT's charge view) x is the shot number instead, only that charge's shots are drawn,
+/// velocity and pressure both, joined in shot order, and the average lines run flat with their value at the end; the
+/// value axes stay those of all the charges.</summary>
 public sealed class MeasurementChartLayout
 {
-    public const double Left = 60, Right = 60, Top = 30, Bottom = 40, Spread = 6, Square = 6;
+    public const double Left = 60, Right = 60, Top = 30, Bottom = 40, Square = 6, BracketTick = 8;
+    // the v~p brackets' height above the plot's bottom edge
+    const double BracketRise = 32;
 
     public Rect Plot { get; private init; }
     public bool IsEmpty { get; private init; } = true;
@@ -149,6 +212,8 @@ public sealed class MeasurementChartLayout
     public IReadOnlyList<ChartBracket> Brackets { get; private init; } = [];
     public IReadOnlyList<Point> VelocityLine { get; private init; } = [];
     public IReadOnlyList<Point> PressureLine { get; private init; } = [];
+    public IReadOnlyList<ChartShotLine> ShotLines { get; private init; } = [];
+    public IReadOnlyList<ChartAverageLabel> AverageLabels { get; private init; } = [];
     public IReadOnlyList<ChartCluster> Clusters { get; private init; } = [];
     public IReadOnlyList<ChartArrow> Arrows { get; private init; } = [];
 
@@ -209,12 +274,12 @@ public sealed class MeasurementChartLayout
         if (p.Focus >= 0) return ShotView(p, plot, z);
         var charges = p.Charges.Where(c => c.MassKg > 0 && c.Shots.Count > 0).ToList();
         if (charges.Count == 0) return new() { Plot = plot };
-        var x = MeasurementChartAxis.Of(charges.Select(c => p.Mass.FromBase(c.MassKg)).ToList())?.Window(z.X, z.CentreX);
+        var x = MeasurementChartAxis.Masses(charges.Select(c => p.Mass.FromBase(c.MassKg)), p.Mass, charges.Count)?.Window(z.X, z.CentreX);
         if (x == null) return new() { Plot = plot };
         var vel = p.Mode == ChartMode.P ? null
-            : MeasurementChartAxis.Of(Values(charges, s => s.VelocityMs, p.Velocity))?.Window(z.Y, z.CentreY);
+            : MeasurementChartAxis.Velocity(Values(charges, s => s.VelocityMs, p.Velocity), p.Velocity)?.Window(z.Y, z.CentreY);
         var pres = p.Mode == ChartMode.V ? null
-            : MeasurementChartAxis.Of(Values(charges, s => s.PressureBar, p.Pressure))?.Window(z.Y, z.CentreY);
+            : MeasurementChartAxis.Pressure(Values(charges, s => s.PressureBar, p.Pressure), p.Pressure)?.Window(z.Y, z.CentreY);
         double Xc(ChartCharge c) => x.Map(p.Mass.FromBase(c.MassKg), plot.Left, plot.Right);
         double Yv(double ms) => vel!.Map(p.Velocity.FromBase(ms), plot.Bottom, plot.Top);
         double Yp(double bar) => pres!.Map(p.Pressure.FromBase(bar), plot.Bottom, plot.Top);
@@ -222,25 +287,36 @@ public sealed class MeasurementChartLayout
         var spread = p.Mode == ChartMode.VSpreadP;
         var markers = new List<ChartMarker>();
         var brackets = new List<ChartBracket>();
+        var lines = new List<ChartShotLine>();
+        // GRT's v~p: a charge's shots share a band of the plot's width, less where neighbouring charges are closer
+        var band = 0.9 * plot.Width * z.X / (charges.Count + 1);
+        var centres = charges.Select(Xc).Order().ToList();
+        foreach (var gap in centres.Zip(centres.Skip(1), (a, b) => b - a).Where(g => g > 0.5))
+            band = Math.Min(band, 0.9 * gap);
         foreach (var c in charges)
         {
             var n = c.Shots.Count;
-            double Sx(int k) => Xc(c) + (spread ? (k - (n - 1) / 2.0) * Spread : 0);
-            var lowest = double.NaN;   // the lowest marker on screen (largest y)
+            var slot = band / n;
+            double Sx(int k) => Xc(c) + (spread ? (k - (n - 1) / 2.0) * slot : 0);
+            var drawn = false;
             for (var k = 0; k < n; k++)
             {
                 var s = c.Shots[k];
                 if (vel != null && s.VelocityMs > 0) Add(new(c.Index, new Point(Sx(k), Yv(s.VelocityMs)), false, s.Excluded));
                 if (pres != null && s.PressureBar > 0) Add(new(c.Index, new Point(Sx(k), Yp(s.PressureBar)), true, s.Excluded));
             }
-            if (spread && !double.IsNaN(lowest))
-                brackets.Add(new(c.Index, Sx(0) - Square / 2, Sx(n - 1) + Square / 2, Math.Min(plot.Bottom, lowest + Square),
+            if (spread && drawn)
+            {
+                brackets.Add(new(c.Index, Sx(0) - Square / 2, Sx(n - 1) + Square / 2, plot.Bottom - BracketRise,
                     ResultView.ChargeNumber(c.MassKg, p.Mass)));
+                if (vel != null) AddLine(lines, c, false, s => s.VelocityMs, Sx, Yv);
+                if (pres != null) AddLine(lines, c, true, s => s.PressureBar, Sx, Yp);
+            }
 
             void Add(ChartMarker m)
             {
                 markers.Add(m);
-                lowest = double.IsNaN(lowest) ? m.At.Y : Math.Max(lowest, m.At.Y);
+                drawn = true;
             }
         }
 
@@ -256,6 +332,7 @@ public sealed class MeasurementChartLayout
             PressureTicks = Ticks(pres, plot.Bottom, plot.Top),
             Markers = markers,
             Brackets = brackets,
+            ShotLines = lines,
             Clusters = markers.GroupBy(m => m.Charge).Select(g => new ChartCluster(g.Key, Bounds(g))).ToList(),
             Arrows = ArrowsFor(z, plot),
             VelocityLine = vel == null ? [] : Line(charges, s => s.VelocityMs, Xc, Yv),
@@ -267,10 +344,14 @@ public sealed class MeasurementChartLayout
     {
         var c = p.Charges.FirstOrDefault(c => c.Index == p.Focus);
         if (c == null || c.Shots.Count == 0) return new() { Plot = plot, IsShotView = true };
-        List<ChartCharge> one = [c];
+        // the value axes span all the charges, as GRT: they stay put from charge to charge
+        var all = p.Charges.ToList();
         var x = MeasurementChartAxis.Shots(c.Shots.Count).Window(z.X, z.CentreX);
-        var vel = MeasurementChartAxis.Of(Values(one, s => s.VelocityMs, p.Velocity))?.Window(z.Y, z.CentreY);
-        var pres = MeasurementChartAxis.Of(Values(one, s => s.PressureBar, p.Pressure))?.Window(z.Y, z.CentreY);
+        var vel = MeasurementChartAxis.Velocity(Values(all, s => s.VelocityMs, p.Velocity), p.Velocity)?.Window(z.Y, z.CentreY);
+        var pres = MeasurementChartAxis.Pressure(Values(all, s => s.PressureBar, p.Pressure), p.Pressure)?.Window(z.Y, z.CentreY);
+        // a charge without values of a quantity has no axis for it
+        if (!c.Shots.Any(s => s.VelocityMs > 0)) vel = null;
+        if (!c.Shots.Any(s => s.PressureBar > 0)) pres = null;
         double Xs(int k) => x.Map(k + 1, plot.Left, plot.Right);
         double Yv(double ms) => vel!.Map(p.Velocity.FromBase(ms), plot.Bottom, plot.Top);
         double Yp(double bar) => pres!.Map(p.Pressure.FromBase(bar), plot.Bottom, plot.Top);
@@ -281,6 +362,14 @@ public sealed class MeasurementChartLayout
             if (vel != null && s.VelocityMs > 0) markers.Add(new(c.Index, new Point(Xs(k), Yv(s.VelocityMs)), false, s.Excluded));
             if (pres != null && s.PressureBar > 0) markers.Add(new(c.Index, new Point(Xs(k), Yp(s.PressureBar)), true, s.Excluded));
         }
+        var lines = new List<ChartShotLine>();
+        if (vel != null) AddLine(lines, c, false, s => s.VelocityMs, Xs, Yv);
+        if (pres != null) AddLine(lines, c, true, s => s.PressureBar, Xs, Yp);
+        // the average lines stop half a shot's room short of each edge, their value centred on the end
+        var inset = plot.Width / (2 * (c.Shots.Count + 1));
+        var labels = new List<ChartAverageLabel>();
+        var velocityLine = vel == null ? [] : Flat(s => s.VelocityMs, Yv, false, p.Velocity);
+        var pressureLine = pres == null ? [] : Flat(s => s.PressureBar, Yp, true, p.Pressure);
         return new()
         {
             Plot = plot,
@@ -289,20 +378,38 @@ public sealed class MeasurementChartLayout
             X = x,
             Velocity = vel,
             Pressure = pres,
-            XTicks = Ticks(x, plot.Left, plot.Right),
+            // only real shot numbers: none for the room at the ends
+            XTicks = Ticks(x, plot.Left, plot.Right).Where(t => t.Value >= 1 && t.Value <= c.Shots.Count).ToList(),
             VelocityTicks = Ticks(vel, plot.Bottom, plot.Top),
             PressureTicks = Ticks(pres, plot.Bottom, plot.Top),
             Markers = markers,
             Arrows = ArrowsFor(z, plot),
-            VelocityLine = vel == null ? [] : Flat(c, s => s.VelocityMs, Yv),
-            PressureLine = pres == null ? [] : Flat(c, s => s.PressureBar, Yp),
+            ShotLines = lines,
+            AverageLabels = labels,
+            VelocityLine = velocityLine,
+            PressureLine = pressureLine,
         };
 
-        // Across the plot at the average of the included shots with a value.
-        List<Point> Flat(ChartCharge c, Func<Shot, double> value, Func<double, double> y) =>
-            c.Shots.Where(s => !s.Excluded).Select(value).Where(v => v > 0).ToList() is { Count: > 0 } v
-                ? [new(plot.Left, y(v.Average())), new(plot.Right, y(v.Average()))]
-                : [];
+        // Flat at the average of the included shots with a value.
+        List<Point> Flat(Func<Shot, double> value, Func<double, double> y, bool isPressure, UnitDef unit)
+        {
+            var v = c.Shots.Where(s => !s.Excluded).Select(value).Where(v => v > 0).ToList();
+            if (v.Count == 0) return [];
+            var avg = v.Average();
+            Point from = new(plot.Left + inset, y(avg)), to = new(plot.Right - inset, y(avg));
+            labels.Add(new(isPressure, isPressure ? to : from,
+                $"{unit.FromBase(avg).ToString("0.0", CultureInfo.InvariantCulture)} {unit.Symbol}"));
+            return [from, to];
+        }
+    }
+
+    // Through the charge's included shots with a value, in shot order; an excluded shot is stepped over.
+    static void AddLine(List<ChartShotLine> lines, ChartCharge c, bool isPressure, Func<Shot, double> value,
+        Func<int, double> x, Func<double, double> y)
+    {
+        var points = c.Shots.Select((s, k) => (s, k)).Where(t => !t.s.Excluded && value(t.s) > 0)
+            .Select(t => new Point(x(t.k), y(value(t.s)))).ToList();
+        if (points.Count > 1) lines.Add(new(c.Index, isPressure, points));
     }
 
     static Rect Bounds(IEnumerable<ChartMarker> markers)

@@ -28,10 +28,10 @@ public class MeasurementChartLayoutTests
         Assert.False(l.IsEmpty);
         var m = l.Markers;
         Assert.Equal(4, m.Count);
-        Assert.Equal(78.2, m[0].At.X, 1);
-        Assert.Equal(441.8, m[2].At.X, 1);
-        Assert.Equal(316.4, m[0].At.Y, 1);   // 800
-        Assert.Equal(43.6, m[3].At.Y, 1);    // 850
+        Assert.Equal(117.1, m[0].At.X, 1);   // 2.60 on 2.58 … 2.72
+        Assert.Equal(402.9, m[2].At.X, 1);
+        Assert.Equal(306.9, m[0].At.Y, 1);   // 800 on 795 … 860
+        Assert.Equal(76.2, m[3].At.Y, 1);    // 850
         Assert.All(m, x => Assert.False(x.IsPressure || x.Hollow));
     }
 
@@ -39,9 +39,10 @@ public class MeasurementChartLayoutTests
     public void Ticks_OnRoundSteps()
     {
         var l = Two();
-        Assert.Equal([800.0, 820, 840], l.VelocityTicks.Select(t => Math.Round(t.Value, 6)));
-        Assert.Equal(["800", "820", "840"], l.VelocityTicks.Select(t => t.Label));
-        Assert.Equal(["2.60", "2.65", "2.70"], l.XTicks.Select(t => t.Label));
+        Assert.Equal(Enumerable.Range(0, 14).Select(i => 795.0 + 5 * i), l.VelocityTicks.Select(t => Math.Round(t.Value, 6)));
+        Assert.Equal("795", l.VelocityTicks[0].Label);
+        Assert.Equal(["2.58", "2.59", "2.60"], l.XTicks.Take(3).Select(t => t.Label));
+        Assert.Equal("2.72", l.XTicks[^1].Label);
         Assert.Empty(l.PressureTicks);   // no pressures: the axis is drawn without ticks
     }
 
@@ -50,8 +51,8 @@ public class MeasurementChartLayoutTests
     {
         var line = Two().VelocityLine;
         Assert.Equal(2, line.Count);
-        Assert.Equal(261.8, line[0].Y, 1);
-        Assert.Equal(98.2, line[1].Y, 1);
+        Assert.Equal(260.8, line[0].Y, 1);
+        Assert.Equal(122.3, line[1].Y, 1);
         Assert.Empty(Two().PressureLine);
     }
 
@@ -59,10 +60,10 @@ public class MeasurementChartLayoutTests
     public void VSpreadP_SpreadsShots_BracketUnderTheGroup()
     {
         var l = Two(ChartMode.VSpreadP);
-        Assert.Equal(75.2, l.Markers[0].At.X, 1);
-        Assert.Equal(81.2, l.Markers[1].At.X, 1);
+        Assert.Equal(87.1, l.Markers[0].At.X, 1);   // the two shots share 0.9 × 400 / 3 px
+        Assert.Equal(147.1, l.Markers[1].At.X, 1);
         var b = l.Brackets[0];
-        Assert.Equal((72.2, 84.2, 322.4), (Math.Round(b.Left, 1), Math.Round(b.Right, 1), Math.Round(b.Y, 1)));
+        Assert.Equal((84.1, 150.1, 298.0), (Math.Round(b.Left, 1), Math.Round(b.Right, 1), Math.Round(b.Y, 1)));
         Assert.Equal("2.600", b.Label);
         Assert.Empty(Two().Brackets);
     }
@@ -111,7 +112,7 @@ public class MeasurementChartLayoutTests
     {
         var l = L(ChartMode.VP, -1, new(0, 0.0026, [S(800)]), new(1, 0.0026, [S(800)]));
         Assert.Equal(260, l.Markers[0].At.X, 6);
-        Assert.Equal(180, l.Markers[0].At.Y, 6);
+        Assert.Equal(230, l.Markers[0].At.Y, 6);   // 800 on 795 … 810
     }
 
     [Fact]
@@ -120,8 +121,8 @@ public class MeasurementChartLayoutTests
         var l = Two(focus: 1);
         Assert.True(l.IsShotView);
         Assert.Equal([1], l.Markers.Select(m => m.Charge).Distinct());
-        Assert.Equal([160.0, 360.0], l.Markers.Select(m => Math.Round(m.At.X, 6)));   // shots 1 and 2 on 0.5 … 2.5
-        Assert.Equal(316.4, l.Markers[0].At.Y, 1);   // 830 on 829 … 851
+        Assert.Equal([193.3, 326.7], l.Markers.Select(m => Math.Round(m.At.X, 1)));   // shots 1 and 2 on 0 … 3
+        Assert.Equal(168.5, l.Markers[0].At.Y, 1);   // 830 on all the charges' 795 … 860
         Assert.Equal(["1", "2"], l.XTicks.Select(t => t.Label));
     }
 
@@ -130,8 +131,8 @@ public class MeasurementChartLayoutTests
     {
         var l = L(ChartMode.VP, 0, new ChartCharge(0, 0.0026, [S(800, 3000), S(820, 3200), S(900, 4000, excluded: true)]));
         Assert.Equal(2, l.VelocityLine.Count);
-        Assert.Equal(60, l.VelocityLine[0].X, 6);
-        Assert.Equal(460, l.VelocityLine[1].X, 6);
+        Assert.Equal(110, l.VelocityLine[0].X, 6);   // half a shot's room in from each edge
+        Assert.Equal(410, l.VelocityLine[1].X, 6);
         Assert.Equal(l.VelocityLine[0].Y, l.VelocityLine[1].Y, 6);
         Assert.Equal(l.Velocity!.Map(810, 330, 30), l.VelocityLine[0].Y, 6);
         Assert.Equal(l.Pressure!.Map(3100, 330, 30), l.PressureLine[0].Y, 6);
@@ -182,9 +183,9 @@ public class MeasurementChartLayoutTests
     public void Readout_InTheChargeView_ValuesUnderThePointer()
     {
         var l = Two(focus: 1);
-        var r = l.ReadoutAt(new Point(160, 180))!;
+        var r = l.ReadoutAt(new Point(60 + 400 / 3.0, 180))!;
         Assert.Equal(1, r.Shot, 6);
-        Assert.Equal(840, r.Velocity!.Value, 6);
+        Assert.Equal(827.5, r.Velocity!.Value, 6);
         Assert.Null(r.Pressure);   // no pressures
         Assert.Null(l.ReadoutAt(new Point(20, 180)));   // off the plot
         Assert.Null(Two().ReadoutAt(new Point(160, 180)));   // only in a charge view
@@ -274,7 +275,8 @@ public class MeasurementChartLayoutTests
     {
         var l = MeasurementChartLayout.Of(new("t", [new(0, UnitCatalog.Grain.ToBase(39.5), [S(800)]), new(1, UnitCatalog.Grain.ToBase(40.0), [S(810)])],
             ChartMode.VP, -1, UnitCatalog.MetrePerSecond, UnitCatalog.Bar, UnitCatalog.Grain), Size);
-        Assert.Equal(["39.6", "39.8", "40.0"], l.XTicks.Select(t => t.Label));
+        Assert.Equal(["39.3", "39.4", "39.5", "39.6", "39.7", "39.8", "39.9", "40.0", "40.1", "40.2"],
+            l.XTicks.Select(t => t.Label));
     }
 
     [Fact]
@@ -284,6 +286,108 @@ public class MeasurementChartLayoutTests
         var l = await Task.Run(() => L(ChartMode.VP, -1, new ChartCharge(0, 0.0026, [S(5e15)])))
             .WaitAsync(TimeSpan.FromSeconds(5), TestContext.Current.CancellationToken);
         Assert.True(l.VelocityTicks.Count <= 100);
+    }
+
+    // three chrono sessions of one charge weight, in ft/s
+    static readonly double[][] Sessions =
+    [
+        [2857.5, 2871, 2883, 2883.5, 2852.5, 2865, 2863.8, 2865.3],
+        [2834, 2823, 2843.5, 2855, 2825, 2874, 2845, 2861],
+        [2884, 2848, 2860, 2835.5, 2817.5, 2867, 2879, 2835.5],
+    ];
+
+    static MeasurementChartLayout Chrono(ChartMode mode, int focus = -1) =>
+        MeasurementChartLayout.Of(new("t", Sessions.Select((v, i) => new ChartCharge(i, UnitCatalog.Grain.ToBase(43.6),
+                v.Select(f => S(UnitCatalog.FootPerSecond.ToBase(f))).ToList())).ToList(),
+            mode, focus, UnitCatalog.FootPerSecond, UnitCatalog.Bar, UnitCatalog.Grain), Size);
+
+    static void Inside(MeasurementChartLayout l) => Assert.All(l.Markers, m =>
+    {
+        Assert.InRange(m.At.X, l.Plot.Left + 20, l.Plot.Right - 20);
+        Assert.InRange(m.At.Y, l.Plot.Top + 40, l.Plot.Bottom - 40);
+    });
+
+    [Fact]
+    public void ShotLines_PerSession_InShotOrder()
+    {
+        var l = Chrono(ChartMode.VSpreadP);
+        Assert.Equal([0, 1, 2], l.ShotLines.Select(x => x.Charge));
+        foreach (var line in l.ShotLines)
+        {
+            Assert.Equal(l.Markers.Where(m => m.Charge == line.Charge).Select(m => m.At), line.Points);
+            Assert.Equal(line.Points.Select(p => p.X).Order(), line.Points.Select(p => p.X));
+            Assert.Equal(8, line.Points.Count);
+        }
+        var one = Chrono(ChartMode.VP, 1);
+        Assert.Equal(one.Markers.Select(m => m.At), Assert.Single(one.ShotLines).Points);
+    }
+
+    [Fact]
+    public void ShotLines_BothQuantities_StepOverExcludedAndMissingShots()
+    {
+        var l = L(ChartMode.VP, 0, new ChartCharge(0, 0.0026, [S(800, 3000), S(900, 4000, excluded: true), S(0), S(820, 3200)]));
+        Assert.Equal([false, true], l.ShotLines.Select(x => x.IsPressure));
+        Assert.All(l.ShotLines, x => Assert.Equal(2, x.Points.Count));
+        Assert.Equal(l.Markers[0].At, l.ShotLines[0].Points[0]);
+    }
+
+    [Theory]
+    [InlineData(ChartMode.VP)]
+    [InlineData(ChartMode.V)]
+    [InlineData(ChartMode.P)]
+    public void NoShotLines_OrAverageLabels_InTheOtherViews(ChartMode mode)
+    {
+        var l = L(mode, -1, new ChartCharge(0, 0.0026, [S(800, 3000), S(820, 3200)]));
+        Assert.Empty(l.ShotLines);
+        Assert.Empty(l.AverageLabels);
+    }
+
+    [Fact]
+    public void AverageLabel_ValueAndUnit_AtTheLineEnds()
+    {
+        var l = Chrono(ChartMode.VP, 0);
+        var a = Assert.Single(l.AverageLabels);
+        Assert.Equal("2867.7 ft/s", a.Text);
+        Assert.Equal(l.VelocityLine[0], a.At);
+        var both = L(ChartMode.VP, 0, new ChartCharge(0, 0.0026, [S(800, 3000), S(820, 3200)]));
+        Assert.Equal(["810.0 m/s", "3100.0 bar"], both.AverageLabels.Select(x => x.Text));
+        Assert.Equal(both.VelocityLine[0], both.AverageLabels[0].At);
+        Assert.Equal(both.PressureLine[1], both.AverageLabels[1].At);   // pressure at the right end
+        Assert.Empty(Chrono(ChartMode.VSpreadP).AverageLabels);
+    }
+
+    [Fact]
+    public void ChronoAxes_PaddedRoundBounds_SameInEveryView()
+    {
+        foreach (var l in new[] { Chrono(ChartMode.VSpreadP), Chrono(ChartMode.VP, 0) })
+        {
+            Assert.Equal((2750.0, 2950.0, 50.0), (l.Velocity!.Min, l.Velocity.Max, l.Velocity.Step));
+            Inside(l);
+        }
+        var shots = Chrono(ChartMode.VP, 0);
+        Assert.Equal((0.0, 9.0), (shots.X!.Min, shots.X.Max));
+        Assert.Equal(["1", "2", "3", "4", "5", "6", "7", "8"], shots.XTicks.Select(t => t.Label));
+        var spread = Chrono(ChartMode.VSpreadP);
+        Assert.Equal(43.5, spread.X!.Min, 9);
+        Assert.Equal(43.7, spread.X.Max, 9);
+    }
+
+    [Theory]
+    [InlineData("psi", 52000, 61000, 45000, 70000, 5000)]
+    [InlineData("bar", 3000, 3400, 2750, 3750, 250)]
+    [InlineData("psi", 1000, 2000, 0, 10000, 5000)]
+    public void PressureAxis_Padded(string unit, double lo, double hi, double min, double max, double step)
+    {
+        var a = MeasurementChartAxis.Pressure([lo, hi], unit == "psi" ? UnitCatalog.Psi : UnitCatalog.Bar)!;
+        Assert.Equal((min, max, step), (a.Min, a.Max, a.Step));
+    }
+
+    [Fact]
+    public void VelocityAxis_WideRange_TakesAMultipleOfTheStep()
+    {
+        var a = MeasurementChartAxis.Velocity([2000, 3200], UnitCatalog.FootPerSecond)!;
+        Assert.Equal((1900.0, 3400.0, 100.0), (a.Min, a.Max, a.Step));
+        Assert.Null(MeasurementChartAxis.Velocity([double.NaN], UnitCatalog.FootPerSecond));
     }
 
     [Fact]

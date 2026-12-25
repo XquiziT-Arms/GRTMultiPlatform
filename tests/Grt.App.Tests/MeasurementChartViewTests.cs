@@ -222,6 +222,21 @@ public class MeasurementChartViewTests
     [Fact]
     public void PngCrc_IsCrc32() => Assert.Equal(0xCBF43926u, PngText.Crc("123456789"u8));
 
+    [SampleAvaloniaFact]
+    public void ChargeView_DrawsTheShotLine_AndTheAveragesBox()
+    {
+        var (w, chart) = Show(focus: 0);
+        using var bmp = SkiaSharp.SKBitmap.Decode(Pixels(w));
+        var l = MeasurementChartLayout.Of(chart.Picture!, chart.Bounds.Size);
+        var background = SkiaSharp.SKColor.Parse(PresetColours.DefaultDark.Hex("color_diagram_bg_graph"));
+        var line = l.ShotLines[0].Points;
+        var mid = (line[0] + line[1]) / 2;
+        Assert.NotEqual(background, bmp.GetPixel((int)mid.X, (int)mid.Y));
+        var label = l.AverageLabels[0].At;
+        Assert.NotEqual(background, bmp.GetPixel((int)label.X, (int)label.Y - 6));   // inside the box, above the line
+        w.Close();
+    }
+
     static void Drag(Window w, Point from, Point to)
     {
         w.MouseDown(from, MouseButton.Left);

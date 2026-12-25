@@ -2,6 +2,10 @@
 
 Newest first.
 
+## 1.1.33 (2026-12-25)
+
+- New: Measurements: the Chart tab draws chrono results like Gordon's. Each session's shots are joined by a line (per shot, and one line per session in v~p), the average line has a filled box with its value on the left end (for example 2867.8 ft/s), and the axes leave room around the data on round numbers. Requested by Scotty-B.
+
 ## 1.1.32 (2026-12-24)
 
 - Fixed: a load's Shot group tab now takes a picture pasted with Ctrl+V (Cmd+V on macOS), straight after the tab is added, or a picture file dropped on its empty area. Before, only the separate Shot group window did; on the tab both did nothing (#13, reported by Scotty-B)
