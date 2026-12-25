@@ -2,6 +2,10 @@
 
 Newest first.
 
+## 1.1.32 (2026-12-24)
+
+- Fixed: a load's Shot group tab now takes a picture pasted with Ctrl+V (Cmd+V on macOS), straight after the tab is added, or a picture file dropped on its empty area. Before, only the separate Shot group window did; on the tab both did nothing (#13, reported by Scotty-B)
+
 ## 1.1.31 (2026-12-24)
 
 - New: Measurements: Paste works on the blank part of a tab that already has charges (or its header row), not only on a charge's name line. The copied charges are added after the last one.

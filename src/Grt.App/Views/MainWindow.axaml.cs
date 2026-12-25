@@ -11,6 +11,7 @@ using Avalonia.Threading;
 using Avalonia.VisualTree;
 using AvaloniaEdit.Editing;
 using CommunityToolkit.Mvvm.Input;
+using Grt.App.Services;
 using Grt.App.ViewModels;
 using Grt.Core;
 using Grt.Core.Report;
@@ -47,6 +48,7 @@ public partial class MainWindow : Window
         HookTabScroll();
         AddHandler(DragDrop.DragOverEvent, OnFileDragOver);
         AddHandler(DragDrop.DropEvent, OnFileDrop);
+        AddHandler(KeyDownEvent, OnPicturePasteKey);
         // GRT: File ▸ Quit Ctrl+Q (the menu item's gesture is only shown, so bind it here)
         foreach (var g in MenuBuilder.MainWindowGestures("Cmd_Exit")) KeyBindings.Add(new KeyBinding { Gesture = g, Command = new RelayCommand(Quit) });
         // Help ▸ Keyboard shortcuts, Ctrl+/ (Cmd+/ on macOS)
@@ -357,6 +359,19 @@ public partial class MainWindow : Window
     void OnPaste(object? sender, RoutedEventArgs e) => OnEdit(b => b.Paste());
     void OnSelectAll(object? sender, RoutedEventArgs e) => OnEdit(b => b.SelectAll());
     void OnDeleteSelection(object? sender, RoutedEventArgs e) => OnEdit(b => b.DeleteSelection());
+
+    /// <summary>Ctrl/Cmd+V on a load's Shot group tab pastes the picture. Here, not in the tab: just after the tab is
+    /// added or selected the focus is still outside it. Text boxes and parts with their own paste keep the key.</summary>
+    void OnPicturePasteKey(object? sender, KeyEventArgs e)
+    {
+        if (e.Handled || e.Key != Key.V
+            || !(e.KeyModifiers.HasFlag(KeyModifiers.Control) || e.KeyModifiers.HasFlag(KeyModifiers.Meta))
+            || FocusManager?.GetFocusedElement() is TextBox or TextArea
+            || this.GetVisualDescendants().OfType<ShotGroupTabView>().FirstOrDefault(v => v.IsEffectivelyVisible) is not { } tab)
+            return;
+        e.Handled = true;
+        tab.Body.PasteAsync().Forget();
+    }
 
     // .grtload / .grtproject files dragged from a file manager open like File ▸ Open; a part that takes drops itself
     // (a note, the gallery, a shot group's picture) keeps them

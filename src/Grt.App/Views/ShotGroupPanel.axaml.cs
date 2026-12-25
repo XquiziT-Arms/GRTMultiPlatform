@@ -4,7 +4,9 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.Input;
+using Avalonia.Platform.Storage;
 using Avalonia.VisualTree;
+using Grt.App.Services;
 using Grt.App.ViewModels;
 
 namespace Grt.App.Views;
@@ -27,6 +29,57 @@ public partial class ShotGroupPanel : UserControl
             if (DataContext is ShotGroupViewModel vm) vm.PanelWidth = _wanted;
         });
         SizeChanged += (_, _) => Fit();
+        // here and not in the hosts, so the window and a load's tab both take a picture
+        Field.AddHandler(DragDrop.DropEvent, OnDrop);
+        Field.AddHandler(DragDrop.DragOverEvent, (_, e) =>
+            e.DragEffects = e.DataTransfer.Contains(DataFormat.File) ? DragDropEffects.Copy : DragDropEffects.None);
+    }
+
+    /// <summary>A dropped shot group file is opened by the host that can (the window); null: pictures only.</summary>
+    internal Action<ShotGroupViewModel, string>? OpenDroppedSheet { get; set; }
+
+    void OnDrop(object? sender, DragEventArgs e)
+    {
+        if (DataContext is not ShotGroupViewModel vm) return;
+        var path = e.DataTransfer.TryGetFiles()?.Select(f => f.TryGetLocalPath()).OfType<string>().FirstOrDefault();
+        if (path == null) return;
+        e.Handled = true;
+        if (path.EndsWith("." + Grt.Core.ShotGroupFile.Extension, StringComparison.OrdinalIgnoreCase))
+            OpenDroppedSheet?.Invoke(vm, path);
+        else if (ShotGroupImages.Read(path) is { } pic)
+            vm.SetPicture(pic);
+    }
+
+    /// <summary>A picture from the clipboard: image data (PNG and the like) or a copied file.</summary>
+    public async Task PasteAsync()
+    {
+        if (TopLevel.GetTopLevel(this)?.Clipboard is not { } clip) return;
+        (IReadOnlyList<string> Names, Func<string, Task<object?>> Read) data;
+        try { data = await ClipboardReader.OpenAsync(clip); }
+        catch (Exception) { return; }   // the platform could not read the clipboard: nothing to paste, as in GRT
+        await PasteAsync(data.Names, data.Read);
+    }
+
+    internal async Task PasteAsync(IEnumerable<string> formats, Func<string, Task<object?>> getData)
+    {
+        if (DataContext is not ShotGroupViewModel vm) return;
+        foreach (var format in ClipboardImages.Order(formats))
+        {
+            object? data;
+            try { data = await getData(format); }
+            catch (Exception) { continue; }   // a format the platform cannot deliver (seen on macOS and X11)
+            var pic = data switch
+            {
+                byte[] => ClipboardImages.Bytes(format, data) is { } bytes
+                    ? ShotGroupImages.FromBytes(Strings.Get("Sg_Clipboard") + ".png", bytes) : null,
+                IEnumerable<IStorageItem> files => files.Select(f => f.TryGetLocalPath()).OfType<string>()
+                    .Select(ShotGroupImages.Read).FirstOrDefault(p => p != null),
+                _ => null,
+            };
+            if (pic == null) continue;
+            vm.SetPicture(pic);
+            return;
+        }
     }
 
     /// <summary>The list column at the wanted width, but never so wide that the picture and the divider leave the

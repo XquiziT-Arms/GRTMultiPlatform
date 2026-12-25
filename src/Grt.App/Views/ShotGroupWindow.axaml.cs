@@ -3,7 +3,6 @@
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
-using Avalonia.Platform.Storage;
 using Avalonia.Threading;
 using Grt.App.Services;
 using Grt.App.ViewModels;
@@ -21,8 +20,7 @@ public partial class ShotGroupWindow : Window
     {
         InitializeComponent();
         Closing += OnClosing;
-        Body.PictureField.AddHandler(DragDrop.DropEvent, OnDrop);
-        Body.PictureField.AddHandler(DragDrop.DragOverEvent, (_, e) => e.DragEffects = e.DataTransfer.Contains(DataFormat.File) ? DragDropEffects.Copy : DragDropEffects.None);
+        Body.OpenDroppedSheet = (vm, path) => OpenDroppedAsync(vm, path).Forget();
     }
 
     ShotGroupViewModel? Vm => DataContext as ShotGroupViewModel;
@@ -56,47 +54,9 @@ public partial class ShotGroupWindow : Window
     void OnPaste(object? sender, RoutedEventArgs e) => PasteAsync().Forget();
 
     /// <summary>A picture from the clipboard: image data (PNG and the like) or a copied file.</summary>
-    public async Task PasteAsync()
-    {
-        if (Clipboard is not { } clip) return;
-        (IReadOnlyList<string> Names, Func<string, Task<object?>> Read) data;
-        try { data = await ClipboardReader.OpenAsync(clip); }
-        catch (Exception) { return; }   // the platform could not read the clipboard: nothing to paste, as in GRT
-        await PasteAsync(data.Names, data.Read);
-    }
+    public Task PasteAsync() => Body.PasteAsync();
 
-    internal async Task PasteAsync(IEnumerable<string> formats, Func<string, Task<object?>> getData)
-    {
-        if (Vm is not { } vm) return;
-        foreach (var format in ClipboardImages.Order(formats))
-        {
-            object? data;
-            try { data = await getData(format); }
-            catch (Exception) { continue; }   // a format the platform cannot deliver (seen on macOS and X11)
-            var pic = data switch
-            {
-                byte[] => ClipboardImages.Bytes(format, data) is { } bytes
-                    ? ShotGroupImages.FromBytes(Strings.Get("Sg_Clipboard") + ".png", bytes) : null,
-                IEnumerable<IStorageItem> files => files.Select(f => f.TryGetLocalPath()).OfType<string>()
-                    .Select(ShotGroupImages.Read).FirstOrDefault(p => p != null),
-                _ => null,
-            };
-            if (pic == null) continue;
-            vm.SetPicture(pic);
-            return;
-        }
-    }
-
-    void OnDrop(object? sender, DragEventArgs e)
-    {
-        if (Vm is not { } vm) return;
-        var path = e.DataTransfer.TryGetFiles()?.Select(f => f.TryGetLocalPath()).OfType<string>().FirstOrDefault();
-        if (path == null) return;
-        if (path.EndsWith("." + Grt.Core.ShotGroupFile.Extension, StringComparison.OrdinalIgnoreCase))
-            OpenDroppedAsync(vm, path).Forget();
-        else if (ShotGroupImages.Read(path) is { } pic)
-            vm.SetPicture(pic);
-    }
+    internal Task PasteAsync(IEnumerable<string> formats, Func<string, Task<object?>> getData) => Body.PasteAsync(formats, getData);
 
     static async Task OpenDroppedAsync(ShotGroupViewModel vm, string path)
     {
