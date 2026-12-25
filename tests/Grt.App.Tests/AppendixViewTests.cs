@@ -1103,6 +1103,24 @@ public sealed class AppendixViewTests : IDisposable
         Assert.False(Doc.Document.CanUndo);
     }
 
+    [SampleAvaloniaFact]
+    public void ShotGroupTitleBox_EnterRenames_TheTabLabelFollows_UndoPutsItBack()
+    {
+        Open(Fixture());
+        Show(4);   // Group 1
+        var box = _w.GetVisualDescendants<ShotGroupTabView>().Single().FindControl<TextBox>("TitleBox")!;
+        Assert.Equal("Group 1", box.Text);
+        box.Focus();
+        box.SelectAll();
+        _w.KeyTextInput("Bench 100 m");
+        Key(PhysicalKey.Enter);
+        Assert.Equal("Bench 100 m", LoadAppendix.Read(_vm.Selected!.Document).OfType<ShotGroupTab>().Single().Title);
+        Assert.Contains(Shown[4].GetVisualDescendants<TextBlock>(), t => t.Text == "Benc..");
+        _vm.Selected!.Document.Undo();
+        Pump();
+        Assert.Equal("Group 1", box.Text);
+    }
+
     // GRT's column borders: drag one to size that column in the header and every row; text is cut, not wrapped
     void Drag(Control c, double dx)
     {

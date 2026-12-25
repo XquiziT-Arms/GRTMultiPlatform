@@ -8,7 +8,7 @@ using Grt.App.ViewModels;
 
 namespace Grt.App.Views;
 
-/// <summary>An appendix tab's title box (note, measurement, pictures): Enter or leaving the box writes the title, Esc
+/// <summary>An appendix tab's title box (note, measurement, pictures, shot group): Enter or leaving the box writes the title, Esc
 /// puts the stored one back. The box follows the tab's title (an undo), except over a title typed and not yet
 /// written. One view can show several tabs in turn: a title being typed goes to the tab it was typed in.</summary>
 sealed class AppendixTitleBox

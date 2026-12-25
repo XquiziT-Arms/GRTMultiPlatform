@@ -2,6 +2,10 @@
 
 Newest first.
 
+## 1.1.28 (2026-12-24)
+
+- Fixed: a Shot group tab's title could not be changed. It is now a box like the Note, Measurement and Pictures tabs' titles: type a new name and press Enter (or click elsewhere); Esc puts the old one back, and Undo works (#12, reported by Gunpowder Badger).
+
 ## 1.1.27 (2026-12-24)
 
 - New: Projectiles Database ▸ Import… also opens bullet lists (.bul). A window lists the file's bullets with the values GMP will use; tick the ones you want. Bullets you already have, or that the GMP Database already holds, start unticked. Names keep the maker's product code, and a value the list leaves out gets a default that the bullet's note mentions.

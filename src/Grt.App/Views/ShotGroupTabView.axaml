@@ -8,8 +8,10 @@
              x:DataType="vm:ShotGroupTabViewModel">
   <DockPanel>
     <Border DockPanel.Dock="Top" Background="{DynamicResource GrtHeaderBg}" Padding="6,3">
+      <!-- the title is renamable like the Note, Measurement and Pictures tabs' (Enter or leaving the box writes it) -->
       <StackPanel Orientation="Horizontal" Spacing="12">
-        <TextBlock Text="{Binding Title}" FontWeight="Bold" VerticalAlignment="Center" />
+        <TextBox AutomationProperties.Name="{l:Str Picker_Col_Name}" x:Name="TitleBox" FontWeight="Bold" MinWidth="160"
+                 VerticalAlignment="Center" />
         <CheckBox Content="{l:Str Appendix_ShowInReport}" IsChecked="{Binding ShowInReport}" />
       </StackPanel>
     </Border>

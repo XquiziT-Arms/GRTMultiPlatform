@@ -22,7 +22,10 @@ public partial class ShotGroupTabView : UserControl
         FieldMenu = new ContextMenu();
         FieldMenu.Opening += (_, _) => RefreshMenu();
         Body.PictureField.ContextMenu = FieldMenu;
+        _title = new(TitleBox);
     }
+
+    readonly AppendixTitleBox _title;
 
     ShotGroupTabViewModel? Vm => DataContext as ShotGroupTabViewModel;
 
@@ -32,6 +35,7 @@ public partial class ShotGroupTabView : UserControl
     protected override void OnDataContextChanged(EventArgs e)
     {
         base.OnDataContextChanged(e);
+        _title.Tab = Vm;
         if (Vm is not { } vm) return;
         var field = Body.PictureField;
         vm.ViewWriter = field.WriteView;

@@ -354,6 +354,22 @@ public sealed class ShotGroupTabTests : IDisposable
         Assert.StartsWith("current zoom (", ((MenuItem)save.Items[1]!).Header?.ToString());
         w.Close();
     }
+
+    [Fact]
+    public void Rename_IsOneUndoStep_TheGroupsStay_ALaterEditKeepsTheNewTitle()
+    {
+        Seed();
+        var vm = Vm();
+        var before = UndoSteps();
+        vm.CommitTitle("Bench 100 m");
+        Assert.Equal("Bench 100 m", vm.Title);
+        Assert.Equal("Bench 100 m", StoredSheet().Title);
+        Assert.Equal(2, StoredSheet().Groups.Single().Points.Count);
+        Assert.Equal("true", (string?)Stored().Attribute("showinreport"));
+        Assert.Equal(before + 1, UndoSteps());
+        vm.Calc.RotateRightCommand.Execute(null);   // a calculator edit afterwards writes the sheet again
+        Assert.Equal("Bench 100 m", StoredSheet().Title);
+    }
 }
 
 /// <summary>The gallery's "Add as new shot group" and the "+" menu's Shot group item, through the load's view model.</summary>
