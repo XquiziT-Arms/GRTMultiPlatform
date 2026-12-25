@@ -927,6 +927,39 @@ public sealed class AppendixViewTests : IDisposable
         Assert.NotNull(OpenBox);
     }
 
+    [SampleAvaloniaFact]
+    public void MeasurementLine_ShiftClick_SelectsTheRange_FoldButtonsFoldAll()
+    {
+        OpenMeasurement();
+        var m = (MeasurementTabViewModel)_vm.Selected!.AppendixTabs[0];
+        var view = _w.GetVisualDescendants<MeasurementTabView>().Single();
+        void ShiftClick(Control c)
+        {
+            AvaloniaHeadlessPlatform.ForceRenderTimerTick();
+            var p = c.TranslatePoint(new Point(c.Bounds.Width / 2, c.Bounds.Height / 2), _w)!.Value;
+            _w.MouseDown(p, MouseButton.Left, RawInputModifiers.Shift);
+            _w.MouseUp(p, MouseButton.Left, RawInputModifiers.Shift);
+            Pump();
+        }
+        MeasurementRow first = m.Rows[2], third = m.Rows[4];
+
+        ShiftClick(Cell(third.Value));   // no start yet: a plain click
+        Assert.Equal([MeasurementTabViewModel.Key(third)], m.Selection);
+        Click(Cell(first.Value));
+        ShiftClick(Cell(third.Value));
+        Assert.Null(OpenBox);
+        Assert.Equal(3, m.Selection.Count);
+
+        var fold = view.FindControl<Button>("FoldAllButton")!;
+        Assert.Equal(Strings.Get("Meas_FoldAll"), ToolTip.GetTip(fold));
+        Click(fold);
+        Pump();
+        Assert.All(m.Rows.Skip(1), r => Assert.True(r.IsCharge && !r.IsExpanded));
+        Click(view.FindControl<Button>("UnfoldAllButton")!);
+        Pump();
+        Assert.Contains(m.Rows, r => r.IsShot);
+    }
+
     // (a screenshot of GRT): the first click selects the whole line (blue), the second opens the cell (the
     // line grey); Tab goes right past the "..." button and on to the next line, Enter down the column; past the last
     // editable cell the box closes and the bottom line is blue

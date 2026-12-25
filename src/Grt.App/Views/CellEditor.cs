@@ -15,7 +15,8 @@ namespace Grt.App.Views;
 
 /// <summary>A Measurement table cell. As GRT's: a first left click selects the line (blue), a click on an editable
 /// cell of the selected line opens a box with the bare value (<see cref="MeasurementTabViewModel.EditText"/>; the line
-/// turns gray). Enter commits and opens the cell below, Tab the next editable cell to the right (Shift+Tab back); past
+/// turns gray). Ctrl/Cmd+click adds or removes a line, Shift+click selects a range.
+/// Enter commits and opens the cell below, Tab the next editable cell to the right (Shift+Tab back); past
 /// the last one the box closes and its line stays selected. Losing focus commits, Esc cancels; text the view model
 /// refuses keeps the box open with the red outline. A new row under an open box (undo, another edit) closes it
 /// unwritten.</summary>
@@ -81,6 +82,13 @@ public sealed class CellEditor : Panel
             if (!vm.CanSelect(row)) return;
             TopLevel.GetTopLevel(this)?.FocusManager?.Focus(null);
             vm.ToggleInSelection(row);
+            e.Handled = true;
+            return;
+        }
+        // Shift+click: the charges or shots from the line last clicked to this one; without one, a plain click
+        if (e.KeyModifiers.HasFlag(KeyModifiers.Shift) && vm.SelectRange(row))
+        {
+            TopLevel.GetTopLevel(this)?.FocusManager?.Focus(null);
             e.Handled = true;
             return;
         }

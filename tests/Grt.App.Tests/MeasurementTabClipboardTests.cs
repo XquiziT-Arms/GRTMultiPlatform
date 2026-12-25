@@ -133,7 +133,7 @@ public class MeasurementTabClipboardTests
         _vm.CopyCommand.Execute(Shot(0, 0));
         _vm.PasteCommand.Execute(Row("39.5 gr"));   // collapsed
         Assert.Equal([790.0, 794.0, 800.0], Velocities(1));
-        Assert.True(Row("39.5 gr").IsExpanded);
+        Assert.True(ShotsShown(Row("39.5 gr")));
         _vm.PasteCommand.Execute(Row("Charge 3"));
         Assert.Equal([800.0], Velocities(2));
     }
@@ -143,10 +143,10 @@ public class MeasurementTabClipboardTests
     {
         _vm.CopyCommand.Execute(Row("39.5 gr"));   // stored expanded="false"
         _vm.PasteCommand.Execute(Row("Charge 3"));
-        Assert.True(Charge(3).IsExpanded);
+        Assert.True(ShotsShown(Charge(3)));
         Assert.Contains(_vm.Rows, r => r.IsShot && r.ChargeIndex == 3);
         Assert.Contains(_vm.Rows, r => r.IsStat && r.ChargeIndex == 3);
-        Assert.False(Charge(1).IsExpanded);   // the original keeps its view state
+        Assert.False(ShotsShown(Charge(1)));   // the original keeps its view state
     }
 
     [SampleFact]
@@ -182,10 +182,10 @@ public class MeasurementTabClipboardTests
         _doc.Undo();
         _vm.Refresh();
         Assert.False(Stored.Charges[1].Expanded);   // one undo step
-        Assert.False(Row("39.5 gr").IsExpanded);
+        Assert.False(ShotsShown(Row("39.5 gr")));
         _vm.AddShotCommand.Execute(Row("39.5 gr"));
         Assert.True(Stored.Charges[1].Expanded);
-        Assert.True(Row("39.5 gr").IsExpanded);
+        Assert.True(ShotsShown(Row("39.5 gr")));
     }
 
     [SampleFact]
@@ -214,7 +214,7 @@ public class MeasurementTabClipboardTests
         Assert.Empty(_dialogs.Asked);
         Assert.Equal(["39.5 gr", "Charge 3"], Names);
         Assert.True(_clipboard.IsCharge);
-        Assert.False(_vm.Rows[1].IsExpanded);   // 39.5 gr's own view state followed it
+        Assert.False(ShotsShown(_vm.Rows[1]));   // 39.5 gr's own view state followed it
         _doc.Undo();
         _vm.Refresh();
         Assert.Equal(["40.0 gr", "39.5 gr", "Charge 3"], Names);
@@ -336,4 +336,7 @@ public class MeasurementTabClipboardTests
         Assert.Empty(Last(other).Charges);
         Assert.False(_doc.CanUndo);
     }
+
+    // the charge's "Show Shots" tick (IsExpanded says whether the charge is folded)
+    bool ShotsShown(MeasurementRow charge) => _vm.MenuFor(charge).Single(i => i.Command == _vm.ToggleShotsCommand).IsChecked == true;
 }

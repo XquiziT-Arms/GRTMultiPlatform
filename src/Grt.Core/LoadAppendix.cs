@@ -36,6 +36,9 @@ public sealed record Charge(string Name, double MassKg, string Note, bool Expand
     public string MenuUnit { get; init; } = "";
     public bool ShowTrackingDiagram { get; init; } = true;
     public bool ShowInReport { get; init; } = true;
+    /// <summary>The Measurements table's fold arrow: true shows the charge's name line alone. GMP's own "folded"
+    /// attribute; missing = false, so Show Shots / Show Summary alone decide, as before it.</summary>
+    public bool Folded { get; init; }
 
     /// <summary>Some shot has tracking points (GRT's group.HasTrack): the series can show a tracking diagram.</summary>
     public bool HasTrack => Shots.Any(s => s.Track.Count > 0);
@@ -233,6 +236,7 @@ public static class LoadAppendix
             MenuValue = menu.Count == 0 ? "" : value.Length == 0 ? menu[0] : value,
             MenuUnit = Attr(c, "menuunit"),
             ShowInReport = Flag(c, "showinreport"),
+            Folded = Attr(c, "folded").Equals("true", StringComparison.OrdinalIgnoreCase),
             ShowTrackingDiagram = SourceOptions(Attr(c, "sourceoptions"))?["ShowTrackingDiagram"] is not JsonValue v
                 || !v.TryGetValue<bool>(out var shown) || shown,
         };

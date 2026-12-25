@@ -1779,6 +1779,8 @@
  "GMP_Field.kThousandsComma": "Type {0} without the comma, or {1} if you meant a decimal",
  "GMP_Meas.kExpand": "Expand",
  "GMP_Meas.kCollapse": "Collapse",
+ "GMP_Meas.kFoldAll": "Fold all charges",
+ "GMP_Meas.kUnfoldAll": "Unfold all charges",
  "GMP_Tab.kUnsaved": "unsaved changes",
  "GMP_Ballistic.kHintPositive": "Type a number greater than 0.",
  "GMP_Ballistic.kHintNonNegative": "Type a number of 0 or more.",

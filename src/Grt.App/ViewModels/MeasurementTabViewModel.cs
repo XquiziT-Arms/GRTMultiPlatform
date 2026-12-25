@@ -97,7 +97,8 @@ public sealed record MeasurementRow(MeasurementRowKind Kind, string Property, st
 }
 
 /// <summary>GRT's Measurement tab: charges, their shots and stats in the document's units. The tab is re-read from the
-/// document on every change. Shots shown and summary shown are view state per charge, kept in the file's expanded / expandedstats.</summary>
+/// document on every change. Shots shown, summary shown and folded are view state per charge, kept in the file's expanded /
+/// expandedstats / folded.</summary>
 public sealed partial class MeasurementTabViewModel : AppendixTabViewModel
 {
     static readonly CultureInfo Inv = CultureInfo.InvariantCulture;
@@ -112,6 +113,7 @@ public sealed partial class MeasurementTabViewModel : AppendixTabViewModel
     MeasurementTab? _tab;
     readonly List<bool> _shots = [];
     readonly List<bool> _summary = [];
+    readonly List<bool> _folded = [];
     // shots whose tracking points are shown, in the order they were opened (the last one is the diagram's highlight)
     readonly List<(int Charge, int Shot)> _tracks = [];
 
@@ -258,7 +260,9 @@ public sealed partial class MeasurementTabViewModel : AppendixTabViewModel
     // A plain selection (a click, Enter / Tab, a rebuild) is that line alone
     partial void OnSelectedRowChanged((MeasurementRowKind Kind, int Charge, int Shot, int Track)? value)
     {
-        if (!_extending) Selection = value is { } k ? [k] : [];
+        if (_extending) return;
+        Selection = value is { } k ? [k] : [];
+        _anchor = value;
     }
 
     /// <summary>The line is the only one selected: a click on one of its cells opens that cell.</summary>
@@ -272,6 +276,7 @@ public sealed partial class MeasurementTabViewModel : AppendixTabViewModel
     {
         SelectedRow = key;
         Selection = key is { } k ? [k] : [];
+        _anchor = key;
     }
 
     /// <summary>Ctrl/Cmd+click: a charge or a shot goes into the selection, or out of it when it was in. The
@@ -293,11 +298,37 @@ public sealed partial class MeasurementTabViewModel : AppendixTabViewModel
         {
             Selection = now;
             SelectedRow = now.Count == 0 ? null : now.Contains(key) ? key : now[^1];
+            _anchor = key;
         }
         finally
         {
             _extending = false;
         }
+    }
+
+    // Where a Shift+click range starts: the line last clicked (plain or Ctrl/Cmd)
+    (MeasurementRowKind Kind, int Charge, int Shot, int Track)? _anchor;
+
+    /// <summary>Shift+click: selects every charge, or every shot, from the line last clicked to this one, both included,
+    /// in table order; that first line stays the start of the next Shift+click. False, changing nothing, when there is
+    /// no such line of this row's kind in the table: the click is then a plain one.</summary>
+    public bool SelectRange(MeasurementRow row)
+    {
+        if (!(row.IsCharge || row.IsShot) || !CanSelect(row) || _anchor is not { } anchor || anchor.Kind != row.Kind) return false;
+        var lines = Rows.Where(r => r.Kind == row.Kind).Select(Key).ToList();
+        int from = lines.IndexOf(anchor), to = lines.IndexOf(Key(row));
+        if (from < 0 || to < 0) return false;
+        _extending = true;
+        try
+        {
+            Selection = lines.GetRange(Math.Min(from, to), Math.Abs(to - from) + 1);
+            SelectedRow = Key(row);
+        }
+        finally
+        {
+            _extending = false;
+        }
+        return true;
     }
 
     // The lines a menu command acts on: every selected one when the row clicked is one of several selected, in
@@ -367,7 +398,7 @@ public sealed partial class MeasurementTabViewModel : AppendixTabViewModel
     }
 
     /// <summary>Re-reads the tab (an edit, undo, redo, units). After a change in the number of charges the view state
-    /// starts again from the stored expanded / expandedstats.</summary>
+    /// starts again from the stored expanded / expandedstats / folded.</summary>
     public void Refresh()
     {
         var live = Live();
@@ -375,8 +406,8 @@ public sealed partial class MeasurementTabViewModel : AppendixTabViewModel
         if (_tab != null) SetTab(_tab with { Position = _position, Id = Tab.Id });
         if (_tab != null && _tab.Charges.Count != _shots.Count) ResetViewState();
         else if (_tab != null && !_writing) FollowCharges(ChargeKeys(live!));   // an undo/redo of a move or sort
-        if (_tab != null && !_writing) FollowFlags();   // an undo/redo of Show Shots / Show Summary
-        _flags = _tab?.Charges.Select(c => (c.Expanded, c.ShowStats)).ToList() ?? [];
+        if (_tab != null && !_writing) FollowFlags();   // an undo/redo of Show Shots / Show Summary / fold
+        _flags = _tab?.Charges.Select(c => (c.Expanded, c.ShowStats, c.Folded)).ToList() ?? [];
         _charges = live != null ? ChargeKeys(live) : [];
         OnPropertyChanged(nameof(CanEdit));
         var rows = Build();
@@ -428,13 +459,14 @@ public sealed partial class MeasurementTabViewModel : AppendixTabViewModel
         }
         Permute(_shots, order);
         Permute(_summary, order);
+        Permute(_folded, order);
         Permute(_flags, order);
         _tracks.Clear();
         if (Focus >= 0) Focus = Array.IndexOf(order, Focus);
     }
 
-    // the stored Show Shots / Show Summary flags at the last refresh, in the view's charge order
-    List<(bool Expanded, bool ShowStats)> _flags = [];
+    // the stored Show Shots / Show Summary / folded flags at the last refresh, in the view's charge order
+    List<(bool Expanded, bool ShowStats, bool Folded)> _flags = [];
 
     /// <summary>A charge whose stored flag changed outside this view's own write (an undo or redo) shows it.</summary>
     void FollowFlags()
@@ -445,6 +477,7 @@ public sealed partial class MeasurementTabViewModel : AppendixTabViewModel
             var c = _tab.Charges[i];
             if (c.Expanded != _flags[i].Expanded) _shots[i] = c.Expanded;
             if (c.ShowStats != _flags[i].ShowStats) _summary[i] = c.ShowStats;
+            if (c.Folded != _flags[i].Folded) _folded[i] = c.Folded;
         }
     }
 
@@ -452,16 +485,18 @@ public sealed partial class MeasurementTabViewModel : AppendixTabViewModel
     {
         _shots.Clear();
         _summary.Clear();
+        _folded.Clear();
         _tracks.Clear();
         foreach (var c in _tab!.Charges)
         {
             _shots.Add(c.Expanded);
             _summary.Add(c.ShowStats);
+            _folded.Add(c.Folded);
         }
     }
 
-    /// <summary>The ▸/▾ button: a shot with tracking points shows or hides them, any other row of a charge the charge's
-    /// shots.</summary>
+    /// <summary>The ▸/▾ button: a shot with tracking points shows or hides them, any other row of a charge folds or unfolds
+    /// the charge.</summary>
     [RelayCommand]
     void Toggle(MeasurementRow? row)
     {
@@ -470,7 +505,43 @@ public sealed partial class MeasurementTabViewModel : AppendixTabViewModel
             if (!_tracks.Remove((row.ChargeIndex, row.ShotIndex))) _tracks.Add((row.ChargeIndex, row.ShotIndex));
             Show(Build());
         }
-        else ToggleShots(row);
+        else ToggleFold(row);
+    }
+
+    // The charge down to its name line, or back to what Show Shots / Show Summary say; kept in the file as they are
+    void ToggleFold(MeasurementRow? row)
+    {
+        if (row is not { ChargeIndex: >= 0 } || row.ChargeIndex >= _folded.Count) return;
+        int c = row.ChargeIndex;
+        bool fold = !_folded[c];
+        if (!Write(t => MeasurementEdit.SetFolded(t, c, fold), () => _folded[c] = fold))
+        {
+            _folded[c] = fold;
+            Show(Build());
+        }
+    }
+
+    [RelayCommand] void FoldAll() => SetAllFolded(true);
+    [RelayCommand] void UnfoldAll() => SetAllFolded(false);
+
+    // Every charge of the tab in one undo step; a locked file only changes the view
+    void SetAllFolded(bool fold)
+    {
+        if (_folded.All(f => f == fold)) return;
+        void Apply()
+        {
+            for (var i = 0; i < _folded.Count; i++) _folded[i] = fold;
+        }
+        XElement Edit(XElement tab)
+        {
+            for (int i = 0, n = MeasurementEdit.ChargeCount(tab); i < n; i++) tab = MeasurementEdit.SetFolded(tab, i, fold);
+            return tab;
+        }
+        if (!Write(Edit, Apply))
+        {
+            Apply();
+            Show(Build());
+        }
     }
 
     /// <summary>Shows or hides a charge's shots ("Show Shots"); any row of the charge.</summary>
@@ -641,6 +712,7 @@ public sealed partial class MeasurementTabViewModel : AppendixTabViewModel
         {
             _shots.Add(true);
             _summary.Add(true);
+            _folded.Add(false);
         });
     }
 
@@ -649,17 +721,27 @@ public sealed partial class MeasurementTabViewModel : AppendixTabViewModel
     {
         if (!CanEdit || row is not { CanAddShot: true } || !Rows.Contains(row) || row.ChargeIndex >= _shots.Count) return;
         int c = row.ChargeIndex;
-        // the charge shows its shots, and the file keeps that
-        Write(t => MeasurementEdit.SetExpanded(MeasurementEdit.AddShot(t, c), c, true), () => _shots[c] = true);
+        // the charge unfolds and shows its shots, and the file keeps that
+        Write(t => Opened(MeasurementEdit.AddShot(t, c), c), () => Opened(c));
     }
 
-    // A pasted charge shows its shots and summary, and is stored that way: a charge copied from a file that had
+    // Charge c after it was given a shot: unfolded, with its shots shown
+    static XElement Opened(XElement tab, int c) => MeasurementEdit.SetFolded(MeasurementEdit.SetExpanded(tab, c, true), c, false);
+
+    void Opened(int c)
+    {
+        _shots[c] = true;
+        _folded[c] = false;
+    }
+
+    // A pasted charge is unfolded and shows its shots and summary, and is stored that way: a charge copied from a file that had
     // them off would otherwise show them now and come back hidden after a save and reopen, or an undo.
     static XElement Shown(XElement charge)
     {
         var copy = new XElement(charge);
         copy.SetAttributeValue("expanded", "true");
         copy.SetAttributeValue("expandedstats", "true");
+        copy.SetAttributeValue("folded", null);
         return copy;
     }
 
@@ -704,6 +786,7 @@ public sealed partial class MeasurementTabViewModel : AppendixTabViewModel
             {
                 _shots.RemoveAt(c);
                 _summary.RemoveAt(c);
+                _folded.RemoveAt(c);
             }
         }
         _tracks.Clear();
@@ -766,6 +849,7 @@ public sealed partial class MeasurementTabViewModel : AppendixTabViewModel
                     Focus = -1;
                     _shots.InsertRange(0, Enumerable.Repeat(true, n));
                     _summary.InsertRange(0, Enumerable.Repeat(true, n));
+                    _folded.InsertRange(0, Enumerable.Repeat(false, n));
                 });
             return;
         }
@@ -777,12 +861,13 @@ public sealed partial class MeasurementTabViewModel : AppendixTabViewModel
                 Focus = -1;
                 _shots.InsertRange(c + 1, Enumerable.Repeat(true, n));
                 _summary.InsertRange(c + 1, Enumerable.Repeat(true, n));
+                _folded.InsertRange(c + 1, Enumerable.Repeat(false, n));
                 _tracks.Clear();
             });
         else if (_clipboard.IsShot)
-            Write(t => MeasurementEdit.SetExpanded(InsertShots(t, c, row.IsShot ? row.ShotIndex : -1, items), c, true), () =>
+            Write(t => Opened(InsertShots(t, c, row.IsShot ? row.ShotIndex : -1, items), c), () =>
             {
-                _shots[c] = true;
+                Opened(c);
                 _tracks.Clear();
             });
     }
@@ -818,6 +903,7 @@ public sealed partial class MeasurementTabViewModel : AppendixTabViewModel
             Focus = -1;
             (_shots[from], _shots[to]) = (_shots[to], _shots[from]);
             (_summary[from], _summary[to]) = (_summary[to], _summary[from]);
+            (_folded[from], _folded[to]) = (_folded[to], _folded[from]);
             _tracks.Clear();
         });
     }
@@ -836,6 +922,7 @@ public sealed partial class MeasurementTabViewModel : AppendixTabViewModel
             Focus = -1;
             Permute(_shots, order);
             Permute(_summary, order);
+            Permute(_folded, order);
             _tracks.Clear();
         });
     }
@@ -1005,6 +1092,7 @@ public sealed partial class MeasurementTabViewModel : AppendixTabViewModel
                 {
                     _shots.Add(true);
                     _summary.Add(true);
+                    _folded.Add(false);
                 }
             });
         if (problems.Count > 0) await _dialogs.ShowErrorAsync(string.Join("\n", problems));
@@ -1110,11 +1198,12 @@ public sealed partial class MeasurementTabViewModel : AppendixTabViewModel
         for (var i = 0; i < _tab.Charges.Count; i++)
         {
             var c = _tab.Charges[i];
-            rows.Add(new(MeasurementRowKind.Charge, c.Name, ResultView.Charge(c.MassKg, mass), "", c.Note, i, _shots[i])
+            rows.Add(new(MeasurementRowKind.Charge, c.Name, ResultView.Charge(c.MassKg, mass), "", c.Note, i, !_folded[i])
             {
                 IsOdd = i % 2 == 1, MassMissing = c.MassKg <= 0, ValueEdit = ResultView.ChargeNumber(c.MassKg, mass),
                 Menu = string.Join(";", c.Menu), MenuValue = c.MenuValue,
             });
+            if (_folded[i]) continue;   // the name line alone
             // Show Shots and Show Summary are independent: hidden shots keep the summary
             var shots = _shots[i];
             var range = Range(c);

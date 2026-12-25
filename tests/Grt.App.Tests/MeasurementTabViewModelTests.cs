@@ -89,15 +89,15 @@ public class MeasurementTabViewModelTests
         Assert.Equal(("delta", "0.0 ft/s", "0.0 psi", ""), Text(r[10]));
         Assert.All(r.Skip(5).Take(6), x => Assert.Equal(MeasurementRowKind.Stat, x.Kind));
         Assert.Equal(("42.30 gr", "42.30 gr", "", ""), Text(r[11]));
-        Assert.False(r[11].IsExpanded);
+        Assert.True(r[11].IsExpanded);   // not folded: only its shots are off
         Assert.All(r.Skip(12), x => Assert.Equal(MeasurementRowKind.Stat, x.Kind));
     }
 
     [SampleFact]
-    public void Toggle_ExpandsSecondCharge_DeltaAgainstFirst()
+    public void ShowShots_SecondCharge_DeltaAgainstFirst()
     {
         var vm = Vm();
-        vm.ToggleCommand.Execute(vm.Rows[11]);
+        vm.ToggleShotsCommand.Execute(vm.Rows[11]);
         var r = vm.Rows;
         Assert.Equal(20, r.Count);
         Assert.True(r[11].IsExpanded);
@@ -109,13 +109,14 @@ public class MeasurementTabViewModelTests
     }
 
     [SampleFact]
-    public void Toggle_CollapsesFirstCharge()
+    public void Toggle_FoldsFirstChargeToItsNameLine()
     {
         var vm = Vm();
         vm.ToggleCommand.Execute(vm.Rows[1]);
-        Assert.Equal(15, vm.Rows.Count);   // header, two charges, each with its summary
+        Assert.Equal(9, vm.Rows.Count);   // header, the first charge's name line, the second with its summary
         Assert.False(vm.Rows[1].IsExpanded);
-        Assert.DoesNotContain(vm.Rows, r => r.IsShot);
+        Assert.Equal(MeasurementRowKind.Charge, vm.Rows[2].Kind);
+        Assert.DoesNotContain(vm.Rows, r => r.ChargeIndex == 0 && !r.IsCharge);
     }
 
     [SampleFact]
@@ -126,7 +127,7 @@ public class MeasurementTabViewModelTests
         vm.Refresh();
         Assert.Equal("2.715 g", vm.Rows[1].Value);
         Assert.Equal(("Shot #1", "807.8 m/s", "0 bar", "PF=344.5"), Text(vm.Rows[2]));
-        vm.ToggleCommand.Execute(vm.Rows[11]);
+        vm.ToggleShotsCommand.Execute(vm.Rows[11]);
         Assert.Equal(("Shot #1", "838.1 m/s", "3000 bar", ""), Text(vm.Rows[12]));
         Assert.Equal(("avg", "841.1 m/s", "3050.0 bar", ""), Text(vm.Rows[14]));
     }
@@ -183,7 +184,7 @@ public class MeasurementTabViewModelTests
         Assert.Equal(("max", "2657.5 ft/s", "-", ""), Text(r[10]));
         Assert.Equal(("delta", "0.0 ft/s", "0.0 psi", ""), Text(r[11]));
         Assert.Equal(("39.5 gr", "39.50 gr", "", ""), Text(r[12]));
-        Assert.False(r[12].IsExpanded);
+        Assert.DoesNotContain(r, x => x.IsShot && x.ChargeIndex == 1);   // its shots are off
         Assert.Equal(("Charge 3", "39.50 gr", "", ""), Text(r[13]));
     }
 
@@ -191,7 +192,7 @@ public class MeasurementTabViewModelTests
     public void ShowStatsOff_ExpandedChargeHasNoStatsRows()
     {
         var vm = Fixture().Vm;
-        vm.ToggleCommand.Execute(vm.Rows[12]);   // 39.5 gr: expandedstats="false"
+        vm.ToggleShotsCommand.Execute(vm.Rows[12]);   // 39.5 gr: expandedstats="false"
         Assert.Equal(16, vm.Rows.Count);
         Assert.Equal(("Shot #2", "2605.0 ft/s", "52214 psi", ""), Text(vm.Rows[14]));   // 794 m/s, 3600 bar
         Assert.Equal("Charge 3", vm.Rows[15].Property);

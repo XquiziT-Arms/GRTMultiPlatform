@@ -81,6 +81,16 @@
         <TextBox AutomationProperties.Name="{l:Str Picker_Col_Name}" x:Name="TitleBox" IsReadOnly="{Binding !CanEdit}" FontWeight="Bold"
                  MinWidth="160" VerticalAlignment="Center" />
         <CheckBox Content="{l:Str Appendix_ShowInReport}" IsChecked="{Binding ShowInReport}" />
+        <StackPanel Orientation="Horizontal" Spacing="2" VerticalAlignment="Center">
+          <Button x:Name="FoldAllButton" Padding="6,3" MinWidth="0" Command="{Binding FoldAllCommand}"
+                  ToolTip.Tip="{l:Str Meas_FoldAll}" AutomationProperties.Name="{l:Str Meas_FoldAll}">
+            <Image Source="/Assets/Icons/icnPfeilR.png" Width="16" Height="16" />
+          </Button>
+          <Button x:Name="UnfoldAllButton" Padding="6,3" MinWidth="0" Command="{Binding UnfoldAllCommand}"
+                  ToolTip.Tip="{l:Str Meas_UnfoldAll}" AutomationProperties.Name="{l:Str Meas_UnfoldAll}">
+            <Image Source="/Assets/Icons/icnPfeilB.png" Width="16" Height="16" />
+          </Button>
+        </StackPanel>
       </StackPanel>
     </Border>
     <TabControl x:Name="SubTabs" Padding="0">

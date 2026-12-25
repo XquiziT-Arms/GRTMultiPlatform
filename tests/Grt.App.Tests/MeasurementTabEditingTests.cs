@@ -209,8 +209,8 @@ public class MeasurementTabEditingTests
     {
         _vm.MoveDownCommand.Execute(_vm.Rows[1]);
         Assert.Equal(["39.5 gr", "40.0 gr", "Charge 3"], Stored.Charges.Select(c => c.Name));
-        Assert.False(_vm.Rows[1].IsExpanded);
-        Assert.True(_vm.Rows[2].IsExpanded);
+        Assert.False(ShotsShown(_vm.Rows[1]));
+        Assert.True(ShotsShown(_vm.Rows[2]));
         Assert.Equal("2624.7 ft/s", _vm.Rows[3].Value);
     }
 
@@ -218,29 +218,29 @@ public class MeasurementTabEditingTests
     [SampleFact]
     public void UndoRedo_OfAMove_TheViewStateFollowsTheCharges()
     {
-        var before = _vm.Rows.Where(r => r.IsCharge).Select(r => (r.Property, r.IsExpanded)).ToList();
+        var before = _vm.Rows.Where(r => r.IsCharge).Select(r => (r.Property, Shown: ShotsShown(r))).ToList();
         _vm.MoveDownCommand.Execute(_vm.Rows[1]);
-        var moved = _vm.Rows.Where(r => r.IsCharge).Select(r => (r.Property, r.IsExpanded)).ToList();
+        var moved = _vm.Rows.Where(r => r.IsCharge).Select(r => (r.Property, Shown: ShotsShown(r))).ToList();
         var rowsMoved = _vm.Rows;
         _doc.Undo();
         _vm.Refresh();
-        Assert.Equal(before, _vm.Rows.Where(r => r.IsCharge).Select(r => (r.Property, r.IsExpanded)));
+        Assert.Equal(before, _vm.Rows.Where(r => r.IsCharge).Select(r => (r.Property, Shown: ShotsShown(r))));
         _vm.Refresh();   // the document's own DataChanged refresh changes nothing more
-        Assert.Equal(before, _vm.Rows.Where(r => r.IsCharge).Select(r => (r.Property, r.IsExpanded)));
+        Assert.Equal(before, _vm.Rows.Where(r => r.IsCharge).Select(r => (r.Property, Shown: ShotsShown(r))));
         _doc.Redo();
         _vm.Refresh();
-        Assert.Equal(moved, _vm.Rows.Where(r => r.IsCharge).Select(r => (r.Property, r.IsExpanded)));
+        Assert.Equal(moved, _vm.Rows.Where(r => r.IsCharge).Select(r => (r.Property, Shown: ShotsShown(r))));
         Assert.Equal(rowsMoved, _vm.Rows);
     }
 
     [SampleFact]
     public void Undo_OfASort_TheViewStateFollowsTheCharges()
     {
-        var before = _vm.Rows.Where(r => r.IsCharge).Select(r => (r.Property, r.IsExpanded)).ToList();
+        var before = _vm.Rows.Where(r => r.IsCharge).Select(r => (r.Property, Shown: ShotsShown(r))).ToList();
         _vm.SortAscendingCommand.Execute(null);
         _doc.Undo();
         _vm.Refresh();
-        Assert.Equal(before, _vm.Rows.Where(r => r.IsCharge).Select(r => (r.Property, r.IsExpanded)));
+        Assert.Equal(before, _vm.Rows.Where(r => r.IsCharge).Select(r => (r.Property, Shown: ShotsShown(r))));
     }
 
     [SampleFact]
@@ -255,7 +255,7 @@ public class MeasurementTabEditingTests
     {
         _vm.SortAscendingCommand.Execute(null);
         Assert.Equal(["39.5 gr", "Charge 3", "40.0 gr"], Stored.Charges.Select(c => c.Name));
-        Assert.Equal([false, true, true], _vm.Rows.Where(r => r.IsCharge).Select(r => r.IsExpanded));
+        Assert.Equal([false, true, true], _vm.Rows.Where(r => r.IsCharge).Select(ShotsShown));
     }
 
     [SampleFact]
@@ -268,7 +268,7 @@ public class MeasurementTabEditingTests
         _dialogs.Confirms.Enqueue(true);
         await _vm.DeleteCommand.ExecuteAsync(_vm.Rows[1]);
         Assert.Equal(["39.5 gr", "Charge 3"], Stored.Charges.Select(c => c.Name));
-        Assert.False(_vm.Rows[1].IsExpanded);   // 39.5 gr's own view state followed it
+        Assert.False(ShotsShown(_vm.Rows[1]));   // 39.5 gr's own view state followed it
     }
 
     [SampleFact]
@@ -610,7 +610,7 @@ public class MeasurementTabEditingTests
         _doc.SetAppendixTab(MeasurementFixture.Position, MeasurementEdit.SetChargeMass(tab, 1, 0.1));
         _vm.SortAscendingCommand.Execute(null);
         Assert.Equal(["Charge 3", "40.0 gr", "39.5 gr"], Stored.Charges.Select(c => c.Name));
-        Assert.Equal([true, true, false], _vm.Rows.Where(r => r.IsCharge).Select(r => r.IsExpanded));
+        Assert.Equal([true, true, false], _vm.Rows.Where(r => r.IsCharge).Select(ShotsShown));
     }
 
     [SampleFact]
@@ -621,7 +621,7 @@ public class MeasurementTabEditingTests
         _doc.SetAppendixTab(MeasurementFixture.Position, MeasurementEdit.DeleteCharge(tab, 2));
         _vm.MoveUpCommand.Execute(Row("Charge 3"));   // writes nothing, does not throw
         _vm.ToggleCommand.Execute(_vm.Rows.First(r => r.IsShot && r.HasTrack));   // rebuilds the rows from the view state
-        Assert.Equal([true, false, true], _vm.Rows.Where(r => r.IsCharge).Select(r => r.IsExpanded));
+        Assert.Equal([true, false, true], _vm.Rows.Where(r => r.IsCharge).Select(ShotsShown));
     }
 
     [SampleFact]
@@ -774,4 +774,145 @@ public class MeasurementTabEditingTests
         Assert.Equal([false, true, false, true, false, true], _vm.Rows.Where(r => r.IsStat).Select(r => r.IsOdd));
         Assert.Equal([false, true, false], _vm.Rows.Where(r => r.IsCharge).Select(r => r.IsOdd));
     }
+
+    // The fold arrow: the charge down to its name line, whatever Show Shots / Show Summary say; they are not changed
+    [SampleFact]
+    public void Arrow_FoldsToTheNameLine_UnfoldFollowsTheTicks()
+    {
+        var all = _vm.Rows.ToList();
+        _vm.ToggleSummaryCommand.Execute(Charge(0));   // shots only
+        var shotsOnly = _vm.Rows.ToList();
+
+        _vm.ToggleCommand.Execute(Charge(0));
+        Assert.DoesNotContain(_vm.Rows, r => r.ChargeIndex == 0 && !r.IsCharge);   // shots, stats and diagram
+        Assert.False(Charge(0).IsExpanded);
+        Assert.True(Stored.Charges[0].Folded);
+        Assert.True(Stored.Charges[0].Expanded);
+        Assert.False(Stored.Charges[0].ShowStats);
+        // the ticks still work on their own while folded, and show at the unfold
+        _vm.ToggleSummaryCommand.Execute(Charge(0));
+        Assert.DoesNotContain(_vm.Rows, r => r.ChargeIndex == 0 && r.IsStat);
+
+        _vm.ToggleCommand.Execute(Charge(0));
+        Assert.False(Stored.Charges[0].Folded);
+        Assert.Equal(all, _vm.Rows);
+        Assert.NotEqual(shotsOnly, all);
+    }
+
+    [SampleFact]
+    public void Folded_IsStored_AReopenShowsIt_UndoUnfolds()
+    {
+        var before = _vm.Rows.Count;
+        _vm.ToggleCommand.Execute(Charge(0));
+        var reopened = new MeasurementTabViewModel(_doc, Stored, () => _units, _dialogs);
+        Assert.Equal(_vm.Rows, reopened.Rows);
+        _doc.Undo();
+        _vm.Refresh();
+        Assert.False(Stored.Charges[0].Folded);
+        Assert.Equal(before, _vm.Rows.Count);
+        Assert.False(_doc.CanUndo);   // one undo step
+    }
+
+    // A file from before the fold arrow had its own state: no "folded", so the two ticks alone decide, as before
+    [SampleFact]
+    public void OldFile_WithoutFolded_OpensAsBefore_AndUnfoldingLeavesNoAttribute()
+    {
+        Assert.All(Stored.Charges, c => Assert.False(c.Folded));
+        Assert.All(_vm.Rows.Where(r => r.IsCharge), r => Assert.True(r.IsExpanded));
+        Assert.Contains(_vm.Rows, r => r.ChargeIndex == 0 && r.IsShot);
+        Assert.DoesNotContain(_vm.Rows, r => r.ChargeIndex == 1 && !r.IsCharge);   // both ticks off in the file
+        _vm.ToggleCommand.Execute(Charge(0));
+        _vm.ToggleCommand.Execute(Charge(0));
+        Assert.Null(LoadAppendix.Element(_doc, MeasurementFixture.Position)!.Elements("charge").First().Attribute("folded"));
+    }
+
+    [SampleFact]
+    public void FoldAll_UnfoldAll_EveryCharge_OneUndoStepEach()
+    {
+        var before = _vm.Rows.ToList();
+        _vm.ToggleCommand.Execute(Charge(1));   // a mix
+        _vm.FoldAllCommand.Execute(null);
+        Assert.Equal([MeasurementRowKind.Header, MeasurementRowKind.Charge, MeasurementRowKind.Charge, MeasurementRowKind.Charge],
+            _vm.Rows.Select(r => r.Kind));
+        Assert.All(Stored.Charges, c => Assert.True(c.Folded));
+        _vm.UnfoldAllCommand.Execute(null);
+        Assert.Equal(before, _vm.Rows);
+        Assert.All(Stored.Charges, c => Assert.False(c.Folded));
+
+        _doc.Undo();   // the unfold, in one step
+        _vm.Refresh();
+        Assert.All(Stored.Charges, c => Assert.True(c.Folded));
+        Assert.Equal(4, _vm.Rows.Count);
+    }
+
+    [SampleFact]
+    public void FoldAll_NothingToDo_NoUndoStep_LockedOnlyTheView()
+    {
+        _vm.UnfoldAllCommand.Execute(null);
+        Assert.False(_doc.CanUndo);
+        _doc.Locked = true;
+        _vm.Refresh();
+        _vm.FoldAllCommand.Execute(null);
+        Assert.Equal(4, _vm.Rows.Count);
+        _vm.Refresh();
+        Assert.Equal(4, _vm.Rows.Count);   // kept
+        Assert.All(Stored.Charges, c => Assert.False(c.Folded));
+        Assert.False(_doc.CanUndo);
+    }
+
+    [SampleFact]
+    public void Folded_GoesWithItsCharge_AndAGivenShotUnfoldsIt()
+    {
+        _vm.ToggleCommand.Execute(Charge(0));
+        _vm.MoveDownCommand.Execute(Charge(0));
+        Assert.Equal([true, false, true], _vm.Rows.Where(r => r.IsCharge).Select(r => r.IsExpanded));
+        _vm.AddShotCommand.Execute(Charge(1));
+        Assert.True(Charge(1).IsExpanded);
+        Assert.False(Stored.Charges[1].Folded);
+        Assert.Equal(4, _vm.Rows.Count(r => r.ChargeIndex == 1 && r.IsShot));
+    }
+
+    MeasurementRow Charge(int c) => _vm.Rows.Single(r => r.IsCharge && r.ChargeIndex == c);
+    MeasurementRow Shot(int c, int s) => _vm.Rows.Single(r => r.IsShot && r.ChargeIndex == c && r.ShotIndex == s);
+    (MeasurementRowKind, int, int, int)[] Keys(params MeasurementRow[] rows) => rows.Select(MeasurementTabViewModel.Key).ToArray();
+
+    // Shift+click: every shot from the line last clicked, both ends included, across charges, in table order
+    [SampleFact]
+    public void ShiftSelect_Shots_FromTheLastClicked_EitherWay()
+    {
+        _vm.ToggleShotsCommand.Execute(Charge(1));
+        _vm.SelectOnly(MeasurementTabViewModel.Key(Shot(0, 1)));
+        Assert.True(_vm.SelectRange(Shot(1, 1)));
+        Assert.Equal(Keys(Shot(0, 1), Shot(0, 2), Shot(1, 0), Shot(1, 1)), _vm.Selection);
+        Assert.True(_vm.SelectRange(Shot(0, 0)));   // the start stays
+        Assert.Equal(Keys(Shot(0, 0), Shot(0, 1)), _vm.Selection);
+        // Ctrl+click as before; the next range starts at it
+        _vm.ToggleInSelection(Shot(1, 0));
+        Assert.Equal(Keys(Shot(0, 0), Shot(0, 1), Shot(1, 0)), _vm.Selection);
+        Assert.True(_vm.SelectRange(Shot(1, 1)));
+        Assert.Equal(Keys(Shot(1, 0), Shot(1, 1)), _vm.Selection);
+    }
+
+    [SampleFact]
+    public void ShiftSelect_Charges_AndNoneWithoutAStartOfItsKind()
+    {
+        Assert.False(_vm.SelectRange(Shot(0, 0)));   // nothing clicked yet
+        _vm.SelectOnly(MeasurementTabViewModel.Key(Charge(2)));
+        Assert.False(_vm.SelectRange(Shot(0, 0)));   // one kind at a time
+        Assert.Equal(Keys(Charge(2)), _vm.Selection);
+        Assert.True(_vm.SelectRange(Charge(0)));
+        Assert.Equal(Keys(Charge(0), Charge(1), Charge(2)), _vm.Selection);
+        Assert.False(_vm.SelectRange(_vm.Rows[0]));
+
+        // a start the fold hid: a plain click again
+        _vm.SelectOnly(MeasurementTabViewModel.Key(Shot(0, 0)));
+        _vm.ToggleCommand.Execute(Charge(0));
+        _vm.ToggleShotsCommand.Execute(Charge(1));
+        Assert.False(_vm.SelectRange(Shot(1, 0)));
+        _vm.SelectOnly(null);
+        Assert.False(_vm.SelectRange(Shot(1, 0)));
+    }
+
+    // the charge's "Show Shots" tick (IsExpanded says whether the charge is folded)
+    bool ShotsShown(MeasurementRow charge) => _vm.MenuFor(charge).Single(i => i.Command == _vm.ToggleShotsCommand).IsChecked == true;
 }

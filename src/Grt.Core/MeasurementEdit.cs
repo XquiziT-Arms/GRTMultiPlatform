@@ -34,6 +34,10 @@ public static class MeasurementEdit
     public static XElement SetExpanded(XElement tab, int c, bool show) => Edit(tab, t => ChargeAt(t, c).SetAttributeValue("expanded", Flag(show)));
     public static XElement SetShowStats(XElement tab, int c, bool show) => Edit(tab, t => ChargeAt(t, c).SetAttributeValue("expandedstats", Flag(show)));
 
+    /// <summary>The charge's fold arrow: true writes folded="true"; false removes the attribute.</summary>
+    public static XElement SetFolded(XElement tab, int c, bool folded) =>
+        Edit(tab, t => ChargeAt(t, c).SetAttributeValue("folded", folded ? "true" : null));
+
     public static XElement SetSourceOption(XElement tab, int c, string key, bool value) => Edit(tab, t =>
     {
         var charge = ChargeAt(t, c);

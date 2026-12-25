@@ -130,13 +130,13 @@ public sealed class AppendixTabsTests : IDisposable
     public async Task UndoOfAClose_BringsTheTabBack_OthersKeepTheirViewModelAndState()
     {
         var meas = (MeasurementTabViewModel)Titled("Imported Measurement");
-        var collapsed = meas.Rows.First(r => r.IsCharge && !r.IsExpanded);
-        meas.ToggleCommand.Execute(collapsed);
+        var collapsed = meas.Rows.First(r => r.IsCharge);
+        meas.ToggleCommand.Execute(collapsed);   // folds it
         await Close("My Note", true);
         _doc.Undo();
         Assert.Equal(["My Note", "Imported Measurement", "Pictures", "Group 1", "Old Report"], Titles);
         Assert.Same(meas, Titled("Imported Measurement"));
-        Assert.True(meas.Rows.First(r => r.IsCharge && r.ChargeIndex == collapsed.ChargeIndex).IsExpanded);
+        Assert.False(meas.Rows.First(r => r.IsCharge && r.ChargeIndex == collapsed.ChargeIndex).IsExpanded);
         _doc.Redo();
         Assert.DoesNotContain("My Note", Titles);
     }

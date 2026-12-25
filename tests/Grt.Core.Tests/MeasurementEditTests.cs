@@ -61,6 +61,17 @@ public class MeasurementEditTests
     }
 
     [Fact]
+    public void SetFolded_WritesFolded_UnfoldingRemovesIt()
+    {
+        Assert.False(((MeasurementTab)LoadAppendix.Parse(Tab)).Charges[0].Folded);   // a file without it
+        var e = MeasurementEdit.SetFolded(Tab, 0, true);
+        Assert.Equal("true", A(C(e, 0), "folded"));
+        Assert.True(((MeasurementTab)LoadAppendix.Parse(e)).Charges[0].Folded);
+        OnlyChanged(e, t => C(t, 0), "folded");
+        Assert.True(XNode.DeepEquals(Tab, MeasurementEdit.SetFolded(e, 0, false)));
+    }
+
+    [Fact]
     public void SetChargeMass_WritesTheInvariantNumber()
     {
         var e = MeasurementEdit.SetChargeMass(Tab, 0, 0.0026);
