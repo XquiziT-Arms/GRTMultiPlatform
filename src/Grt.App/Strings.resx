@@ -1920,6 +1920,7 @@ Check the folder; anything not copied can be copied by hand.</value></data>
   <data name="Calibration_WarnNoPressure" xml:space="preserve"><value>No load has a measured pressure. Speeds alone cannot settle these values (the pressure could be off by 20–40%): lock them, or add measured pressures.</value></data>
   <data name="Calibration_WarnPcSmokeless" xml:space="preserve"><value>Outside the usual {0}–{1} {2} of smokeless powders</value></data>
   <data name="Calibration_BaOnly" xml:space="preserve"><value>Ba only</value></data>
+  <data name="Calibration_RememberTip" xml:space="preserve"><value>Open this window with your own lock boxes, models to fit and pressure weight, kept from version to version. Unticked, it opens with its usual settings again.</value></data>
   <data name="Calibration_BaOnlyTip" xml:space="preserve"><value>Checks every lock box but Ba's, so Fit moves Ba alone, as advised when the loads have speeds only. The boxes can be changed again afterwards.</value></data>
   <data name="Calibration_Bnp1Fit" xml:space="preserve"><value>Kolbe's model: the fit moves Ba only. Save adds a named User line to the Kolbe powders list; the Kolbe default and the database of Gordon's Reloading Tool stay as they are.</value></data>
   <data name="ExpRes_CsvNotExport" xml:space="preserve"><value>"{0}" already exists and is not an earlier CSV export. Pick another name.</value></data>

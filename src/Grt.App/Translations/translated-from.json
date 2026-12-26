@@ -309,6 +309,7 @@
  "GMP_Calibration.kUndoneBnp1": "{0}: Kolbe base and Ba put back as they were.",
  "GMP_Calibration.kBaOnly": "Ba only",
  "GMP_Calibration.kBaOnlyTip": "Checks every lock box but Ba's, so Fit moves Ba alone, as advised when the loads have speeds only. The boxes can be changed again afterwards.",
+ "GMP_Calibration.kRememberTip": "Open this window with your own lock boxes, models to fit and pressure weight, kept from version to version. Unticked, it opens with its usual settings again.",
  "GMP_Calibration.kBnp1Fit": "Kolbe's model: the fit moves Ba only. Save adds a named User line to the Kolbe powders list; the Kolbe default and the database of Gordon's Reloading Tool stay as they are.",
  "GMP_Calibration.kBnp1Hint": "Kolbe's model uses a fixed form function and fits Ba only: type Ba on the left or press Fit.",
  "GMP_Calibration.kBnp1Manual": "Ba from manual loads: one load file per bullet in the manual table (its COAL, and a 24 in. barrel if none is given). In its measurement results (+ tab) add one charge per manual charge (start and max), each with one shot at the manual velocity, pressure left at 0. Add the files here, press Fit, then Save. Then choose the saved User line in the Kolbe powders list to use it in a load.",

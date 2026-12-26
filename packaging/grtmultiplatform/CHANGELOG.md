@@ -2,6 +2,10 @@
 
 Newest first.
 
+## 1.1.41 (2026-12-26)
+
+- New: Powder Calibration: a **Remember my settings** tick at the bottom of the window. Ticked, the window opens with your own lock boxes, models to fit and pressure weight, kept from version to version; unticked (as at first), it opens with the usual settings as in 1.1.40 (Charlie)
+
 ## 1.1.40 (2026-12-26)
 
 - Changed back: Powder Calibration starts with the lock boxes as in 1.1.38 and before, for every load. 1.1.39 changed this and has been withdrawn; 1.1.40 is 1.1.38 with nothing else changed

@@ -654,7 +654,9 @@ public sealed partial class MainWindowViewModel : ObservableObject, IDisposable
             // Kept only through a restart (the copy of the .db); a plain quit leaves it off, so it asks again
             DbEditOn: DbEdit.On && Group?.Restarting == true ? true : null,
             // A new start is All, unless Remember my settings; GMP's own restart keeps them anyway
-            DbFiltersRemember: DbFilters.Remember ? true : null, DbFilters: DbFilters.Saved(DbFilters.Remember || Group?.Restarting == true)));
+            DbFiltersRemember: DbFilters.Remember ? true : null, DbFilters: DbFilters.Saved(DbFilters.Remember || Group?.Restarting == true),
+            // Powder Calibration's own settings, only while its Remember my settings is ticked
+            CalibrationRemember: Calibration.Remember ? true : null, Calibration: Calibration.Remember ? Calibration.Settings : null));
     }
 
     /// <summary>GRT's File → "Last opened..", newest first.</summary>
@@ -808,6 +810,8 @@ public sealed partial class MainWindowViewModel : ObservableObject, IDisposable
         foreach (var key in session.BallisticHiddenColumns ?? [])
             if (BallisticViewModel.ColumnKeys.Skip(1).Contains(key)) Ballistic.HiddenColumns.Add(key);
         Calibration.Files = session.CalibrationFiles?.ToList() ?? [];
+        Calibration.Remember = session.CalibrationRemember == true;
+        Calibration.Settings = Calibration.Remember ? session.Calibration : null;
         DbApply.CaseVolume = session.DbCaseVolume;
         DbApply.ProjectileLength = session.DbProjectileLength;
         DbEdit.On = session.DbEditOn == true;   // a database window turns it off on an encrypted .db

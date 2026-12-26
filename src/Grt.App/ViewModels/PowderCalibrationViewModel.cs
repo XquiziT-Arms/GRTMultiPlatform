@@ -16,6 +16,13 @@ public sealed class CalibrationPrefs
 {
     public List<string> Files { get; set; } = [];
 
+    /// <summary>"Remember my settings": the window opens with <see cref="Settings"/> instead of its
+    /// own first settings (the lock boxes, Fit with and the pressure weight as the group set them). Off at first.</summary>
+    public bool Remember { get; set; }
+
+    /// <summary>The settings kept while <see cref="Remember"/> is ticked; null when it is not.</summary>
+    public CalibrationSettings? Settings { get; set; }
+
     /// <summary>The list was changed in the window (files added, removed or cleared): the app writes the session at
     /// once, so a Clear stays cleared even when GMP does not close normally.</summary>
     public Action? Changed { get; set; }
@@ -168,6 +175,7 @@ public sealed partial class CalibrationParam : ObservableObject
     {
         if (value) _vm.Locked.Add(Name); else _vm.Locked.Remove(Name);
         _vm.UpdateWarnings();   // Qex, pc or pcd unlocked without pressures
+        _vm.SettingsChanged();
     }
 }
 
@@ -226,8 +234,13 @@ public sealed partial class PowderCalibrationViewModel : ObservableObject
         _setUnits = setUnits ?? (u => _ownUnits = u);
         Parameters = new[] { "Qex", "k", "Ba", "a0", "a1", "z1", "z2", "pn", "eta", "pc", "pcd", "pt", "tcc", "tch" }
             .Select(n => new CalibrationParam(this, n)).ToList();
+        _restoring = true;   // the first settings must not overwrite the kept ones
         // Qex, pc and pcd have lock boxes too; ticked at first, so Fit moves them only when unticked
         foreach (var p in Parameters.Where(p => PowderCalibrationFit.OptIn.Contains(p.Name))) p.IsLocked = true;
+        // The first settings above are the group's; Remember my settings opens with the user's own
+        if (prefs.Remember) Restore(prefs.Settings);
+        _rememberSettings = prefs.Remember;
+        _restoring = false;
         Powders.CollectionChanged += (_, _) => { ClearCommand.NotifyCanExecuteChanged(); OnPropertyChanged(nameof(HasFiles)); };
         // The window opens with only its own remembered list, as it was left (an emptied list stays empty);
         // the load open in the main window is not added, only its powder is shown when that file is in the list.
@@ -315,11 +328,55 @@ public sealed partial class PowderCalibrationViewModel : ObservableObject
     partial void OnFitGordonsChanged(bool value)
     {
         if (!value && FitKolbe && !CanShowBoth) ShowKolbe = true;   // the one ticked is the one shown
+        SettingsChanged();
     }
 
     partial void OnFitKolbeChanged(bool value)
     {
         if (!value && FitGordons && !CanShowBoth) ShowKolbe = false;
+        SettingsChanged();
+    }
+
+    partial void OnPressureWeightChanged(double value) => SettingsChanged();
+
+    bool _restoring;
+
+    /// <summary>"Remember my settings": ticked, the lock boxes, Fit with and the pressure weight
+    /// are kept in the session and the window opens with them, from version to version; unticked, it opens with its
+    /// own first settings again. Off at first.</summary>
+    [ObservableProperty] bool _rememberSettings;
+
+    partial void OnRememberSettingsChanged(bool value)
+    {
+        _prefs.Remember = value;
+        Keep();
+    }
+
+    /// <summary>A setting changed: kept at once while Remember my settings is ticked.</summary>
+    internal void SettingsChanged()
+    {
+        if (!_restoring && _prefs.Remember) Keep();
+    }
+
+    void Keep()
+    {
+        _prefs.Settings = _prefs.Remember ? CurrentSettings() : null;
+        _prefs.Changed?.Invoke();
+    }
+
+    /// <summary>The settings Remember my settings keeps: the lockable values whose box is ticked, in the table's order.</summary>
+    public CalibrationSettings CurrentSettings() => new(
+        [.. Parameters.Where(p => p.Lockable && p.IsLocked).Select(p => p.Name)], FitGordons, FitKolbe, PressureWeight);
+
+    /// <summary>Puts kept settings back; a missing or bad one keeps the window's own.</summary>
+    void Restore(CalibrationSettings? kept)
+    {
+        if (kept == null) return;
+        if (kept.Locked is { } locked)
+            foreach (var p in Parameters.Where(p => p.Lockable)) p.IsLocked = locked.Contains(p.Name);
+        if (kept.FitGordons is { } g) FitGordons = g;
+        if (kept.FitKolbe is { } k) FitKolbe = k;
+        if (kept.PressureWeight is { } w && double.IsFinite(w)) PressureWeight = Math.Clamp(w, 0, 1);
     }
     /// <summary>The app's Extras ▸ BNP1 heat loss when the window opened, which BNP1 mode's runs and fits here use.</summary>
     public string Bnp1HeatLossText => Strings.Format("Calibration_Bnp1HeatLoss", Math.Round(_settings.Bnp1HeatLoss * 100));

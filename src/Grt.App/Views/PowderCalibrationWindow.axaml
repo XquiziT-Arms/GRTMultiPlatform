@@ -80,6 +80,11 @@
             </Flyout>
           </Button.Flyout>
         </Button>
+        <!-- The window opens with the group's settings unless this is ticked; then with the user's
+             own lock boxes, Fit with and pressure weight, kept in the session from version to version -->
+        <CheckBox x:Name="RememberSettingsBox" Content="{l:Str Db_FilterRemember}" IsChecked="{Binding RememberSettings}"
+                  ToolTip.Tip="{l:Str Calibration_RememberTip}" AutomationProperties.Name="{l:Str Db_FilterRemember}"
+                  VerticalAlignment="Center" Margin="6,0" />
         <Button x:Name="CloseButton" Content="{l:Str Obt_Close}" IsCancel="True" Click="OnClose" />
       </WrapPanel>
     </DockPanel>

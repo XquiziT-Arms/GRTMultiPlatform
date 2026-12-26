@@ -52,7 +52,9 @@ namespace Grt.Core;
 /// missing → they follow the app's length unit); Extras ▸ Powder
 /// Calibration's load files (ours: Gordon's Specialist window keeps none; missing → none); Extras ▸ BNP1 model (ours: the optional second model; missing → off); View ▸ Inspector / Tool Tips (ours; missing → on); Extras ▸ Edit database… (ours: unlocked by its password, and on; missing → neither); View ▸ Explain the "user verified" boxes (ours; missing → on); the database windows' "Remember my settings" and their
 /// filters' unticked groups per window and filter (ours; the filters only while it is ticked, or
-/// through GMP's own restart; missing → off and every filter at All). Kept
+/// through GMP's own restart; missing → off and every filter at All); Extras ▸ Powder Calibration's "Remember my settings"
+/// and its lock boxes, Fit with ticks and pressure weight (ours; kept only while it is ticked;
+/// missing → off and the window's own first settings). Kept
 /// in GRTMultiPlatform's own folder so GRT's cfg is never touched. Imperial is the old format's unit switch, only read.</summary>
 public sealed record LastOpen(IReadOnlyList<string> Paths, int OnTop, string? Units = null,
     IReadOnlyList<string>? Recent = null, bool Imperial = false, bool? Dimensioning = null, bool? ValuesTable = null,
@@ -84,7 +86,7 @@ public sealed record LastOpen(IReadOnlyList<string> Paths, int OnTop, string? Un
     IReadOnlyDictionary<string, IReadOnlyList<string>>? DbFilters = null,
     string? UpdateShown = null, IReadOnlyDictionary<string, string>? BallisticUnits = null,
     IReadOnlyList<string>? BallisticHiddenColumns = null, bool? ShotGroupDistanceImperial = null,
-    bool? ShotGroupLengthImperial = null)
+    bool? ShotGroupLengthImperial = null, bool? CalibrationRemember = null, CalibrationSettings? Calibration = null)
 {
     public static readonly LastOpen None = new([], 0);
 
@@ -161,3 +163,9 @@ public sealed record LastOpen(IReadOnlyList<string> Paths, int OnTop, string? Un
 /// <summary>One main window of the session: its tabs in order, the one on top, the project it shows (null = none) and
 /// its rectangle (null = the default place).</summary>
 public sealed record WindowSession(IReadOnlyList<string> Paths, int OnTop, string? Project = null, WindowRect? Rect = null);
+
+/// <summary>Extras ▸ Powder Calibration's settings kept by its "Remember my settings": the values
+/// whose lock box is ticked, the Fit with ticks (Gordon's, Kolbe's) and the pressure weight. A missing field keeps the
+/// window's own first setting.</summary>
+public sealed record CalibrationSettings(IReadOnlyList<string>? Locked = null, bool? FitGordons = null,
+    bool? FitKolbe = null, double? PressureWeight = null);
