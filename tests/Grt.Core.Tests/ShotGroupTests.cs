@@ -188,6 +188,16 @@ public sealed class ShotGroupTests
     }
 
     /// <summary>Setting a group's reference leaves the others; the first group's is also the sheet's (GRT reads that).</summary>
+    /// <summary>A saved group with a blank scale of its own (added before the reference was set) measures with the
+    /// sheet's.</summary>
+    [Fact]
+    public void ReferenceOf_BlankGroupReference_IsTheSheets()
+    {
+        var s = new ShotGroupSheet("s") { Ref1X = 0.1, Ref1Y = 0.2, Ref2X = 0.3, Ref2Y = 0.2, RefDistanceMm = 25 };
+        var blank = new ShotGroup("b") { Reference = new ShotReference(0, 0, 0, 0, 0) };
+        Assert.Equal(s.Reference, s.ReferenceOf(blank));
+    }
+
     [Fact]
     public void WithReference_SetsTheGroup_FirstGroupAlsoTheSheet()
     {

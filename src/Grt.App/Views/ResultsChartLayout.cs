@@ -9,7 +9,7 @@ public enum ResultsChartAxis { Pressure, Velocity, Energy }
 
 /// <summary>The palette color a part of the results diagram takes (ChartPainter.Palette; a trace with its own color
 /// carries it as Hex instead).</summary>
-public enum ResultsChartRole { Pressure, Velocity, Energy, Danger, Derived, Fg, BandText, Trace }
+public enum ResultsChartRole { Pressure, Velocity, Energy, Danger, Derived, Fg, BandText, Trace, AreaPmax, AreaPmax15, AreaPmax25 }
 
 /// <summary>One drawn line, in drawing order. Curve is the source curve's (or trace's) index; the arrays are the
 /// curve's own (a trace's after the Hermite thinning). Alpha 1 is the color as it is.</summary>
@@ -18,6 +18,10 @@ public sealed record ResultsChartLine(string Quantity, int Curve, double[] X, do
 
 /// <summary>A Pmax line: its label at the left, above the line or below it when there is no room.</summary>
 public sealed record ResultsChartBand(double Pressure, string Label, double Alpha, bool Dashed, bool Below);
+
+/// <summary>A pressure zone filled behind the curves (Gordon's): between two pressures across the whole plot; To null
+/// runs up to the plot's top edge.</summary>
+public sealed record ResultsChartArea(double From, double? To, ResultsChartRole Role);
 
 /// <summary>An engine marker: a dotted vertical line, its label on the row above the plot (0 = the lowest), and its
 /// value (Burnout's) just inside the plot's top edge.</summary>
@@ -40,7 +44,7 @@ public sealed record ResultsChartFrame(double Left, double Top, double Right, do
 
 /// <summary>GMP's results diagram without drawing: what ChartPainter puts on its ScottPlot
 /// plot, and what GMP Web paints the same diagram from: the lines in drawing order with their colors, widths and dashes,
-/// GRT's energy squares, the thinned traces, the Pmax bands and their label sides, the marker label rows and the top
+/// GRT's energy squares, the thinned traces, the pressure zones, the Pmax bands and their label sides, the marker label rows and the top
 /// margin they need, the legend (Compare with GRT heat loss note in BNP1 mode), the axis titles and the axes' ranges. Sizes are pixels at the
 /// size given (0 = unknown: the 800 × 400 estimate), text sizes times <see cref="TextScale"/>.</summary>
 public sealed record ResultsChartLayout(
@@ -109,8 +113,19 @@ public sealed record ResultsChartLayout(
         var note = source.Curves.Count > 0 ? source.ChartNote : null;
         return new(width, height, textScale, source.Axis, source.XLabel, source.PressureLabel, source.VelocityLabel, source.EnergyLabel,
             lines, squares, squaresCurve, bands, markers, top, legend || note != null, x, p, v, e, source.Curves.Count + source.Traces.Count > 0)
-        { Note = note };
+        { Note = note, Areas = AreasOf(source.Bands) };
     }
+
+    /// <summary>The zones behind the curves, from the Pmax lines (highest first): above Pmax, Pmax −15 % to Pmax,
+    /// −25 % to −15 %; none without a max pressure.</summary>
+    public IReadOnlyList<ResultsChartArea> Areas { get; init; } = [];
+
+    static readonly ResultsChartRole[] AreaRoles = [ResultsChartRole.AreaPmax, ResultsChartRole.AreaPmax15, ResultsChartRole.AreaPmax25];
+
+    static List<ResultsChartArea> AreasOf(IReadOnlyList<ChartBand> bands) =>
+        bands.Take(AreaRoles.Length)
+            .Select((b, i) => new ResultsChartArea(b.Pressure, i == 0 ? null : bands[i - 1].Pressure, AreaRoles[i]))
+            .ToList();
 
     /// <summary>The legend box's line after the Compare entry (BNP1: "HL 75%"), or null.</summary>
     public string? Note { get; init; }

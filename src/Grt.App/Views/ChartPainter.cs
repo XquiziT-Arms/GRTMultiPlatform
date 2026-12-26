@@ -15,7 +15,8 @@ public sealed class ChartPainter
     /// <summary>The chart's colors: the dark preset's on screen, and the light preset's for paper (white, dark axes
     /// and text, red/blue/teal curves).</summary>
     public sealed record Palette(Color BandText, Color FigureBg, Color DataBg, Color GridLine, Color Fg, Color Derived,
-        Color Danger, Color PressureColor, Color VelocityColor, Color EnergyColor);
+        Color Danger, Color PressureColor, Color VelocityColor, Color EnergyColor,
+        Color AreaPmax, Color AreaPmax15, Color AreaPmax25);
 
     /// <summary>The preset key behind each palette color (likely; GRT draws its diagram from these keys).</summary>
     static readonly (string Key, Func<Palette, Color, Palette> Set)[] Keys =
@@ -30,13 +31,17 @@ public sealed class ChartPainter
         ("color_diagram_pressure", (p, c) => p with { PressureColor = c }),
         ("color_diagram_velocity", (p, c) => p with { VelocityColor = c }),
         ("color_diagram_energy", (p, c) => p with { EnergyColor = c }),
+        ("color_diagram_area_pmax", (p, c) => p with { AreaPmax = c }),
+        ("color_diagram_area_pmax15", (p, c) => p with { AreaPmax15 = c }),
+        ("color_diagram_area_pmax25", (p, c) => p with { AreaPmax25 = c }),
     ];
 
     public static readonly Palette Dark = Of(PresetColours.DefaultDark);
     public static readonly Palette Light = Of(PresetColours.Default);
 
     static Palette Of(PresetColours colours) =>
-        Keys.Aggregate(new Palette(default, default, default, default, default, default, default, default, default, default),
+        Keys.Aggregate(new Palette(default, default, default, default, default, default, default, default, default, default,
+                default, default, default),
             (p, k) => k.Set(p, Color.FromHex(colours.Hex(k.Key))));
 
     /// <summary>A preset's chart palette: Light or Dark by the preset, with each color the preset changed from its
@@ -63,6 +68,9 @@ public sealed class ChartPainter
         _tickFont = plot.Axes.Bottom.TickLabelStyle.FontSize;
         _labelFont = plot.Axes.Bottom.Label.FontSize;
         ApplyTheme();
+        // under the grid and everything on it; once: Clear() keeps the render actions
+        var actions = plot.RenderManager.RenderActions;
+        actions.Insert(actions.FindIndex(a => a is ScottPlot.Rendering.RenderActions.RenderGridsBelowPlottables), new AreaFill(this));
         // a drag pan/zoom renders without a Draw: keep the marker values (Burnout's) at the plot's top edge
         plot.RenderManager.RenderStarting += (_, _) => PinMarkerValues();
     }
@@ -82,6 +90,26 @@ public sealed class ChartPainter
         _plot.Axes.SetLimitsY(l[2], l[3], _plot.Axes.Left);
         _plot.Axes.SetLimitsY(l[4], l[5], _plot.Axes.Right);
         _plot.Axes.SetLimitsY(l[6], l[7], _energyAxis);
+    }
+
+    /// <summary>The pressure zones (ResultsChartLayout.Areas), painted on the data background, so the grid, the Pmax
+    /// lines and the curves lie over them. Not a plottable: it takes no part in the axes' autoscale.</summary>
+    sealed class AreaFill(ChartPainter painter) : IRenderAction
+    {
+        public void Render(RenderPack rp)
+        {
+            if (painter.Layout is not { Areas.Count: > 0 } layout) return;
+            var data = rp.DataRect;
+            using var paint = new SkiaSharp.SKPaint { Style = SkiaSharp.SKPaintStyle.Fill };
+            foreach (var area in layout.Areas)
+            {
+                float At(double pressure) => Math.Clamp(rp.Plot.Axes.Left.GetPixel(pressure, data), data.Top, data.Bottom);
+                float top = area.To is { } to ? At(to) : data.Top, bottom = At(area.From);
+                if (!(bottom > top)) continue;
+                paint.Color = painter.ColorOf(area.Role, null, 1).ToSKColor();
+                rp.Canvas.DrawRect(new SkiaSharp.SKRect(data.Left, top, data.Right, bottom), paint);
+            }
+        }
     }
 
     void PinMarkerValues()
@@ -249,6 +277,9 @@ public sealed class ChartPainter
             ResultsChartRole.Derived => c.Derived,
             ResultsChartRole.Fg => c.Fg,
             ResultsChartRole.BandText => c.BandText,
+            ResultsChartRole.AreaPmax => c.AreaPmax,
+            ResultsChartRole.AreaPmax15 => c.AreaPmax15,
+            ResultsChartRole.AreaPmax25 => c.AreaPmax25,
             _ => Color.FromHex(hex!),
         };
         return alpha == 1 ? color : color.WithAlpha(alpha);

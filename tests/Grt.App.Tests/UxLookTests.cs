@@ -64,7 +64,7 @@ public sealed class UxLookTests : IDisposable
         { nameof(BlackPowderWindow), 633 }, { nameof(ChronoVsSimWindow), 820 }, { nameof(FindReplaceWindow), 460 },
         { nameof(LadderStepsWindow), 460 }, { nameof(ObtWindow), 720 }, { nameof(PowderMassWindow), 620 },
         { nameof(PtWindow), 620 }, { nameof(TailWindow), 900 }, { nameof(UnitConverterWindow), 480 },
-        { nameof(PowderSynthesisWindow), 799 }, { nameof(UbcsWindow), 1180 },
+        { nameof(PowderSynthesisWindow), 799 }, { nameof(UbcsWindow), 1250 },
     };
 
     [AvaloniaTheory]

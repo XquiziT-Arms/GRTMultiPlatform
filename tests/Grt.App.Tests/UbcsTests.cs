@@ -1,5 +1,6 @@
 // Copyright © 2026 XquiziT Arms. Licensed under the GNU General Public License v3.0; see LICENSE and NOTICE.
 
+using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Headless.XUnit;
 using Avalonia.Threading;
@@ -105,5 +106,35 @@ public sealed class UbcsTests
             Assert.Contains(w.GetVisualDescendants().OfType<TextBlock>(), t => t.Text == "B" && t.FontWeight == Avalonia.Media.FontWeight.Bold);
         }
         finally { w.Close(); }
+    }
+
+    /// <summary>The six lists of the top row ran past the window's right edge: every list is whole at the window's own
+    /// size, at every View ▸ Text size.</summary>
+    [AvaloniaTheory]
+    [InlineData(0.8)]
+    [InlineData(1.0)]
+    [InlineData(1.25)]
+    [InlineData(2.0)]
+    public void Window_EveryList_IsInsideTheWindow(double textSize)
+    {
+        var before = ViewLook.Current.Sizes;
+        ViewLook.Current.Sizes = new ViewSizes(textSize, 1, 1);
+        var w = new UbcsWindow { DataContext = new UbcsViewModel("Hornady ELD-M 26177", "") };
+        try
+        {
+            w.Show();
+            Dispatcher.UIThread.RunJobs();
+            var lists = w.GetVisualDescendants().OfType<Border>().Where(b => b.Classes.Contains("list")).ToList();
+            Assert.Equal(Grt.Core.Ubcs.Count, lists.Count);
+            // a window too big for its screen scrolls (ScreenFit); its content is then what the lists must be inside
+            var frame = w.Content is ScrollViewer s ? (Control)s.Content! : w;
+            Assert.All(lists, l =>
+            {
+                var left = l.TranslatePoint(default, frame)!.Value.X;
+                Assert.True(left >= 0 && left + l.Bounds.Width <= frame.Bounds.Width,
+                    $"{((UbcsAttributeViewModel)l.DataContext!).Name}: {left}..{left + l.Bounds.Width} of {frame.Bounds.Width}");
+            });
+        }
+        finally { w.Close(); ViewLook.Current.Sizes = before; }
     }
 }

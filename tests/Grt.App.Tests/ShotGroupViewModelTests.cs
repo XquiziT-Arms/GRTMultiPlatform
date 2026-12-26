@@ -531,6 +531,65 @@ public sealed class ShotGroupViewModelTests : IDisposable
         Assert.Equal(1, vm.Sheet.StatisticSize);
     }
 
+    /// <summary>A group added before there is a reference shares the one set later, whichever group it is set on.</summary>
+    [Theory]
+    [InlineData(0)]
+    [InlineData(1)]
+    public async Task Reference_AddedGroupFirst_ReferenceIsShared(int setOn)
+    {
+        var vm = Vm();
+        _dialogs.PictureOpens.Enqueue(PictureFile());
+        await vm.LoadPictureCommand.ExecuteAsync(null);
+        vm.AddGroupCommand.Execute(null);
+        vm.GroupIndex = setOn;
+        vm.StartReferenceCommand.Execute(null);
+        vm.Click(0.1, 0.5);
+        vm.Click(0.35, 0.5);                                       // 250 px
+        vm.RefDistanceText = "25";
+
+        foreach (var i in new[] { 0, 1 })
+        {
+            vm.GroupIndex = i;
+            Assert.Equal("25", vm.RefDistanceText);
+            Assert.Equal(0.1, vm.Sheet.MmPerPixelOf(vm.Group), 12);
+        }
+    }
+
+    /// <summary>A group that has no scale of its own follows a later change of the shared one.</summary>
+    [Theory]
+    [InlineData(0)]
+    [InlineData(1)]
+    public async Task Reference_SharedDistanceChanged_EveryGroupWithoutItsOwnFollows(int changedOn)
+    {
+        var vm = await Scaled();                                   // 25 mm over 250 px
+        vm.AddGroupCommand.Execute(null);
+        vm.GroupIndex = changedOn;
+        vm.RefDistanceText = "50";
+        Assert.All(vm.Sheet.Groups, g => Assert.Equal(0.2, vm.Sheet.MmPerPixelOf(g), 12));
+        Assert.Equal(50, vm.Sheet.RefDistanceMm);
+    }
+
+    /// <summary>A saved file with a blank second group (made before this fix) shares the first group's scale.</summary>
+    [Fact]
+    public async Task Reference_OpenedFileWithABlankGroup_SharesTheScale()
+    {
+        var made = await Scaled();
+        var sheet = made.Sheet with
+        {
+            Groups = [.. made.Sheet.Groups, new ShotGroup("Group 2") { Reference = new ShotReference(0, 0, 0, 0, 0) }],
+        };
+        var path = Path.Combine(_dir, "blank.shotgroup");
+        ShotGroupFile.Save(path, [sheet]);
+
+        var vm = Vm();
+        Assert.True(await vm.OpenFileAsync(path));
+        vm.GroupIndex = 1;
+        Assert.Equal("25", vm.RefDistanceText);
+        Assert.Equal(0.1, vm.Sheet.MmPerPixelOf(vm.Group), 12);
+        vm.RefDistanceText = "50";
+        Assert.All(vm.Sheet.Groups, g => Assert.Equal(0.2, vm.Sheet.MmPerPixelOf(g), 12));
+    }
+
     /// <summary>Each group keeps its own reference; a new group starts with the active one's.</summary>
     [Fact]
     public async Task Reference_PerGroup_NewGroupCopiesActive()

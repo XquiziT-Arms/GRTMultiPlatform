@@ -2,6 +2,12 @@
 
 Newest first.
 
+## 1.1.38 (2026-12-26)
+
+- Fixed: Appearance: the colors color_diagram_area_pmax, color_diagram_area_pmax15 and color_diagram_area_pmax25 now fill the pressure zones on the results diagram: above Pmax, from Pmax −15 % up to Pmax, and from Pmax −25 % up to Pmax −15 %. Before, changing them did nothing (#19, reported by TITI.4600)
+- Fixed: Projectile ▸ Construction / Material: the UBCS window is wider, so the Core bond list on the right is no longer cut off on macOS (#18, reported by George (ZA))
+- Fixed: Shot Group: every group now uses the same reference distance, also groups added before it was set. Before, a group added before the reference was set kept a blank copy and measured nothing (#16, reported by Gunpowder Badger)
+
 ## 1.1.37 (2026-12-25)
 
 - Changed: Measurements: "Fold" and "Unfold" are now "Collapse" and "Expand", the words Gordon's Reloading Tool uses, and the two buttons next to "Show in report" are now one: it collapses every charge while any is open, and expands them all when all are collapsed (Charlie).

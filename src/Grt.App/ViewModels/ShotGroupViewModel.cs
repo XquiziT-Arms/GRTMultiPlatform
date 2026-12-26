@@ -527,12 +527,20 @@ public sealed partial class ShotGroupViewModel : ObservableObject
         Edited?.Invoke();
     }
 
-    /// <summary>The active group's reference changed by f; the first group's is also the sheet's.</summary>
-    void EditReference(Func<ShotReference, ShotReference> f, bool read = true)
+    /// <summary>The active group's reference changed by f. The first group, and a group sharing the sheet's, change
+    /// the shared one; a group with its own keeps it to itself. <paramref name="newPoints"/>: points clicked
+    /// (or dragged, MoveReferencePoint), which give a later group its own once the shared scale is complete.</summary>
+    void EditReference(Func<ShotReference, ShotReference> f, bool read = true, bool newPoints = false)
     {
         var (i, r) = (GroupIndex, f(Sheet.ReferenceOf(Group)));
-        Edit(s => s.WithReference(i, r), read);
+        var own = newPoints && Sheet.Reference.IsComplete;
+        Edit(s => WithEdited(s, i, r, own), read);
     }
+
+    static ShotGroupSheet WithEdited(ShotGroupSheet s, int i, ShotReference r, bool own = false) =>
+        i <= 0 || i >= s.Groups.Count || !own && s.SharesReference(s.Groups[i])
+            ? s.WithSharedReference(i, r)
+            : s.WithReference(i, r);
 
     /// <summary>A click on the picture at normalized (x, y), as the mode says.</summary>
     public void Click(double x, double y)
@@ -542,7 +550,8 @@ public sealed partial class ShotGroupViewModel : ObservableObject
         {
             case ShotGroupMode.Reference:
                 var second = _refSecond;
-                EditReference(r => second ? r with { X2 = x, Y2 = y } : r with { X1 = x, Y1 = y, X2 = x, Y2 = y });
+                EditReference(r => second ? r with { X2 = x, Y2 = y } : r with { X1 = x, Y1 = y, X2 = x, Y2 = y },
+                    newPoints: true);
                 _refSecond = !second;
                 if (second) Mode = ShotGroupMode.Shots;
                 OnPropertyChanged(nameof(Hint));
@@ -601,7 +610,7 @@ public sealed partial class ShotGroupViewModel : ObservableObject
         Apply(s =>
         {
             var r = s.ReferenceOf(i >= 0 && i < s.Groups.Count ? s.Groups[i] : null);
-            return s.WithReference(i, which == 0 ? r with { X1 = x, Y1 = y } : r with { X2 = x, Y2 = y });
+            return WithEdited(s, i, which == 0 ? r with { X1 = x, Y1 = y } : r with { X2 = x, Y2 = y }, s.Reference.IsComplete);
         }, read: false);
     }
 

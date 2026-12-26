@@ -73,6 +73,12 @@ public sealed record ShotGroup(string Name)
 /// <summary>A scale on the picture: two points normalized to the picture (0..1) and the real distance between them.</summary>
 public sealed record ShotReference(double X1, double Y1, double X2, double Y2, double DistanceMm)
 {
+    /// <summary>A distance or two different points; false for a blank one.</summary>
+    public bool IsSet => DistanceMm > 0 || X1 != X2 || Y1 != Y2;
+
+    /// <summary>A distance and a span: it gives a scale.</summary>
+    public bool IsComplete => DistanceMm > 0 && (X1 != X2 || Y1 != Y2);
+
     /// <summary>Pixel2Millimeter's scale: the distance over the points' span in picture pixels; 0 without a picture, a
     /// distance or a span.</summary>
     public double MmPerPixel(ShotGroupPicture? p)
@@ -113,8 +119,18 @@ public sealed record ShotGroupSheet(string Title)
     /// its own.</summary>
     public ShotReference Reference => new(Ref1X, Ref1Y, Ref2X, Ref2Y, RefDistanceMm);
 
-    /// <summary>The reference a group measures with: its own, else the sheet's.</summary>
-    public ShotReference ReferenceOf(ShotGroup? g) => g?.Reference ?? Reference;
+    /// <summary>The reference a group measures with: its own, else (none, or a blank one) the sheet's.</summary>
+    public ShotReference ReferenceOf(ShotGroup? g) => g?.Reference is { IsSet: true } r ? r : Reference;
+
+    /// <summary>The group has no scale of its own: none, a blank one or the same as the sheet's.</summary>
+    public bool SharesReference(ShotGroup g) => ReferenceOf(g) == Reference;
+
+    /// <summary>The sheet's reference becomes r, for the group at index and every group sharing it; groups with a
+    /// scale of their own keep it.</summary>
+    public ShotGroupSheet WithSharedReference(int index, ShotReference r) => WithSheetReference(r) with
+    {
+        Groups = Groups.Select((g, i) => i == index || SharesReference(g) ? g with { Reference = r } : g).ToList(),
+    };
 
     public double MmPerPixel => Reference.MmPerPixel(Picture);
 

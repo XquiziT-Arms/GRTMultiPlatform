@@ -13,6 +13,15 @@ public sealed class PresetColoursTests
     static ColorPreset User(string name, params (string Key, string Hex)[] values) =>
         new(9, name, false, false, false, values.Select(v => new KeyValuePair<string, string>(v.Key, v.Hex)).ToList());
 
+    /// <summary>Appearance's three diagram area colors reach the results diagram's palette.</summary>
+    [Fact]
+    public void ChangedAreaColors_ReachTheChartPalette()
+    {
+        var p = ChartPainter.PaletteFor(PresetColours.Of(User("Mine", ("color_diagram_area_pmax", "#112233"),
+            ("color_diagram_area_pmax15", "#445566"), ("color_diagram_area_pmax25", "#778899"))));
+        Assert.Equal(("#112233", "#445566", "#778899"), (p.AreaPmax.ToHex(), p.AreaPmax15.ToHex(), p.AreaPmax25.ToHex()));
+    }
+
     [Fact]
     public void Shipped_DefaultIsLight_DefaultDarkIsDark()
     {
