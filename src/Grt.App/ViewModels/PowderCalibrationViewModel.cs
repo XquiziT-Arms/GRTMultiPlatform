@@ -391,8 +391,18 @@ public sealed partial class PowderCalibrationViewModel : ObservableObject
         Warnings = w;
     }
 
+    /// <summary>The lock boxes a powder starts with. Loads with speeds only: every box but Ba's (as Ba only), since
+    /// speeds settle Ba alone; with a0 and k free too, two close charges let them follow the chronograph's noise to
+    /// any pressure and burnout. With a measured pressure: Qex, pc, pcd and pn only, as before.</summary>
+    void StartLocks(CalibrationPowderNode powder)
+    {
+        bool speedsOnly = !powder.Files.Any(f => f.File.Charges.Any(c => !c.Off && c.PressureBar is not null));
+        foreach (var p in Parameters.Where(p => p.Lockable))
+            p.IsLocked = speedsOnly ? p.Name != "Ba" : PowderCalibrationFit.OptIn.Contains(p.Name);
+    }
+
     /// <summary>Locks every value but Ba (and unlocks Ba): Fit then moves Ba alone, the fit BNP1 advises from speeds
-    /// only. An option; the window still starts with its own locks.</summary>
+    /// only. A powder whose loads have speeds only starts this way (<see cref="StartLocks"/>).</summary>
     [RelayCommand]
     void BaOnly()
     {
@@ -650,6 +660,7 @@ public sealed partial class PowderCalibrationViewModel : ObservableObject
             return;
         }
         var first = value.Files.FirstOrDefault(f => f.IsChecked) ?? value.Files[0];
+        StartLocks(value);
         StartModel = PowderModel.From(first.File.Load);
         InitBnp1();   // both models: whether Kolbe's can be fitted shows at once
         SetModel(StartModel);

@@ -2,6 +2,10 @@
 
 Newest first.
 
+## 1.1.39 (2026-12-26)
+
+- Changed: Powder Calibration: when none of a powder's loads has a measured pressure, the window starts with every lock box ticked but Ba's, as the Ba only button does. Speeds alone settle Ba; with a0 and k free too, two close charges let the fit follow the chronograph's noise and give a pressure and burnout that can be far off (one .308 Win load went from about 47,700 psi with burnout near the muzzle to 53,000 psi with burnout at 9.1 in). Loads with a measured pressure start as before, and every box can still be changed (#15, reported by Gunpowder Badger)
+
 ## 1.1.38 (2026-12-26)
 
 - Fixed: Appearance: the colors color_diagram_area_pmax, color_diagram_area_pmax15 and color_diagram_area_pmax25 now fill the pressure zones on the results diagram: above Pmax, from Pmax −15 % up to Pmax, and from Pmax −25 % up to Pmax −15 %. Before, changing them did nothing (#19, reported by TITI.4600)

@@ -1065,19 +1065,19 @@ public sealed class PowderCalibrationViewModelTests : IDisposable
         Assert.DoesNotContain(vm.Warnings, x => x.Label == "pc");
     }
 
-    // "Ba only" locks every value but Ba; an option, the window's start locks are unchanged.
+    // "Ba only" locks every value but Ba. Loads with speeds only start that way.
     [SampleFact]
     public async Task BaOnly_LocksAllButBa_FitMovesBaAlone()
     {
         var vm = Vm();
         await vm.AddFilesAsync([Saved("a"), Saved("b")]);
         await vm.Computing;
-        Assert.Equal(PowderCalibrationFit.OptIn.Order(), vm.Locked.Order());   // the start, as before
+        var lockable = vm.Parameters.Where(p => p.Lockable).Select(p => p.Name).ToList();
+        Assert.Equal(lockable.Where(n => n != "Ba").Order(), vm.Locked.Order());   // speeds only: starts as Ba only
         CalibrationParam P(string n) => vm.Parameters.Single(p => p.Name == n);
         P("Ba").IsLocked = true;
         P("Qex").IsLocked = false;
         vm.BaOnlyCommand.Execute(null);
-        var lockable = vm.Parameters.Where(p => p.Lockable).Select(p => p.Name).ToList();
         Assert.Equal(lockable.Where(n => n != "Ba").Order(), vm.Locked.Order());
         Assert.False(P("Ba").IsLocked);
 
@@ -1086,5 +1086,24 @@ public sealed class PowderCalibrationViewModelTests : IDisposable
         Assert.NotEqual(start.Get("Ba"), vm.Model!.Get("Ba"));
         foreach (var n in lockable.Where(n => n != "Ba")) Assert.Equal(start.Get(n), vm.Model.Get(n));
         Assert.True(Math.Abs(vm.Offsets!.Vmax!.Average) < 0.005);
+    }
+
+    // A measured pressure keeps the old start (Qex, pc, pcd and pn locked; Ba, a0, k, z1, z2 free), and
+    // switching back to a speeds-only powder starts it as Ba only again.
+    [SampleFact]
+    public async Task StartLocks_FollowWhetherLoadsHavePressure()
+    {
+        var vm = Vm();
+        await vm.AddFilesAsync([Saved("p", powder: "N140", pressure: true), Saved("s")]);
+        await vm.Computing;
+        var withP = vm.Powders.Single(p => p.Files.Any(f => f.File.Charges.Any(c => c.PressureBar is not null)));
+        var speeds = vm.Powders.Single(p => p != withP);
+        vm.SelectedPowder = withP;
+        await vm.Computing;
+        Assert.Equal(PowderCalibrationFit.OptIn.Order(), vm.Locked.Order());
+        vm.SelectedPowder = speeds;
+        await vm.Computing;
+        var lockable = vm.Parameters.Where(p => p.Lockable).Select(p => p.Name).ToList();
+        Assert.Equal(lockable.Where(n => n != "Ba").Order(), vm.Locked.Order());
     }
 }
