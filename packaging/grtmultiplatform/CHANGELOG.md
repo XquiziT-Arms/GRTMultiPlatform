@@ -2,7 +2,13 @@
 
 Newest first.
 
+## 1.1.40 (2026-12-26)
+
+- Changed back: Powder Calibration starts with the lock boxes as in 1.1.38 and before, for every load. 1.1.39 changed this and has been withdrawn; 1.1.40 is 1.1.38 with nothing else changed
+
 ## 1.1.39 (2026-12-26)
+
+- Withdrawn the same day; replaced by 1.1.40
 
 - Changed: Powder Calibration: when none of a powder's loads has a measured pressure, the window starts with every lock box ticked but Ba's, as the Ba only button does. Speeds alone settle Ba; with a0 and k free too, two close charges let the fit follow the chronograph's noise and give a pressure and burnout that can be far off (one .308 Win load went from about 47,700 psi with burnout near the muzzle to 53,000 psi with burnout at 9.1 in). Loads with a measured pressure start as before, and every box can still be changed (#15, reported by Gunpowder Badger)
 
