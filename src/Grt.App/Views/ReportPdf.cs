@@ -193,13 +193,25 @@ public static class ReportPdf
         return recorder.EndRecording();
     }
 
+    /// <summary>A picture wider than the paper (a set width wider than the printed column, such as a typed ?W at a
+    /// large text size) is shrunk to the page width, keeping its shape, so the right margin never cuts it off.</summary>
+    internal static Control? FitToPaper(Control? picture, double width)
+    {
+        if (picture is { Width: > 0 and var w } && w > width)
+        {
+            if (picture.Height > 0) picture.Height *= width / w;
+            picture.Width = width;
+        }
+        return picture;
+    }
+
     /// <summary>Lays the blocks out at the page's layout width in a light, white, never-shown window and collects
     /// where a page may end (block bottoms except a heading's, table rows no span crosses, never between a heading and
     /// the first line under it) and must end (page breaks, including an item's "Start on a new page").</summary>
     internal static ReportColumn Layout(IReadOnlyList<DokuBlock> blocks, ReportPageSetup setup, Func<DokuImage, double, bool, Control?>? images)
     {
         var page = new DokuPageView();
-        if (images != null) page.Images = i => images(i, setup.LayoutWidth, true);   // paper: the pictures print light
+        if (images != null) page.Images = i => FitToPaper(images(i, setup.LayoutWidth, true), setup.LayoutWidth);   // paper: the pictures print light
         var surface = new Border { Background = Brushes.White, Width = setup.LayoutWidth, Child = page };
         var host = new Window { RequestedThemeVariant = ThemeVariant.Light, Background = Brushes.White, Content = surface };
         host.Resources["GrtFontSize"] = AppLook.ExportFontSize * ViewLook.Current.Sizes.Gui;

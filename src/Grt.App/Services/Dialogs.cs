@@ -462,6 +462,9 @@ public sealed class Dialogs : IDialogs
     public Task ShowInitialPressureAsync(InitialPressureViewModel vm) =>
         new InitialPressureWindow { DataContext = vm }.ShowDialog<bool>(Top());
 
+    public Task<bool> ShowBcTruingAsync(BcTruingViewModel vm) =>
+        new BcTruingWindow { DataContext = vm }.ShowDialog<bool>(Top());
+
     public Task ShowInfoFrictionAsync() => new InfoFrictionWindow().ShowDialog<bool>(Top());
     public Task<bool> ShowInfoGjumpAsync() => new InfoGjumpWindow().ShowDialog<bool>(Top());
 

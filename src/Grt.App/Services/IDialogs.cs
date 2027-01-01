@@ -176,6 +176,10 @@ public interface IDialogs
 
     /// <summary>Extras ▸ Ballistic calculator: modeless and single like OBT (its inputs are saved as they change).</summary>
     void ShowBallistic(Func<BallisticViewModel> vm, object? key = null);
+
+    /// <summary>Ballistic calculator ▸ True the BC…: modal over the calculator; true when Keep in load was clicked. A host
+    /// without the window keeps nothing.</summary>
+    Task<bool> ShowBcTruingAsync(BcTruingViewModel vm) => Task.FromResult(false);
     /// <summary>Extras ▸ Powder Calibration.. (Gordon's Specialist window): modeless and single.</summary>
     void ShowPowderCalibration(Func<PowderCalibrationViewModel> vm, object? key = null);
 

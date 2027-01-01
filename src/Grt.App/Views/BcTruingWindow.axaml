@@ -1,0 +1,62 @@
+<!-- Copyright © 2026 XquiziT Arms. Licensed under the GNU General Public License v3.0; see LICENSE and NOTICE. -->
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:l="using:Grt.App"
+        xmlns:v="using:Grt.App.Views"
+        xmlns:vm="using:Grt.App.ViewModels"
+        x:Class="Grt.App.Views.BcTruingWindow"
+        x:DataType="vm:BcTruingViewModel"
+        Title="{l:Str BcTruing_Title}" Width="{l:Scaled 620}" SizeToContent="Height" WindowStartupLocation="CenterOwner">
+  <DockPanel Margin="10">
+    <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="6" Margin="0,10,0,0">
+      <Button x:Name="CancelButton" Content="{l:Str Cancel}" IsCancel="True" Click="OnCancel" />
+      <Button x:Name="KeepButton" Content="{l:Str BcTruing_Keep}" IsEnabled="{Binding CanKeep}" Click="OnKeep" />
+    </StackPanel>
+    <Border x:Name="Frame" BorderBrush="{DynamicResource GrtDerived}" BorderThickness="1" CornerRadius="3" Padding="12,8,12,12">
+      <StackPanel Spacing="8">
+        <TextBlock Text="{Binding Bullet}" FontWeight="SemiBold" TextWrapping="Wrap" />
+        <TextBlock Text="{l:Str BcTruing_Intro}" TextWrapping="Wrap" />
+        <StackPanel Orientation="Horizontal" Spacing="16">
+          <RadioButton x:Name="SpeedsRadio" GroupName="method" Content="{l:Str BcTruing_Speeds}" IsChecked="{Binding UseSpeeds}" />
+          <RadioButton x:Name="DropsRadio" GroupName="method" Content="{l:Str BcTruing_Drops}" IsChecked="{Binding UseDrops}" />
+        </StackPanel>
+        <StackPanel Orientation="Horizontal" Spacing="16">
+          <RadioButton x:Name="G1Radio" GroupName="model" Content="{l:Str Ballistic_G1}" IsChecked="{Binding UseG1}" />
+          <RadioButton x:Name="G7Radio" GroupName="model" Content="{l:Str Ballistic_G7}" IsChecked="{Binding UseG7}" />
+          <StackPanel Orientation="Horizontal" Spacing="6" IsVisible="{Binding UseDrops}">
+            <TextBlock Text="{l:Str BcTruing_DropUnit}" VerticalAlignment="Center" />
+            <ComboBox x:Name="DropUnitBox" AutomationProperties.Name="{l:Str BcTruing_DropUnit}" ItemsSource="{Binding DropUnits}" SelectedItem="{Binding DropUnit}" />
+          </StackPanel>
+        </StackPanel>
+        <TextBlock Text="{Binding Hint}" TextWrapping="Wrap" Foreground="{DynamicResource GrtDerived}" />
+        <Grid v:ScaledGrid.Columns="40,150,150,150" RowDefinitions="Auto,Auto">
+          <TextBlock Grid.Column="1" Text="{Binding RangeHeader}" Margin="4,0" TextWrapping="Wrap" />
+          <TextBlock Grid.Column="2" Text="{Binding ValueHeader}" Margin="4,0" TextWrapping="Wrap" />
+          <TextBlock Grid.Column="3" Text="{l:Str BcTruing_Calculated}" Margin="4,0" TextWrapping="Wrap" />
+          <ItemsControl x:Name="LineList" Grid.Row="1" Grid.ColumnSpan="4" ItemsSource="{Binding Lines}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="vm:BcTruingLine">
+                <Grid v:ScaledGrid.Columns="40,150,150,150">
+                  <TextBox Grid.Column="1" Margin="4,2" Text="{Binding Range}" HorizontalContentAlignment="Right"
+                           AutomationProperties.Name="{l:Str BcTruing_DistanceName}" />
+                  <TextBox Grid.Column="2" Margin="4,2" Text="{Binding Value}" HorizontalContentAlignment="Right"
+                           AutomationProperties.Name="{l:Str BcTruing_ValueName}" />
+                  <TextBlock Grid.Column="3" Margin="4,2" Text="{Binding Calculated}" VerticalAlignment="Center" TextAlignment="Right"
+                             Foreground="{DynamicResource GrtDerived}" />
+                </Grid>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </Grid>
+        <Button x:Name="CalculateButton" Content="{l:Str BcTruing_Calculate}" Command="{Binding CalculateCommand}" IsDefault="True" />
+        <SelectableTextBlock x:Name="ResultBlock" Text="{Binding ResultText}" FontWeight="Bold" TextWrapping="Wrap"
+                             IsVisible="{Binding ResultText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+        <TextBlock x:Name="MessageBlock" Text="{Binding Message}" Foreground="{DynamicResource GrtDanger}" TextWrapping="Wrap"
+                   IsVisible="{Binding Message, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+        <CheckBox x:Name="AddUserBox" IsChecked="{Binding AddToUserDb}" IsVisible="{Binding CanAddToUserDb}">
+          <TextBlock Text="{l:Str BcTruing_AddUser}" TextWrapping="Wrap" />
+        </CheckBox>
+      </StackPanel>
+    </Border>
+  </DockPanel>
+</Window>

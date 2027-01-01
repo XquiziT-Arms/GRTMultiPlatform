@@ -207,6 +207,7 @@ public sealed class HelpWindowTests : IDisposable
         Assert.Equal("doku:shotgroup", Help.Topic(new ShotGroupWindow()));
         Assert.Equal("doku:shotgroup", Help.Topic(new ShotNoteEditWindow()));
         Assert.Equal("doku:cartridgedesigner", Help.Topic(new CartridgeDesignerWindow()));
+        Assert.Equal("doku:ballisticcalculator", Help.Topic(new BcTruingWindow()));
         Assert.Equal("doku:start", Help.Topic(new GunDbWindow()));
         Assert.Equal("doku:start", Help.Topic(new Window()));
     }

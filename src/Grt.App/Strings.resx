@@ -2079,6 +2079,49 @@ Its files go back to how they were before it.</value></data>
   <data name="Ballistic_HintOptional" xml:space="preserve"><value>Type a number greater than 0, or leave the box empty.</value></data>
   <data name="Ballistic_HintRange" xml:space="preserve"><value>Type a number from {0} to {1}.</value></data>
   <data name="Ballistic_HintMax" xml:space="preserve"><value>Type a number greater than 0 and at most {0}.</value></data>
+  <data name="Ballistic_TrueBc" xml:space="preserve"><value>True the BC…</value></data>
+  <data name="Ballistic_TrueBcTip" xml:space="preserve"><value>Find the BC that matches speeds or drops you measured; the database BC is not changed</value></data>
+  <data name="Ballistic_TruedInUse" xml:space="preserve"><value>Trued {0} BC in use: {1} ({2}, {3}).</value></data>
+  <data name="Ballistic_TruedNotInUse" xml:space="preserve"><value>This load has a trued {0} BC: {1} ({2}, {3}). It is not in use now.</value></data>
+  <data name="Ballistic_TruedFromSpeeds" xml:space="preserve"><value>from speeds</value></data>
+  <data name="Ballistic_TruedFromDrops" xml:space="preserve"><value>from drops</value></data>
+  <data name="Ballistic_UseDatabaseBc" xml:space="preserve"><value>Use database BC</value></data>
+  <data name="Ballistic_UseTruedBc" xml:space="preserve"><value>Use trued BC</value></data>
+  <data name="BcTruing_Title" xml:space="preserve"><value>True the BC</value></data>
+  <data name="BcTruing_Intro" xml:space="preserve"><value>Finds the BC that makes the calculator's flight match what you measured. It uses the calculator's rifle, air and wind as they are now. The database BC is not changed: the trued BC is kept in the load, marked as trued.</value></data>
+  <data name="BcTruing_Speeds" xml:space="preserve"><value>Speeds at two or more distances</value></data>
+  <data name="BcTruing_Drops" xml:space="preserve"><value>Drops past the zero range</value></data>
+  <data name="BcTruing_DropUnit" xml:space="preserve"><value>Drops in</value></data>
+  <data name="BcTruing_DropMoa" xml:space="preserve"><value>MOA (scope come-up)</value></data>
+  <data name="BcTruing_DropMil" xml:space="preserve"><value>mil (scope come-up)</value></data>
+  <data name="BcTruing_DropInch" xml:space="preserve"><value>inches below the line of sight</value></data>
+  <data name="BcTruing_DropCm" xml:space="preserve"><value>cm below the line of sight</value></data>
+  <data name="BcTruing_HintSpeeds" xml:space="preserve"><value>On two or more lines, type a distance and the speed measured there (radar, or chronographs at two distances). A distance of 0 is a speed at the muzzle. The calculator's muzzle velocity is not used.</value></data>
+  <data name="BcTruing_HintDrops" xml:space="preserve"><value>On one or more lines past the zero range, type a distance and the drop measured there. The calculator's muzzle velocity and zero range are used. A BC trued from drops also takes up any error in the muzzle velocity, the zero and the scope's clicks, so first true the muzzle velocity at a middle distance, then true the BC at long range.</value></data>
+  <data name="BcTruing_Distance" xml:space="preserve"><value>Distance ({0})</value></data>
+  <data name="BcTruing_Speed" xml:space="preserve"><value>Speed ({0})</value></data>
+  <data name="BcTruing_Drop" xml:space="preserve"><value>Drop ({0})</value></data>
+  <data name="BcTruing_Calculated" xml:space="preserve"><value>Calculated</value></data>
+  <data name="BcTruing_DistanceName" xml:space="preserve"><value>Distance</value></data>
+  <data name="BcTruing_ValueName" xml:space="preserve"><value>Measured value</value></data>
+  <data name="BcTruing_Calculate" xml:space="preserve"><value>Calculate</value></data>
+  <data name="BcTruing_Keep" xml:space="preserve"><value>_Keep in load</value></data>
+  <data name="BcTruing_AddUser" xml:space="preserve"><value>Also add a copy of the bullet with this BC to my projectiles</value></data>
+  <data name="BcTruing_Result" xml:space="preserve"><value>Trued {0} BC: {1}</value></data>
+  <data name="BcTruing_Database" xml:space="preserve"><value>Database {0} BC: {1} (trued {2})</value></data>
+  <data name="BcTruing_Rms" xml:space="preserve"><value>Average miss of the fit: {0}</value></data>
+  <data name="BcTruing_Incomplete" xml:space="preserve"><value>Line {0}: type both a distance and a number.</value></data>
+  <data name="BcTruing_ShotInvalid" xml:space="preserve"><value>The calculator's inputs can't be used: check the red fields there.</value></data>
+  <data name="BcTruing_TooFewSpeeds" xml:space="preserve"><value>Type speeds at two or more distances.</value></data>
+  <data name="BcTruing_TooFewDrops" xml:space="preserve"><value>Type a drop at one or more distances.</value></data>
+  <data name="BcTruing_BadPoint" xml:space="preserve"><value>Line {0}: a number is out of range.</value></data>
+  <data name="BcTruing_SameRange" xml:space="preserve"><value>Line {0}: this distance is already on another line.</value></data>
+  <data name="BcTruing_NotSlower" xml:space="preserve"><value>Line {0}: the speed must be lower than at the shorter distance.</value></data>
+  <data name="BcTruing_InsideZero" xml:space="preserve"><value>Line {0}: the distance must be past the zero range ({1}).</value></data>
+  <data name="BcTruing_NotBelow" xml:space="preserve"><value>Line {0}: the drop must be below the line of sight (a number greater than 0).</value></data>
+  <data name="BcTruing_NoSolution" xml:space="preserve"><value>Line {0}: no BC from {1} to {2} matches this. Check the numbers and the calculator's inputs.</value></data>
+  <data name="BcTruing_EntryName" xml:space="preserve"><value>{0} (trued BC)</value></data>
+  <data name="BcTruing_EntryDescr" xml:space="preserve"><value>{0} BC {1} trued {2} on {3} (database BC: {4}).</value></data>
   <data name="Sg_Score" xml:space="preserve"><value>Score</value></data>
   <data name="Menu_Bnp1HeatLoss" xml:space="preserve"><value>Kolbe hea_t loss</value></data>
   <data name="Tip_Bnp1HeatLoss" xml:space="preserve"><value>How much of the heat loss to the barrel, from Kolbe's heat loss equation, the model uses: 100% is the default, 0% leaves heat loss out</value></data>

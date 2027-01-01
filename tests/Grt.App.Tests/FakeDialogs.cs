@@ -286,6 +286,15 @@ public sealed class FakeDialogs : IDialogs
     public Task ShowPowderMassAsync(PowderMassViewModel vm) { PowderMasses.Add(vm); return Task.CompletedTask; }
     public List<InitialPressureViewModel> InitialPressures { get; } = new();
     public Task ShowInitialPressureAsync(InitialPressureViewModel vm) { InitialPressures.Add(vm); return Task.CompletedTask; }
+
+    /// <summary>The truing windows shown; <see cref="OnBcTruing"/> fills one in (and returns Keep in load) as a user would.</summary>
+    public List<BcTruingViewModel> BcTruingWindows { get; } = new();
+    public Func<BcTruingViewModel, Task<bool>>? OnBcTruing { get; set; }
+    public Task<bool> ShowBcTruingAsync(BcTruingViewModel vm)
+    {
+        BcTruingWindows.Add(vm);
+        return OnBcTruing?.Invoke(vm) ?? Task.FromResult(false);
+    }
     public List<string> InfoWindows { get; } = new();
     public Task ShowInfoFrictionAsync() { InfoWindows.Add("friction"); return Task.CompletedTask; }
     /// <summary>What the user does in "Info - Projectile Jump": true ticks Read &amp; understood and unlocks.</summary>

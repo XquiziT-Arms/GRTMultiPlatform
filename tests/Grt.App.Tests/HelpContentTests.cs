@@ -63,6 +63,7 @@ public sealed class HelpContentTests
     [InlineData("doku:assist-powdermass")]
     [InlineData("doku:assist-powdertempcoeff")]
     [InlineData("doku:assist-projectile-tail")]
+    [InlineData("doku:ballisticcalculator")]
     [InlineData("doku:bpcalculator")]
     [InlineData("doku:burnratechart")]
     [InlineData("doku:cartridgedesigner")]

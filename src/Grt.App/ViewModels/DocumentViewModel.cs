@@ -475,7 +475,37 @@ public sealed partial class DocumentViewModel : ObservableObject, IChartSource, 
 
     /// <summary>Extras ▸ Ballistic calculator on this load (the selected ladder box's charge when one is selected).</summary>
     public BallisticViewModel NewBallistic(BallisticPrefs prefs) => new(Document, _ws.Units, ModelSettings,
-        CurrentRun().StepKg, prefs, _dialogs) { UnitsSource = () => _ws.Units };
+        CurrentRun().StepKg, prefs, _dialogs) { UnitsSource = () => _ws.Units, SaveTrued = SaveTruedBcAsync };
+
+    /// <summary>The Ballistic calculator's Keep in load: the trued BC kept in the load beside its projectile (one undo step;
+    /// the projectile's own BCs stay as they are) and, with <paramref name="addToUserDb"/>, a copy of the load's projectile
+    /// with the trued BC added to the user's projectiles under a name that says it is trued. The load keeps its projectile.
+    /// False when the load is locked.</summary>
+    internal async Task<bool> SaveTruedBcAsync(TruedBc trued, bool addToUserDb)
+    {
+        if (!LoadTruedBc.Set(Document, trued))
+        {
+            await _dialogs.ShowErrorAsync(Strings.Get("GunDb_Locked"));
+            return false;
+        }
+        if (!addToUserDb) return true;
+        const string table = "projectile";
+        try
+        {
+            string how = Strings.Get(trued.Method == LoadTruedBc.Drops ? "Ballistic_TruedFromDrops" : "Ballistic_TruedFromSpeeds");
+            double before = Document.GetNumber(table, trued.G7 ? "g7bc" : "g1bc");
+            var entry = LoadTruedBc.UserEntry(Document, trued, name => Strings.Format("BcTruing_EntryName", name),
+                Strings.Format("BcTruing_EntryDescr", trued.Model, BcTruingViewModel.Bc(trued.Bc), how, trued.Date,
+                    before > 0 ? BcTruingViewModel.Bc(before) : "-"));
+            var added = _user.Add(table, entry, Taken(table, entry.Get(DbEntry.NameColumn(table))));
+            await _dialogs.ShowInfoAsync(Strings.Format("UserDb_Added", added.Get(DbEntry.NameColumn(table))));
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException or FormatException or UserEntryGoneException)
+        {
+            await _dialogs.ShowErrorAsync(Strings.Format("UserDb_Failed", e.Message));
+        }
+        return true;
+    }
 
     /// <summary>The compute of the load as it is now (null while an edit's compute is pending) and the selected
     /// ladder box's charge for that input (null for the load itself). While a compute is pending the charge comes from

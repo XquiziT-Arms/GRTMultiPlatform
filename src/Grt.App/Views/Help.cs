@@ -47,6 +47,7 @@ public static class Help
         BlackPowderWindow or BlackPowderGraphsWindow => "doku:bpcalculator",
         CartridgeDesignerWindow => "doku:cartridgedesigner",
         ResultValuesWindow => "doku:report-pragmas",
+        BallisticWindow or BcTruingWindow => "doku:ballisticcalculator",
         _ => HelpViewModel.StartId,
     };
 

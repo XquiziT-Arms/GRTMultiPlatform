@@ -188,6 +188,17 @@ public sealed partial class BallisticViewModel : ObservableObject
         G1 = Add(new BallisticInput(g1 > 0 ? g1.ToString("0.###", Inv) : "", "", Pos, optional: true, optional));
         G7 = Add(new BallisticInput(g7 > 0 ? g7.ToString("0.###", Inv) : "", "", Pos, optional: true, optional));
         _useG7 = g7 > 0;
+        (_databaseG1, _databaseG7) = (g1, g7);
+        _bullet = $"{ld.Get("projectile", "mname")?.Trim()} {ld.Get("projectile", "pname")?.Trim()}".Trim();
+        // a trued BC the load keeps for its projectile is flown from the start, in its own model
+        if (LoadTruedBc.Read(ld) is { } trued)
+        {
+            _trued = trued;
+            (trued.G7 ? G7 : G1).Text = BcTruingViewModel.Bc(trued.Bc);
+            _useG7 = trued.G7;
+        }
+        TrueBcCommand = new AsyncRelayCommand(TrueBcAsync);
+        SwitchBcCommand = new RelayCommand(SwitchBc);
         Weight = Box(KeyWeight, si => Show(U(KeyWeight), si, U(KeyWeight).Decimals, positive: true), w.mp, Pos, hint: pos);
         Diameter = Box(KeyDiameter, si => Show(U(KeyDiameter), si, U(KeyDiameter).Decimals, positive: true), w.Dbul, Pos, optional: true, optional);
         Length = Box(KeyLength, si => Show(U(KeyLength), si, U(KeyLength).Decimals, positive: true), w.gLen, Pos, optional: true, optional);
@@ -606,10 +617,9 @@ public sealed partial class BallisticViewModel : ObservableObject
         if (CopyTableCommand == null) return;   // still building
         _state = CurrentState();
         if (_prefs.State != null || _state != _opened) _prefs.State = _state;
+        NotifyTrued();
         var bc = UseG7 ? G7 : G1;
-        if (_inputs.Any(i => !i.Valid && !(i == Pressure && UseAltitude) && !(i == Altitude && !UseAltitude)
-                && !((i == Latitude || i == Azimuth) && !Coriolis) && !(i == PowderTemp && !PowderTempCorrection))
-            || bc.Value == null || Velocity.Value == null)
+        if (_inputs.Any(i => !i.Valid && !Unused(i)) || bc.Value == null || Velocity.Value == null)
         {
             Fail(bc.Value == null && bc.Valid ? "Ballistic_NeedBc" : "Ballistic_Invalid");
             return;
@@ -623,46 +633,19 @@ public sealed partial class BallisticViewModel : ObservableObject
         var ranges = new List<double>((int)count);
         for (int i = 0; i < (int)count; i++) ranges.Add(start + i * step);
 
-        double mv = _shown.TryGetValue(Velocity, out var mvShown) && Velocity.Text == mvShown.Text ? mvShown.Si : U(KeyMv).ToBase(Velocity.Value!.Value);
+        double mv = TypedVelocity();
         MuzzleVelocityMs = mv;
-        if (PowderTempCorrection)
-        {
-            if (PowderTempDelta(U(KeyPowderTemp).ToBase(PowderTemp.Value!.Value)) is not { } d) { Fail("Ballistic_NoPowderTemp"); return; }
-            mv += d;
-        }
-        double massKg = U(KeyWeight).ToBase(Weight.Value!.Value);
-        double? dia = Diameter.Value is { } dv ? U(KeyDiameter).ToBase(dv) : null;
-        double? twist = Twist.Value is { } tv ? U(KeyTwist).ToBase(tv) : null;
-        double? len = Length.Value is { } lv ? U(KeyLength).ToBase(lv) : dia is { } d0 && twist != null ? Ext.BulletLength.EstimateM(massKg, d0) : null;
-        double dir = s.WindDirectionDeg * Math.PI / 180;
+        if (FlownVelocity(mv) is not { } flown) { Fail("Ballistic_NoPowderTemp"); return; }
+        mv = flown;
+        var (massKg, dia, len, twist) = Projectile();
 
         Ext.TrajectorySolution solution;
         Ext.Atmosphere air;
         try
         {
-            air = new Ext.Atmosphere(Ext.Units.CelsiusToKelvin(s.TemperatureC), s.StationPressurePa, s.HumidityPct / 100);
-            var inputs = new Ext.ShotInputs
-            {
-                DragModel = UseG7 ? Ext.StandardDrag.G7(bc.Value.Value) : Ext.StandardDrag.G1(bc.Value.Value),
-                MuzzleVelocity = mv,
-                SightHeight = s.SightHeightM,
-                ZeroRange = s.ZeroRangeM,
-                MassKg = massKg,
-                Ranges = ranges,
-                Atmosphere = air,
-                Wind = new Ext.Vec3(-s.WindSpeedMs * Math.Cos(dir), 0, -s.WindSpeedMs * Math.Sin(dir)),
-                BulletDiameterM = dia,
-                BulletLengthM = len,
-                TwistRateMPerTurn = twist,
-                TwistRightHand = TwistRightHand,
-                LatitudeDeg = Coriolis ? s.LatitudeDeg : null,
-                AzimuthDeg = Coriolis ? s.AzimuthDeg : null,
-                InclinationDeg = s.InclinationDeg,
-                EnableSpinDrift = SpinDrift,
-                EnableAeroJump = AeroJump,
-                EnableCoriolis = Coriolis,
-            };
-            solution = new Ext.Solver().Solve(inputs);
+            air = Air(s);
+            var drag = UseG7 ? Ext.StandardDrag.G7(bc.Value.Value) : Ext.StandardDrag.G1(bc.Value.Value);
+            solution = new Ext.Solver().Solve(Shot(drag, mv, s, ranges, air));
         }
         catch (Exception e) when (e is ArgumentException or InvalidOperationException)
         {
@@ -695,6 +678,138 @@ public sealed partial class BallisticViewModel : ObservableObject
         Message = "";
         CopyTableCommand.NotifyCanExecuteChanged();
         ExportCsvCommand.NotifyCanExecuteChanged();
+    }
+
+    /// <summary>A box the inputs as they are don't use: pressure or altitude (the other one is used), latitude and azimuth
+    /// without Coriolis, the powder temperature without its correction.</summary>
+    bool Unused(BallisticInput i) => (i == Pressure && UseAltitude) || (i == Altitude && !UseAltitude)
+        || ((i == Latitude || i == Azimuth) && !Coriolis) || (i == PowderTemp && !PowderTempCorrection);
+
+    /// <summary>The velocity box's muzzle velocity (m/s): the exact value behind the text while it is as shown.</summary>
+    double TypedVelocity() =>
+        _shown.TryGetValue(Velocity, out var mvShown) && Velocity.Text == mvShown.Text ? mvShown.Si : U(KeyMv).ToBase(Velocity.Value!.Value);
+
+    /// <summary>The muzzle velocity flown: <paramref name="typed"/>, with the powder temperature step when that is ticked;
+    /// null when the interior engine has no result for the step.</summary>
+    double? FlownVelocity(double typed) =>
+        !PowderTempCorrection ? typed : PowderTempDelta(U(KeyPowderTemp).ToBase(PowderTemp.Value!.Value)) is { } d ? typed + d : null;
+
+    /// <summary>The bullet's mass (kg), and its diameter, length and the twist (m) when given (the length estimated when
+    /// only it is missing).</summary>
+    (double MassKg, double? Dia, double? Len, double? Twist) Projectile()
+    {
+        double massKg = U(KeyWeight).ToBase(Weight.Value!.Value);
+        double? dia = Diameter.Value is { } dv ? U(KeyDiameter).ToBase(dv) : null;
+        double? twist = Twist.Value is { } tv ? U(KeyTwist).ToBase(tv) : null;
+        double? len = Length.Value is { } lv ? U(KeyLength).ToBase(lv) : dia is { } d0 && twist != null ? Ext.BulletLength.EstimateM(massKg, d0) : null;
+        return (massKg, dia, len, twist);
+    }
+
+    static Ext.Atmosphere Air(BallisticCalcState s) =>
+        new(Ext.Units.CelsiusToKelvin(s.TemperatureC), s.StationPressurePa, s.HumidityPct / 100);
+
+    /// <summary>The engine's shot for the boxes as they are, flying <paramref name="drag"/> from <paramref name="mv"/>.</summary>
+    Ext.ShotInputs Shot(Ext.IDragModel drag, double mv, BallisticCalcState s, IReadOnlyList<double> ranges, Ext.Atmosphere air)
+    {
+        var (massKg, dia, len, twist) = Projectile();
+        double dir = s.WindDirectionDeg * Math.PI / 180;
+        return new Ext.ShotInputs
+        {
+            DragModel = drag,
+            MuzzleVelocity = mv,
+            SightHeight = s.SightHeightM,
+            ZeroRange = s.ZeroRangeM,
+            MassKg = massKg,
+            Ranges = ranges,
+            Atmosphere = air,
+            Wind = new Ext.Vec3(-s.WindSpeedMs * Math.Cos(dir), 0, -s.WindSpeedMs * Math.Sin(dir)),
+            BulletDiameterM = dia,
+            BulletLengthM = len,
+            TwistRateMPerTurn = twist,
+            TwistRightHand = TwistRightHand,
+            LatitudeDeg = Coriolis ? s.LatitudeDeg : null,
+            AzimuthDeg = Coriolis ? s.AzimuthDeg : null,
+            InclinationDeg = s.InclinationDeg,
+            EnableSpinDrift = SpinDrift,
+            EnableAeroJump = AeroJump,
+            EnableCoriolis = Coriolis,
+        };
+    }
+
+    // ── trued BC ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    /// <summary>Set by <see cref="DocumentViewModel.NewBallistic"/>: keeps a trued BC in the load (and, when asked, adds
+    /// a copy of the bullet with it to the user's projectiles); false when it could not be kept. Without it a trued BC is
+    /// used in this window only.</summary>
+    public Func<TruedBc, bool, Task<bool>>? SaveTrued { get; init; }
+
+    /// <summary>The load's own BCs (its projectile's g1bc and g7bc, 0 when none): the database's, never changed here.</summary>
+    readonly double _databaseG1, _databaseG7;
+    readonly string _bullet;
+    TruedBc? _trued;
+
+    public IAsyncRelayCommand TrueBcCommand { get; }
+    public IRelayCommand SwitchBcCommand { get; }
+
+    /// <summary>The load has a trued BC for its projectile.</summary>
+    public bool HasTrued => _trued != null;
+
+    /// <summary>The trued BC is the one flown now: its model is picked and its box holds it.</summary>
+    public bool UsingTrued => _trued is { } t && UseG7 == t.G7 && (t.G7 ? G7 : G1).Value is { } v && Math.Abs(v - t.Bc) < 5e-5;
+
+    /// <summary>The line under the BC boxes: which trued BC the load has, how and when it was trued, and whether it is flown.</summary>
+    public string TruedNote => _trued is not { } t ? ""
+        : Strings.Format(UsingTrued ? "Ballistic_TruedInUse" : "Ballistic_TruedNotInUse", t.Model, BcTruingViewModel.Bc(t.Bc),
+            Strings.Get(t.Method == LoadTruedBc.Drops ? "Ballistic_TruedFromDrops" : "Ballistic_TruedFromSpeeds"), t.Date);
+
+    /// <summary>The button beside <see cref="TruedNote"/>: back to the database BC, or to the trued one.</summary>
+    public string SwitchBcText => Strings.Get(UsingTrued ? "Ballistic_UseDatabaseBc" : "Ballistic_UseTruedBc");
+
+    void NotifyTrued()
+    {
+        OnPropertyChanged(nameof(HasTrued));
+        OnPropertyChanged(nameof(UsingTrued));
+        OnPropertyChanged(nameof(TruedNote));
+        OnPropertyChanged(nameof(SwitchBcText));
+    }
+
+    static string BcText(double bc) => bc > 0 ? bc.ToString("0.###", Inv) : "";
+
+    /// <summary>The BC boxes and the model: the trued BC in its model's box and that model picked, the other box as the
+    /// load has it; or both as the load has them, G7 picked when the load has a G7 BC (as the window opens).</summary>
+    void ShowBc(bool trued)
+    {
+        var t = trued ? _trued : null;
+        G1.Text = t is { G7: false } ? BcTruingViewModel.Bc(t.Bc) : BcText(_databaseG1);
+        G7.Text = t is { G7: true } ? BcTruingViewModel.Bc(t.Bc) : BcText(_databaseG7);
+        UseG7 = t?.G7 ?? _databaseG7 > 0;
+        NotifyTrued();
+    }
+
+    void SwitchBc() => ShowBc(!UsingTrued);
+
+    /// <summary>The calculator's shot for truing: the boxes as they are, whatever the BC boxes and the table's ranges
+    /// hold (the truing sets both); null when another box can't be used.</summary>
+    internal Ext.ShotInputs? TruingShot()
+    {
+        if (_inputs.Any(i => !i.Valid && !Unused(i) && i != G1 && i != G7 && i != RangeStart && i != RangeStep && i != RangeMax)
+            || Velocity.Value == null || Weight.Value == null)
+            return null;
+        var s = CurrentState();
+        if (FlownVelocity(TypedVelocity()) is not { } mv) return null;
+        try { return Shot(Ext.StandardDrag.G1(0.5), mv, s, [], Air(s)); }
+        catch (ArgumentException) { return null; }
+    }
+
+    /// <summary>True the BC…: the truing window on the calculator's shot; Keep in load keeps the found BC in the load
+    /// (<see cref="SaveTrued"/>) and flies it here.</summary>
+    async Task TrueBcAsync()
+    {
+        var vm = new BcTruingViewModel(TruingShot, UseG7, _databaseG1, _databaseG7, U(KeyZero), U(KeyMv), _bullet, SaveTrued != null);
+        if (!await _dialogs.ShowBcTruingAsync(vm) || vm.Result is not { } trued) return;
+        if (SaveTrued != null && !await SaveTrued(trued, vm.AddToUserDb)) return;
+        _trued = trued;
+        ShowBc(true);
     }
 
     /// <summary>The table's column headings, with the units.</summary>

@@ -170,6 +170,68 @@ public sealed class ReportPdfTests : IDisposable
         finally { col.Host.Close(); }
     }
 
+    /// <summary>The full report's drawing is set at 360 wide; at a large text size the printed column is narrower (at
+    /// 300 % about 167): on paper it shrinks to the page width, keeping its shape, instead of running past the right margin.</summary>
+    [SampleAvaloniaTheory]
+    [InlineData(100)]
+    [InlineData(85)]
+    [InlineData(150)]
+    [InlineData(300)]
+    public async Task DefaultReport_PicturesStayInsideTheMargin(int textSize)
+    {
+        var doc = new DocumentViewModel(_ws, _ws.Open(FifteenSteps()), _noDb, TestUserDb.Unused(), new FakeDialogs(), a => a());
+        var deadline = DateTime.UtcNow.AddSeconds(20);
+        while (doc.Outcome == null && DateTime.UtcNow < deadline) await Task.Delay(20);
+        var report = new ReportViewModel(doc, Pages);
+        report.Navigate("report:default-full");
+        var setup = ReportPageSetup.For(false, At, textSize);
+        var col = ReportPdf.Layout(report.Blocks, setup, (i, w, print) => ReportImages.Create(i, doc, w, print));
+        try
+        {
+            var pictures = col.Page.GetVisualDescendants().OfType<Control>().Where(c => c is ChartView or CartridgeDrawingView).ToList();
+            Assert.Equal(2, pictures.Count);
+            foreach (var c in pictures)
+            {
+                var r = new Rect(c.Bounds.Size).TransformToAABB(c.TransformToVisual(col.Page)!.Value);
+                Assert.True(r.Right <= setup.LayoutWidth + 1, $"{c.GetType().Name} ends at {r.Right}, page {setup.LayoutWidth}");
+                Assert.Equal(c is ChartView ? 0.48 : 1, c.Bounds.Height / c.Bounds.Width, 2);   // the shape is kept
+            }
+        }
+        finally { col.Host.Close(); }
+    }
+
+    /// <summary>A chart at 100 % inside a table cell (a measurement tab's tracking chart spans its table): on paper the
+    /// table, padding and lines included, still ends inside the right margin.</summary>
+    [AvaloniaTheory]
+    [InlineData(45)]
+    [InlineData(85)]
+    [InlineData(100)]
+    public void ChartInATableCell_StaysInsideTheMargin(int textSize)
+    {
+        var blocks = DokuParser.Parse("^ Shot ^ Speed ^ Spread ^\n| 1 | 2900 | 0.5 |\n|  {{result.diagramcurves.png?100%}}|||\n");
+        var setup = ReportPageSetup.For(false, At, textSize);
+        var col = ReportPdf.Layout(blocks, setup, (i, w, print) => new Border { Background = Brushes.Gray, Width = ReportImages.Fit(i, new Size(1920, 921.6), w).Width, Height = 100 });
+        try
+        {
+            foreach (var c in col.Page.GetVisualDescendants().OfType<Control>().Where(c => c is Border or Grid))
+            {
+                var r = new Rect(c.Bounds.Size).TransformToAABB(c.TransformToVisual(col.Page)!.Value);
+                Assert.True(r.Right <= setup.LayoutWidth + 1, $"{c.GetType().Name} ends at {r.Right}, page {setup.LayoutWidth}");
+            }
+        }
+        finally { col.Host.Close(); }
+    }
+
+    [AvaloniaTheory]
+    [InlineData(600, 288, 500, 500, 240)]
+    [InlineData(400, 400, 500, 400, 400)]
+    public void FitToPaper_ShrinksOnlyWhatIsTooWide(double w, double h, double page, double ew, double eh)
+    {
+        var c = ReportPdf.FitToPaper(new Border { Width = w, Height = h }, page)!;
+        Assert.Equal(ew, c.Width, 3);
+        Assert.Equal(eh, c.Height, 3);
+    }
+
     /// <summary>Visual check: with GRT_CAPTURE_DIR set, writes the printed pages of the 15-step
     /// ladder's detailed report (imperial) as PNGs.</summary>
     [AvaloniaFact]

@@ -43,6 +43,12 @@ public static class GmpFields
         new(LoadModel.Section, LoadModel.CompareName, "Load's compare with Gordon's", false),
         new(LoadModel.Section, LoadModel.HeatLossName, "Load's Kolbe heat loss", true),
         new(LoadModel.Section, LoadModel.CovolumeName, "Load's Kolbe covolume", false),
+        // the load's trued BC (LoadTruedBc), beside the projectile's own BCs
+        new(LoadTruedBc.Section, LoadTruedBc.BcName, "Trued BC", true),
+        new(LoadTruedBc.Section, LoadTruedBc.ModelName, "Trued BC model", false),
+        new(LoadTruedBc.Section, LoadTruedBc.MethodName, "Trued BC method", false),
+        new(LoadTruedBc.Section, LoadTruedBc.DateName, "Trued BC date", false),
+        new(LoadTruedBc.Section, LoadTruedBc.BulletName, "Trued BC bullet", false),
     ];
 
     /// <summary>The GMP inputs kept in <paramref name="section"/> (e.g. "propellant": primer, brass).</summary>
