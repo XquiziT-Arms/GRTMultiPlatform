@@ -194,7 +194,8 @@ public static class ReportPdf
     }
 
     /// <summary>Lays the blocks out at the page's layout width in a light, white, never-shown window and collects
-    /// where a page may end (block bottoms except a heading's, table rows no span crosses) and must end (page breaks).</summary>
+    /// where a page may end (block bottoms except a heading's, table rows no span crosses, never between a heading and
+    /// the first line under it) and must end (page breaks, including an item's "Start on a new page").</summary>
     internal static ReportColumn Layout(IReadOnlyList<DokuBlock> blocks, ReportPageSetup setup, Func<DokuImage, double, bool, Control?>? images)
     {
         var page = new DokuPageView();
@@ -209,18 +210,15 @@ public static class ReportPdf
             surface.Arrange(new Rect(surface.DesiredSize));
             surface.UpdateLayout();
 
-            var cuts = new List<double>();
-            var forced = new List<double>();
-            foreach (var child in page.Children)
+            var (cuts, forced) = Pagination.Cuts(page.Children.Select(child =>
             {
                 var b = child.Bounds;
-                if (child is PageBreakMark) { forced.Add(b.Y); continue; }
-                if (child.Classes.Contains(DokuPageView.HeadingClass)) continue;   // a heading goes over with what it heads
-                if (child is Grid grid && grid.RowDefinitions.Count > 1)
-                    cuts.AddRange(Pagination.RowCuts(grid.RowDefinitions.Select(r => r.ActualHeight).ToList(),
-                        grid.Children.Select(c => (Grid.GetRow(c), Grid.GetRowSpan(c)))).Select(y => b.Y + y));
-                cuts.Add(b.Bottom);
-            }
+                var inside = child is Grid grid && grid.RowDefinitions.Count > 1
+                    ? Pagination.RowCuts(grid.RowDefinitions.Select(r => r.ActualHeight).ToList(),
+                        grid.Children.Select(c => (Grid.GetRow(c), Grid.GetRowSpan(c)))).Select(y => b.Y + y).ToList()
+                    : null;
+                return new Pagination.Block(b.Y, b.Bottom, child.Classes.Contains(DokuPageView.HeadingClass), child is PageBreakMark, inside);
+            }).ToList());
             return new ReportColumn(host, page, cuts, forced, surface.Bounds.Height);
         }
         catch

@@ -34,6 +34,31 @@ public static class Pagination
         return pages;
     }
 
+    /// <summary>One laid-out block of a report column, for <see cref="Cuts"/>: where it sits, whether it is a heading
+    /// or a page break, and where a page may end inside it (absolute positions, e.g. a table's row boundaries).</summary>
+    public readonly record struct Block(double Top, double Bottom, bool Heading = false, bool Break = false,
+        IReadOnlyList<double>? Inside = null);
+
+    /// <summary>Where a page may end (<c>Cuts</c>) and must end (<c>Forced</c>) in a column of blocks. A page never
+    /// ends after a heading, and the block after a heading keeps its first two lines with it (no heading, or
+    /// heading and one line, left at the bottom of a page); a page may still end right before the heading.</summary>
+    public static (List<double> Cuts, List<double> Forced) Cuts(IEnumerable<Block> blocks)
+    {
+        var cuts = new List<double>();
+        var forced = new List<double>();
+        bool headed = false;
+        foreach (var b in blocks)
+        {
+            if (b.Break) { forced.Add(b.Top); continue; }
+            if (b.Heading) { headed = true; continue; }   // a heading goes over with what it heads
+            var inside = b.Inside ?? [];
+            cuts.AddRange(headed ? inside.Skip(1) : inside);   // after a heading: not after its first line alone
+            cuts.Add(b.Bottom);
+            headed = false;
+        }
+        return (cuts, forced);
+    }
+
     /// <summary>The row boundaries of a table (offsets from its top) that no row-spanning cell crosses.</summary>
     public static IReadOnlyList<double> RowCuts(IReadOnlyList<double> rowHeights, IEnumerable<(int Row, int Span)> cells)
     {

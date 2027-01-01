@@ -42,4 +42,44 @@ public class PaginationTests
     public void RowCuts_SkipBoundariesInsideASpan() =>
         // the cell in row 1 spans rows 1-2: the boundary between them (at 30) is not a cut
         Assert.Equal([10d, 35d], Pagination.RowCuts([10, 20, 5, 8], [(0, 1), (1, 2), (3, 1)]));
+
+    /// <summary>Keep with next. No cut right after a heading, and none after the first line that follows it.</summary>
+    [Fact]
+    public void Cuts_KeepAHeadingWithItsFirstTwoLines()
+    {
+        var (cuts, forced) = Pagination.Cuts(
+        [
+            new(0, 20),
+            new(20, 30, Heading: true),
+            new(30, 90, Inside: [40, 50, 60]),
+            new(90, 100),
+        ]);
+        Assert.Equal([20d, 50, 60, 90, 100], cuts);
+        Assert.Empty(forced);
+    }
+
+    /// <summary>A heading followed straight by a one-line block: the only cut is under that block.</summary>
+    [Fact]
+    public void Cuts_HeadingAndAOneLineBlock_StayTogether()
+    {
+        var (cuts, _) = Pagination.Cuts([new(0, 10, Heading: true), new(10, 20), new(20, 30, Heading: true), new(30, 40, Inside: [35])]);
+        Assert.Equal([20d, 40], cuts);
+    }
+
+    /// <summary>Page-break marks become forced breaks, not cuts; a heading after one still stays with its lines.</summary>
+    [Fact]
+    public void Cuts_PageBreakMark_IsForced()
+    {
+        var (cuts, forced) = Pagination.Cuts([new(0, 10), new(10, 10, Break: true), new(10, 20, Heading: true), new(20, 40, Inside: [25, 30])]);
+        Assert.Equal([10d, 30, 40], cuts);
+        Assert.Equal([10d], forced);
+    }
+
+    /// <summary>End to end: a heading near the bottom moves to the next page instead of being left alone.</summary>
+    [Fact]
+    public void Cuts_HeadingAtPageBottom_MovesOver()
+    {
+        var (cuts, forced) = Pagination.Cuts([new(0, 90), new(90, 98, Heading: true), new(98, 150, Inside: [110, 120])]);
+        Assert.Equal([(0d, 90d), (90d, 150d)], Pagination.Paginate(cuts, forced, 150, 100).Select(s => (s.Top, s.Bottom)).ToArray());
+    }
 }

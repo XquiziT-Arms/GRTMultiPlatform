@@ -54,6 +54,10 @@ public sealed class ReportItem
     /// <summary>A <see cref="TextKey"/> item's text; <c>**//x//**</c> in it prints bold italic, nothing else is markup.</summary>
     [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
     public string? Text { get; set; }
+    /// <summary>A new printed (PDF) page starts at this item; nothing changes on screen. Left out of the file
+    /// when off, so a design without item page breaks is written as before.</summary>
+    [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingDefault)]
+    public bool NewPage { get; set; }
 
-    public ReportItem Clone() => new() { Key = Key, Label = Label, Decimals = Decimals, Text = Text };
+    public ReportItem Clone() => new() { Key = Key, Label = Label, Decimals = Decimals, Text = Text, NewPage = NewPage };
 }

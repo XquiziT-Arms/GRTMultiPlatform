@@ -61,6 +61,34 @@ public class ReportDesignMarkupTests
         Assert.DoesNotContain("PrinterPageBreak", ReportDesignMarkup.Build(Design(1, I("result:MaxPressure")), Catalog));
     }
 
+    /// <summary>An item ticked "Start on a new page" ends the values before it and starts a new page; the
+    /// values after it carry on in the same section's layout.</summary>
+    [Fact]
+    public void ItemNewPage_PutsAPageBreakBeforeTheItem()
+    {
+        var second = I("result:Factors");
+        second.NewPage = true;
+        var text = ReportDesignMarkup.Build(Design(1, I("result:MaxPressure"), second), Catalog);
+        Assert.Single(System.Text.RegularExpressions.Regex.Matches(text, "PrinterPageBreak"));
+        var pressure = text.IndexOf("results.MaxPressure", StringComparison.Ordinal);
+        var brk = text.IndexOf("~~PrinterPageBreak~~", StringComparison.Ordinal);
+        var factors = text.IndexOf("results.Factors", StringComparison.Ordinal);
+        Assert.True(pressure < brk && brk < factors);
+        var blocks = DokuParser.Parse(text);
+        var at = blocks.ToList().FindIndex(b => b is DokuPageBreak);
+        Assert.IsType<DokuTable>(blocks[at - 1]);
+        Assert.IsType<DokuTable>(blocks[at + 1]);
+    }
+
+    /// <summary>A break on a value the catalog doesn't know is skipped with it.</summary>
+    [Fact]
+    public void ItemNewPage_OnAnUnknownItem_AddsNoBreak()
+    {
+        var unknown = I("result:NoSuchValue");
+        unknown.NewPage = true;
+        Assert.DoesNotContain("PrinterPageBreak", ReportDesignMarkup.Build(Design(1, I("result:MaxPressure"), unknown), Catalog));
+    }
+
     [Fact]
     public void LabelAndDecimals_Override()
     {

@@ -24,6 +24,11 @@ public static class ReportDesignMarkup
             foreach (var item in section.Items)
             {
                 if (catalog.Find(item.Key) is not { } def) continue;
+                if (item.NewPage)   // The values so far end, a new page starts at this item
+                {
+                    Table(sb, row, section);
+                    sb.Append("~~PrinterPageBreak~~\n\n");
+                }
                 var label = item.Label is { Length: > 0 } own ? own : def.Label;
                 switch (def.Kind)
                 {

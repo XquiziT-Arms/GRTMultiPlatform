@@ -1730,6 +1730,7 @@ The picture is too big or of invalid size.</value></data>
   <data name="Rd_WidthTip" xml:space="preserve"><value>Width of each label (value) column in percent of the page. Blank: automatic.</value></data>
   <data name="Rd_NewPage" xml:space="preserve"><value>Start on a new page</value></data>
   <data name="Rd_NewPageTip" xml:space="preserve"><value>When printed or saved as a PDF, this section starts on a new page. The report on screen does not change.</value></data>
+  <data name="Rd_ItemNewPageTip" xml:space="preserve"><value>When printed or saved as a PDF, a new page starts at this item. The report on screen does not change.</value></data>
   <data name="Rd_Auto" xml:space="preserve"><value>Auto</value></data>
   <data name="Rd_NewSection" xml:space="preserve"><value>New section</value></data>
   <data name="Rd_Up" xml:space="preserve"><value>Up</value></data>

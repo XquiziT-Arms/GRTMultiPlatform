@@ -2,6 +2,11 @@
 
 Newest first.
 
+## 1.1.78 (2027-01-01)
+
+- Added: in the **Report Designer**, a single value can now start a new printed page too: select it in the section's list and tick **Start on a new page**. When the report is printed or saved as a PDF, the values before it end that page and the rest of the section carries on at the top of the next one. The list shows the value with "· Start on a new page" after it; the report on screen does not change, and a design without such ticks is saved as before. Suggested by Scotty-B (#57).
+- Changed: a printed or PDF report page no longer ends right after a heading. The heading goes over to the next page with at least the first two lines under it, so a heading is not left alone at the bottom of a page. Suggested by Scotty-B (#57).
+
 ## 1.1.77 (2027-01-01)
 
 - Changed: on the **Results** tab, maximum pressure and muzzle velocity now appear only once, in the large line above the lists. The standard list no longer repeats them in small type (Add still offers both), which gives a little more room. Each large value has its own unit ruler: move the mouse over it and click the ruler to switch the unit. A saved or copied Results picture shows the large line when the lists leave those values out. If you changed your list yourself, it stays as it is. Asked for by Charlie.

@@ -171,6 +171,10 @@
               <Button x:Name="ItemDownButton" Content="{l:Str Rd_Down}" IsEnabled="{Binding HasItem}" Command="{Binding ItemDownCommand}" />
               <Button x:Name="RemoveItemButton" Content="{l:Str Rd_Remove}" IsEnabled="{Binding HasItem}" Command="{Binding RemoveItemCommand}" />
             </WrapPanel>
+            <!-- A new printed page starts at this item -->
+            <CheckBox x:Name="ItemNewPageBox" DockPanel.Dock="Bottom" Margin="0,6,0,0" Content="{l:Str Rd_NewPage}" IsVisible="{Binding HasItem}"
+                      AutomationProperties.Name="{l:Str Rd_NewPage}" ToolTip.Tip="{l:Str Rd_ItemNewPageTip}"
+                      IsChecked="{Binding SelectedItem.NewPage, FallbackValue=False}" />
             <!-- a text line's text (the CIP legends are made of them), under its label -->
             <StackPanel DockPanel.Dock="Bottom" Spacing="2" Margin="0,6,0,0" IsVisible="{Binding SelectedItem.IsText, FallbackValue=False}">
               <TextBlock x:Name="ItemTextLabel" Text="{l:Str Rd_GroupText}" ToolTip.Tip="{l:Str Rd_TextTip}" />
