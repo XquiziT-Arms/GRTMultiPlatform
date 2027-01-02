@@ -277,6 +277,60 @@ public class SmTarReaderTests
     }
 
     [Fact]
+    public void APlainStringWithNoGroupsReadsItsOwnShotListAndSighterFlags()
+    {
+        // Some ShotMarker units write a string's shots as plain objects (no "encoded" flag) in
+        // the string's own "shots" array, with "groups": 0 and "sighter": true on sighters.
+        // Made-up numbers in that layout: two sighters, three record shots, one rejected
+        // sighter and one rejected record shot.
+        JsonObject Shot(long ts, double x, double y, double v, bool sighter, object text, string? error = null)
+        {
+            var o = new JsonObject { ["ts"] = ts, ["v"] = v, ["x"] = x, ["y"] = y, ["temp"] = 8.5, ["score"] = 4 };
+            if (sighter) o["sighter"] = true;
+            o["display_text"] = text is int n ? JsonValue.Create(n) : JsonValue.Create((string)text);
+            if (error is not null) o["error"] = error;
+            return o;
+        }
+
+        var body = new JsonObject
+        {
+            ["name"] = "synthetic-plain",
+            ["ts"] = 1700000000000,
+            ["face_id"] = "X",
+            ["dist"] = 300,
+            ["dist_unit"] = "m",
+            ["width"] = 800,
+            ["height"] = 800,
+            ["shots"] = new JsonArray(
+                Shot(1700000001000, 1.0, 100.0, 640.0, true, "S1"),
+                Shot(1700000002000, 10.0, 80.0, 650.0, true, "S2"),
+                Shot(1700000003000, -10.0, 90.0, 651.0, false, 1),
+                Shot(1700000004000, -20.0, 91.0, 652.0, false, 2),
+                Shot(1700000005000, 5.0, 95.0, 653.0, false, 3)),
+            ["shots_invalid"] = new JsonArray(
+                Shot(1700000000500, -4000.0, -6000.0, 665.0, true, "", "off target"),
+                Shot(1700000003500, -3800.0, -5500.0, 674.0, false, "", "off target")),
+            ["groups"] = 0,
+        };
+
+        using MemoryStream tar = BuildSyntheticTar(body, "string-6666666666666.z");
+        var log = new List<string>();
+        SmString s = Assert.Single(SmTarReader.Read(tar, log));
+
+        Assert.Equal(7, s.Shots.Count);
+        SmShot[] valid = s.Shots.Where(x => !x.IsInvalid).ToArray();
+        Assert.Equal(5, valid.Length);
+        Assert.Equal(new[] { true, true, false, false, false }, valid.Select(x => x.IsSighter));
+        Assert.Equal(new double?[] { 640, 650, 651, 652, 653 }, valid.Select(x => x.VelocityMps));
+        Assert.Equal(-20.0, valid[3].XMm);
+        Assert.Equal(91.0, valid[3].YMm);
+        Assert.All(valid, x => Assert.Null(x.InSelectedGroup));
+
+        SmShot[] rejected = s.Shots.Where(x => x.IsInvalid).ToArray();
+        Assert.Equal(new[] { true, false }, rejected.Select(x => x.IsSighter));
+    }
+
+    [Fact]
     public void ATruncatedEntryIsLoggedAndSkippedRatherThanThrowing()
     {
         // Truncating the archive mid-entry is what a half-copied export looks like.

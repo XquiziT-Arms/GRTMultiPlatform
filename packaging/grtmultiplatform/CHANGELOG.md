@@ -2,6 +2,9 @@
 
 Newest first.
 
+## 1.1.90 (2027-01-02)
+- Fixed: a ShotMarker .tar whose string keeps its shots as plain entries with no saved group now imports its shots and positions instead of saying "no shot with a position or velocity"; sighters among the rejected shots are marked as sighters too (reported by beaware3136).
+
 ## 1.1.89 (2027-01-02)
 
 - Fixed: a .shotgroup file from Gordon's Reloading Tool whose sheet is written as <ShotGroup> opens instead of saying "no <shotgroup> in the file" (#66, reported by Fishnet).

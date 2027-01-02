@@ -264,13 +264,7 @@ public static class SmTarReader
                             d.Sighter, true, null, Time: ClockTime(d.Ts)));
                         break;
                     case JsonValueKind.Object:
-                        shots.Add(new SmShot(
-                            shots.Count + 1,
-                            Num(el, "x") ?? double.NaN, Num(el, "y") ?? double.NaN,
-                            Num(el, "v"), Str(el, "score"), Num(el, "temp"),
-                            Str(el, "display_text")?.Contains("sighter", StringComparison.OrdinalIgnoreCase)
-                                == true,
-                            true, null));
+                        shots.Add(PlainShot(el, shots.Count + 1, true, null));
                         break;
                     default:
                         log.Add($"{stringId}: shots_invalid[{i}] has unexpected shape ({el.ValueKind}) — skipped");
@@ -432,25 +426,47 @@ public static class SmTarReader
     private static List<SmShot> ReadPlainShots(JsonElement root)
     {
         var shots = new List<SmShot>();
+
+        // Some units write the string's shots as plain objects straight into its own
+        // "shots" array (often with "groups": 0); read those first. Only when that array holds
+        // no objects are the shots taken from the groups, as before.
+        if (root.TryGetProperty("shots", out JsonElement own) && own.ValueKind == JsonValueKind.Array
+            && own.EnumerateArray().Any(e => e.ValueKind == JsonValueKind.Object))
+        {
+            foreach (JsonElement sh in own.EnumerateArray())
+                if (sh.ValueKind == JsonValueKind.Object)
+                    shots.Add(PlainShot(sh, shots.Count + 1, Str(sh, "error") is not null, null));
+            return shots;
+        }
+
         foreach (JsonElement g in Groups(root))
         {
             if (!g.TryGetProperty("shots", out JsonElement gs) || gs.ValueKind != JsonValueKind.Array)
                 continue;
             foreach (JsonElement sh in gs.EnumerateArray())
-            {
-                bool hidden = sh.TryGetProperty("display", out JsonElement d)
-                              && d.ValueKind == JsonValueKind.False;
-                string? tag = Str(sh, "display_text");
-                bool sighter = hidden
-                               || tag?.Contains("sighter", StringComparison.OrdinalIgnoreCase) == true;
-                shots.Add(new SmShot(
-                    shots.Count + 1,
-                    Num(sh, "x") ?? 0, Num(sh, "y") ?? 0,
-                    Num(sh, "v"), Str(sh, "score"), Num(sh, "temp"),
-                    sighter, false, true));
-            }
+                if (sh.ValueKind == JsonValueKind.Object)
+                    shots.Add(PlainShot(sh, shots.Count + 1, false, true));
         }
         return shots;
+    }
+
+    /// <summary>One shot written as a plain object. A sighter is flagged by <c>"sighter": true</c>,
+    /// by <c>"display": false</c> or by a display text that says so; the score may be a number.</summary>
+    private static SmShot PlainShot(JsonElement sh, int number, bool invalid, bool? inGroup)
+    {
+        bool sighter = (sh.TryGetProperty("sighter", out JsonElement sf) && sf.ValueKind == JsonValueKind.True)
+                       || (sh.TryGetProperty("display", out JsonElement d) && d.ValueKind == JsonValueKind.False)
+                       || Str(sh, "display_text")?.Contains("sighter", StringComparison.OrdinalIgnoreCase) == true;
+        string? score = Str(sh, "score")
+                        ?? (sh.TryGetProperty("score", out JsonElement sc) && sc.ValueKind == JsonValueKind.Number
+                            ? sc.GetRawText() : null);
+        double fallback = invalid ? double.NaN : 0;
+        return new SmShot(
+            number,
+            Num(sh, "x") ?? fallback, Num(sh, "y") ?? fallback,
+            Num(sh, "v"), score, Num(sh, "temp"),
+            sighter, invalid, inGroup,
+            Time: Num(sh, "ts") is { } ts ? ClockTime((long)ts) : null);
     }
 
     // ---- shared helpers ----------------------------------------------------------------
