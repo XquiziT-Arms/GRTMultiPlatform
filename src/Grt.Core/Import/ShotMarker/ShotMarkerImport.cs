@@ -117,15 +117,16 @@ public static partial class ShotMarkerImport
         var (x2, y2) = proj.ToFraction(proj.LeftMm + proj.WidthMm * (1 - RefInset), proj.TopMm - proj.HeightMm / 2);
         var reference = new ShotReference(x1, y1, x2, y2, proj.WidthMm * (1 - 2 * RefInset));
 
+        // a note's text is drawn at its size on screen, whatever the zoom (as in Gordon's), so the box is sized for
+        // the picture shown NoteViewPx tall, about what a Shot group tab shows; a larger view leaves room to spare
         var note = NoteText(s);
         var lines = note.Split('\n').Length;
-        const double textSize = 22;
-        double h = Math.Min(0.6, (lines * textSize * 1.35 + 16) / picture.Height);
+        double h = Math.Min(0.6, (lines * NoteTextSize * 1.35 + 8) / NoteViewPx);
         var group = new ShotGroup(s.Name)
         {
             Points = points,
             Reference = reference,
-            Notes = [new ShotNote(0.02, 0.98 - h, 0.5, h) { Text = note, TextSize = textSize }],
+            Notes = [new ShotNote(0.02, 0.98 - h, NoteWidth, h) { Text = note, TextSize = NoteTextSize }],
         };
         double bullet = s.BulletDiameterMm is > 0 and var b && double.IsFinite(b) ? b
             : loadBulletMm > 0 && double.IsFinite(loadBulletMm) ? loadBulletMm : DefaultBulletMm;
@@ -140,6 +141,10 @@ public static partial class ShotMarkerImport
             Groups = [group],
         };
     }
+
+    /// <summary>The note's text size (screen pixels, Gordon's default), the picture height on screen its box is sized
+    /// for, and its width as a share of the picture.</summary>
+    internal const double NoteTextSize = 12, NoteViewPx = 400, NoteWidth = 0.62;
 
     /// <summary>The &lt;shotgroup&gt; element of <see cref="Sheet"/>, ready for the load's appendix.</summary>
     public static XElement? ShotGroupTab(SmString s, TargetFace face, RenderedTarget picture, double loadBulletMm = 0) =>

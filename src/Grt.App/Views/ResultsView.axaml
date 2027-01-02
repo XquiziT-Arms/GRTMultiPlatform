@@ -64,6 +64,21 @@
     </DataTemplate>
   </UserControl.DataTemplates>
   <TabControl x:Name="ResultTabs" Classes="underline" Padding="0">
+    <!-- The tab row, a scroll bar that shows while tabs are hidden (as below the file tabs), then the tab's page:
+         a ShotMarker import of ten strings adds twenty tabs, past what the row can show. -->
+    <TabControl.Template>
+      <ControlTemplate>
+        <DockPanel>
+          <ItemsPresenter DockPanel.Dock="Top" Name="PART_ItemsPresenter" ItemsPanel="{TemplateBinding ItemsPanel}" />
+          <ScrollBar DockPanel.Dock="Top" Name="PART_TabsScroll" Orientation="Horizontal" AllowAutoHide="False"
+                     Visibility="Auto" SmallChange="48" LargeChange="200" />
+          <ContentPresenter Name="PART_SelectedContentHost" Margin="{TemplateBinding Padding}"
+                            HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                            VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
+                            Content="{TemplateBinding SelectedContent}" ContentTemplate="{TemplateBinding SelectedContentTemplate}" />
+        </DockPanel>
+      </ControlTemplate>
+    </TabControl.Template>
     <TabControl.ItemsPanel>
       <ItemsPanelTemplate><v:ShrinkTabPanel /></ItemsPanelTemplate>
     </TabControl.ItemsPanel>

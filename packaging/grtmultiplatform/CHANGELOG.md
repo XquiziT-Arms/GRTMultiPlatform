@@ -2,6 +2,11 @@
 
 Newest first.
 
+## 1.1.88 (2027-01-02)
+
+- Fixed: after a ShotMarker import of many strings, the tabs past the right edge of the Results tab row can be reached: a scroll bar shows below the row while tabs are hidden, as below the file tabs.
+- Fixed: the note on an imported ShotMarker shot group shows all its lines (sighters, group size, velocities) instead of cutting off.
+
 ## 1.1.87 (2027-01-02)
 
 - Added: Import ShotMarker .csv and .tar exports directly (Measurements ▸ import, or Add tab): each string you tick becomes a Measurements tab and a shot group tab with the target, impacts, scores and ShotMarker's statistics (requested by beaware3136).

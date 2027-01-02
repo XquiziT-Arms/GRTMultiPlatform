@@ -24,6 +24,7 @@ public partial class ResultsView : UserControl
     public ResultsView()
     {
         InitializeComponent();
+        MainWindow.HookTabScroll(ResultTabs);
         _plus = new TabItem
         {
             Name = "AddTab",
