@@ -2,6 +2,10 @@
 
 Newest first.
 
+## 1.1.85 (2027-01-02)
+
+- Changed: **Help ▸ Internal ballistics models**: "reloader" is now "hand-loader" in the model check (BNP1's wording).
+
 ## 1.1.84 (2027-01-02)
 
 - Fixed: **Measurements**: a load saved by Gordon's Reloading Tool now shows each charge's summary (avg, SD, ES, min, max, delta) the way Gordon's did. GMP took an attribute Gordon's does not use for this as "summary off", so many older files opened with the summary hidden. Show Summary is now read from and saved where Gordon's keeps it. A charge you set to "shots only" in an earlier GMP may show its summary again; one click on its button hides it (#62, reported by beaware3136).
