@@ -68,6 +68,21 @@ public class PowderSynthesisWindowTests
         }
     }
 
+    /// <summary>The powders-to-develop list showed one row under the targets (reported by Bk32); it now shows at least
+    /// four, and the window can be dragged taller.</summary>
+    [SampleAvaloniaFact]
+    public void ShotTab_PowderListShowsSeveralRows()
+    {
+        using var fx = new Fx(3);
+        fx.Ready();
+        fx.Get<TabControl>("Tabs").SelectedIndex = 1;
+        Dispatcher.UIThread.RunJobs();
+        var list = fx.Get<ListBox>("PowderList");
+        var row = list.GetVisualDescendants().OfType<ListBoxItem>().FirstOrDefault();
+        Assert.True(fx.W.CanResize);
+        Assert.True(row != null && list.Bounds.Height >= 4 * row.Bounds.Height, $"list {list.Bounds.Height}, row {row?.Bounds.Height}");
+    }
+
     [SampleAvaloniaFact]
     public void Opens_ThreeTabs_TitleAndHelp()
     {

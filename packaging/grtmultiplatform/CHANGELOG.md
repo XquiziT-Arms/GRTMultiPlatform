@@ -2,6 +2,10 @@
 
 Newest first.
 
+## 1.1.81 (2027-01-02)
+
+- Fixed: in **Extras ▸ Parametric powder search ▸ Via shot development**, the **Powders to develop** list showed only one row under the targets, and the window could not be made bigger. The window now opens taller, the list always shows at least four rows, and you can drag the window bigger to see more (#60, reported by Bk32).
+
 ## 1.1.80 (2027-01-01)
 
 - Added: in the **Report Designer**, **Tabs marked Show in report** has a second tick, **Start each tab on a new page**. When the report is printed or saved as a PDF, every tab after the first then begins on its own page; the report on screen does not change, and a design without the tick is saved as before. Asked by Charlie.

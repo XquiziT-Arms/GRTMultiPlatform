@@ -15,6 +15,7 @@ public partial class PowderSynthesisWindow : Window
     {
         InitializeComponent();
         DialogFrame.CloseOnly(this);
+        CanResize = true;   // the powders-to-develop list takes the height the targets leave; drag it taller for more rows
         Closing += (_, _) => (DataContext as PowderSynthesisViewModel)?.Cancel();
     }
 

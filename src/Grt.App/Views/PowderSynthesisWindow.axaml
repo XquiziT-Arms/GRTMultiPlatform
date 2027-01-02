@@ -6,7 +6,7 @@
         xmlns:v="using:Grt.App.Views"
         x:Class="Grt.App.Views.PowderSynthesisWindow"
         x:DataType="vm:PowderSynthesisViewModel"
-        Title="{l:Str Synth_Title}" Width="{l:Scaled 799}" Height="{l:Scaled 726}" MinWidth="{l:Scaled 799}" MinHeight="{l:Scaled 600}"
+        Title="{l:Str Synth_Title}" Width="{l:Scaled 799}" Height="{l:Scaled 860}" MinWidth="{l:Scaled 799}" MinHeight="{l:Scaled 790}"
         WindowStartupLocation="CenterOwner">
   <Window.Styles>
     <Style Selector="Grid.inputs > :is(Control)">
@@ -185,7 +185,7 @@
                       HorizontalAlignment="Left" />
             </DockPanel>
             <TextBlock DockPanel.Dock="Top" Text="{l:Str Synth_Powders}" FontWeight="SemiBold" Margin="0,10,0,4" />
-            <ListBox x:Name="PowderList" ItemsSource="{Binding Powders}" SelectedItem="{Binding SelectedPowder}">
+            <ListBox x:Name="PowderList" MinHeight="{l:Scaled 110}" ItemsSource="{Binding Powders}" SelectedItem="{Binding SelectedPowder}">
               <ListBox.ContextMenu>
                 <ContextMenu>
                   <MenuItem Header="{l:Str Synth_Delete}" Command="{Binding DeleteCommand}" />

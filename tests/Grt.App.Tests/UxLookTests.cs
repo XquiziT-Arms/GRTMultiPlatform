@@ -85,7 +85,7 @@ public sealed class UxLookTests : IDisposable
         { nameof(PageEditWindow), 820, 720, 300 }, { nameof(NotePreviewWindow), 700, 600, 300 },
         { nameof(ShotNoteEditWindow), 620, 400, 360 }, { nameof(CartridgeDrawingWindow), 600, 800, 200 },
         { nameof(ReportWindow), 980, 760, 300 }, { nameof(CartridgeDesignerWindow), 1280, 860, 700 },
-        { nameof(PowderSynthesisWindow), 799, 726, 799 }, { nameof(AppearanceWindow), 560, 600, 420 },
+        { nameof(PowderSynthesisWindow), 799, 860, 799 }, { nameof(AppearanceWindow), 560, 600, 420 },
         { nameof(LeakageWindow), 900, 640, 640 },
     };
 
