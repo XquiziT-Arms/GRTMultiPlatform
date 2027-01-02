@@ -2,6 +2,10 @@
 
 Newest first.
 
+## 1.1.89 (2027-01-02)
+
+- Fixed: a .shotgroup file from Gordon's Reloading Tool whose sheet is written as <ShotGroup> opens instead of saying "no <shotgroup> in the file" (#66, reported by Fishnet).
+
 ## 1.1.88 (2027-01-02)
 
 - Fixed: after a ShotMarker import of many strings, the tabs past the right edge of the Results tab row can be reached: a scroll bar shows below the row while tabs are hidden, as below the file tabs.

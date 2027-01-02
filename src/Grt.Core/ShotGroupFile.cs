@@ -24,7 +24,9 @@ public static class ShotGroupFile
         try
         {
             var doc = GrtXml.Load(new MemoryStream(BoundedFile.ReadAllBytes(path)));
-            var sheets = doc.Root?.Element("InnerBallistikInput")?.Element("appendix")?.Elements("shotgroup")
+            // some files name it <ShotGroup>: any case, as in a load's appendix (LoadAppendix)
+            var sheets = doc.Root?.Element("InnerBallistikInput")?.Element("appendix")?.Elements()
+                .Where(e => e.Name.LocalName.Equals("shotgroup", StringComparison.OrdinalIgnoreCase))
                 .Select(Sheet).ToList() ?? [];
             return sheets.Count > 0 ? new(sheets, null) : new([], "no <shotgroup> in the file");
         }

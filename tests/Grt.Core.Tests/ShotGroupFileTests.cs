@@ -43,6 +43,19 @@ public sealed class ShotGroupFileTests : IDisposable
         </GordonsReloadingTool>
         """;
 
+    /// <summary>Some Gordon's Reloading Tool files name the sheet &lt;ShotGroup&gt; (capital S and G): read like &lt;shotgroup&gt;.</summary>
+    [Fact]
+    public void Read_CapitalizedShotGroupTag_LoadsTheSheet()
+    {
+        var text = GrtSample.Replace("<shotgroup ", "<ShotGroup ").Replace("</shotgroup>", "</ShotGroup>");
+        var r = ShotGroupFile.Load(Write("caps.shotgroup", text));
+        Assert.Null(r.Error);
+        var s = Assert.Single(r.Sheets);
+        Assert.Equal("Group A", s.Title);
+        Assert.NotNull(s.Picture);
+        Assert.Equal(3, Assert.Single(s.Groups).Points.Count);
+    }
+
     [Fact]
     public void Read_GrtSample_EveryValue()
     {
