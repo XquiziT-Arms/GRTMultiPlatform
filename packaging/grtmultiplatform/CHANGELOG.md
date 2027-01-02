@@ -2,6 +2,10 @@
 
 Newest first.
 
+## 1.1.83 (2027-01-02)
+
+- Changed: **Help ▸ Internal ballistics models**: the check against 556 published loads now gives the numbers for loads that fill the case and burn all the powder separately from the rest. On those, Kolbe's model comes closer than Gordon's. The old wording, "about 13% too low with Kolbe's model", was an average that hid this. Wording agreed with Geoffrey Kolbe.
+
 ## 1.1.82 (2027-01-02)
 
 - Added: **Print Preview** has a **Margins** button: set the left, right, top and bottom margins of printed reports, help pages and PDFs (5–60 mm, in inches on Letter paper; about 2 cm by default). **Save as PDF** in the report window uses them too, and GMP remembers them. Asked by Scotty-B.
