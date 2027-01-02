@@ -8,15 +8,21 @@ using Grt.Core.Report;
 
 namespace Grt.App.ViewModels;
 
+/// <summary>One side of the printed page, for the preview's Margins boxes.</summary>
+public enum MarginSide { Left, Top, Right, Bottom }
+
 /// <summary>GRT's print preview (DokuPrintPreviewWin) for the report and help windows: the
-/// printed pages at the chosen text size (re-laid out 300 ms after the last change, as GRT) and zoom (redraw only),
-/// both remembered in <see cref="PrintPrefs"/>. Print and Save PDF write the pages at the chosen text size.</summary>
+/// printed pages at the chosen text size and margins (re-laid out 300 ms after the last change, as GRT) and zoom
+/// (redraw only), all remembered in <see cref="PrintPrefs"/>. Print and Save PDF write the pages at the chosen text
+/// size and margins. The renderer takes the text size; the margins it reads from <see cref="PrintPrefs.Margins"/>
+/// (<see cref="ReportPageSetup.ForThisComputer"/>), which <see cref="Margins"/> sets.</summary>
 public sealed partial class PrintPreviewViewModel : ObservableObject, IDisposable
 {
     readonly Func<int, Task<PrintedReport>> _render;
     readonly Func<DateTime, string> _pdfName;
     readonly IDialogs _dialogs;
     int _textSize = PrintPrefs.TextSize, _zoom = PrintPrefs.Zoom;
+    PageMargins _margins = PrintPrefs.Margins;
     int _renderVersion, _debounceVersion;
     Task _rendering = Task.CompletedTask;
     readonly List<PrintedReport> _shown = [];
@@ -56,6 +62,70 @@ public sealed partial class PrintPreviewViewModel : ObservableObject, IDisposabl
     {
         if (PrintPreviewLayout.ParseTextSize(text) is { } size) TextSize = size;
     }
+
+    /// <summary>The page margins (points, each side 5..60 mm); a change re-lays the pages out after
+    /// <see cref="Debounce"/>, as a text size change.</summary>
+    public PageMargins Margins
+    {
+        get => _margins;
+        set
+        {
+            if (!SetProperty(ref _margins, PageMargins.FromSaved(value))) return;
+            PrintPrefs.Margins = _margins;
+            RefreshLaterAsync().Forget();
+        }
+    }
+
+    /// <summary>Margins are shown and typed in mm when the computer prints on A4 (a metric region), else in inches (Letter):
+    /// the paper rule of <see cref="ReportPageSetup.ForThisComputer"/>.</summary>
+    public bool Metric
+    {
+        get => _metric;
+        internal set
+        {
+            if (!SetProperty(ref _metric, value)) return;
+            OnPropertyChanged(nameof(MarginUnit));
+            OnPropertyChanged(nameof(MarginsRangeText));
+        }
+    }
+    bool _metric = ReportPageSetup.IsMetricHere();
+
+    /// <summary>The unit shown after each margin box.</summary>
+    public string MarginUnit => Metric ? "mm" : "in";
+
+    /// <summary>"From 5 to 60 mm" (or the same in inches): the range under the boxes.</summary>
+    public string MarginsRangeText => Strings.Format("Preview_MarginsRange",
+        PageMargins.Format(PageMargins.MinPoints, Metric), PageMargins.Format(PageMargins.MaxPoints, Metric), MarginUnit);
+
+    /// <summary>A side as its box shows it, in <see cref="MarginUnit"/>.</summary>
+    public string MarginText(MarginSide side) => PageMargins.Format(Side(side), Metric);
+
+    double Side(MarginSide side) => side switch
+    {
+        MarginSide.Left => Margins.Left,
+        MarginSide.Top => Margins.Top,
+        MarginSide.Right => Margins.Right,
+        _ => Margins.Bottom,
+    };
+
+    /// <summary>A side typed into its box (in <see cref="MarginUnit"/>, either decimal mark), clamped to 5..60 mm. A text
+    /// without a number, or the text the box already showed, leaves the margins as they are (so a shown, rounded value
+    /// is not taken back as a slightly different one).</summary>
+    public void TypeMargin(MarginSide side, string? text)
+    {
+        if (text?.Trim() == MarginText(side) || PageMargins.Parse(text, Metric) is not { } points) return;
+        Margins = side switch
+        {
+            MarginSide.Left => Margins with { Left = points },
+            MarginSide.Top => Margins with { Top = points },
+            MarginSide.Right => Margins with { Right = points },
+            _ => Margins with { Bottom = points },
+        };
+    }
+
+    /// <summary>Every margin back to the default 56 pt (~2 cm).</summary>
+    [RelayCommand]
+    void ResetMargins() => Margins = PageMargins.Default;
 
     /// <summary>Zoom in % (10..100, 100 % = 150 dpi); only redraws.</summary>
     public int Zoom
@@ -162,17 +232,20 @@ public sealed partial class PrintPreviewViewModel : ObservableObject, IDisposabl
     {
         var v = ++_debounceVersion;
         if (Debounce > TimeSpan.Zero) await Task.Delay(Debounce);
-        if (v == _debounceVersion && Report?.TextSize != TextSize) await RefreshAsync();
+        if (v == _debounceVersion && !IsCurrent(Report)) await RefreshAsync();
     }
 
-    /// <summary>The pages at the chosen text size, laid out now if a change is pending (the debounce is canceled so
+    /// <summary>Laid out at the chosen text size and margins.</summary>
+    bool IsCurrent(PrintedReport? r) => r != null && r.TextSize == TextSize && r.Margins == Margins;
+
+    /// <summary>The pages at the chosen text size and margins, laid out now if a change is pending (the debounce is canceled so
     /// it cannot supersede this layout). <c>Shown</c> is false when a newer layout won meanwhile: the caller then
     /// owns the pages.</summary>
     async Task<(PrintedReport Report, bool Shown)> CurrentAsync()
     {
         ++_debounceVersion;
         await _rendering;
-        if (Report is { } r && r.TextSize == TextSize) return (r, true);
+        if (Report is { } r && IsCurrent(r)) return (r, true);
         var v = ++_renderVersion;
         var rendering = _render(TextSize);
         _rendering = rendering.ContinueWith(static _ => { }, TaskScheduler.Default);   // its error goes to the caller

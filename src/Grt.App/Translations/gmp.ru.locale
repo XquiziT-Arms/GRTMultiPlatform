@@ -1582,6 +1582,13 @@
  <constant name="GMP_Preview.kClose" value="_Закрыть" edited="false" />
  <constant name="GMP_Preview.kFitPage" value="По странице" edited="false" />
  <constant name="GMP_Preview.kFitWidth" value="По ширине" edited="false" />
+ <constant name="GMP_Preview.kMarginBottom" value="Нижнее поле" edited="false" />
+ <constant name="GMP_Preview.kMarginLeft" value="Левое поле" edited="false" />
+ <constant name="GMP_Preview.kMarginRight" value="Правое поле" edited="false" />
+ <constant name="GMP_Preview.kMarginTop" value="Верхнее поле" edited="false" />
+ <constant name="GMP_Preview.kMargins" value="Поля" edited="false" />
+ <constant name="GMP_Preview.kMarginsRange" value="Каждое от {0} до {1} {2}" edited="false" />
+ <constant name="GMP_Preview.kMarginsTip" value="Расстояние между краями бумаги и печатным текстом, для печати и PDF. GMP его запоминает." edited="false" />
  <constant name="GMP_Preview.kPages" value="Страниц: {0}" edited="false" />
  <constant name="GMP_Preview.kPrint" value="Печать" edited="false" />
  <constant name="GMP_Preview.kPrinter" value="Принтер" edited="false" />

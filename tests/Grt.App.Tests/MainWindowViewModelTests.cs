@@ -1253,6 +1253,27 @@ public sealed class MainWindowViewModelTests : IDisposable
         finally { PrintPrefs.TextSize = 85; PrintPrefs.Zoom = 10; }
     }
 
+    /// <summary>The print margins (ours) are saved with the session; an older session has none (56 pt on every side),
+    /// and a saved side outside 5..60 mm is brought into it.</summary>
+    [Fact]
+    public void PrintMargins_SavedAndLoaded_MissingIsTheDefault_OutOfRangeClamped()
+    {
+        try
+        {
+            Assert.Equal(Grt.Core.Report.PageMargins.Default, _vm.LastOpen().PrintMargins);
+            PrintPrefs.Margins = new Grt.Core.Report.PageMargins(20, 30, 40, 50);
+            Assert.Equal(new Grt.Core.Report.PageMargins(20, 30, 40, 50), _vm.LastOpen().PrintMargins);
+
+            _vm.LoadDrawingFlags(new LastOpen([], 0));   // an older session
+            Assert.Equal(Grt.Core.Report.PageMargins.Default, PrintPrefs.Margins);
+
+            _vm.LoadDrawingFlags(new LastOpen([], 0, PrintMargins: new Grt.Core.Report.PageMargins(30, 1, 1000, double.NaN)));
+            Assert.Equal(new Grt.Core.Report.PageMargins(30, Grt.Core.Report.PageMargins.MinPoints, Grt.Core.Report.PageMargins.MaxPoints, 56),
+                PrintPrefs.Margins);
+        }
+        finally { PrintPrefs.Margins = Grt.Core.Report.PageMargins.Default; }
+    }
+
     /// <summary>Extras ▸ Unit converter: one converter for the app, its units, values and decimals in the session.</summary>
     [Fact]
     public void UnitConverter_OnePerApp_SavedAndLoaded()

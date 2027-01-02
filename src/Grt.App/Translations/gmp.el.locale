@@ -1582,6 +1582,13 @@
  <constant name="GMP_Preview.kClose" value="_Κλείσιμο" edited="false" />
  <constant name="GMP_Preview.kFitPage" value="Προσαρμογή στη σελίδα" edited="false" />
  <constant name="GMP_Preview.kFitWidth" value="Προσαρμογή στο πλάτος" edited="false" />
+ <constant name="GMP_Preview.kMarginBottom" value="Κάτω περιθώριο" edited="false" />
+ <constant name="GMP_Preview.kMarginLeft" value="Αριστερό περιθώριο" edited="false" />
+ <constant name="GMP_Preview.kMarginRight" value="Δεξί περιθώριο" edited="false" />
+ <constant name="GMP_Preview.kMarginTop" value="Επάνω περιθώριο" edited="false" />
+ <constant name="GMP_Preview.kMargins" value="Περιθώρια" edited="false" />
+ <constant name="GMP_Preview.kMarginsRange" value="Το καθένα από {0} έως {1} {2}" edited="false" />
+ <constant name="GMP_Preview.kMarginsTip" value="Το κενό ανάμεσα στις άκρες του χαρτιού και στο τυπωμένο κείμενο, για εκτύπωση και PDF. Το GMP το θυμάται." edited="false" />
  <constant name="GMP_Preview.kPages" value="Σελίδες: {0}" edited="false" />
  <constant name="GMP_Preview.kPrint" value="Εκτύπωση" edited="false" />
  <constant name="GMP_Preview.kPrinter" value="Εκτυπωτής" edited="false" />

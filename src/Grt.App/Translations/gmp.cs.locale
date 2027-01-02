@@ -1582,6 +1582,13 @@
  <constant name="GMP_Preview.kClose" value="_Zavřít" edited="false" />
  <constant name="GMP_Preview.kFitPage" value="Přizpůsobit stránce" edited="false" />
  <constant name="GMP_Preview.kFitWidth" value="Přizpůsobit šířce" edited="false" />
+ <constant name="GMP_Preview.kMarginBottom" value="Dolní okraj" edited="false" />
+ <constant name="GMP_Preview.kMarginLeft" value="Levý okraj" edited="false" />
+ <constant name="GMP_Preview.kMarginRight" value="Pravý okraj" edited="false" />
+ <constant name="GMP_Preview.kMarginTop" value="Horní okraj" edited="false" />
+ <constant name="GMP_Preview.kMargins" value="Okraje" edited="false" />
+ <constant name="GMP_Preview.kMarginsRange" value="Každý od {0} do {1} {2}" edited="false" />
+ <constant name="GMP_Preview.kMarginsTip" value="Mezera mezi okraji papíru a vytištěným textem, pro tisk i PDF. GMP si ji pamatuje." edited="false" />
  <constant name="GMP_Preview.kPages" value="Stránky: {0}" edited="false" />
  <constant name="GMP_Preview.kPrint" value="Tisk" edited="false" />
  <constant name="GMP_Preview.kPrinter" value="Tiskárna" edited="false" />

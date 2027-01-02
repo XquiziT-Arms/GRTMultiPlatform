@@ -23,8 +23,8 @@ public sealed class PrintPreviewWindowTests : IDisposable
 {
     static readonly DateTime At = new(2026, 10, 15, 9, 5, 0);
 
-    public PrintPreviewWindowTests() { PrintPrefs.TextSize = 85; PrintPrefs.Zoom = 10; }
-    public void Dispose() { PrintPrefs.TextSize = 85; PrintPrefs.Zoom = 10; }
+    public PrintPreviewWindowTests() { PrintPrefs.TextSize = 85; PrintPrefs.Zoom = 10; PrintPrefs.Margins = PageMargins.Default; }
+    public void Dispose() { PrintPrefs.TextSize = 85; PrintPrefs.Zoom = 10; PrintPrefs.Margins = PageMargins.Default; }
 
     static DokuBlock[] LongReport()
     {

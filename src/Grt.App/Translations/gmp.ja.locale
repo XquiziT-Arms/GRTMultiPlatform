@@ -1582,6 +1582,13 @@
  <constant name="GMP_Preview.kClose" value="閉じる(_C)" edited="false" />
  <constant name="GMP_Preview.kFitPage" value="ページに合わせる" edited="false" />
  <constant name="GMP_Preview.kFitWidth" value="幅に合わせる" edited="false" />
+ <constant name="GMP_Preview.kMarginBottom" value="下余白" edited="false" />
+ <constant name="GMP_Preview.kMarginLeft" value="左余白" edited="false" />
+ <constant name="GMP_Preview.kMarginRight" value="右余白" edited="false" />
+ <constant name="GMP_Preview.kMarginTop" value="上余白" edited="false" />
+ <constant name="GMP_Preview.kMargins" value="余白" edited="false" />
+ <constant name="GMP_Preview.kMarginsRange" value="各 {0}～{1} {2}" edited="false" />
+ <constant name="GMP_Preview.kMarginsTip" value="用紙の端と印刷される文字の間の空きです（印刷とPDF）。GMPが記憶します。" edited="false" />
  <constant name="GMP_Preview.kPages" value="ページ: {0}" edited="false" />
  <constant name="GMP_Preview.kPrint" value="印刷" edited="false" />
  <constant name="GMP_Preview.kPrinter" value="プリンター" edited="false" />

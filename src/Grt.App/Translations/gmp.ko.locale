@@ -1582,6 +1582,13 @@
  <constant name="GMP_Preview.kClose" value="닫기(_C)" edited="false" />
  <constant name="GMP_Preview.kFitPage" value="페이지에 맞춤" edited="false" />
  <constant name="GMP_Preview.kFitWidth" value="너비에 맞춤" edited="false" />
+ <constant name="GMP_Preview.kMarginBottom" value="아래쪽 여백" edited="false" />
+ <constant name="GMP_Preview.kMarginLeft" value="왼쪽 여백" edited="false" />
+ <constant name="GMP_Preview.kMarginRight" value="오른쪽 여백" edited="false" />
+ <constant name="GMP_Preview.kMarginTop" value="위쪽 여백" edited="false" />
+ <constant name="GMP_Preview.kMargins" value="여백" edited="false" />
+ <constant name="GMP_Preview.kMarginsRange" value="각각 {0}~{1} {2}" edited="false" />
+ <constant name="GMP_Preview.kMarginsTip" value="용지 가장자리와 인쇄되는 텍스트 사이의 공간입니다(인쇄 및 PDF). GMP가 기억합니다." edited="false" />
  <constant name="GMP_Preview.kPages" value="페이지: {0}" edited="false" />
  <constant name="GMP_Preview.kPrint" value="인쇄" edited="false" />
  <constant name="GMP_Preview.kPrinter" value="프린터" edited="false" />

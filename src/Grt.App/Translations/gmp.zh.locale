@@ -1582,6 +1582,13 @@
  <constant name="GMP_Preview.kClose" value="关闭(_C)" edited="false" />
  <constant name="GMP_Preview.kFitPage" value="适应页面" edited="false" />
  <constant name="GMP_Preview.kFitWidth" value="适应宽度" edited="false" />
+ <constant name="GMP_Preview.kMarginBottom" value="下边距" edited="false" />
+ <constant name="GMP_Preview.kMarginLeft" value="左边距" edited="false" />
+ <constant name="GMP_Preview.kMarginRight" value="右边距" edited="false" />
+ <constant name="GMP_Preview.kMarginTop" value="上边距" edited="false" />
+ <constant name="GMP_Preview.kMargins" value="页边距" edited="false" />
+ <constant name="GMP_Preview.kMarginsRange" value="每项 {0} 至 {1} {2}" edited="false" />
+ <constant name="GMP_Preview.kMarginsTip" value="纸张边缘与打印文字之间的空白，用于打印和 PDF。GMP 会记住它。" edited="false" />
  <constant name="GMP_Preview.kPages" value="页数: {0}" edited="false" />
  <constant name="GMP_Preview.kPrint" value="打印" edited="false" />
  <constant name="GMP_Preview.kPrinter" value="打印机" edited="false" />

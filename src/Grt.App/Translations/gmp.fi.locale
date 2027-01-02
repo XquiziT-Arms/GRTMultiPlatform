@@ -1582,6 +1582,13 @@
  <constant name="GMP_Preview.kClose" value="_Sulje" edited="false" />
  <constant name="GMP_Preview.kFitPage" value="Sovita sivu" edited="false" />
  <constant name="GMP_Preview.kFitWidth" value="Sovita leveys" edited="false" />
+ <constant name="GMP_Preview.kMarginBottom" value="Alamarginaali" edited="false" />
+ <constant name="GMP_Preview.kMarginLeft" value="Vasen marginaali" edited="false" />
+ <constant name="GMP_Preview.kMarginRight" value="Oikea marginaali" edited="false" />
+ <constant name="GMP_Preview.kMarginTop" value="Ylämarginaali" edited="false" />
+ <constant name="GMP_Preview.kMargins" value="Marginaalit" edited="false" />
+ <constant name="GMP_Preview.kMarginsRange" value="Kukin {0}–{1} {2}" edited="false" />
+ <constant name="GMP_Preview.kMarginsTip" value="Tila paperin reunojen ja tulostetun tekstin välissä, tulostukseen ja PDF:ään. GMP muistaa sen." edited="false" />
  <constant name="GMP_Preview.kPages" value="Sivuja: {0}" edited="false" />
  <constant name="GMP_Preview.kPrint" value="Tulosta" edited="false" />
  <constant name="GMP_Preview.kPrinter" value="Tulostin" edited="false" />

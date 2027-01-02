@@ -1582,6 +1582,13 @@
  <constant name="GMP_Preview.kClose" value="_Închidere" edited="false" />
  <constant name="GMP_Preview.kFitPage" value="Potrivire la pagină" edited="false" />
  <constant name="GMP_Preview.kFitWidth" value="Potrivire la lățime" edited="false" />
+ <constant name="GMP_Preview.kMarginBottom" value="Marginea de jos" edited="false" />
+ <constant name="GMP_Preview.kMarginLeft" value="Marginea din stânga" edited="false" />
+ <constant name="GMP_Preview.kMarginRight" value="Marginea din dreapta" edited="false" />
+ <constant name="GMP_Preview.kMarginTop" value="Marginea de sus" edited="false" />
+ <constant name="GMP_Preview.kMargins" value="Margini" edited="false" />
+ <constant name="GMP_Preview.kMarginsRange" value="Fiecare între {0} și {1} {2}" edited="false" />
+ <constant name="GMP_Preview.kMarginsTip" value="Spațiul dintre marginile hârtiei și textul tipărit, pentru imprimare și PDF. GMP îl reține." edited="false" />
  <constant name="GMP_Preview.kPages" value="Pagini: {0}" edited="false" />
  <constant name="GMP_Preview.kPrint" value="Imprimare" edited="false" />
  <constant name="GMP_Preview.kPrinter" value="Imprimantă" edited="false" />

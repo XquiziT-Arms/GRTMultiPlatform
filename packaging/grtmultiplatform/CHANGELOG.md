@@ -2,6 +2,10 @@
 
 Newest first.
 
+## 1.1.82 (2027-01-02)
+
+- Added: **Print Preview** has a **Margins** button: set the left, right, top and bottom margins of printed reports, help pages and PDFs (5–60 mm, in inches on Letter paper; about 2 cm by default). **Save as PDF** in the report window uses them too, and GMP remembers them. Asked by Scotty-B.
+
 ## 1.1.81 (2027-01-02)
 
 - Fixed: in **Extras ▸ Parametric powder search ▸ Via shot development**, the **Powders to develop** list showed only one row under the targets, and the window could not be made bigger. The window now opens taller, the list always shows at least four rows, and you can drag the window bigger to see more (#60, reported by Bk32).

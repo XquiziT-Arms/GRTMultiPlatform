@@ -17,7 +17,9 @@ Use the menu command "Show simulation report" or the report button in the toolba
 | Report design | Choose how the report tables look. |
 | Report Designer | Make or change a design. |
 
-The print preview has these controls: Text size, Zoom, Fit width, Fit page and Pages. The text size starts at 85 percent. For print, the diagrams are redrawn in light colors with dark lines on white.
+The print preview has these controls: Text size, Margins, Zoom, Fit width, Fit page and Pages. The text size starts at 85 percent. For print, the diagrams are redrawn in light colors with dark lines on white.
+
+Margins opens four boxes for the left, right, top and bottom margin of the printed pages, in millimeters on A4 paper and in inches on Letter paper. Each margin can be from 5 to 60 mm (about 0.2 to 2.36 inches) and starts at about 2 cm. Type a value and press Enter, or go to the next box; the pages are laid out again. Reset puts all four back to the start value. GMP remembers the margins and uses them for print, for the PDF from the print preview and for Save as PDF in the report window.
 
 ===== Report designs =====
 

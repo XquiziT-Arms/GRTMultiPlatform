@@ -1582,6 +1582,13 @@
  <constant name="GMP_Preview.kClose" value="_Zatvori" edited="false" />
  <constant name="GMP_Preview.kFitPage" value="Prilagodi stranici" edited="false" />
  <constant name="GMP_Preview.kFitWidth" value="Prilagodi širini" edited="false" />
+ <constant name="GMP_Preview.kMarginBottom" value="Donja margina" edited="false" />
+ <constant name="GMP_Preview.kMarginLeft" value="Lijeva margina" edited="false" />
+ <constant name="GMP_Preview.kMarginRight" value="Desna margina" edited="false" />
+ <constant name="GMP_Preview.kMarginTop" value="Gornja margina" edited="false" />
+ <constant name="GMP_Preview.kMargins" value="Margine" edited="false" />
+ <constant name="GMP_Preview.kMarginsRange" value="Svaka od {0} do {1} {2}" edited="false" />
+ <constant name="GMP_Preview.kMarginsTip" value="Razmak između rubova papira i ispisanog teksta, za ispis i PDF. GMP ga pamti." edited="false" />
  <constant name="GMP_Preview.kPages" value="Stranice: {0}" edited="false" />
  <constant name="GMP_Preview.kPrint" value="Ispiši" edited="false" />
  <constant name="GMP_Preview.kPrinter" value="Pisač" edited="false" />

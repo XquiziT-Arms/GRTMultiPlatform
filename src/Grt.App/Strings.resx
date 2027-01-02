@@ -278,6 +278,13 @@ Without it the powder, bullet, caliber and gun lists can't be used. The database
   <data name="Preview_PrinterDefault" xml:space="preserve"><value>{0} (default)</value></data>
   <data name="Preview_PrinterViewer" xml:space="preserve"><value>PDF viewer (choose there)</value></data>
   <data name="Preview_TextSize" xml:space="preserve"><value>Text size</value></data>
+  <data name="Preview_Margins" xml:space="preserve"><value>Margins</value></data>
+  <data name="Preview_MarginsTip" xml:space="preserve"><value>The space between the edges of the paper and the printed text, for print and PDF. GMP remembers it.</value></data>
+  <data name="Preview_MarginLeft" xml:space="preserve"><value>Left margin</value></data>
+  <data name="Preview_MarginRight" xml:space="preserve"><value>Right margin</value></data>
+  <data name="Preview_MarginTop" xml:space="preserve"><value>Top margin</value></data>
+  <data name="Preview_MarginBottom" xml:space="preserve"><value>Bottom margin</value></data>
+  <data name="Preview_MarginsRange" xml:space="preserve"><value>Each from {0} to {1} {2}</value></data>
   <data name="Preview_Zoom" xml:space="preserve"><value>Zoom: {0}%</value></data>
   <data name="Preview_FitWidth" xml:space="preserve"><value>Fit width</value></data>
   <data name="Preview_FitPage" xml:space="preserve"><value>Fit page</value></data>

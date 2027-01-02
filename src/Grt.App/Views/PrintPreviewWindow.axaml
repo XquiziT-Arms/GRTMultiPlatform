@@ -44,6 +44,42 @@
           </DataTemplate>
         </ComboBox.ItemTemplate>
       </ComboBox>
+      <!-- ours: the printed page's margins, in mm on A4 and inches on Letter; a typed value is taken on Enter or when
+           its box loses focus (the code-behind keeps the boxes and the view model in step, as for Text size) -->
+      <Button x:Name="MarginsButton" Content="{l:Str Preview_Margins}" ToolTip.Tip="{l:Str Preview_MarginsTip}">
+        <Button.Flyout>
+          <Flyout Placement="BottomEdgeAlignedLeft">
+            <Grid x:Name="MarginsPanel" ColumnDefinitions="Auto,Auto,Auto" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto">
+              <Grid.Styles>
+                <Style Selector="Grid#MarginsPanel > TextBlock">
+                  <Setter Property="VerticalAlignment" Value="Center" />
+                  <Setter Property="Margin" Value="0,3,8,3" />
+                </Style>
+                <Style Selector="Grid#MarginsPanel > TextBox">
+                  <Setter Property="Width" Value="{l:Scaled 80}" />
+                  <Setter Property="Margin" Value="0,3,6,3" />
+                  <Setter Property="HorizontalContentAlignment" Value="Right" />
+                </Style>
+              </Grid.Styles>
+              <TextBlock Grid.Row="0" Text="{l:Str Preview_MarginLeft}" />
+              <TextBox Grid.Row="0" Grid.Column="1" x:Name="MarginLeftBox" AutomationProperties.Name="{l:Str Preview_MarginLeft}" />
+              <TextBlock Grid.Row="0" Grid.Column="2" Text="{Binding MarginUnit}" />
+              <TextBlock Grid.Row="1" Text="{l:Str Preview_MarginRight}" />
+              <TextBox Grid.Row="1" Grid.Column="1" x:Name="MarginRightBox" AutomationProperties.Name="{l:Str Preview_MarginRight}" />
+              <TextBlock Grid.Row="1" Grid.Column="2" Text="{Binding MarginUnit}" />
+              <TextBlock Grid.Row="2" Text="{l:Str Preview_MarginTop}" />
+              <TextBox Grid.Row="2" Grid.Column="1" x:Name="MarginTopBox" AutomationProperties.Name="{l:Str Preview_MarginTop}" />
+              <TextBlock Grid.Row="2" Grid.Column="2" Text="{Binding MarginUnit}" />
+              <TextBlock Grid.Row="3" Text="{l:Str Preview_MarginBottom}" />
+              <TextBox Grid.Row="3" Grid.Column="1" x:Name="MarginBottomBox" AutomationProperties.Name="{l:Str Preview_MarginBottom}" />
+              <TextBlock Grid.Row="3" Grid.Column="2" Text="{Binding MarginUnit}" />
+              <TextBlock Grid.Row="4" Grid.ColumnSpan="3" x:Name="MarginsRangeLabel" Classes="small" Text="{Binding MarginsRangeText}" />
+              <Button Grid.Row="5" Grid.ColumnSpan="3" x:Name="MarginsResetButton" Content="{l:Str Look_Reset}"
+                      Command="{Binding ResetMarginsCommand}" Margin="0,6,0,0" />
+            </Grid>
+          </Flyout>
+        </Button.Flyout>
+      </Button>
       <TextBlock x:Name="ZoomLabel" Text="{Binding ZoomText}" Margin="12,3,3,3" MinWidth="80" />
       <Slider x:Name="ZoomSlider" Minimum="10" Maximum="100" SmallChange="1" LargeChange="20" TickFrequency="1"
               IsSnapToTickEnabled="True" Width="179" Value="{Binding Zoom}" />

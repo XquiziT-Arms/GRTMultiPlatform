@@ -20,12 +20,13 @@ public sealed class PrintPreviewViewModelTests : IDisposable
     readonly List<int> _renders = [];
     static readonly DateTime At = new(2026, 10, 15, 9, 5, 0);
 
-    public PrintPreviewViewModelTests() { PrintPrefs.TextSize = 85; PrintPrefs.Zoom = 10; }
+    public PrintPreviewViewModelTests() { PrintPrefs.TextSize = 85; PrintPrefs.Zoom = 10; PrintPrefs.Margins = Grt.Core.Report.PageMargins.Default; }
 
     public void Dispose()
     {
         PrintPrefs.TextSize = 85;
         PrintPrefs.Zoom = 10;
+        PrintPrefs.Margins = Grt.Core.Report.PageMargins.Default;
         Directory.Delete(_dir, true);
     }
 

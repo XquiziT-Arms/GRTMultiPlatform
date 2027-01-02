@@ -1582,6 +1582,13 @@
  <constant name="GMP_Preview.kClose" value="S_chließen" edited="false" />
  <constant name="GMP_Preview.kFitPage" value="Seite anpassen" edited="false" />
  <constant name="GMP_Preview.kFitWidth" value="Breite anpassen" edited="false" />
+ <constant name="GMP_Preview.kMarginBottom" value="Unterer Rand" edited="false" />
+ <constant name="GMP_Preview.kMarginLeft" value="Linker Rand" edited="false" />
+ <constant name="GMP_Preview.kMarginRight" value="Rechter Rand" edited="false" />
+ <constant name="GMP_Preview.kMarginTop" value="Oberer Rand" edited="false" />
+ <constant name="GMP_Preview.kMargins" value="Ränder" edited="false" />
+ <constant name="GMP_Preview.kMarginsRange" value="Jeweils von {0} bis {1} {2}" edited="false" />
+ <constant name="GMP_Preview.kMarginsTip" value="Der Abstand zwischen den Papierkanten und dem gedruckten Text, für Druck und PDF. GMP merkt ihn sich." edited="false" />
  <constant name="GMP_Preview.kPages" value="Seiten: {0}" edited="false" />
  <constant name="GMP_Preview.kPrint" value="Drucken" edited="false" />
  <constant name="GMP_Preview.kPrinter" value="Drucker" edited="false" />

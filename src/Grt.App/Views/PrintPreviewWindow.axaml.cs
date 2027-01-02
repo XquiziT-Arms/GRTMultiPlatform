@@ -11,7 +11,8 @@ namespace Grt.App.Views;
 
 /// <summary>GRT's "Print - Preview" (DokuPrintPreviewWin): modal over the report or help window; lays the pages out
 /// when it opens, closes on Close or Esc. The Text size box lists GRT's steps of 5 and also takes a typed whole
-/// percent, committed by Enter or by leaving the box.</summary>
+/// percent, committed by Enter or by leaving the box. The Margins button's boxes (ours) take a typed margin the
+/// same way.</summary>
 public partial class PrintPreviewWindow : Window
 {
     PrintPreviewViewModel? _vm;
@@ -33,6 +34,17 @@ public partial class PrintPreviewWindow : Window
             e.Handled = true;   // not the Print button (the window's default)
         }, RoutingStrategies.Tunnel);
         TextSizeBox.LostFocus += (_, _) => CommitTextSize();
+        foreach (var (box, side) in MarginBoxes())
+        {
+            box.AddHandler(KeyDownEvent, (_, e) =>
+            {
+                if (e.Key != Key.Enter) return;
+                CommitMargin(box, side);
+                e.Handled = true;   // not the Print button (the window's default)
+            }, RoutingStrategies.Tunnel);
+            box.LostFocus += (_, _) => CommitMargin(box, side);
+        }
+        MarginsButton.Flyout!.Opened += (_, _) => ShowMargins();
         Opened += async (_, _) => { if (_vm is { Report: null } vm) await vm.RefreshAsync(); };
         Closed += (_, _) =>
         {
@@ -58,11 +70,33 @@ public partial class PrintPreviewWindow : Window
         SetViewport();
         TextSizeBox.ItemsSource = vm.TextSizes;   // before the size is shown (a binding would arrive after this handler)
         ShowTextSize();
+        ShowMargins();
     }
 
     void OnVmChanged(object? sender, PropertyChangedEventArgs e)
     {
         if (e.PropertyName == nameof(PrintPreviewViewModel.TextSize)) ShowTextSize();
+        else if (e.PropertyName is nameof(PrintPreviewViewModel.Margins) or nameof(PrintPreviewViewModel.Metric)) ShowMargins();
+    }
+
+    (TextBox Box, MarginSide Side)[] MarginBoxes() =>
+    [
+        (MarginLeftBox, MarginSide.Left), (MarginRightBox, MarginSide.Right),
+        (MarginTopBox, MarginSide.Top), (MarginBottomBox, MarginSide.Bottom),
+    ];
+
+    /// <summary>The typed margin becomes that side's (a text without a number is dropped); the boxes then show the margins.</summary>
+    void CommitMargin(TextBox box, MarginSide side)
+    {
+        _vm?.TypeMargin(side, box.Text);
+        ShowMargins();
+    }
+
+    /// <summary>Each box shows its side in the shown unit.</summary>
+    void ShowMargins()
+    {
+        if (_vm == null) return;
+        foreach (var (box, side) in MarginBoxes()) box.Text = _vm.MarginText(side);
     }
 
     /// <summary>The typed text becomes the size (a text without a number is dropped); the box then shows the size.</summary>

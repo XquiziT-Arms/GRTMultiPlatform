@@ -1582,6 +1582,13 @@
  <constant name="GMP_Preview.kClose" value="_Закрити" edited="false" />
  <constant name="GMP_Preview.kFitPage" value="За сторінкою" edited="false" />
  <constant name="GMP_Preview.kFitWidth" value="За шириною" edited="false" />
+ <constant name="GMP_Preview.kMarginBottom" value="Нижнє поле" edited="false" />
+ <constant name="GMP_Preview.kMarginLeft" value="Ліве поле" edited="false" />
+ <constant name="GMP_Preview.kMarginRight" value="Праве поле" edited="false" />
+ <constant name="GMP_Preview.kMarginTop" value="Верхнє поле" edited="false" />
+ <constant name="GMP_Preview.kMargins" value="Поля" edited="false" />
+ <constant name="GMP_Preview.kMarginsRange" value="Кожне від {0} до {1} {2}" edited="false" />
+ <constant name="GMP_Preview.kMarginsTip" value="Відстань між краями паперу та надрукованим текстом, для друку та PDF. GMP її запам’ятовує." edited="false" />
  <constant name="GMP_Preview.kPages" value="Сторінок: {0}" edited="false" />
  <constant name="GMP_Preview.kPrint" value="Друк" edited="false" />
  <constant name="GMP_Preview.kPrinter" value="Принтер" edited="false" />

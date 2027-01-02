@@ -13,11 +13,13 @@ using SkiaSharp;
 
 namespace Grt.App.Views;
 
-/// <summary>A printed page: paper size (points), GRT's header (build, date), footer (our copyright, page number) and
-/// text size.</summary>
+/// <summary>A printed page: paper size (points), GRT's header (build, date), footer (our copyright, page number),
+/// margins and text size.</summary>
 public sealed record ReportPageSetup(double PageWidth, double PageHeight, string Header, string Date, Func<int, string> PageLabel)
 {
-    public const double Margin = 56;   // ~2 cm
+    /// <summary>The space round the printed column (ours: 56 pt, ~2 cm, on every side unless the preview's Margins set
+    /// others).</summary>
+    public PageMargins Margins { get; init; } = PageMargins.Default;
 
     /// <summary>The print preview's text size in % (GRT's PrinterTextSize, default 85).</summary>
     public int TextSize { get; init; } = PrintPreviewLayout.DefaultTextSize;
@@ -26,16 +28,20 @@ public sealed record ReportPageSetup(double PageWidth, double PageHeight, string
     /// <summary>The column is drawn scaled by this: the text size as a factor.</summary>
     public double Scale => TextSize / 100.0;
 
-    public double ContentWidth => PageWidth - 2 * Margin;
-    public double ContentHeight => PageHeight - 2 * Margin;
+    public double ContentWidth => PageWidth - Margins.Left - Margins.Right;
+    public double ContentHeight => PageHeight - Margins.Top - Margins.Bottom;
     /// <summary>The column is laid out this wide and drawn scaled by <see cref="Scale"/>.</summary>
     public double LayoutWidth => ContentWidth / Scale;
     public double LayoutHeight => ContentHeight / Scale;
 
     /// <summary>The computer's paper, as GRT printed on the printer's paper: A4 in a metric region, Letter in the US
-    /// and the other non-metric ones. The report and Help both print on it.</summary>
+    /// and the other non-metric ones, with the margins set in the print preview (<see cref="PrintPrefs.Margins"/>).
+    /// The report and Help both print on it.</summary>
     public static ReportPageSetup ForThisComputer(DateTime now, int textSize, RegionInfo? region = null) =>
-        For((region ?? RegionInfo.CurrentRegion).IsMetric, now, textSize);
+        For(IsMetricHere(region), now, textSize) with { Margins = PrintPrefs.Margins };
+
+    /// <summary>Whether this computer prints on A4 (and the preview shows margins in mm) rather than Letter (inches).</summary>
+    public static bool IsMetricHere(RegionInfo? region = null) => (region ?? RegionInfo.CurrentRegion).IsMetric;
 
     /// <summary>A4 when <paramref name="metric"/>, else Letter.</summary>
     public static ReportPageSetup For(bool metric, DateTime now, int textSize = PrintPreviewLayout.DefaultTextSize) => new(
@@ -65,6 +71,8 @@ public sealed class PrintedReport : IDisposable
     public double PageWidth { get; }
     public double PageHeight { get; }
     public int TextSize { get; }
+    /// <summary>The margins the pages were laid out with.</summary>
+    public PageMargins Margins { get; init; } = PageMargins.Default;
     public IReadOnlyList<SKPicture> Pages { get; }
     public int Count => Pages.Count;
 
@@ -138,7 +146,7 @@ public static class ReportPdf
                 column.Dispose();
                 throw;
             }
-            return new PrintedReport(setup.PageWidth, setup.PageHeight, setup.TextSize, pages, column);
+            return new PrintedReport(setup.PageWidth, setup.PageHeight, setup.TextSize, pages, column) { Margins = setup.Margins };
         }
         finally
         {
@@ -169,7 +177,9 @@ public static class ReportPdf
     /// column's slice <paramref name="top"/>..<paramref name="bottom"/> in the margins at the text size.</summary>
     static SKPicture PagePicture(SKPicture column, ReportPageSetup setup, double top, double bottom, int number)
     {
-        float m = (float)ReportPageSetup.Margin, w = (float)setup.PageWidth, h = (float)setup.PageHeight;
+        var m = setup.Margins;
+        float ml = (float)m.Left, mt = (float)m.Top, mr = (float)m.Right, mb = (float)m.Bottom;
+        float w = (float)setup.PageWidth, h = (float)setup.PageHeight;
         using var recorder = new SKPictureRecorder();
         var canvas = recorder.BeginRecording(new SKRect(0, 0, w, h));
         using var ink = new SKPaint { Color = new SKColor(0x55, 0x55, 0x55), IsAntialias = true };
@@ -179,13 +189,13 @@ public static class ReportPdf
             font.Typeface = FaceFor(text);
             canvas.DrawText(text, x, y, right ? SKTextAlign.Right : SKTextAlign.Left, font, ink);
         }
-        Draw(setup.Header, m, m / 2, false);
-        Draw(setup.Date, w - m, m / 2, true);
-        Draw(setup.Footer, m, h - m / 2, false);
-        Draw(setup.PageLabel(number), w - m, h - m / 2, true);
+        Draw(setup.Header, ml, mt / 2, false);
+        Draw(setup.Date, w - mr, mt / 2, true);
+        Draw(setup.Footer, ml, h - mb / 2, false);
+        Draw(setup.PageLabel(number), w - mr, h - mb / 2, true);
         canvas.Save();
-        canvas.ClipRect(new SKRect(m, m, w - m, m + (float)((bottom - top) * setup.Scale)));
-        canvas.Translate(m, m);
+        canvas.ClipRect(new SKRect(ml, mt, w - mr, mt + (float)((bottom - top) * setup.Scale)));
+        canvas.Translate(ml, mt);
         canvas.Scale((float)setup.Scale);
         canvas.Translate(0, (float)-top);
         canvas.DrawPicture(column);

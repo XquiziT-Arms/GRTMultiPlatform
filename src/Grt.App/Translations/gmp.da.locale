@@ -1582,6 +1582,13 @@
  <constant name="GMP_Preview.kClose" value="_Luk" edited="false" />
  <constant name="GMP_Preview.kFitPage" value="Tilpas til side" edited="false" />
  <constant name="GMP_Preview.kFitWidth" value="Tilpas til bredde" edited="false" />
+ <constant name="GMP_Preview.kMarginBottom" value="Bundmargen" edited="false" />
+ <constant name="GMP_Preview.kMarginLeft" value="Venstre margen" edited="false" />
+ <constant name="GMP_Preview.kMarginRight" value="Højre margen" edited="false" />
+ <constant name="GMP_Preview.kMarginTop" value="Topmargen" edited="false" />
+ <constant name="GMP_Preview.kMargins" value="Margener" edited="false" />
+ <constant name="GMP_Preview.kMarginsRange" value="Hver fra {0} til {1} {2}" edited="false" />
+ <constant name="GMP_Preview.kMarginsTip" value="Afstanden mellem papirets kanter og den udskrevne tekst, til udskrift og PDF. GMP husker den." edited="false" />
  <constant name="GMP_Preview.kPages" value="Sider: {0}" edited="false" />
  <constant name="GMP_Preview.kPrint" value="Udskriv" edited="false" />
  <constant name="GMP_Preview.kPrinter" value="Printer" edited="false" />

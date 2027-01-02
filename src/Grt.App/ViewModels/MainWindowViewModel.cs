@@ -633,6 +633,7 @@ public sealed partial class MainWindowViewModel : ObservableObject, IDisposable
         var saved = Tabs.Where(t => t.Document.Path != null).ToList();
         return Shell.Save(new LastOpen(saved.Select(t => t.Document.Path!).ToList(), Math.Max(0, saved.IndexOf(Selected!)),
             _ws.Units.ToCfg(), Recent.Select(r => r.Path).ToList(), RecentProjects: RecentProjects.Select(r => r.Path).ToList(), PrintTextSize: PrintPrefs.TextSize, PrintZoom: PrintPrefs.Zoom,
+            PrintMargins: PrintPrefs.Margins,
             UnitConverter: UnitConverter.State, ObtChronoDistance: Obt.ChronoDistance, ObtHalfNodes: Obt.HalfNodes,
             BurnRateHideNote: BurnRate.HideNote ? true : null, BurnRateByMaker: BurnRate.ByMaker ? true : null, ShotGroupFolder: ShotGroups.Folder, ShotGroupPanelWidth: ShotGroups.PanelWidth,
             ShotGroupDistanceImperial: ShotGroups.DistanceImperial, ShotGroupLengthImperial: ShotGroups.LengthImperial,
@@ -784,12 +785,13 @@ public sealed partial class MainWindowViewModel : ObservableObject, IDisposable
     Task ShowAlertAsync(GrtAlert a) => _dialogs.ShowAlertAsync(a.Title, a.Text, a.Button);
 
     /// <summary>The drawing, chart and icon flags from the last session; a session without them (older file) has them on.
-    /// Also the print preview's text size and zoom (missing or bad → GRT's 85 % / 10 %) the unit converter and the black powder calculator.</summary>
+    /// Also the print preview's text size and zoom (missing or bad → GRT's 85 % / 10 %) and margins (missing → 56 pt) the unit converter and the black powder calculator.</summary>
     public void LoadDrawingFlags(LastOpen session)
     {
         Shell.Load(session);
         PrintPrefs.TextSize = PrintPreviewLayout.SnapTextSize(session.PrintTextSize);
         PrintPrefs.Zoom = PrintPreviewLayout.ClampZoom(session.PrintZoom);
+        PrintPrefs.Margins = PageMargins.FromSaved(session.PrintMargins);
         UnitConverter.Load(session.UnitConverter);
         Obt.ChronoDistance = session.ObtChronoDistance;
         Obt.HalfNodes = session.ObtHalfNodes ?? true;
