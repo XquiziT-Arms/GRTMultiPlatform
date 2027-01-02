@@ -68,7 +68,7 @@ public class PowderSynthesisWindowTests
         }
     }
 
-    /// <summary>The powders-to-develop list showed one row under the targets (reported by Bk32); it now shows at least
+    /// <summary>The powders-to-develop list showed one row under the targets; it now shows at least
     /// four, and the window can be dragged taller.</summary>
     [SampleAvaloniaFact]
     public void ShotTab_PowderListShowsSeveralRows()
