@@ -72,6 +72,9 @@ public sealed partial class DocumentViewModel : ObservableObject, IChartSource, 
         Field("projectile", "gfriction").InfoWindow = new AsyncRelayCommand(() => _dialogs.ShowInfoFrictionAsync());
         Field("projectile", "gUBCS").InfoWindow = new AsyncRelayCommand(() => _dialogs.ShowInfoMaterialAsync(new InfoMaterialViewModel()));
         Field("projectile", "gUBCS").Edit = UbcsViewModel.Command(Field("projectile", "gUBCS"), _dialogs, UbcsToDbAsync);
+        foreach (var name in UserFields.Keys)   // the user's own names and Results lines
+            Field("gun", name).Rename = new AsyncRelayCommand(() => RenameUserFieldAsync(name));
+        UserFields.Changed += OnUserFieldsChanged;
         var jump = Field("gun", "gjump");   // GRT locks the jump behind its warning
         jump.Unlock = new AsyncRelayCommand(UnlockJumpAsync);
         UpdateJump(jump, doc);
@@ -549,6 +552,26 @@ public sealed partial class DocumentViewModel : ObservableObject, IChartSource, 
 
     FieldViewModel Field(string section, string name) =>
         Groups.SelectMany(g => g.Fields).Single(f => f.Def.Section == section && f.Def.Name == name);
+
+    /// <summary>An input by "section/name", or null.</summary>
+    FieldViewModel? FieldByKey(string key) =>
+        key.Split('/') is [var section, var name]
+            ? Groups.SelectMany(g => g.Fields).FirstOrDefault(f => f.Def.Section == section && f.Def.Name == name)
+            : null;
+
+    /// <summary>Right-click ▸ Rename.. on the round count or tuner setting: the name and the Results line, app-wide.</summary>
+    async Task RenameUserFieldAsync(string name)
+    {
+        if (await _dialogs.RenameFieldAsync(name, UserFields.Get(name)) is { } setting) UserFields.Set(name, setting);
+    }
+
+    /// <summary>A rename (here or in another tab or window): the rows show the new names, Results the new lines.</summary>
+    void OnUserFieldsChanged() => _post(() =>
+    {
+        if (_disposed) return;
+        foreach (var name in UserFields.Keys) Field("gun", name).RefreshLabel();
+        if (_ws.StateOf(Document)?.Outcome is { } o) Show(o);
+    });
     internal bool DbAvailable => _db.Available;
     public string? DbReason => _db.Available ? null : Strings.Format("Db_Unavailable", _db.Reason ?? "");
 
@@ -1388,6 +1411,11 @@ public sealed partial class DocumentViewModel : ObservableObject, IChartSource, 
         var step = o.Steps.FirstOrDefault(s => s.Index == _run);
         var shown = step?.Result ?? o.Main;
         var summary = ResultView.Summary(shown, u, ResultsLists);
+        if (summary.Count > 0 && UserFields.Rows(Document, FieldByKey) is { Count: > 0 } own)   // next to Recoil and Spin
+        {
+            var last = summary.Max(r => r.Column);
+            summary = [.. summary, .. own.Select(r => r with { Column = last })];
+        }
         if ((step == null ? o.Compare : step.Compare) is { } grt)   // GRT's column for the run shown, load or ladder step
             summary = [.. summary, .. ResultView.CompareRows(grt, u, summary.Count == 0 ? 0 : summary.Max(r => r.Column) + 1)];
         Summary = summary;
@@ -1771,6 +1799,7 @@ public sealed partial class DocumentViewModel : ObservableObject, IChartSource, 
     public void Dispose()
     {
         _disposed = true;
+        UserFields.Changed -= OnUserFieldsChanged;
         Document.ValueChanged -= OnWholeLoadForComparator;
         Document.ValueChanged -= OnValueChangedForJump;
         Document.ValueChanged -= OnWholeLoadForOverlays;

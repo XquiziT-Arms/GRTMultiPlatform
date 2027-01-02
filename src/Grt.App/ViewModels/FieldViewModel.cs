@@ -34,7 +34,7 @@ public sealed partial class FieldViewModel : ObservableObject
         _doc = doc;
         Def = def;
         _units = units;
-        Label = Strings.Get(def.LabelKey);
+        Label = UserFields.IsRenamable(def) ? UserFields.Label(def.Name) : Strings.Get(def.LabelKey);
         Choices = def.ChoiceKeys?.Select(k => Strings.Find(k) ?? k).ToArray();   // a count's key is its number
         _info = Strings.Find($"Info_{def.Section}_{def.Name}");
         _shotInfo = Strings.Find($"Info_{def.Section}_{def.Name}_Shot");
@@ -44,13 +44,33 @@ public sealed partial class FieldViewModel : ObservableObject
     public FieldDef Def { get; }
     /// <summary>The load this field reads and writes.</summary>
     public LoadDocument Document => _doc;
-    public string Label { get; }
+    /// <summary>The row's name: the user's own for the two renamable fields (UserFields).</summary>
+    public string Label { get; private set; }
     readonly string? _info, _shotInfo;
+
+    /// <summary>Right-click ▸ Rename.. on the row's name (the round count and tuner setting only); null where the name
+    /// can't be changed. Set by DocumentViewModel.</summary>
+    public ICommand? Rename { get; set; }
+
+    /// <summary>Right-click ▸ Reset to default: the default name, without a Results line.</summary>
+    [RelayCommand]
+    void ResetName() => UserFields.Reset(Def.Name);
+
+    /// <summary>Shows the user's name again after a rename.</summary>
+    internal void RefreshLabel()
+    {
+        if (!UserFields.IsRenamable(Def)) return;
+        var label = UserFields.Label(Def.Name);
+        if (label == Label) return;
+        Label = label;
+        OnPropertyChanged(nameof(Label));
+    }
 
     /// <summary>GRT's hover help for this input, shown on the info line (worded for shot and wads when the load is a
     /// shotshell, as GRT does); null where GRT has none.</summary>
     public string? Info => _shotInfo is not null
-        && string.Equals(_doc.Get("caliber", "shotshell"), "true", StringComparison.OrdinalIgnoreCase) ? _shotInfo : _info;
+        && string.Equals(_doc.Get("caliber", "shotshell"), "true", StringComparison.OrdinalIgnoreCase) ? _shotInfo
+        : UserFields.IsRenamable(Def) && _info is { } info ? info + " " + Strings.Get("UserField_Info") : _info;
     public bool IsFlag => Def.Kind == FieldKind.Flag;
     public bool IsChoice => Def.ChoiceKeys != null;
     public bool IsTextBox => !IsFlag && !IsChoice && !IsLocked && StandIn == null;
@@ -412,7 +432,7 @@ public sealed partial class FieldViewModel : ObservableObject
         // The box is left as typed (rewriting it to "0" put a paste or the next key in front of the 0).
         double shown = 0;
         _emptied = string.IsNullOrWhiteSpace(text);
-        if (!_emptied && (!TryParse(text, out shown) || (Def.Kind == FieldKind.Integer && shown != Math.Round(shown))))
+        if (!_emptied && (!TryParse(text, out shown) || (Def.Kind == FieldKind.Integer && shown != Math.Round(shown) && !UserFields.TakesDecimals(Def))))
         {
             IsInvalid = true;
             // the hint names the decimal signs: "2,8" from a Spanish keyboard in the English UI is the usual cause

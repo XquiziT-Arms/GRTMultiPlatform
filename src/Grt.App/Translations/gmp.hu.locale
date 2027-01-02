@@ -2044,6 +2044,15 @@
  <constant name="GMP_UserDb.kGone" value="Ezt a bejegyzést a GRTMultiPlatformon kívül módosították vagy eltávolították (lehet, hogy a Gordon's Reloading Tool mentette a felhasználói adatbázist). Menti a saját változatát új bejegyzésként?" edited="false" />
  <constant name="GMP_UserDb.kGordonsSideFile" value="A(z) „{0}” az adatbázis Gordon oldalához tartozik, nem felhasználói fájl, ezért semmi sem lett importálva. Az importálás a saját kalibereit, lövedékeit, lőporait és fegyvereit veszi át: a felhasználói fájlokat vagy exportált fájlokat." edited="false" />
  <constant name="GMP_UserDb.kImported" value="{0} hozzáadva, {1} kihagyva, {2} átnevezve." edited="false" />
+ <constant name="GMP_UserField.kFormula" value="Képlet" edited="false" />
+ <constant name="GMP_UserField.kHint" value="Üres név esetén az alapértelmezett név marad. Az eredmény a választott hossz mértékegységében jelenik meg, és kimarad, amíg valamelyik érték nem szám. A nevek és képletek minden töltésre érvényesek; az értékek az egyes töltésekben maradnak." edited="false" />
+ <constant name="GMP_UserField.kInfo" value="Kattintson jobb gombbal a névre a mező átnevezéséhez, vagy ahhoz, hogy az Eredményekben egy belőle számított eredmény jelenjen meg." edited="false" />
+ <constant name="GMP_UserField.kLength" value="Hossz" edited="false" />
+ <constant name="GMP_UserField.kName" value="Név" edited="false" />
+ <constant name="GMP_UserField.kResultName" value="Eredmény neve" edited="false" />
+ <constant name="GMP_UserField.kShowResult" value="Eredmény megjelenítése az Eredményekben" edited="false" />
+ <constant name="GMP_UserField.kSign" value="Plusz vagy mínusz" edited="false" />
+ <constant name="GMP_UserField.kTitle" value="Mező átnevezése" edited="false" />
  <constant name="GMP_Verify.kHow" value="Mérje meg mindegyik értéket a saját fegyverével és alkatrészeivel, írja be, ha eltér, majd kattintson mellette a ✓ jelre. A zöld jelentése: ellenőrzött. Az ✕ visszavonja." edited="false" />
  <constant name="GMP_Verify.kNew" value="A kiválasztott kaliber, lövedék és lőpor az adatbázis alapértékeit hozza magával. Ezek jellemző értékek, nem az Ön saját alkatrészeié, ezért a pontos szimulációhoz ellenőrizni kell őket." edited="false" />
  <constant name="GMP_Verify.kOpen" value="{0}: néhány értéket a felhasználó még nem ellenőrzött. A szimuláció csak annyira pontos, mint ezek az értékek." edited="false" />

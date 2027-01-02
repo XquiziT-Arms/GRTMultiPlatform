@@ -56,7 +56,9 @@ namespace Grt.Core;
 /// and its lock boxes, Fit with ticks and pressure weight (ours; kept only while it is ticked;
 /// missing → off and the window's own first settings); the folder the last load was opened from or saved to (ours: where
 /// File ▸ Open and Save start when no load is open, for all windows; missing → the Loads folder); the print preview's
-/// page margins in points (ours; missing → 56 pt on every side, see Report.PageMargins). Kept
+/// page margins in points (ours; missing → 56 pt on every side, see Report.PageMargins); the user's own names and Results
+/// formulas for the load's barrel round count and tuner setting (UserFields, keyed roundcount / tuner, a tester;
+/// missing → the default names, no formula). Kept
 /// in GRTMultiPlatform's own folder so GRT's cfg is never touched. Imperial is the old format's unit switch, only read.</summary>
 public sealed record LastOpen(IReadOnlyList<string> Paths, int OnTop, string? Units = null,
     IReadOnlyList<string>? Recent = null, bool Imperial = false, bool? Dimensioning = null, bool? ValuesTable = null,
@@ -89,7 +91,8 @@ public sealed record LastOpen(IReadOnlyList<string> Paths, int OnTop, string? Un
     string? UpdateShown = null, IReadOnlyDictionary<string, string>? BallisticUnits = null,
     IReadOnlyList<string>? BallisticHiddenColumns = null, bool? ShotGroupDistanceImperial = null,
     bool? ShotGroupLengthImperial = null, bool? CalibrationRemember = null, CalibrationSettings? Calibration = null,
-    string? LoadFolder = null, Report.PageMargins? PrintMargins = null)
+    string? LoadFolder = null, Report.PageMargins? PrintMargins = null,
+    IReadOnlyDictionary<string, UserFieldSetting>? UserFields = null)
 {
     public static readonly LastOpen None = new([], 0);
 
@@ -172,3 +175,9 @@ public sealed record WindowSession(IReadOnlyList<string> Paths, int OnTop, strin
 /// window's own first setting.</summary>
 public sealed record CalibrationSettings(IReadOnlyList<string>? Locked = null, bool? FitGordons = null,
     bool? FitKolbe = null, double? PressureWeight = null);
+
+/// <summary>A user's own setup of one of the load's two free fields (barrel round count, tuner setting): the field's name (null:
+/// the default), and an optional Results line worked out from it and a Cartridge length: <c>field Op Other</c>, Op "-" or "+",
+/// Other a length input as "section/name" (projectile/cbto), named ResultName (null: "field − CBTO" and the like). Only the setup
+/// is kept, never a value: the values stay in each load.</summary>
+public sealed record UserFieldSetting(string? Name = null, string? ResultName = null, string? Op = null, string? Other = null);

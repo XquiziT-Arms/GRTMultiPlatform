@@ -2044,6 +2044,15 @@
  <constant name="GMP_UserDb.kGone" value="Αυτή η εγγραφή άλλαξε ή αφαιρέθηκε εκτός του GRTMultiPlatform (το Gordon's Reloading Tool μπορεί να αποθήκευσε τη βάση δεδομένων χρήστη). Αποθήκευση της έκδοσής σας ως νέα εγγραφή?" edited="false" />
  <constant name="GMP_UserDb.kGordonsSideFile" value="Το «{0}» είναι μέρος της πλευράς του Gordon στη βάση δεδομένων, όχι αρχείο χρήστη, οπότε δεν εισήχθη τίποτα. Η εισαγωγή παίρνει τα δικά σας διαμετρήματα, βλήματα, προωθητικά και όπλα: τα αρχεία χρήστη ή εξαγόμενα αρχεία." edited="false" />
  <constant name="GMP_UserDb.kImported" value="{0} προστέθηκαν, {1} παραλείφθηκαν, {2} μετονομάστηκαν." edited="false" />
+ <constant name="GMP_UserField.kFormula" value="Τύπος" edited="false" />
+ <constant name="GMP_UserField.kHint" value="Αφήστε το όνομα κενό για το προεπιλεγμένο. Το αποτέλεσμα εμφανίζεται στη μονάδα του επιλεγμένου μήκους και παραλείπεται όσο κάποια από τις τιμές δεν είναι αριθμός. Τα ονόματα και οι τύποι ισχύουν για κάθε γέμιση; οι τιμές μένουν σε κάθε γέμιση." edited="false" />
+ <constant name="GMP_UserField.kInfo" value="Δεξί κλικ στο όνομα για να μετονομάσετε το πεδίο ή να εμφανίσετε ένα αποτέλεσμα από αυτό στα Αποτελέσματα." edited="false" />
+ <constant name="GMP_UserField.kLength" value="Μήκος" edited="false" />
+ <constant name="GMP_UserField.kName" value="Όνομα" edited="false" />
+ <constant name="GMP_UserField.kResultName" value="Όνομα αποτελέσματος" edited="false" />
+ <constant name="GMP_UserField.kShowResult" value="Εμφάνιση αποτελέσματος στα Αποτελέσματα" edited="false" />
+ <constant name="GMP_UserField.kSign" value="Συν ή πλην" edited="false" />
+ <constant name="GMP_UserField.kTitle" value="Μετονομασία πεδίου" edited="false" />
  <constant name="GMP_Verify.kHow" value="Μετρήστε κάθε τιμή με το δικό σας όπλο και τα δικά σας εξαρτήματα, πληκτρολογήστε την αν διαφέρει και μετά κάντε κλικ στο ✓ δίπλα της. Το πράσινο σημαίνει επαληθευμένο. Το ✕ το αναιρεί." edited="false" />
  <constant name="GMP_Verify.kNew" value="Το διαμέτρημα, το βλήμα και η πυρίτιδα που επιλέξατε έχουν προεπιλεγμένες τιμές από τη βάση δεδομένων. Είναι τυπικές τιμές, όχι των δικών σας εξαρτημάτων, και πρέπει να επαληθευτούν για ακριβή προσομοίωση." edited="false" />
  <constant name="GMP_Verify.kOpen" value="{0}: ορισμένες τιμές δεν έχουν επαληθευτεί ακόμη από τον χρήστη. Η προσομοίωση είναι τόσο ακριβής όσο αυτές οι τιμές." edited="false" />

@@ -2044,6 +2044,15 @@
  <constant name="GMP_UserDb.kGone" value="Esta entrada se cambió o se quitó fuera de GRTMultiPlatform (puede que Gordon's Reloading Tool haya guardado la base de datos del usuario). ¿Guardar su versión como una entrada nueva?" edited="false" />
  <constant name="GMP_UserDb.kGordonsSideFile" value="«{0}» es parte del lado de Gordon de la base de datos, no un archivo de usuario, así que no se ha importado nada. Importar toma tus propios calibres, proyectiles, pólvoras y armas: los archivos de usuario o archivos exportados." edited="false" />
  <constant name="GMP_UserDb.kImported" value="{0} añadidos, {1} omitidos, {2} renombrados." edited="false" />
+ <constant name="GMP_UserField.kFormula" value="Fórmula" edited="false" />
+ <constant name="GMP_UserField.kHint" value="Deje el nombre vacío para usar el predeterminado. El resultado se muestra en la unidad de la longitud elegida y se omite mientras alguno de los valores no sea un número. Los nombres y fórmulas se guardan para todas las cargas; los valores quedan en cada carga." edited="false" />
+ <constant name="GMP_UserField.kInfo" value="Haga clic derecho en el nombre para renombrar este campo o para mostrar un resultado calculado con él en Resultados." edited="false" />
+ <constant name="GMP_UserField.kLength" value="Longitud" edited="false" />
+ <constant name="GMP_UserField.kName" value="Nombre" edited="false" />
+ <constant name="GMP_UserField.kResultName" value="Nombre del resultado" edited="false" />
+ <constant name="GMP_UserField.kShowResult" value="Mostrar un resultado en Resultados" edited="false" />
+ <constant name="GMP_UserField.kSign" value="Más o menos" edited="false" />
+ <constant name="GMP_UserField.kTitle" value="Renombrar campo" edited="false" />
  <constant name="GMP_Verify.kHow" value="Mida cada valor con su propia arma y sus propios componentes, escríbalo si es diferente y luego haga clic en ✓ a su lado. Verde significa verificado. ✕ lo deshace." edited="false" />
  <constant name="GMP_Verify.kNew" value="El calibre, el proyectil y la pólvora que ha elegido vienen con valores predeterminados de la base de datos. Son valores típicos, no los de sus propios componentes, y hay que verificarlos para obtener una simulación precisa." edited="false" />
  <constant name="GMP_Verify.kOpen" value="{0}: algunos valores aún no están verificados por el usuario. La simulación solo es tan precisa como estos valores." edited="false" />

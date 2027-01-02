@@ -16,6 +16,15 @@ public sealed class FakeDialogs : IDialogs
     public List<string> Errors { get; } = new();
     public List<string> Asked { get; } = new();
 
+    /// <summary>The Rename field dialog's answers (null: Cancel); the field names it was opened for, in order.</summary>
+    public Queue<UserFieldSetting?> RenameAnswers { get; } = new();
+    public List<string> Renamed { get; } = new();
+    public Task<UserFieldSetting?> RenameFieldAsync(string name, UserFieldSetting current)
+    {
+        Renamed.Add(name);
+        return Task.FromResult(RenameAnswers.Count > 0 ? RenameAnswers.Dequeue() : null);
+    }
+
     /// <summary>The start folder of every Open/Save dialog, in order.</summary>
     public List<string?> StartFolders { get; } = new();
 

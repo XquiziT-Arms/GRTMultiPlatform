@@ -180,6 +180,10 @@ public interface IDialogs
     /// <summary>Ballistic calculator ▸ True the BC…: modal over the calculator; true when Keep in load was clicked. A host
     /// without the window keeps nothing.</summary>
     Task<bool> ShowBcTruingAsync(BcTruingViewModel vm) => Task.FromResult(false);
+    /// <summary>Right-click ▸ Rename.. on the round count or tuner setting: the field's name and its optional Results
+    /// line (a sign and a Cartridge length). The setup as edited, or null on Cancel. A host without the window keeps
+    /// the names as they are.</summary>
+    Task<UserFieldSetting?> RenameFieldAsync(string name, UserFieldSetting current) => Task.FromResult<UserFieldSetting?>(null);
     /// <summary>Extras ▸ Powder Calibration.. (Gordon's Specialist window): modeless and single.</summary>
     void ShowPowderCalibration(Func<PowderCalibrationViewModel> vm, object? key = null);
 

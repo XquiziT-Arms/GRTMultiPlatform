@@ -484,6 +484,9 @@ public sealed class Dialogs : IDialogs
             _ => UbcsDbChoice.Back,
         };
 
+    public Task<UserFieldSetting?> RenameFieldAsync(string name, UserFieldSetting current) =>
+        new RenameFieldWindow { DataContext = new RenameFieldViewModel(name, current) }.ShowDialog<UserFieldSetting?>(Top());
+
     public Task ShowTailAsync(TailViewModel vm) =>
         new TailWindow { DataContext = vm }.ShowDialog<bool>(Top());
 

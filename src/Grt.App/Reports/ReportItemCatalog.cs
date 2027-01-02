@@ -44,7 +44,7 @@ public sealed class ReportItemCatalog
             foreach (var f in g.Fields)
             {
                 bool decimals = f.Kind == FieldKind.Number && f.ChoiceKeys == null;
-                items.Add(new($"field:{f.Section}.{f.Name}", group, Strings.Get(f.LabelKey), ReportItemKind.Value, decimals,
+                items.Add(new($"field:{f.Section}.{f.Name}", group, UserFields.IsRenamable(f) ? UserFields.Label(f.Name) : Strings.Get(f.LabelKey), ReportItemKind.Value, decimals,
                     d => $"~~{f.Section}.{f.Name}{Arg(d)}~~"));
                 // GRT's worked-out guided seating depth, under the seating depth as in the panel
                 if (f.Section == "projectile" && f.Name == "gdepth")

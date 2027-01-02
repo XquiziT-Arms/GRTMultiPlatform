@@ -217,6 +217,8 @@ public partial class App : Application
         ViewLook.Current.PropertyChanged += LookChanged;
         // the database filters' Remember my settings, and the filters while it is ticked
         vm.DbFilters.Changed += () => group.SessionChanged?.Invoke();
+        // the user's names for the round count and tuner setting, and their Results lines
+        UserFields.Changed += () => group.SessionChanged?.Invoke();
         // a later start's files (SingleInstance) open on top in the active window, once start-up is done; a quitting
         // app or one with no window says no, so that start opens its own window instead of nothing
         var ready = new TaskCompletionSource();

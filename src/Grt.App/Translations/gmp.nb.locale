@@ -2044,6 +2044,15 @@
  <constant name="GMP_UserDb.kGone" value="Denne oppføringen ble endret eller fjernet utenfor GRTMultiPlatform (Gordon's Reloading Tool kan ha lagret brukerdatabasen). Lagre din versjon som en ny oppføring?" edited="false" />
  <constant name="GMP_UserDb.kGordonsSideFile" value="«{0}» er en del av Gordons side av databasen, ikke en brukerfil, så ingenting ble importert. Import tar dine egne kalibre, prosjektiler, kruttyper og våpen: brukerfilene eller eksporterte filer." edited="false" />
  <constant name="GMP_UserDb.kImported" value="{0} lagt til, {1} hoppet over, {2} omdøpt." edited="false" />
+ <constant name="GMP_UserField.kFormula" value="Formel" edited="false" />
+ <constant name="GMP_UserField.kHint" value="La navnet stå tomt for standardnavnet. Resultatet vises i enheten for den valgte lengden og utelates så lenge en av verdiene ikke er et tall. Navn og formler beholdes for alle ladninger; verdiene blir i hver ladning." edited="false" />
+ <constant name="GMP_UserField.kInfo" value="Høyreklikk på navnet for å gi feltet nytt navn eller vise et resultat beregnet fra det i Resultater." edited="false" />
+ <constant name="GMP_UserField.kLength" value="Lengde" edited="false" />
+ <constant name="GMP_UserField.kName" value="Navn" edited="false" />
+ <constant name="GMP_UserField.kResultName" value="Resultatnavn" edited="false" />
+ <constant name="GMP_UserField.kShowResult" value="Vis et resultat i Resultater" edited="false" />
+ <constant name="GMP_UserField.kSign" value="Pluss eller minus" edited="false" />
+ <constant name="GMP_UserField.kTitle" value="Gi feltet nytt navn" edited="false" />
  <constant name="GMP_Verify.kHow" value="Mål hver verdi med ditt eget våpen og dine egne komponenter, skriv den inn hvis den avviker, og klikk deretter på ✓ ved siden av. Grønn betyr bekreftet. ✕ tar det tilbake." edited="false" />
  <constant name="GMP_Verify.kNew" value="Kaliberet, prosjektilet og kruttet du valgte, kommer med standardverdier fra databasen. Det er typiske verdier, ikke dine egne komponenter, og de må bekreftes for en nøyaktig simulering." edited="false" />
  <constant name="GMP_Verify.kOpen" value="{0}: noen verdier er ennå ikke bekreftet av brukeren. Simuleringen er bare så nøyaktig som disse verdiene." edited="false" />

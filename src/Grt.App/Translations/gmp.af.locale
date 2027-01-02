@@ -2044,6 +2044,15 @@
  <constant name="GMP_UserDb.kGone" value="Hierdie inskrywing is buite GRTMultiPlatform verander of verwyder (Gordon's Reloading Tool het dalk die gebruikersdatabasis gestoor). Stoor jou weergawe as 'n nuwe inskrywing?" edited="false" />
  <constant name="GMP_UserDb.kGordonsSideFile" value="&quot;{0}&quot; is deel van Gordon se kant van die databasis, nie 'n gebruikerslêer nie, dus is niks ingevoer nie. Invoer neem jou eie kalibers, projektiele, dryfmiddels en gewere: die gebruikerslêers of uitgevoerde lêers." edited="false" />
  <constant name="GMP_UserDb.kImported" value="{0} bygevoeg, {1} oorgeslaan, {2} hernoem." edited="false" />
+ <constant name="GMP_UserField.kFormula" value="Formule" edited="false" />
+ <constant name="GMP_UserField.kHint" value="Laat 'n naam leeg vir die verstek. Die resultaat word in die eenheid van die gekose lengte gewys, en weggelaat solank een van die waardes nie 'n getal is nie. Name en formules word vir elke lading gehou; die waardes bly in elke lading." edited="false" />
+ <constant name="GMP_UserField.kInfo" value="Regsklik op die naam om hierdie veld te hernoem, of om 'n resultaat daaruit in Resultate te wys." edited="false" />
+ <constant name="GMP_UserField.kLength" value="Lengte" edited="false" />
+ <constant name="GMP_UserField.kName" value="Naam" edited="false" />
+ <constant name="GMP_UserField.kResultName" value="Resultaatnaam" edited="false" />
+ <constant name="GMP_UserField.kShowResult" value="Wys 'n resultaat in Resultate" edited="false" />
+ <constant name="GMP_UserField.kSign" value="Plus of minus" edited="false" />
+ <constant name="GMP_UserField.kTitle" value="Hernoem veld" edited="false" />
  <constant name="GMP_Verify.kHow" value="Meet elke waarde met jou eie geweer en komponente, tik dit in as dit verskil, en klik dan ✓ daarnaas. Groen beteken geverifieer. ✕ neem dit terug." edited="false" />
  <constant name="GMP_Verify.kNew" value="Die kaliber, projektiel en kruit wat jy gekies het, kom met verstekwaardes uit die databasis. Dit is tipiese waardes, nie jou eie komponente nie, en moet geverifieer word vir 'n akkurate simulasie." edited="false" />
  <constant name="GMP_Verify.kOpen" value="{0}: sommige waardes is nog nie deur die gebruiker geverifieer nie. Die simulasie is net so akkuraat soos hierdie waardes." edited="false" />

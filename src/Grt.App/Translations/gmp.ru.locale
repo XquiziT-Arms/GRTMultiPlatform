@@ -2044,6 +2044,15 @@
  <constant name="GMP_UserDb.kGone" value="Эта запись была изменена или удалена вне GRTMultiPlatform (возможно, Gordon's Reloading Tool сохранил базу пользователя). Сохранить вашу версию как новую запись?" edited="false" />
  <constant name="GMP_UserDb.kGordonsSideFile" value="«{0}» относится к стороне Gordon в базе данных, а не к файлам пользователя, поэтому ничего не импортировано. Импорт берёт ваши собственные калибры, пули, пороха и оружие: файлы пользователя или экспортированные файлы." edited="false" />
  <constant name="GMP_UserDb.kImported" value="Добавлено: {0}, пропущено: {1}, переименовано: {2}." edited="false" />
+ <constant name="GMP_UserField.kFormula" value="Формула" edited="false" />
+ <constant name="GMP_UserField.kHint" value="Пустое название означает название по умолчанию. Результат показывается в единицах выбранной длины и не выводится, пока одно из значений не является числом. Названия и формулы сохраняются для всех снаряжений; значения остаются в каждом снаряжении." edited="false" />
+ <constant name="GMP_UserField.kInfo" value="Щёлкните название правой кнопкой, чтобы переименовать поле или показать в Результатах вычисленный из него результат." edited="false" />
+ <constant name="GMP_UserField.kLength" value="Длина" edited="false" />
+ <constant name="GMP_UserField.kName" value="Название" edited="false" />
+ <constant name="GMP_UserField.kResultName" value="Название результата" edited="false" />
+ <constant name="GMP_UserField.kShowResult" value="Показывать результат в Результатах" edited="false" />
+ <constant name="GMP_UserField.kSign" value="Плюс или минус" edited="false" />
+ <constant name="GMP_UserField.kTitle" value="Переименовать поле" edited="false" />
  <constant name="GMP_Verify.kHow" value="Измерьте каждое значение на своём оружии и своих компонентах, введите его, если оно отличается, затем нажмите ✓ рядом. Зелёный означает «проверено». ✕ отменяет отметку." edited="false" />
  <constant name="GMP_Verify.kNew" value="Выбранные калибр, пуля и порох содержат значения по умолчанию из базы данных. Это типичные значения, а не данные ваших компонентов, и для точной симуляции их нужно проверить." edited="false" />
  <constant name="GMP_Verify.kOpen" value="{0}: некоторые значения ещё не проверены пользователем. Симуляция точна лишь настолько, насколько точны эти значения." edited="false" />

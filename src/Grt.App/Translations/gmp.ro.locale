@@ -2044,6 +2044,15 @@
  <constant name="GMP_UserDb.kGone" value="Această intrare a fost modificată sau eliminată în afara GRTMultiPlatform (Gordon's Reloading Tool ar fi putut salva baza de date a utilizatorului). Salvați versiunea dvs. ca intrare nouă?" edited="false" />
  <constant name="GMP_UserDb.kGordonsSideFile" value="„{0}” face parte din partea lui Gordon a bazei de date, nu este un fișier de utilizator, deci nu s-a importat nimic. Importul preia propriile calibre, proiectile, pulberi și arme: fișierele de utilizator sau fișiere exportate." edited="false" />
  <constant name="GMP_UserDb.kImported" value="{0} adăugate, {1} omise, {2} redenumite." edited="false" />
+ <constant name="GMP_UserField.kFormula" value="Formulă" edited="false" />
+ <constant name="GMP_UserField.kHint" value="Lăsați numele gol pentru numele implicit. Rezultatul se afișează în unitatea lungimii alese și lipsește cât timp una dintre valori nu este un număr. Numele și formulele se păstrează pentru fiecare încărcătură; valorile rămân în fiecare încărcătură." edited="false" />
+ <constant name="GMP_UserField.kInfo" value="Clic dreapta pe nume pentru a redenumi acest câmp sau pentru a afișa în Rezultate un rezultat calculat din el." edited="false" />
+ <constant name="GMP_UserField.kLength" value="Lungime" edited="false" />
+ <constant name="GMP_UserField.kName" value="Nume" edited="false" />
+ <constant name="GMP_UserField.kResultName" value="Numele rezultatului" edited="false" />
+ <constant name="GMP_UserField.kShowResult" value="Afișează un rezultat în Rezultate" edited="false" />
+ <constant name="GMP_UserField.kSign" value="Plus sau minus" edited="false" />
+ <constant name="GMP_UserField.kTitle" value="Redenumire câmp" edited="false" />
  <constant name="GMP_Verify.kHow" value="Măsurați fiecare valoare cu arma și componentele dvs., introduceți-o dacă diferă, apoi faceți clic pe ✓ de lângă ea. Verde înseamnă verificat. ✕ anulează." edited="false" />
  <constant name="GMP_Verify.kNew" value="Calibrul, proiectilul și pulberea alese vin cu valori implicite din baza de date. Sunt valori tipice, nu ale componentelor dvs., și trebuie verificate pentru o simulare precisă." edited="false" />
  <constant name="GMP_Verify.kOpen" value="{0}: unele valori nu sunt încă verificate de utilizator. Simularea este doar atât de precisă cât sunt aceste valori." edited="false" />

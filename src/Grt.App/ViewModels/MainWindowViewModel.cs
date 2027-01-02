@@ -643,7 +643,7 @@ public sealed partial class MainWindowViewModel : ObservableObject, IDisposable
             CalibrationFiles: Calibration.Files.Count > 0 ? Calibration.Files.ToList() : null, DbCaseVolume: DbApply.CaseVolume, DbProjectileLength: DbApply.ProjectileLength,
             PowderSearch: SynthPrefs.Config, PowderSearchLive: SynthPrefs.LiveDiagram ? true : null,
             ExportDiagramType: ExportDiagram.Output, ExportDiagramWidth: ExportDiagram.Width, ExportDiagramHeight: ExportDiagram.Height,
-            ExportResults: ExportResults, ExportDrawing: ExportDrawingPrefs.Shared.Config, DbColumns: DbColumnPrefs.All,
+            ExportResults: ExportResults, ExportDrawing: ExportDrawingPrefs.Shared.Config, DbColumns: DbColumnPrefs.All, UserFields: UserFields.All,
             ViewGuiTextSize: ViewLook.Current.Sizes.Gui, ViewDiagramTextSize: ViewLook.Current.Sizes.Diagram,
             ViewToolbarSize: ViewLook.Current.Sizes.Toolbar, ColorPresetActive: ColorPresets.CurrentId,
             ColorPresetActiveName: ColorPresets.Current.Name,
@@ -825,6 +825,7 @@ public sealed partial class MainWindowViewModel : ObservableObject, IDisposable
         ExportResults = ExportResultsConfig.Valid(session.ExportResults);
         ExportDrawingPrefs.Shared.Config = session.ExportDrawing ?? new();
         DbColumnPrefs.Load(session.DbColumns);
+        UserFields.Load(session.UserFields);
         DbFilters.Load(session.DbFiltersRemember, session.DbFilters);
         FindPrefs.Load(session);
         Updates.Load(session);

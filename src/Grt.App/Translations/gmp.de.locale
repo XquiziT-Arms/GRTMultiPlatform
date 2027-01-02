@@ -2044,6 +2044,15 @@
  <constant name="GMP_UserDb.kGone" value="Dieser Eintrag wurde außerhalb von GRTMultiPlatform geändert oder entfernt (Gordon's Reloading Tool hat möglicherweise die Benutzer-Datenbank gespeichert). Ihre Version als neuen Eintrag speichern?" edited="false" />
  <constant name="GMP_UserDb.kGordonsSideFile" value="„{0}“ gehört zu Gordons Seite der Datenbank und ist keine Benutzerdatei, daher wurde nichts importiert. Import übernimmt Ihre eigenen Kaliber, Geschosse, Pulver und Waffen: die Benutzerdateien oder exportierte Dateien." edited="false" />
  <constant name="GMP_UserDb.kImported" value="{0} hinzugefügt, {1} übersprungen, {2} umbenannt." edited="false" />
+ <constant name="GMP_UserField.kFormula" value="Formel" edited="false" />
+ <constant name="GMP_UserField.kHint" value="Ein leerer Name ist der Standardname. Das Ergebnis wird in der Einheit der gewählten Länge angezeigt und fehlt, solange einer der Werte keine Zahl ist. Namen und Formeln gelten für jede Ladung; die Werte bleiben in der jeweiligen Ladung." edited="false" />
+ <constant name="GMP_UserField.kInfo" value="Rechtsklick auf den Namen, um dieses Feld umzubenennen oder ein daraus berechnetes Ergebnis in Ergebnisse anzuzeigen." edited="false" />
+ <constant name="GMP_UserField.kLength" value="Länge" edited="false" />
+ <constant name="GMP_UserField.kName" value="Name" edited="false" />
+ <constant name="GMP_UserField.kResultName" value="Name des Ergebnisses" edited="false" />
+ <constant name="GMP_UserField.kShowResult" value="Ein Ergebnis in Ergebnisse anzeigen" edited="false" />
+ <constant name="GMP_UserField.kSign" value="Plus oder minus" edited="false" />
+ <constant name="GMP_UserField.kTitle" value="Feld umbenennen" edited="false" />
  <constant name="GMP_Verify.kHow" value="Jeden Wert mit der eigenen Waffe und den eigenen Komponenten messen, bei Abweichung eintragen und dann daneben ✓ anklicken. Grün heißt bestätigt. ✕ nimmt es zurück." edited="false" />
  <constant name="GMP_Verify.kNew" value="Das gewählte Kaliber, Geschoss und Pulver bringen Standardwerte aus der Datenbank mit. Das sind typische Werte, nicht die der eigenen Komponenten, und sie müssen für eine genaue Simulation geprüft werden." edited="false" />
  <constant name="GMP_Verify.kOpen" value="{0}: Einige Werte sind noch nicht vom Benutzer bestätigt. Die Simulation ist nur so genau wie diese Werte." edited="false" />

@@ -2044,6 +2044,15 @@
  <constant name="GMP_UserDb.kGone" value="Tätä kohdetta muutettiin tai se poistettiin GRTMultiPlatformin ulkopuolella (Gordon's Reloading Tool on voinut tallentaa käyttäjän tietokannan). Tallennetaanko versiosi uutena kohteena?" edited="false" />
  <constant name="GMP_UserDb.kGordonsSideFile" value="”{0}” kuuluu tietokannan Gordonin puoleen eikä ole käyttäjätiedosto, joten mitään ei tuotu. Tuonti ottaa omat kaliiperisi, luotisi, ruutisi ja aseesi: käyttäjätiedostot tai viedyt tiedostot." edited="false" />
  <constant name="GMP_UserDb.kImported" value="{0} lisätty, {1} ohitettu, {2} nimetty uudelleen." edited="false" />
+ <constant name="GMP_UserField.kFormula" value="Kaava" edited="false" />
+ <constant name="GMP_UserField.kHint" value="Jätä nimi tyhjäksi, niin käytetään oletusta. Tulos näytetään valitun pituuden yksikössä, ja se jätetään pois, kun jompikumpi arvo ei ole luku. Nimet ja kaavat säilyvät kaikille latauksille; arvot pysyvät kussakin latauksessa." edited="false" />
+ <constant name="GMP_UserField.kInfo" value="Napsauta nimeä hiiren oikealla painikkeella nimetäksesi kentän uudelleen tai näyttääksesi siitä lasketun tuloksen Tuloksissa." edited="false" />
+ <constant name="GMP_UserField.kLength" value="Pituus" edited="false" />
+ <constant name="GMP_UserField.kName" value="Nimi" edited="false" />
+ <constant name="GMP_UserField.kResultName" value="Tuloksen nimi" edited="false" />
+ <constant name="GMP_UserField.kShowResult" value="Näytä tulos Tuloksissa" edited="false" />
+ <constant name="GMP_UserField.kSign" value="Plus tai miinus" edited="false" />
+ <constant name="GMP_UserField.kTitle" value="Nimeä kenttä uudelleen" edited="false" />
  <constant name="GMP_Verify.kHow" value="Mittaa jokainen arvo omalla aseellasi ja komponenteillasi, kirjoita se, jos se poikkeaa, ja napsauta sitten sen vieressä olevaa ✓-merkkiä. Vihreä tarkoittaa todennettua. ✕ peruu sen." edited="false" />
  <constant name="GMP_Verify.kNew" value="Valitsemasi kaliiperi, luoti ja ruuti tuovat oletusarvot tietokannasta. Ne ovat tyypillisiä arvoja, eivät omien komponenttiesi arvoja, ja ne on todennettava tarkkaa simulaatiota varten." edited="false" />
  <constant name="GMP_Verify.kOpen" value="{0}: käyttäjä ei ole vielä todentanut kaikkia arvoja. Simulaatio on vain niin tarkka kuin nämä arvot." edited="false" />

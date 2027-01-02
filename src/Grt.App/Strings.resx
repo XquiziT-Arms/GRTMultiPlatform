@@ -71,6 +71,15 @@ Green: user verified</value></data>
   <data name="Field_propellant_brass" xml:space="preserve"><value>Brass / Type</value></data>
   <data name="Field_gun_roundcount" xml:space="preserve"><value>Barrel round count</value></data>
   <data name="Field_gun_tuner" xml:space="preserve"><value>Barrel tuner setting</value></data>
+  <data name="UserField_Title" xml:space="preserve"><value>Rename field</value></data>
+  <data name="UserField_Name" xml:space="preserve"><value>Name</value></data>
+  <data name="UserField_ShowResult" xml:space="preserve"><value>Show a result in Results</value></data>
+  <data name="UserField_Formula" xml:space="preserve"><value>Formula</value></data>
+  <data name="UserField_Sign" xml:space="preserve"><value>Plus or minus</value></data>
+  <data name="UserField_Length" xml:space="preserve"><value>Length</value></data>
+  <data name="UserField_ResultName" xml:space="preserve"><value>Result name</value></data>
+  <data name="UserField_Hint" xml:space="preserve"><value>Leave a name empty for the default. The result is shown in the unit of the chosen length, and left out while either value is not a number. Names and formulas are kept for every load; the values stay in each load.</value></data>
+  <data name="UserField_Info" xml:space="preserve"><value>Right-click the name to rename this field, or to show a result worked out from it in Results.</value></data>
   <data name="Field_propellant_mc" xml:space="preserve"><value>Powder mass (mc)</value></data>
   <data name="Field_propellant_Ba" xml:space="preserve"><value>Combustion coefficient (Ba)</value></data>
   <data name="Field_propellant_Qex" xml:space="preserve"><value>Heat of explosion per mass (Qex)</value></data>

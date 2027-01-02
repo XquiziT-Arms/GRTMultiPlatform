@@ -2044,6 +2044,15 @@
  <constant name="GMP_UserDb.kGone" value="Questa voce è stata modificata o rimossa fuori da GRTMultiPlatform (Gordon's Reloading Tool potrebbe aver salvato il database utente). Salvare la tua versione come nuova voce?" edited="false" />
  <constant name="GMP_UserDb.kGordonsSideFile" value="«{0}» fa parte del lato di Gordon del database, non è un file utente, quindi non è stato importato nulla. Importa prende i tuoi calibri, proiettili, polveri e armi: i file utente o file esportati." edited="false" />
  <constant name="GMP_UserDb.kImported" value="{0} aggiunti, {1} saltati, {2} rinominati." edited="false" />
+ <constant name="GMP_UserField.kFormula" value="Formula" edited="false" />
+ <constant name="GMP_UserField.kHint" value="Lascia il nome vuoto per quello predefinito. Il risultato è mostrato nell'unità della lunghezza scelta e viene omesso finché uno dei valori non è un numero. Nomi e formule valgono per ogni carica; i valori restano in ciascuna carica." edited="false" />
+ <constant name="GMP_UserField.kInfo" value="Clic destro sul nome per rinominare questo campo o per mostrare in Risultati un risultato calcolato da esso." edited="false" />
+ <constant name="GMP_UserField.kLength" value="Lunghezza" edited="false" />
+ <constant name="GMP_UserField.kName" value="Nome" edited="false" />
+ <constant name="GMP_UserField.kResultName" value="Nome del risultato" edited="false" />
+ <constant name="GMP_UserField.kShowResult" value="Mostra un risultato in Risultati" edited="false" />
+ <constant name="GMP_UserField.kSign" value="Più o meno" edited="false" />
+ <constant name="GMP_UserField.kTitle" value="Rinomina campo" edited="false" />
  <constant name="GMP_Verify.kHow" value="Misura ogni valore con la tua arma e i tuoi componenti, scrivilo se è diverso, poi clicca ✓ accanto. Verde significa verificato. ✕ lo annulla." edited="false" />
  <constant name="GMP_Verify.kNew" value="Il calibro, il proiettile e la polvere scelti hanno valori predefiniti presi dal database. Sono valori tipici, non quelli dei tuoi componenti, e vanno verificati per una simulazione accurata." edited="false" />
  <constant name="GMP_Verify.kOpen" value="{0}: alcuni valori non sono ancora verificati dall'utente. La simulazione è precisa solo quanto questi valori." edited="false" />

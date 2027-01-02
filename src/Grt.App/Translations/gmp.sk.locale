@@ -2044,6 +2044,15 @@
  <constant name="GMP_UserDb.kGone" value="Táto položka bola zmenená alebo odstránená mimo GRTMultiPlatform (Gordon's Reloading Tool mohol uložiť používateľskú databázu). Uložiť vašu verziu ako novú položku?" edited="false" />
  <constant name="GMP_UserDb.kGordonsSideFile" value="„{0}“ je súčasťou Gordonovej strany databázy, nie používateľský súbor, preto sa nič neimportovalo. Import preberá vaše vlastné kalibre, strely, pušné prachy a zbrane: používateľské súbory alebo exportované súbory." edited="false" />
  <constant name="GMP_UserDb.kImported" value="Pridané: {0}, preskočené: {1}, premenované: {2}." edited="false" />
+ <constant name="GMP_UserField.kFormula" value="Vzorec" edited="false" />
+ <constant name="GMP_UserField.kHint" value="Prázdny názov znamená predvolený. Výsledok sa zobrazí v jednotke zvolenej dĺžky a vynechá sa, kým niektorá z hodnôt nie je číslo. Názvy a vzorce platia pre všetky náplne; hodnoty zostávajú v každej náplni." edited="false" />
+ <constant name="GMP_UserField.kInfo" value="Kliknite pravým tlačidlom na názov, ak chcete pole premenovať alebo z neho zobraziť výsledok vo Výsledkoch." edited="false" />
+ <constant name="GMP_UserField.kLength" value="Dĺžka" edited="false" />
+ <constant name="GMP_UserField.kName" value="Názov" edited="false" />
+ <constant name="GMP_UserField.kResultName" value="Názov výsledku" edited="false" />
+ <constant name="GMP_UserField.kShowResult" value="Zobraziť výsledok vo Výsledkoch" edited="false" />
+ <constant name="GMP_UserField.kSign" value="Plus alebo mínus" edited="false" />
+ <constant name="GMP_UserField.kTitle" value="Premenovať pole" edited="false" />
  <constant name="GMP_Verify.kHow" value="Zmerajte každú hodnotu s vlastnou zbraňou a komponentmi, ak sa líši, zadajte ju a potom vedľa nej kliknite na ✓. Zelená znamená overené. ✕ to vezme späť." edited="false" />
  <constant name="GMP_Verify.kNew" value="Vybraný kaliber, strela a prach majú predvolené hodnoty z databázy. Sú to typické hodnoty, nie hodnoty vašich vlastných komponentov, a pre presnú simuláciu ich treba overiť." edited="false" />
  <constant name="GMP_Verify.kOpen" value="{0}: niektoré hodnoty používateľ ešte neoveril. Simulácia je len taká presná ako tieto hodnoty." edited="false" />

@@ -2044,6 +2044,15 @@
  <constant name="GMP_UserDb.kGone" value="이 항목이 GRTMultiPlatform 밖에서 변경되었거나 제거되었습니다(Gordon's Reloading Tool이 사용자 데이터베이스를 저장했을 수 있습니다). 사용자의 버전을 새 항목으로 저장하시겠습니까?" edited="false" />
  <constant name="GMP_UserDb.kGordonsSideFile" value="'{0}'은(는) 데이터베이스의 Gordon 쪽 파일이며 사용자 파일이 아니므로 아무것도 가져오지 않았습니다. 가져오기는 내 구경, 탄두, 장약, 총기(사용자 파일 또는 내보낸 파일)를 가져옵니다." edited="false" />
  <constant name="GMP_UserDb.kImported" value="{0}개 추가, {1}개 건너뜀, {2}개 이름 변경." edited="false" />
+ <constant name="GMP_UserField.kFormula" value="수식" edited="false" />
+ <constant name="GMP_UserField.kHint" value="이름을 비워 두면 기본 이름이 사용됩니다. 결과는 선택한 길이의 단위로 표시되며, 두 값 중 하나가 숫자가 아니면 표시되지 않습니다. 이름과 수식은 모든 로드에 유지됩니다; 값은 각 로드에 저장됩니다." edited="false" />
+ <constant name="GMP_UserField.kInfo" value="이름을 마우스 오른쪽 버튼으로 클릭하면 이 필드의 이름을 바꾸거나 이 값으로 계산한 결과를 결과에 표시할 수 있습니다." edited="false" />
+ <constant name="GMP_UserField.kLength" value="길이" edited="false" />
+ <constant name="GMP_UserField.kName" value="이름" edited="false" />
+ <constant name="GMP_UserField.kResultName" value="결과 이름" edited="false" />
+ <constant name="GMP_UserField.kShowResult" value="결과에 계산값 표시" edited="false" />
+ <constant name="GMP_UserField.kSign" value="더하기 또는 빼기" edited="false" />
+ <constant name="GMP_UserField.kTitle" value="필드 이름 바꾸기" edited="false" />
  <constant name="GMP_Verify.kHow" value="본인의 총기와 부품으로 각 값을 측정하고, 다르면 입력한 다음 옆의 ✓를 클릭하십시오. 녹색은 확인됨을 뜻하며, ✕를 누르면 취소됩니다." edited="false" />
  <constant name="GMP_Verify.kNew" value="선택한 구경, 탄두, 화약에는 데이터베이스의 기본값이 들어 있습니다. 이는 일반적인 값이며 본인 부품의 값이 아니므로, 정확한 시뮬레이션을 위해 확인해야 합니다." edited="false" />
  <constant name="GMP_Verify.kOpen" value="{0}: 아직 사용자가 확인하지 않은 값이 있습니다. 시뮬레이션은 이 값들이 정확한 만큼만 정확합니다." edited="false" />

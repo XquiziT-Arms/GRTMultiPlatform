@@ -126,6 +126,23 @@ public partial class PropertyGrid : UserControl
         if ((e.Source as StyledElement)?.DataContext is SearchRow { HasAddToDb: false }) e.Handled = true;
     }
 
+    /// <summary>Right-click on the name of a field the user can rename (round count, tuner setting): Rename.. and
+    /// Reset to default, as the 🔍 rows' Add to database menu.</summary>
+    void OnLabelContextRequested(object? sender, ContextRequestedEventArgs e)
+    {
+        if (sender is not Control label || label.DataContext is not FieldViewModel { Rename: { } rename } field) return;
+        e.Handled = true;
+        var menu = new ContextMenu
+        {
+            ItemsSource = new[]
+            {
+                new MenuItem { Header = Strings.Get("Look_Rename"), Command = rename },
+                new MenuItem { Header = Strings.Get("Cmd_ResetToDefault"), Command = field.ResetNameCommand },
+            },
+        };
+        menu.Open(label);
+    }
+
     /// <summary>The ruler: a value still being typed is committed first (focus leaves the box, as Enter does), then
     /// the unit changes.</summary>
     void OnRulerClick(object? sender, RoutedEventArgs e)

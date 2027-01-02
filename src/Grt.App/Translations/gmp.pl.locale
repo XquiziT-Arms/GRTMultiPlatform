@@ -2044,6 +2044,15 @@
  <constant name="GMP_UserDb.kGone" value="Ten wpis został zmieniony lub usunięty poza GRTMultiPlatform (Gordon's Reloading Tool mógł zapisać bazę danych użytkownika). Zapisać Twoją wersję jako nowy wpis?" edited="false" />
  <constant name="GMP_UserDb.kGordonsSideFile" value="„{0}” należy do strony Gordona w bazie danych, a nie jest plikiem użytkownika, więc nic nie zaimportowano. Import przejmuje Twoje własne kalibry, pociski, prochy i broń: pliki użytkownika lub pliki wyeksportowane." edited="false" />
  <constant name="GMP_UserDb.kImported" value="Dodano: {0}, pominięto: {1}, zmieniono nazwę: {2}." edited="false" />
+ <constant name="GMP_UserField.kFormula" value="Wzór" edited="false" />
+ <constant name="GMP_UserField.kHint" value="Pusta nazwa oznacza nazwę domyślną. Wynik jest pokazywany w jednostce wybranej długości i pomijany, dopóki któraś z wartości nie jest liczbą. Nazwy i wzory obowiązują dla każdego ładunku; wartości zostają w każdym ładunku." edited="false" />
+ <constant name="GMP_UserField.kInfo" value="Kliknij nazwę prawym przyciskiem, aby zmienić nazwę tego pola lub pokazać w Wynikach obliczony z niego wynik." edited="false" />
+ <constant name="GMP_UserField.kLength" value="Długość" edited="false" />
+ <constant name="GMP_UserField.kName" value="Nazwa" edited="false" />
+ <constant name="GMP_UserField.kResultName" value="Nazwa wyniku" edited="false" />
+ <constant name="GMP_UserField.kShowResult" value="Pokaż wynik w Wynikach" edited="false" />
+ <constant name="GMP_UserField.kSign" value="Plus lub minus" edited="false" />
+ <constant name="GMP_UserField.kTitle" value="Zmień nazwę pola" edited="false" />
  <constant name="GMP_Verify.kHow" value="Zmierz każdą wartość na własnej broni i własnych komponentach, wpisz ją, jeśli się różni, a następnie kliknij ✓ obok niej. Zielony oznacza zweryfikowane. ✕ to cofa." edited="false" />
  <constant name="GMP_Verify.kNew" value="Wybrany kaliber, pocisk i proch mają wartości domyślne z bazy danych. To wartości typowe, a nie wartości własnych komponentów, i trzeba je zweryfikować, aby uzyskać dokładną symulację." edited="false" />
  <constant name="GMP_Verify.kOpen" value="{0}: niektóre wartości nie zostały jeszcze zweryfikowane przez użytkownika. Symulacja jest tylko tak dokładna jak te wartości." edited="false" />

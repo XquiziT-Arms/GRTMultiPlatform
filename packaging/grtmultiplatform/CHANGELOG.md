@@ -2,6 +2,10 @@
 
 Newest first.
 
+## 1.1.86 (2027-01-02)
+
+- Added: the Barrel round count and Tuner setting fields can be renamed (right-click the name), and each can show a result in the Results text computed from another Cartridge length, e.g. a touch CBTO minus CBTO (Charlie's design, requested by beaware3136).
+
 ## 1.1.85 (2027-01-02)
 
 - Changed: **Help ▸ Internal ballistics models**: "reloader" is now "hand-loader" in the model check (BNP1's wording).

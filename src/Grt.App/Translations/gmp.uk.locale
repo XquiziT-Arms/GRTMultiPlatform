@@ -2044,6 +2044,15 @@
  <constant name="GMP_UserDb.kGone" value="Цей запис було змінено або видалено поза GRTMultiPlatform (можливо, Gordon's Reloading Tool зберіг користувацьку базу даних). Зберегти вашу версію як новий запис?" edited="false" />
  <constant name="GMP_UserDb.kGordonsSideFile" value="«{0}» належить до боку Gordon у базі даних, а не до файлів користувача, тому нічого не імпортовано. Імпорт бере ваші власні калібри, кулі, порохи та зброю: файли користувача або експортовані файли." edited="false" />
  <constant name="GMP_UserDb.kImported" value="Додано: {0}, пропущено: {1}, перейменовано: {2}." edited="false" />
+ <constant name="GMP_UserField.kFormula" value="Формула" edited="false" />
+ <constant name="GMP_UserField.kHint" value="Порожня назва означає назву за замовчуванням. Результат показується в одиницях вибраної довжини й не виводиться, доки одне зі значень не є числом. Назви й формули зберігаються для всіх споряджень; значення лишаються в кожному спорядженні." edited="false" />
+ <constant name="GMP_UserField.kInfo" value="Клацніть назву правою кнопкою, щоб перейменувати поле або показати в Результатах обчислений з нього результат." edited="false" />
+ <constant name="GMP_UserField.kLength" value="Довжина" edited="false" />
+ <constant name="GMP_UserField.kName" value="Назва" edited="false" />
+ <constant name="GMP_UserField.kResultName" value="Назва результату" edited="false" />
+ <constant name="GMP_UserField.kShowResult" value="Показувати результат у Результатах" edited="false" />
+ <constant name="GMP_UserField.kSign" value="Плюс або мінус" edited="false" />
+ <constant name="GMP_UserField.kTitle" value="Перейменувати поле" edited="false" />
  <constant name="GMP_Verify.kHow" value="Виміряйте кожне значення зі своєю зброєю та компонентами, введіть його, якщо воно відрізняється, потім натисніть ✓ поруч. Зелений означає «перевірено». ✕ скасовує позначку." edited="false" />
  <constant name="GMP_Verify.kNew" value="Вибрані калібр, куля й порох мають типові значення з бази даних. Це не дані ваших власних компонентів, і для точного моделювання їх потрібно перевірити." edited="false" />
  <constant name="GMP_Verify.kOpen" value="{0}: деякі значення ще не перевірені користувачем. Моделювання точне лише настільки, наскільки точні ці значення." edited="false" />

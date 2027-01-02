@@ -331,7 +331,8 @@
             </DataTemplate></v:OnDemand>
                 <TextBlock Classes="label" Classes.folds="{Binding HasChildren}" Classes.child="{Binding IsChild}"
                            Classes.assist="{Binding HasAssist}" Classes.info="{Binding HasInfoWindow}" Text="{Binding Label}" VerticalAlignment="Center"
-                           TextTrimming="CharacterEllipsis" AutomationProperties.HelpText="{Binding ToneHelp}" />
+                           TextTrimming="CharacterEllipsis" AutomationProperties.HelpText="{Binding ToneHelp}"
+                           ContextRequested="OnLabelContextRequested" />
                 <TextBox Grid.Column="1" Grid.ColumnSpan="{Binding InputSpan}" IsVisible="{Binding IsTextBox}" Classes="cell"
                          Classes.edit="{Binding HasEdit}"
                          Text="{Binding Text, UpdateSourceTrigger=LostFocus}"

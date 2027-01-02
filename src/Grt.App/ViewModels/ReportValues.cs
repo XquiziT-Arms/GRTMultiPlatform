@@ -114,14 +114,15 @@ public sealed partial class ReportValues
             m.Groups["nl"].Value + "|  " + Strings.Get("Field_propellant_" + n) + "  |  ~~work." + n + "~~  " + m.Groups["pipes"].Value)), 1);
     }
 
-    /// <summary>Barrel round count, then tuner setting, under the CBTO row (and the BBTO row right under it): each when
-    /// entered and the page has no row of its own. A page without a CBTO row gets none (the pragmas still work).</summary>
+    /// <summary>Barrel round count, then tuner setting, under the CBTO row (and the BBTO row right under it), by the
+    /// user's own names: each when entered and the page has no row of its own. A page without a CBTO row gets none (the
+    /// pragmas still work).</summary>
     string BarrelRows(string page)
     {
         var names = new[] { ("roundcount", RoundCountLabel), ("tuner", TunerLabel) }
             .Where(n => Has(n.Item1) && !HasOwnRow(page, n.Item2, n.Item1)).Select(n => n.Item1).ToList();
         return names.Count == 0 ? page : CbtoRows().Replace(page, m => m.Value + string.Concat(names.Select(n =>
-            m.Groups["nl"].Value + "|  " + Strings.Get("Field_gun_" + n) + "  |  ~~work." + n + "~~  " + m.Groups["pipes"].Value)), 1);
+            m.Groups["nl"].Value + "|  " + UserFields.Label(n).Replace('|', '/').Replace("~~", "~") + "  |  ~~work." + n + "~~  " + m.Groups["pipes"].Value)), 1);
     }
 
     [GeneratedRegex(@"(?<=^|[\r\n])\|[ \t]+CBTO\b[^\r\n]*?(?<pipes>\|+)[ \t]*(?:(?:\r\n|\r|\n)\|[ \t]+BBTO\b[^\r\n]*)?(?=(?<nl>\r\n|\r|\n|$))", RegexOptions.IgnoreCase)]
