@@ -1,22 +1,17 @@
 #!/usr/bin/env bash
 # Copy the plugins built in their own repos into bundled-plugins/<rid> (git-ignored); package.sh picks them up.
 #   Miller Stability: macOS (Apple silicon, Intel) and Linux
-#   ShotMarker: macOS, Linux and Windows
-# Build them first, in each repo:
-#   Miller:  ./build-mac.sh  ./build-mac.sh x86_64  ./build-linux.sh   (→ dist/<rid>/<name>)
-#   ShotMarker:  tools/build-mac.sh osx-arm64; tools/build-mac.sh osx-x64; tools/build-mac.sh linux-x64;
-#                FRAMEWORK_DEPENDENT=1 tools/build-mac.sh win-x64
-#   (Windows ShotMarker needs the .NET 10 Runtime since 0.3.0; 0.1.x and 0.2.x needed .NET 8)
-# The other Windows plugins come from the Windows PC (fetch-plugins.sh); run that first, it replaces their folders.
+# Build it first, in its repo:  ./build-mac.sh  ./build-mac.sh x86_64  ./build-linux.sh   (→ dist/<rid>/<name>)
+# The Windows plugins come from the Windows PC (fetch-plugins.sh).
 # Usage: packaging/grtmultiplatform/fetch-local-plugins.sh
-#   MILLER=, SHOTMARKER=<repo> override ~/Projects/GRT-Miller-Stability and GRT-Shotmarker
+#   MILLER=<repo> overrides ~/Projects/GRT-Miller-Stability
 # GRT Seating Depth is no longer bundled (GMP sets seating depth from CBTO + BBTO); its old folders are removed.
 # GRT Chrono Importer neither (GMP has its imports and Chrono vs Sim); the same.
+# ShotMarker Import neither (1.1.87: GMP imports ShotMarker .csv/.tar exports itself); the same, Windows too.
 set -euo pipefail
 here="$(cd "$(dirname "$0")" && pwd -P)"
 root="$(cd "$here/../.." && pwd -P)"
 miller="${MILLER:-$HOME/Projects/GRT-Miller-Stability}"
-shotmarker="${SHOTMARKER:-$HOME/Projects/GRT-Shotmarker}"
 MAC_MIN=12.0   # LSMinimumSystemVersion in Info.plist: no Mach-O file may need a newer macOS
 newest_minos() {   # highest minimum macOS of any Mach-O file under $1
   find "$1" -type f -print0 | while IFS= read -r -d '' f; do
@@ -27,7 +22,6 @@ newest_minos() {   # highest minimum macOS of any Mach-O file under $1
 KIND_osx_arm64='Mach-O 64-bit executable arm64'
 KIND_osx_x64='Mach-O 64-bit executable x86_64'
 KIND_linux_x64='ELF 64-bit LSB (pie )?executable, x86-64'   # .NET builds are pie, PyInstaller ones not
-KIND_win_x64='PE32\+ executable'
 copy() {   # rid, plugin folder (dist/<rid>/<folder> in the repo), program, repo
   local rid="$1" name="$2" exe="$3" src="$4/dist/$1/$2" dest="$root/bundled-plugins/$1" kind
   kind="KIND_${rid//-/_}"; kind="${!kind}"
@@ -46,11 +40,8 @@ for rid in osx-arm64 osx-x64 linux-x64; do   # check_zip.py NATIVE_PLUGINS
   copy "$rid" MillerStabilityPy MillerStabilityPy "$miller"
   rm -rf "${root:?}/bundled-plugins/$rid/SeatingDepth" "${root:?}/bundled-plugins/$rid/GRTChronoImporter"
 done
-copy osx-arm64 ShotMarker GRT_ShotMarker "$shotmarker"
-copy osx-x64 ShotMarker GRT_ShotMarker "$shotmarker"
-copy linux-x64 ShotMarker GRT_ShotMarker "$shotmarker"
-copy win-x64 ShotMarker GRT_ShotMarker.exe "$shotmarker"
-# The other Windows builds come from the Windows PC (fetch-plugins.sh): say when one is an older version
+for rid in osx-arm64 osx-x64 linux-x64 win-x64; do rm -rf "${root:?}/bundled-plugins/$rid/ShotMarker"; done
+# The Windows builds come from the Windows PC (fetch-plugins.sh): say when one is an older version
 ver() { sed -n 's/^ *version *= *"\([^"]*\)".*/\1/p' "$1" 2>/dev/null | head -1; }
 for name in MillerStabilityPy; do
   mine=$(ver "$root/bundled-plugins/osx-arm64/$name/com.grt.plugin.xml") win=$(ver "$root/bundled-plugins/win-x64/$name/com.grt.plugin.xml")

@@ -1204,6 +1204,7 @@ public sealed partial class DocumentViewModel : ObservableObject, IChartSource, 
     [RelayCommand] Task AddGarminXeroTab() => AddImportTabAsync(ImportDevice.GarminXero);
     [RelayCommand] Task AddFxConnectTab() => AddImportTabAsync(ImportDevice.FxConnect);
     [RelayCommand] Task AddAthlonTab() => AddImportTabAsync(ImportDevice.Athlon);
+    [RelayCommand] Task AddShotMarkerTab() => AddImportTabAsync(ImportDevice.ShotMarker);
     [RelayCommand] Task AddGRTraceTab() => AddImportTabAsync(ImportDevice.GRTrace);
     [RelayCommand] Task AddPressureTraceTab() => AddImportTabAsync(ImportDevice.PressureTrace);
 
@@ -1213,7 +1214,7 @@ public sealed partial class DocumentViewModel : ObservableObject, IChartSource, 
     Task AddImportFromGallery(GalleryImport? pick) => pick == null ? Task.CompletedTask : AddImportTabAsync(pick.Device, pick.Item);
 
     /// <summary>The files of the load's gallery tabs a device's import reads, by extension (as its Browse… dialog's
-    /// filter): .csv for most, .csv/.xls/.xlsx for Garmin Xero, .xlsx for Athlon, .ptc and .grtrace for the traces.</summary>
+    /// filter): .csv for most, .csv/.xls/.xlsx for Garmin Xero, .xlsx for Athlon, .csv/.tar for ShotMarker, .ptc and .grtrace for the traces.</summary>
     public IReadOnlyList<GalleryItem> GalleryImportFiles(ImportDevice device) => GalleryImportFiles(device, GalleryFiles());
 
     // the load's gallery files that are not pictures, read once per menu
@@ -1228,6 +1229,7 @@ public sealed partial class DocumentViewModel : ObservableObject, IChartSource, 
         {
             ImportDevice.GarminXero => [".csv", ".xls", ".xlsx"],
             ImportDevice.Athlon => [".xlsx"],
+            ImportDevice.ShotMarker => [".csv", ".tar"],
             ImportDevice.PressureTrace => [".ptc"],
             ImportDevice.GRTrace => [".grtrace"],
             _ => [".csv"],
@@ -1241,6 +1243,14 @@ public sealed partial class DocumentViewModel : ObservableObject, IChartSource, 
     async Task AddImportTabAsync(ImportDevice device, GalleryItem? fromGallery = null)
     {
         if (Document.Locked) return;
+        if (device == ImportDevice.ShotMarker)
+        {
+            var (added, smProblems) = await ShotMarkerTabs.ImportAsync(_dialogs, Document, fromGallery);
+            if (_disposed) return;
+            if (added.Count > 0) Show(added[0]);
+            if (smProblems.Count > 0) await _dialogs.ShowErrorAsync(string.Join("\n", smProblems));
+            return;
+        }
         if (await MeasurementTabViewModel.ReadImportAsync(_dialogs, Document, device, fromGallery) is not var (charges, problems)) return;
         if (_disposed || !AddTab(MeasurementEdit.AppendCharges(MeasurementEdit.NewTab(), charges))) return;
         if (problems.Count > 0) await _dialogs.ShowErrorAsync(string.Join("\n", problems));
@@ -1336,7 +1346,8 @@ public sealed partial class DocumentViewModel : ObservableObject, IChartSource, 
             // ours, after GRT's own devices: the Import menu's wording
             Import("Import_GarminXero", ImportDevice.GarminXero, AddGarminXeroTabCommand),
             Import("Import_FxConnect", ImportDevice.FxConnect, AddFxConnectTabCommand),
-            Import("Import_Athlon", ImportDevice.Athlon, AddAthlonTabCommand), null,
+            Import("Import_Athlon", ImportDevice.Athlon, AddAthlonTabCommand),
+            Import("Import_ShotMarker", ImportDevice.ShotMarker, AddShotMarkerTabCommand), null,
             Import("Tab_AddGRTrace", ImportDevice.GRTrace, AddGRTraceTabCommand),
             Import("Tab_AddPressureTrace", ImportDevice.PressureTrace, AddPressureTraceTabCommand),
         ];

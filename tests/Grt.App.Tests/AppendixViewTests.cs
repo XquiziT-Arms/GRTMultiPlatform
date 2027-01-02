@@ -514,7 +514,7 @@ public sealed class AppendixViewTests : IDisposable
             Assert.Equal("Import", AltText.Plain(import.Header));
             Assert.True(import.IsEnabled);
             var devices = import.Items.OfType<MenuItem>().ToList();
-            Assert.Equal(11, devices.Count);   // ten devices and a separator
+            Assert.Equal(12, devices.Count);   // eleven devices and a separator
             Assert.Equal(Strings.Get("Tab_AddCaldwell"), devices[0].Header);
             Assert.Equal(["Browse…", "Open a file from the gallery"], devices[0].Items.OfType<MenuItem>().Select(i => (string)i.Header!));
             Assert.Equal("Chrono vs. simulation…", AltText.Plain(items.Last().Header));
@@ -1112,10 +1112,10 @@ public sealed class AppendixViewTests : IDisposable
         Assert.Equal(2, ResultTabs.SelectedIndex);
         var menu = Plus.ContextMenu!;
         Assert.True(menu.IsOpen);
-        Assert.Equal(15, menu.Items.OfType<MenuItem>().Count());
+        Assert.Equal(16, menu.Items.OfType<MenuItem>().Count());
         Assert.Equal(3, menu.Items.OfType<Separator>().Count());
         var enabled = menu.Items.OfType<MenuItem>().Where(i => i.IsEnabled).ToList();
-        Assert.Equal(15, enabled.Count);   // every item
+        Assert.Equal(16, enabled.Count);   // every item
         menu.Close();
         enabled[4].Command!.Execute(null);   // Add measurement results (universal)
         Pump();

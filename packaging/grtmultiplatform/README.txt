@@ -104,8 +104,9 @@ Options (command line)
                      so the prompt waits for the result
 
 Plugins
-  See plugins/README.txt. Every zip comes with two plugins, Miller Stability and
-  ShotMarker Import. To add another plugin of Gordon's Reloading Tool, copy its folder into plugins/
+  See plugins/README.txt. Every zip comes with one plugin, Miller Stability.
+  ShotMarker exports (.csv, .tar) are imported by GMP itself: + tab or a Measurements tab's
+  import menu. To add another plugin of Gordon's Reloading Tool, copy its folder into plugins/
   (Windows plugins only run on Windows). Plugins started from the toolbar connect to the
   program that started them. A plugin started on its own connects to port 32035, which Gordon's
   Reloading Tool also uses: if it is running too, it reaches whichever program started first.

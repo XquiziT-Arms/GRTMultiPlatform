@@ -87,7 +87,7 @@ WIN_EXES = {'GRTChronoImporter': 'GRTChronoImporter.exe', 'MillerStabilityPy': '
 
 
 # Plugins with their own macOS / Linux builds (folder → program)
-LINUX_PLUGINS = {'MillerStabilityPy': 'MillerStabilityPy', 'ShotMarker': 'GRT_ShotMarker'}
+LINUX_PLUGINS = {'MillerStabilityPy': 'MillerStabilityPy'}
 MAC_PLUGINS = dict(LINUX_PLUGINS)
 
 
@@ -157,11 +157,6 @@ class CheckZip(unittest.TestCase):
                     self.assertEqual(['missing GRTMultiPlatform/plugins/%s/com.grt.plugin.xml' % name],
                                      self.errors(e, rid))
 
-    def test_linux_zip_without_shotmarker_is_reported(self):   # ShotMarker connects through --ipcfile since 0.2.0
-        e = linux()
-        del e['GRTMultiPlatform/plugins/ShotMarker/com.grt.plugin.xml']
-        self.assertIn('missing GRTMultiPlatform/plugins/ShotMarker/com.grt.plugin.xml', self.errors(e, 'linux-x64'))
-
     def test_intel_mac_zip_without_miller_is_reported(self):   # Miller's Intel build (build-mac.sh x86_64)
         e = mac()
         del e['GRTMultiPlatform/plugins/MillerStabilityPy/MillerStabilityPy']
@@ -181,13 +176,13 @@ class CheckZip(unittest.TestCase):
 
     def test_windows_zip_without_a_bundled_plugin_is_reported(self):
         e = windows()
-        del e['GRTMultiPlatform/plugins/ShotMarker/com.grt.plugin.xml']
-        self.assertEqual(['missing GRTMultiPlatform/plugins/ShotMarker/com.grt.plugin.xml'], self.errors(e, 'win-x64'))
+        del e['GRTMultiPlatform/plugins/MillerStabilityPy/com.grt.plugin.xml']
+        self.assertEqual(['missing GRTMultiPlatform/plugins/MillerStabilityPy/com.grt.plugin.xml'], self.errors(e, 'win-x64'))
 
     def test_windows_plugin_without_its_program_is_reported(self):   # a half-copied plugin folder
         e = windows()
-        del e['GRTMultiPlatform/plugins/ShotMarker/GRT_ShotMarker.exe']
-        self.assertEqual(['missing GRTMultiPlatform/plugins/ShotMarker/GRT_ShotMarker.exe'], self.errors(e, 'win-x64'))
+        del e['GRTMultiPlatform/plugins/MillerStabilityPy/MillerStabilityPy.exe']
+        self.assertEqual(['missing GRTMultiPlatform/plugins/MillerStabilityPy/MillerStabilityPy.exe'], self.errors(e, 'win-x64'))
 
     def test_extra_plugin_needs_the_program_its_manifest_names(self):   # misspelt launch key
         e = linux(**{'GRTMultiPlatform/plugins/Extra/com.grt.plugin.xml': (manifest(launch_linux='extra'), PLAIN),
@@ -198,7 +193,8 @@ class CheckZip(unittest.TestCase):
         # SeatingDepth: GMP sets seating depth from CBTO + BBTO itself.
         # GRTChronoImporter: GMP has its imports and Chrono vs Sim itself.
         # ReloadingToolkit: held out until its bugs are fixed.
-        for name in ('SeatingDepth', 'GRTChronoImporter', 'ReloadingToolkit'):
+        # ShotMarker: GMP imports ShotMarker exports itself (1.1.87).
+        for name in ('SeatingDepth', 'GRTChronoImporter', 'ReloadingToolkit', 'ShotMarker'):
             old = {'GRTMultiPlatform/plugins/%s/com.grt.plugin.xml' % name: (
                        manifest(launch_windows=name + '.exe', launch_linux=name), PLAIN),
                    'GRTMultiPlatform/plugins/%s/%s' % (name, name): (b'x', EXEC),
@@ -233,8 +229,8 @@ class CheckZip(unittest.TestCase):
 
     def test_plugin_editor_backups_are_reported(self):   # GRT's plugin folders carry *.cfg~ leftovers
         e = windows()
-        e['GRTMultiPlatform/plugins/ShotMarker/x.cfg~'] = (b'x', PLAIN)
-        self.assertEqual(['forbidden file: GRTMultiPlatform/plugins/ShotMarker/x.cfg~'], self.errors(e, 'win-x64'))
+        e['GRTMultiPlatform/plugins/MillerStabilityPy/x.cfg~'] = (b'x', PLAIN)
+        self.assertEqual(['forbidden file: GRTMultiPlatform/plugins/MillerStabilityPy/x.cfg~'], self.errors(e, 'win-x64'))
 
     def test_missing_exec_bit_is_reported(self):
         e = linux()
@@ -351,8 +347,8 @@ class Readme(unittest.TestCase):
         here = os.path.dirname(os.path.abspath(__file__))
         with open(os.path.join(here, 'README.txt'), encoding='utf-8') as f:
             text = ' '.join(f.read().split())
-        m = (re.search(r'The Windows zip comes with (\w+) plugins, the macOS and Linux zips with (\w+)\.', text)
-             or re.search(r'Every zip comes with (\w+)() plugins', text))   # the same count everywhere
+        m = (re.search(r'The Windows zip comes with (\w+) plugins?, the macOS and Linux zips with (\w+)\.', text)
+             or re.search(r'Every zip comes with (\w+)() plugins?\b', text))   # the same count everywhere
         self.assertIsNotNone(m, 'plugin count sentence not found in README.txt')
         self.assertEqual(len(check_zip.WIN_PLUGINS), self.WORDS[m.group(1)])
         for rid, names in check_zip.NATIVE_PLUGINS.items():

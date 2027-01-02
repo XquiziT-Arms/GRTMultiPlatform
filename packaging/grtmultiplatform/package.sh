@@ -61,7 +61,7 @@ for rid in "${rids[@]}"; do
   cp "$here/plugins-README.txt" "$app/plugins/README.txt"
   cp "$here/plugins-LICENSES.txt" "$app/plugins/LICENSES.txt"   # the plugins' MIT notices and their bundled libraries'
   if [ -d "$root/bundled-plugins/$rid" ]; then cp -R "$root/bundled-plugins/$rid/." "$app/plugins/"   # fetch-plugins.sh
-  elif [ "$rid" = win-x64 ]; then echo "missing bundled-plugins/win-x64: run packaging/grtmultiplatform/fetch-plugins.sh, then fetch-local-plugins.sh" >&2; exit 1
+  elif [ "$rid" = win-x64 ]; then echo "missing bundled-plugins/win-x64: run packaging/grtmultiplatform/fetch-plugins.sh" >&2; exit 1
   else echo "missing bundled-plugins/$rid: run packaging/grtmultiplatform/fetch-local-plugins.sh" >&2; exit 1; fi
   zip_path="$out/GRTMultiPlatform-$ver-build$build-$rid.zip"
   rm -f "$zip_path"

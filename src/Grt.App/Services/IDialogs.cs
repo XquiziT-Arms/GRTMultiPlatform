@@ -7,7 +7,7 @@ namespace Grt.App.Services;
 
 /// <summary>What an import file dialog offers: *.csv; *.csv, *.xls and *.xlsx; PressureTrace II *.ptc; GRTrace *.grtrace;
 /// either trace file (the results diagram overlay).</summary>
-public enum ImportFileKind { Csv, Excel, PressureTrace, GRTrace, Trace, Load }
+public enum ImportFileKind { Csv, Excel, PressureTrace, GRTrace, Trace, Load, ShotMarker }
 
 public enum SaveChoice { Save, Discard, Cancel }
 
@@ -128,6 +128,9 @@ public interface IDialogs
 
     /// <summary>Projectile Database ▸ Import… of a QuickLOAD bullet list: the tick list; true when Import was pressed.</summary>
     Task<bool> ShowImportBulletListAsync(ImportBulletListViewModel vm);
+
+    /// <summary>Import ▸ ShotMarker: the strings of the export, each with a tick; true when Import was pressed.</summary>
+    Task<bool> ShowShotMarkerImportAsync(ShotMarkerImportViewModel vm);
 
     /// <summary>Extras ▸ Unit converter: modeless and single (a second call brings the open window back).</summary>
     void ShowUnitConverter(UnitConverterViewModel vm);

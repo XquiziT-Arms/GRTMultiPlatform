@@ -1085,6 +1085,7 @@
  <constant name="GMP_FileType.kQuickLoadLoad" value="Спорядження QuickLOAD" edited="false" />
  <constant name="GMP_FileType.kSearchConfig" value="Конфігурація пошуку пороху" edited="false" />
  <constant name="GMP_FileType.kShotGroup" value="Файл групи влучань GRTMultiPlatform" edited="false" />
+ <constant name="GMP_FileType.kShotMarker" value="Експорт ShotMarker" edited="false" />
  <constant name="GMP_FileType.kText" value="Звичайний текст" edited="false" />
  <constant name="GMP_FileType.kTrace" value="Файл GRTrace/PressureTrace II" edited="false" />
  <constant name="GMP_FileType.kUserDb" value="Користувацька база даних Gordon's Reloading Tool" edited="false" />
@@ -1204,6 +1205,7 @@
  <constant name="GMP_Import.kNothingFound" value="У {0} вимірювань не знайдено" edited="false" />
  <constant name="GMP_Import.kPressureTrace" value="Імпорт вимірювань PressureTrace II" edited="false" />
  <constant name="GMP_Import.kProChrono" value="Імпортувати показання ProChrono…" edited="false" />
+ <constant name="GMP_Import.kShotMarker" value="Додати серії ShotMarker (*.csv, *.tar)…" edited="false" />
  <constant name="GMP_Import.kUnitsQuestion" value="Які одиниці використовують дані?" edited="false" />
  <constant name="GMP_Import.kUnitsTitle" value="Які одиниці?" edited="false" />
  <constant name="GMP_Import.kUnknownUnit" value="{0}: одиницю швидкості &quot;{1}&quot; неможливо прочитати; можливі лише FPS, MPS та M/S" edited="false" />
@@ -1849,6 +1851,26 @@
  <constant name="GMP_SgTab.kSavePicture" value="Зберегти зображення групи як…" edited="false" />
  <constant name="GMP_SgTab.kSaveView" value="поточний вигляд &amp; масштаб (обрізано) ({0} × {1} пікс.)" edited="false" />
  <constant name="GMP_SgTab.kSaveZoom" value="поточний масштаб ({0}%25)" edited="false" />
+ <constant name="GMP_ShotMarker.kDate" value="Дата" edited="false" />
+ <constant name="GMP_ShotMarker.kDescr" value="Кожна позначена серія стане вкладкою «Вимірювання» зі швидкостями та вкладкою «Група пострілів» з мішенню, влучаннями, їхніми очками та статистикою ShotMarker. Пристрілювальні постріли не враховуються; постріли, виключені в ShotMarker, стануть відривами." edited="false" />
+ <constant name="GMP_ShotMarker.kDistance" value="Дистанція" edited="false" />
+ <constant name="GMP_ShotMarker.kFace" value="Мішень" edited="false" />
+ <constant name="GMP_ShotMarker.kFiringPoint" value="Я стріляв з позиції:" edited="false" />
+ <constant name="GMP_ShotMarker.kFiringPointDescr" value="Цю мішенну раму використовували кілька стрільців. Позначаються серії вибраної вогневої позиції." edited="false" />
+ <constant name="GMP_ShotMarker.kNoStrings" value="У {0} не знайдено серій ShotMarker" edited="false" />
+ <constant name="GMP_ShotMarker.kNothingToAdd" value="{0}: немає пострілів із положенням чи швидкістю, нічого не додано" edited="false" />
+ <constant name="GMP_ShotMarker.kPoint" value="Вогнева позиція" edited="false" />
+ <constant name="GMP_ShotMarker.kPointA" value="Один" edited="false" />
+ <constant name="GMP_ShotMarker.kPointB" value="Два" edited="false" />
+ <constant name="GMP_ShotMarker.kPointC" value="Три" edited="false" />
+ <constant name="GMP_ShotMarker.kPointD" value="Чотири" edited="false" />
+ <constant name="GMP_ShotMarker.kPointL" value="Ліва" edited="false" />
+ <constant name="GMP_ShotMarker.kPointM" value="Середня" edited="false" />
+ <constant name="GMP_ShotMarker.kPointR" value="Права" edited="false" />
+ <constant name="GMP_ShotMarker.kShots" value="Постріли" edited="false" />
+ <constant name="GMP_ShotMarker.kShotsSighters" value="{0} + {1} пристрілювальних" edited="false" />
+ <constant name="GMP_ShotMarker.kString" value="Серія" edited="false" />
+ <constant name="GMP_ShotMarker.kTitle" value="Імпорт ShotMarker" edited="false" />
  <constant name="GMP_Synth.kAdd" value="Додати до розвитку пострілу" edited="false" />
  <constant name="GMP_Synth.kBlt" value="Час польоту кулі до нарізів (BLT)" edited="false" />
  <constant name="GMP_Synth.kBltInvalid" value="BLT недійсний: початковий тиск вищий за 10%25 Pmax" edited="false" />

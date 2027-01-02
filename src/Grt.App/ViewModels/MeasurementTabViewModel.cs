@@ -1152,7 +1152,8 @@ public sealed partial class MeasurementTabViewModel : AppendixTabViewModel
         ("Tab_AddCaldwell", ImportDevice.Caldwell), ("Tab_AddLabradarFile", ImportDevice.LabradarFile),
         ("Tab_AddLabradarFolder", ImportDevice.LabradarFolder), ("Tab_AddMagnetoSpeed", ImportDevice.MagnetoSpeed),
         ("Tab_AddProChrono", ImportDevice.ProChrono), ("Import_GarminXero", ImportDevice.GarminXero),
-        ("Import_FxConnect", ImportDevice.FxConnect), ("Import_Athlon", ImportDevice.Athlon), null,
+        ("Import_FxConnect", ImportDevice.FxConnect), ("Import_Athlon", ImportDevice.Athlon),
+        ("Import_ShotMarker", ImportDevice.ShotMarker), null,
         ("Tab_AddGRTrace", ImportDevice.GRTrace), ("Tab_AddPressureTrace", ImportDevice.PressureTrace),
     ];
 
@@ -1204,6 +1205,13 @@ public sealed partial class MeasurementTabViewModel : AppendixTabViewModel
     internal async Task ImportAsync(ImportDevice device, GalleryItem? fromGallery = null)
     {
         if (!CanEdit) return;
+        if (device == ImportDevice.ShotMarker)
+        {
+            // each string a Measurement tab and a Shot group tab of its own, as the "+" menu adds them
+            var (_, smProblems) = await Services.ShotMarkerTabs.ImportAsync(_dialogs, _doc, fromGallery);
+            if (smProblems.Count > 0) await _dialogs.ShowErrorAsync(string.Join("\n", smProblems));
+            return;
+        }
         if (await ReadImportAsync(_dialogs, _doc, device, fromGallery) is not var (charges, problems)) return;
         // the load may have been locked, or the tab closed, while a dialog was open
         if (!CanEdit) return;

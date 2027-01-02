@@ -513,7 +513,8 @@ public class MeasurementTabEditingTests
         // the "+" tab menu's wording and order
         Assert.Equal(["Import Caldwell readings (*.csv)…", "Import Labradar file (*.csv)…", "Import Labradar folder (with radar tracking data)…",
                 "Import MagnetoSpeed readings (*.csv)…", "Import ProChrono readings…", "Add Garmin Xero measurements (*.csv, *.xls, *.xlsx)…",
-                "Add FX Chronograph measurements (*.csv)…", "Add Athlon Rangecraft measurements (*.xlsx)…", "-", "Add GRTrace measurements",
+                "Add FX Chronograph measurements (*.csv)…", "Add Athlon Rangecraft measurements (*.xlsx)…", "Add ShotMarker strings (*.csv, *.tar)…",
+                "-", "Add GRTrace measurements",
                 "Import PressureTrace II readings"],
             import.Children!.Select(i => AltText.Plain(i.Header)));
         var caldwell = import.Children![0];

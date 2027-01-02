@@ -1085,6 +1085,7 @@
  <constant name="GMP_FileType.kQuickLoadLoad" value="QuickLOAD 装药" edited="false" />
  <constant name="GMP_FileType.kSearchConfig" value="火药搜索配置" edited="false" />
  <constant name="GMP_FileType.kShotGroup" value="GRTMultiPlatform 弹着群文件" edited="false" />
+ <constant name="GMP_FileType.kShotMarker" value="ShotMarker 导出文件" edited="false" />
  <constant name="GMP_FileType.kText" value="纯文本" edited="false" />
  <constant name="GMP_FileType.kTrace" value="GRTrace/PressureTrace II 文件" edited="false" />
  <constant name="GMP_FileType.kUserDb" value="Gordon's Reloading Tool 用户数据库" edited="false" />
@@ -1204,6 +1205,7 @@
  <constant name="GMP_Import.kNothingFound" value="在 {0} 中未找到测量数据" edited="false" />
  <constant name="GMP_Import.kPressureTrace" value="导入 PressureTrace II 测量数据" edited="false" />
  <constant name="GMP_Import.kProChrono" value="导入 ProChrono 测量数据…" edited="false" />
+ <constant name="GMP_Import.kShotMarker" value="添加 ShotMarker 射击组 (*.csv, *.tar)…" edited="false" />
  <constant name="GMP_Import.kUnitsQuestion" value="数据使用哪种单位？" edited="false" />
  <constant name="GMP_Import.kUnitsTitle" value="哪种单位？" edited="false" />
  <constant name="GMP_Import.kUnknownUnit" value="{0}: 无法读取速度单位“{1}”; 仅支持 FPS、MPS 和 M/S" edited="false" />
@@ -1849,6 +1851,26 @@
  <constant name="GMP_SgTab.kSavePicture" value="将弹着群图像另存为…" edited="false" />
  <constant name="GMP_SgTab.kSaveView" value="当前视图 &amp; 缩放（裁剪）({0} × {1} px)" edited="false" />
  <constant name="GMP_SgTab.kSaveZoom" value="当前缩放 ({0}%25)" edited="false" />
+ <constant name="GMP_ShotMarker.kDate" value="日期" edited="false" />
+ <constant name="GMP_ShotMarker.kDescr" value="勾选的每个射击组都会生成一个包含初速数据的测量标签页，以及一个包含靶纸、弹着点、各发得分和 ShotMarker 统计数据的弹着群标签页。试射弹不计入; ShotMarker 排除的弹计为飞弹。" edited="false" />
+ <constant name="GMP_ShotMarker.kDistance" value="距离" edited="false" />
+ <constant name="GMP_ShotMarker.kFace" value="靶纸" edited="false" />
+ <constant name="GMP_ShotMarker.kFiringPoint" value="我的射击位置:" edited="false" />
+ <constant name="GMP_ShotMarker.kFiringPointDescr" value="多名射手共用了此靶架。将勾选所选射击位的射击组。" edited="false" />
+ <constant name="GMP_ShotMarker.kNoStrings" value="在 {0} 中未找到 ShotMarker 射击组" edited="false" />
+ <constant name="GMP_ShotMarker.kNothingToAdd" value="{0}: 没有带位置或速度数据的弹，未添加任何内容" edited="false" />
+ <constant name="GMP_ShotMarker.kPoint" value="射击位" edited="false" />
+ <constant name="GMP_ShotMarker.kPointA" value="一号" edited="false" />
+ <constant name="GMP_ShotMarker.kPointB" value="二号" edited="false" />
+ <constant name="GMP_ShotMarker.kPointC" value="三号" edited="false" />
+ <constant name="GMP_ShotMarker.kPointD" value="四号" edited="false" />
+ <constant name="GMP_ShotMarker.kPointL" value="左" edited="false" />
+ <constant name="GMP_ShotMarker.kPointM" value="中" edited="false" />
+ <constant name="GMP_ShotMarker.kPointR" value="右" edited="false" />
+ <constant name="GMP_ShotMarker.kShots" value="射击" edited="false" />
+ <constant name="GMP_ShotMarker.kShotsSighters" value="{0} + {1} 发试射" edited="false" />
+ <constant name="GMP_ShotMarker.kString" value="射击组" edited="false" />
+ <constant name="GMP_ShotMarker.kTitle" value="ShotMarker 导入" edited="false" />
  <constant name="GMP_Synth.kAdd" value="添加到射击进展" edited="false" />
  <constant name="GMP_Synth.kBlt" value="弹头在膛时间 (BLT)" edited="false" />
  <constant name="GMP_Synth.kBltInvalid" value="BLT 无效: 初始压力高于 10%25 Pmax" edited="false" />

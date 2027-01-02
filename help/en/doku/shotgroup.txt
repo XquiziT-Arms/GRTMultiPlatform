@@ -14,6 +14,8 @@ Use a sharp, flat photo or scan of the target. A higher resolution lets the tool
   * **File ▸ Load Picture**,
   * **Edit ▸ Paste picture** (from the clipboard).
 
+A ShotMarker export brings its own picture: the **+** tab's **Add ShotMarker strings (*.csv, *.tar)…** draws each string's target with the impacts already placed and the scale set (see [[en:doku:resulttabs|Result tabs]]).
+
 The picture can be rotated left or right and fitted to the window from the Edit menu. The mouse wheel zooms. With the hand cursor you can move the picture. "Darken image" lowers the brightness, which can help to see light marks.
 
 ===== Setting up =====

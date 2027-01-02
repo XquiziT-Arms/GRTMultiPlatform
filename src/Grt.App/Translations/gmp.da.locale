@@ -1085,6 +1085,7 @@
  <constant name="GMP_FileType.kQuickLoadLoad" value="QuickLOAD-ladning" edited="false" />
  <constant name="GMP_FileType.kSearchConfig" value="Konfiguration af krudtsøgning" edited="false" />
  <constant name="GMP_FileType.kShotGroup" value="GRTMultiPlatform-skudgruppefil" edited="false" />
+ <constant name="GMP_FileType.kShotMarker" value="ShotMarker-eksport" edited="false" />
  <constant name="GMP_FileType.kText" value="Almindelig tekst" edited="false" />
  <constant name="GMP_FileType.kTrace" value="GRTrace-/PressureTrace II-fil" edited="false" />
  <constant name="GMP_FileType.kUserDb" value="Gordon's Reloading Tool-brugerdatabase" edited="false" />
@@ -1204,6 +1205,7 @@
  <constant name="GMP_Import.kNothingFound" value="Ingen målinger fundet i {0}" edited="false" />
  <constant name="GMP_Import.kPressureTrace" value="Importér PressureTrace II-målinger" edited="false" />
  <constant name="GMP_Import.kProChrono" value="Importér ProChrono-målinger…" edited="false" />
+ <constant name="GMP_Import.kShotMarker" value="Tilføj ShotMarker-serier (*.csv, *.tar)…" edited="false" />
  <constant name="GMP_Import.kUnitsQuestion" value="Hvilke enheder bruger dataene?" edited="false" />
  <constant name="GMP_Import.kUnitsTitle" value="Hvilke enheder?" edited="false" />
  <constant name="GMP_Import.kUnknownUnit" value="{0}: hastighedsenheden &quot;{1}&quot; kan ikke læses; kun FPS, MPS og M/S kan læses" edited="false" />
@@ -1849,6 +1851,26 @@
  <constant name="GMP_SgTab.kSavePicture" value="Gem gruppebilledet som…" edited="false" />
  <constant name="GMP_SgTab.kSaveView" value="aktuel visning &amp; zoom (beskåret) ({0} × {1} px)" edited="false" />
  <constant name="GMP_SgTab.kSaveZoom" value="aktuel zoom ({0}%25)" edited="false" />
+ <constant name="GMP_ShotMarker.kDate" value="Dato" edited="false" />
+ <constant name="GMP_ShotMarker.kDescr" value="Hver serie, du markerer, bliver til en Måling-fane med hastighederne og en Skudgruppe-fane med skiven, træfferne, deres point og ShotMarkers statistik. Prøveskud udelades; skud, som ShotMarker har udelukket, bliver til flyers." edited="false" />
+ <constant name="GMP_ShotMarker.kDistance" value="Afstand" edited="false" />
+ <constant name="GMP_ShotMarker.kFace" value="Skive" edited="false" />
+ <constant name="GMP_ShotMarker.kFiringPoint" value="Jeg skød fra:" edited="false" />
+ <constant name="GMP_ShotMarker.kFiringPointDescr" value="Flere skytter delte denne skiveramme. Serierne fra den standplads, du vælger, markeres." edited="false" />
+ <constant name="GMP_ShotMarker.kNoStrings" value="Ingen ShotMarker-serier fundet i {0}" edited="false" />
+ <constant name="GMP_ShotMarker.kNothingToAdd" value="{0}: intet skud med en position eller en hastighed, intet tilføjet" edited="false" />
+ <constant name="GMP_ShotMarker.kPoint" value="Standplads" edited="false" />
+ <constant name="GMP_ShotMarker.kPointA" value="Et" edited="false" />
+ <constant name="GMP_ShotMarker.kPointB" value="To" edited="false" />
+ <constant name="GMP_ShotMarker.kPointC" value="Tre" edited="false" />
+ <constant name="GMP_ShotMarker.kPointD" value="Fire" edited="false" />
+ <constant name="GMP_ShotMarker.kPointL" value="Venstre" edited="false" />
+ <constant name="GMP_ShotMarker.kPointM" value="Midten" edited="false" />
+ <constant name="GMP_ShotMarker.kPointR" value="Højre" edited="false" />
+ <constant name="GMP_ShotMarker.kShots" value="Skud" edited="false" />
+ <constant name="GMP_ShotMarker.kShotsSighters" value="{0} + {1} prøveskud" edited="false" />
+ <constant name="GMP_ShotMarker.kString" value="Serie" edited="false" />
+ <constant name="GMP_ShotMarker.kTitle" value="ShotMarker-import" edited="false" />
  <constant name="GMP_Synth.kAdd" value="Føj til skududvikling" edited="false" />
  <constant name="GMP_Synth.kBlt" value="Kugleledetid (BLT)" edited="false" />
  <constant name="GMP_Synth.kBltInvalid" value="BLT er ikke gyldig: starttrykket er over 10%25 Pmax" edited="false" />

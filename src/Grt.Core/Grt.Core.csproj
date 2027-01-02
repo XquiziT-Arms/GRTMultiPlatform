@@ -12,6 +12,8 @@
   </ItemGroup>
 
   <ItemGroup>
+    <!-- ShotMarker's target faces (the ShotMarker import plugin's targetfaces.json, minified and gzipped) -->
+    <EmbeddedResource Include="Import\ShotMarker\targetfaces.json.gz" LogicalName="Grt.Core.Import.ShotMarker.targetfaces.json.gz" />
     <EmbeddedResource Include="Data\bnp1-book-powders.csv" LogicalName="Grt.Core.Data.bnp1-book-powders.csv" />
     <EmbeddedResource Include="Data\bnp1-hodgdon-fit.csv" LogicalName="Grt.Core.Data.bnp1-hodgdon-fit.csv" />
     <EmbeddedResource Include="Data\bnp1-vihtavuori-fit.csv" LogicalName="Grt.Core.Data.bnp1-vihtavuori-fit.csv" />

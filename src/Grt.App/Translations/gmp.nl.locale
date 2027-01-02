@@ -1085,6 +1085,7 @@
  <constant name="GMP_FileType.kQuickLoadLoad" value="QuickLOAD-lading" edited="false" />
  <constant name="GMP_FileType.kSearchConfig" value="Configuratie van kruitzoekopdracht" edited="false" />
  <constant name="GMP_FileType.kShotGroup" value="GRTMultiPlatform-bestand met geschoten groep" edited="false" />
+ <constant name="GMP_FileType.kShotMarker" value="ShotMarker-export" edited="false" />
  <constant name="GMP_FileType.kText" value="Platte tekst" edited="false" />
  <constant name="GMP_FileType.kTrace" value="GRTrace/PressureTrace II-bestand" edited="false" />
  <constant name="GMP_FileType.kUserDb" value="Gordon's Reloading Tool-gebruikersdatabase" edited="false" />
@@ -1204,6 +1205,7 @@
  <constant name="GMP_Import.kNothingFound" value="Geen metingen gevonden in {0}" edited="false" />
  <constant name="GMP_Import.kPressureTrace" value="PressureTrace II-metingen importeren" edited="false" />
  <constant name="GMP_Import.kProChrono" value="ProChrono-metingen importeren…" edited="false" />
+ <constant name="GMP_Import.kShotMarker" value="ShotMarker-series toevoegen (*.csv, *.tar)…" edited="false" />
  <constant name="GMP_Import.kUnitsQuestion" value="Welke eenheden gebruiken de gegevens?" edited="false" />
  <constant name="GMP_Import.kUnitsTitle" value="Welke eenheden?" edited="false" />
  <constant name="GMP_Import.kUnknownUnit" value="{0}: de snelheidseenheid &quot;{1}&quot; kan niet worden gelezen; alleen FPS, MPS en M/S kunnen dat" edited="false" />
@@ -1849,6 +1851,26 @@
  <constant name="GMP_SgTab.kSavePicture" value="Groepsafbeelding opslaan als…" edited="false" />
  <constant name="GMP_SgTab.kSaveView" value="huidige weergave &amp; zoom (bijgesneden) ({0} × {1} px)" edited="false" />
  <constant name="GMP_SgTab.kSaveZoom" value="huidige zoom ({0}%25)" edited="false" />
+ <constant name="GMP_ShotMarker.kDate" value="Datum" edited="false" />
+ <constant name="GMP_ShotMarker.kDescr" value="Elke aangevinkte serie wordt een tabblad Meting met de snelheden en een tabblad Schotgroep met het doel, de inslagen, hun scores en de statistieken van ShotMarker. Proefschoten worden weggelaten; door ShotMarker uitgesloten schoten worden flyers." edited="false" />
+ <constant name="GMP_ShotMarker.kDistance" value="Afstand" edited="false" />
+ <constant name="GMP_ShotMarker.kFace" value="Doel" edited="false" />
+ <constant name="GMP_ShotMarker.kFiringPoint" value="Ik schoot vanaf:" edited="false" />
+ <constant name="GMP_ShotMarker.kFiringPointDescr" value="Meerdere schutters deelden dit doelframe. De series van het gekozen schietpunt worden aangevinkt." edited="false" />
+ <constant name="GMP_ShotMarker.kNoStrings" value="Geen ShotMarker-series gevonden in {0}" edited="false" />
+ <constant name="GMP_ShotMarker.kNothingToAdd" value="{0}: geen schot met een positie of snelheid, niets toegevoegd" edited="false" />
+ <constant name="GMP_ShotMarker.kPoint" value="Schietpunt" edited="false" />
+ <constant name="GMP_ShotMarker.kPointA" value="Een" edited="false" />
+ <constant name="GMP_ShotMarker.kPointB" value="Twee" edited="false" />
+ <constant name="GMP_ShotMarker.kPointC" value="Drie" edited="false" />
+ <constant name="GMP_ShotMarker.kPointD" value="Vier" edited="false" />
+ <constant name="GMP_ShotMarker.kPointL" value="Links" edited="false" />
+ <constant name="GMP_ShotMarker.kPointM" value="Midden" edited="false" />
+ <constant name="GMP_ShotMarker.kPointR" value="Rechts" edited="false" />
+ <constant name="GMP_ShotMarker.kShots" value="Schoten" edited="false" />
+ <constant name="GMP_ShotMarker.kShotsSighters" value="{0} + {1} proefschoten" edited="false" />
+ <constant name="GMP_ShotMarker.kString" value="Serie" edited="false" />
+ <constant name="GMP_ShotMarker.kTitle" value="ShotMarker-import" edited="false" />
  <constant name="GMP_Synth.kAdd" value="Aan schotontwikkeling toevoegen" edited="false" />
  <constant name="GMP_Synth.kBlt" value="Kogeldoorlooptijd (KDT)" edited="false" />
  <constant name="GMP_Synth.kBltInvalid" value="KDT is ongeldig: de begindruk ligt boven 10%25 Pmax" edited="false" />

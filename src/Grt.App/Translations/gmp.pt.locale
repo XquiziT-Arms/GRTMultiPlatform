@@ -1085,6 +1085,7 @@
  <constant name="GMP_FileType.kQuickLoadLoad" value="Carga do QuickLOAD" edited="false" />
  <constant name="GMP_FileType.kSearchConfig" value="Configuração da pesquisa de pólvoras" edited="false" />
  <constant name="GMP_FileType.kShotGroup" value="Ficheiro de grupo de tiros do GRTMultiPlatform" edited="false" />
+ <constant name="GMP_FileType.kShotMarker" value="Exportação ShotMarker" edited="false" />
  <constant name="GMP_FileType.kText" value="Texto simples" edited="false" />
  <constant name="GMP_FileType.kTrace" value="Ficheiro GRTrace/PressureTrace II" edited="false" />
  <constant name="GMP_FileType.kUserDb" value="Base de dados do utilizador do Gordon's Reloading Tool" edited="false" />
@@ -1204,6 +1205,7 @@
  <constant name="GMP_Import.kNothingFound" value="Nenhuma medição encontrada em {0}" edited="false" />
  <constant name="GMP_Import.kPressureTrace" value="Importar leituras PressureTrace II" edited="false" />
  <constant name="GMP_Import.kProChrono" value="Importar leituras ProChrono…" edited="false" />
+ <constant name="GMP_Import.kShotMarker" value="Adicionar séries ShotMarker (*.csv, *.tar)…" edited="false" />
  <constant name="GMP_Import.kUnitsQuestion" value="Que unidades utilizam os dados?" edited="false" />
  <constant name="GMP_Import.kUnitsTitle" value="Que unidades?" edited="false" />
  <constant name="GMP_Import.kUnknownUnit" value="{0}: não é possível ler a unidade de velocidade &quot;{1}&quot;; apenas FPS, MPS e M/S" edited="false" />
@@ -1849,6 +1851,26 @@
  <constant name="GMP_SgTab.kSavePicture" value="Guardar a imagem do grupo como…" edited="false" />
  <constant name="GMP_SgTab.kSaveView" value="vista atual &amp; zoom (recortada) ({0} × {1} px)" edited="false" />
  <constant name="GMP_SgTab.kSaveZoom" value="zoom atual ({0}%25)" edited="false" />
+ <constant name="GMP_ShotMarker.kDate" value="Data" edited="false" />
+ <constant name="GMP_ShotMarker.kDescr" value="Cada série assinalada passa a ser um separador Medição com as velocidades e um separador Grupo de tiros com o alvo, os impactos, as pontuações e as estatísticas do ShotMarker. Os tiros de ensaio são omitidos; os tiros excluídos pelo ShotMarker passam a ser flyers." edited="false" />
+ <constant name="GMP_ShotMarker.kDistance" value="Distância" edited="false" />
+ <constant name="GMP_ShotMarker.kFace" value="Alvo" edited="false" />
+ <constant name="GMP_ShotMarker.kFiringPoint" value="Disparei de:" edited="false" />
+ <constant name="GMP_ShotMarker.kFiringPointDescr" value="Vários atiradores partilharam este quadro de alvo. São assinaladas as séries do posto de tiro que escolher." edited="false" />
+ <constant name="GMP_ShotMarker.kNoStrings" value="Nenhuma série ShotMarker encontrada em {0}" edited="false" />
+ <constant name="GMP_ShotMarker.kNothingToAdd" value="{0}: nenhum tiro com posição ou velocidade, nada foi adicionado" edited="false" />
+ <constant name="GMP_ShotMarker.kPoint" value="Posto de tiro" edited="false" />
+ <constant name="GMP_ShotMarker.kPointA" value="Um" edited="false" />
+ <constant name="GMP_ShotMarker.kPointB" value="Dois" edited="false" />
+ <constant name="GMP_ShotMarker.kPointC" value="Três" edited="false" />
+ <constant name="GMP_ShotMarker.kPointD" value="Quatro" edited="false" />
+ <constant name="GMP_ShotMarker.kPointL" value="Esquerda" edited="false" />
+ <constant name="GMP_ShotMarker.kPointM" value="Centro" edited="false" />
+ <constant name="GMP_ShotMarker.kPointR" value="Direita" edited="false" />
+ <constant name="GMP_ShotMarker.kShots" value="Tiros" edited="false" />
+ <constant name="GMP_ShotMarker.kShotsSighters" value="{0} + {1} de ensaio" edited="false" />
+ <constant name="GMP_ShotMarker.kString" value="Série" edited="false" />
+ <constant name="GMP_ShotMarker.kTitle" value="Importação ShotMarker" edited="false" />
  <constant name="GMP_Synth.kAdd" value="Adicionar ao desenvolvimento de tiros" edited="false" />
  <constant name="GMP_Synth.kBlt" value="Tempo do projétil no cano (BLT)" edited="false" />
  <constant name="GMP_Synth.kBltInvalid" value="BLT não é válido: a pressão inicial está acima de 10%25 Pmax" edited="false" />

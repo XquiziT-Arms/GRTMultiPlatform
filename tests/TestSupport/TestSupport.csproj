@@ -11,6 +11,11 @@
   </ItemGroup>
 
   <ItemGroup>
+    <!-- ShotMarker's own sample exports, as the ShotMarker import plugin's tests use them -->
+    <None Include="ShotMarker\*.tar;ShotMarker\*.csv" CopyToOutputDirectory="PreserveNewest" LinkBase="ShotMarker" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\..\src\Grt.Core\Grt.Core.csproj" />
   </ItemGroup>
 

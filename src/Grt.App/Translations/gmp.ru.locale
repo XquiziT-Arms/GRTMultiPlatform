@@ -1085,6 +1085,7 @@
  <constant name="GMP_FileType.kQuickLoadLoad" value="Снаряжение QuickLOAD" edited="false" />
  <constant name="GMP_FileType.kSearchConfig" value="Конфигурация поиска пороха" edited="false" />
  <constant name="GMP_FileType.kShotGroup" value="Файл группы выстрелов GRTMultiPlatform" edited="false" />
+ <constant name="GMP_FileType.kShotMarker" value="Экспорт ShotMarker" edited="false" />
  <constant name="GMP_FileType.kText" value="Простой текст" edited="false" />
  <constant name="GMP_FileType.kTrace" value="Файл GRTrace/PressureTrace II" edited="false" />
  <constant name="GMP_FileType.kUserDb" value="База пользователя Gordon's Reloading Tool" edited="false" />
@@ -1204,6 +1205,7 @@
  <constant name="GMP_Import.kNothingFound" value="В {0} измерений не найдено" edited="false" />
  <constant name="GMP_Import.kPressureTrace" value="Импорт измерений PressureTrace II" edited="false" />
  <constant name="GMP_Import.kProChrono" value="Импортировать показания ProChrono…" edited="false" />
+ <constant name="GMP_Import.kShotMarker" value="Добавить серии ShotMarker (*.csv, *.tar)…" edited="false" />
  <constant name="GMP_Import.kUnitsQuestion" value="Какие единицы использует файл данных?" edited="false" />
  <constant name="GMP_Import.kUnitsTitle" value="Какие единицы?" edited="false" />
  <constant name="GMP_Import.kUnknownUnit" value="{0}: единицу скорости &quot;{1}&quot; прочитать нельзя; допустимы только FPS, MPS и M/S" edited="false" />
@@ -1849,6 +1851,26 @@
  <constant name="GMP_SgTab.kSavePicture" value="Сохранить изображение группы как…" edited="false" />
  <constant name="GMP_SgTab.kSaveView" value="текущий вид &amp; масштаб (кадрировано) ({0} × {1} px)" edited="false" />
  <constant name="GMP_SgTab.kSaveZoom" value="текущий масштаб ({0}%25)" edited="false" />
+ <constant name="GMP_ShotMarker.kDate" value="Дата" edited="false" />
+ <constant name="GMP_ShotMarker.kDescr" value="Каждая отмеченная серия станет вкладкой «Измерение» со скоростями и вкладкой «Группа выстрелов» с мишенью, попаданиями, их очками и статистикой ShotMarker. Пристрелочные выстрелы не учитываются; выстрелы, исключённые в ShotMarker, станут отрывами." edited="false" />
+ <constant name="GMP_ShotMarker.kDistance" value="Дистанция" edited="false" />
+ <constant name="GMP_ShotMarker.kFace" value="Мишень" edited="false" />
+ <constant name="GMP_ShotMarker.kFiringPoint" value="Я стрелял с позиции:" edited="false" />
+ <constant name="GMP_ShotMarker.kFiringPointDescr" value="Эту мишенную раму использовали несколько стрелков. Отмечаются серии выбранной огневой позиции." edited="false" />
+ <constant name="GMP_ShotMarker.kNoStrings" value="В {0} не найдено серий ShotMarker" edited="false" />
+ <constant name="GMP_ShotMarker.kNothingToAdd" value="{0}: нет выстрелов с положением или скоростью, ничего не добавлено" edited="false" />
+ <constant name="GMP_ShotMarker.kPoint" value="Огневая позиция" edited="false" />
+ <constant name="GMP_ShotMarker.kPointA" value="Один" edited="false" />
+ <constant name="GMP_ShotMarker.kPointB" value="Два" edited="false" />
+ <constant name="GMP_ShotMarker.kPointC" value="Три" edited="false" />
+ <constant name="GMP_ShotMarker.kPointD" value="Четыре" edited="false" />
+ <constant name="GMP_ShotMarker.kPointL" value="Левая" edited="false" />
+ <constant name="GMP_ShotMarker.kPointM" value="Средняя" edited="false" />
+ <constant name="GMP_ShotMarker.kPointR" value="Правая" edited="false" />
+ <constant name="GMP_ShotMarker.kShots" value="Выстрелы" edited="false" />
+ <constant name="GMP_ShotMarker.kShotsSighters" value="{0} + {1} пристрелочных" edited="false" />
+ <constant name="GMP_ShotMarker.kString" value="Серия" edited="false" />
+ <constant name="GMP_ShotMarker.kTitle" value="Импорт ShotMarker" edited="false" />
  <constant name="GMP_Synth.kAdd" value="Добавить в развитие выстрела" edited="false" />
  <constant name="GMP_Synth.kBlt" value="Время пули (BLT)" edited="false" />
  <constant name="GMP_Synth.kBltInvalid" value="BLT недействительно: начальное давление выше 10%25 Pmax" edited="false" />

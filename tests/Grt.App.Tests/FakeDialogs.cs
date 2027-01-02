@@ -346,6 +346,10 @@ public sealed class FakeDialogs : IDialogs
     public List<ImportBulletListViewModel> BulletListImports { get; } = new();
     public Func<ImportBulletListViewModel, bool> BulletListAnswer { get; set; } = _ => true;
     public Task<bool> ShowImportBulletListAsync(ImportBulletListViewModel vm) { BulletListImports.Add(vm); return Task.FromResult(BulletListAnswer(vm)); }
+    public List<ShotMarkerImportViewModel> ShotMarkerImports { get; } = new();
+    /// <summary>The answer to the ShotMarker string list (it may change the ticks first); Import by default.</summary>
+    public Func<ShotMarkerImportViewModel, bool> ShotMarkerAnswer { get; set; } = _ => true;
+    public Task<bool> ShowShotMarkerImportAsync(ShotMarkerImportViewModel vm) { ShotMarkerImports.Add(vm); return Task.FromResult(ShotMarkerAnswer(vm)); }
     public List<UnitConverterViewModel> UnitConverters { get; } = new();
     public void ShowUnitConverter(UnitConverterViewModel vm) => UnitConverters.Add(vm);
     public List<BurnRateChartViewModel> BurnRateCharts { get; } = new();

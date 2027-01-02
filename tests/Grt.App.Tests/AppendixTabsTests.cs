@@ -160,7 +160,7 @@ public sealed class AppendixTabsTests : IDisposable
     public void AddMenu_HasGrtsItems_AllEnabled()
     {
         var items = _vm.AddMenuItems();
-        Assert.Equal(18, items.Count);
+        Assert.Equal(19, items.Count);
         Assert.Equal(3, items.Count(i => i == null));
         Assert.All(items.OfType<TabMenuItem>(), i => Assert.True(i.IsEnabled));
         Assert.Equal("Add GRTrace measurements", items[^2]!.Header);
@@ -238,8 +238,8 @@ public sealed class AppendixTabsTests : IDisposable
         var at = headers.IndexOf("Import ProChrono readings…");
         Assert.Equal(
             ["Add Garmin Xero measurements (*.csv, *.xls, *.xlsx)…", "Add FX Chronograph measurements (*.csv)…",
-             "Add Athlon Rangecraft measurements (*.xlsx)…", null],
-            headers.Skip(at + 1).Take(4));
+             "Add Athlon Rangecraft measurements (*.xlsx)…", "Add ShotMarker strings (*.csv, *.tar)…", null],
+            headers.Skip(at + 1).Take(5));
     }
 
     [SampleFact]

@@ -1085,6 +1085,7 @@
  <constant name="GMP_FileType.kQuickLoadLoad" value="Ładunek QuickLOAD" edited="false" />
  <constant name="GMP_FileType.kSearchConfig" value="Konfiguracja wyszukiwania prochów" edited="false" />
  <constant name="GMP_FileType.kShotGroup" value="Plik grupy strzałów GRTMultiPlatform" edited="false" />
+ <constant name="GMP_FileType.kShotMarker" value="Eksport ShotMarker" edited="false" />
  <constant name="GMP_FileType.kText" value="Zwykły tekst" edited="false" />
  <constant name="GMP_FileType.kTrace" value="Plik GRTrace/PressureTrace II" edited="false" />
  <constant name="GMP_FileType.kUserDb" value="Baza danych użytkownika Gordon's Reloading Tool" edited="false" />
@@ -1204,6 +1205,7 @@
  <constant name="GMP_Import.kNothingFound" value="Nie znaleziono pomiarów w {0}" edited="false" />
  <constant name="GMP_Import.kPressureTrace" value="Importuj odczyty PressureTrace II" edited="false" />
  <constant name="GMP_Import.kProChrono" value="Importuj odczyty ProChrono…" edited="false" />
+ <constant name="GMP_Import.kShotMarker" value="Dodaj serie ShotMarker (*.csv, *.tar)…" edited="false" />
  <constant name="GMP_Import.kUnitsQuestion" value="Jakich jednostek używają dane?" edited="false" />
  <constant name="GMP_Import.kUnitsTitle" value="Jakie jednostki?" edited="false" />
  <constant name="GMP_Import.kUnknownUnit" value="{0}: nie można odczytać jednostki prędkości „{1}”; obsługiwane są tylko FPS, MPS i M/S" edited="false" />
@@ -1849,6 +1851,26 @@
  <constant name="GMP_SgTab.kSavePicture" value="Zapisz obraz skupienia jako…" edited="false" />
  <constant name="GMP_SgTab.kSaveView" value="bieżący widok &amp; powiększenie (przycięte) ({0} × {1} px)" edited="false" />
  <constant name="GMP_SgTab.kSaveZoom" value="bieżące powiększenie ({0}%25)" edited="false" />
+ <constant name="GMP_ShotMarker.kDate" value="Data" edited="false" />
+ <constant name="GMP_ShotMarker.kDescr" value="Każda zaznaczona seria staje się kartą Pomiar z prędkościami i kartą Grupa strzałów z tarczą, trafieniami, ich punktacją i statystykami ShotMarker. Strzały próbne są pomijane; strzały wykluczone przez ShotMarker stają się odskokami." edited="false" />
+ <constant name="GMP_ShotMarker.kDistance" value="Odległość" edited="false" />
+ <constant name="GMP_ShotMarker.kFace" value="Tarcza" edited="false" />
+ <constant name="GMP_ShotMarker.kFiringPoint" value="Strzelałem z:" edited="false" />
+ <constant name="GMP_ShotMarker.kFiringPointDescr" value="Z tej ramy tarczy korzystało kilku strzelców. Zaznaczane są serie z wybranego stanowiska." edited="false" />
+ <constant name="GMP_ShotMarker.kNoStrings" value="Nie znaleziono serii ShotMarker w {0}" edited="false" />
+ <constant name="GMP_ShotMarker.kNothingToAdd" value="{0}: brak strzału z położeniem lub prędkością, nic nie dodano" edited="false" />
+ <constant name="GMP_ShotMarker.kPoint" value="Stanowisko" edited="false" />
+ <constant name="GMP_ShotMarker.kPointA" value="Jeden" edited="false" />
+ <constant name="GMP_ShotMarker.kPointB" value="Dwa" edited="false" />
+ <constant name="GMP_ShotMarker.kPointC" value="Trzy" edited="false" />
+ <constant name="GMP_ShotMarker.kPointD" value="Cztery" edited="false" />
+ <constant name="GMP_ShotMarker.kPointL" value="Lewe" edited="false" />
+ <constant name="GMP_ShotMarker.kPointM" value="Środkowe" edited="false" />
+ <constant name="GMP_ShotMarker.kPointR" value="Prawe" edited="false" />
+ <constant name="GMP_ShotMarker.kShots" value="Strzały" edited="false" />
+ <constant name="GMP_ShotMarker.kShotsSighters" value="{0} + {1} próbnych" edited="false" />
+ <constant name="GMP_ShotMarker.kString" value="Seria" edited="false" />
+ <constant name="GMP_ShotMarker.kTitle" value="Import ShotMarker" edited="false" />
  <constant name="GMP_Synth.kAdd" value="Dodaj do rozwoju strzału" edited="false" />
  <constant name="GMP_Synth.kBlt" value="Czas przebiegu pocisku do pól (BLT)" edited="false" />
  <constant name="GMP_Synth.kBltInvalid" value="BLT jest nieprawidłowe: ciśnienie początkowe przekracza 10%25 Pmax" edited="false" />

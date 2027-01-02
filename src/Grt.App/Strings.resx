@@ -852,6 +852,7 @@ Quit program closes every window, and they all open again at the next start. Clo
   <data name="Import_GarminXero" xml:space="preserve"><value>Add Garmin Xero measurements (*.csv, *.xls, *.xlsx)…</value></data>
   <data name="Import_FxConnect" xml:space="preserve"><value>Add FX Chronograph measurements (*.csv)…</value></data>
   <data name="Import_Athlon" xml:space="preserve"><value>Add Athlon Rangecraft measurements (*.xlsx)…</value></data>
+  <data name="Import_ShotMarker" xml:space="preserve"><value>Add ShotMarker strings (*.csv, *.tar)…</value></data>
   <data name="Import_GRTrace" xml:space="preserve"><value>Add GRTrace measurements</value></data>
   <data name="Import_PressureTrace" xml:space="preserve"><value>Import PressureTrace II readings</value></data>
   <data name="Import_LabradarFolderTitle" xml:space="preserve"><value>Add Labradar measurements</value></data>
@@ -870,6 +871,7 @@ Quit program closes every window, and they all open again at the next start. Clo
   <data name="Import_UnknownUnit" xml:space="preserve"><value>{0}: the speed unit "{1}" cannot be read; only FPS, MPS and M/S can</value></data>
   <data name="FileType_Csv" xml:space="preserve"><value>CSV File</value></data>
   <data name="FileType_CsvXlsx" xml:space="preserve"><value>CSV or Excel File</value></data>
+  <data name="FileType_ShotMarker" xml:space="preserve"><value>ShotMarker Export</value></data>
   <data name="FileType_Grtrace" xml:space="preserve"><value>GRTrace File</value></data>
   <data name="FileType_Trace" xml:space="preserve"><value>GRTrace/PressureTrace II File</value></data>
   <data name="FileType_Ptc" xml:space="preserve"><value>PressureTrace II File</value></data>
@@ -2230,4 +2232,24 @@ Its files go back to how they were before it.</value></data>
   <data name="Verify_New" xml:space="preserve"><value>The caliber, projectile and powder you picked come with default values from the database. They are typical values, not your own components, and need to be verified for an accurate simulation.</value></data>
   <data name="Verify_How" xml:space="preserve"><value>Measure each value with your own gun and components, type it in if it differs, then click ✓ beside it. Green means verified. ✕ takes it back.</value></data>
   <data name="Verify_Why" xml:space="preserve"><value>Why it matters: cases, bullets and barrels differ. A small difference in case volume, cartridge length or powder mass can change the calculated pressure and velocity a lot.</value></data>
+  <data name="ShotMarker_Title" xml:space="preserve"><value>ShotMarker Import</value></data>
+  <data name="ShotMarker_Descr" xml:space="preserve"><value>Each string you tick becomes a Measurement tab with its velocities and a Shot group tab with the target, the impacts, their scores and ShotMarker's statistics. Sighters are left out; shots ShotMarker excluded become flyers.</value></data>
+  <data name="ShotMarker_FiringPoint" xml:space="preserve"><value>I shot from:</value></data>
+  <data name="ShotMarker_FiringPointDescr" xml:space="preserve"><value>Several shooters shared this target frame. The strings of the firing point you pick are ticked.</value></data>
+  <data name="ShotMarker_String" xml:space="preserve"><value>String</value></data>
+  <data name="ShotMarker_Date" xml:space="preserve"><value>Date</value></data>
+  <data name="ShotMarker_Distance" xml:space="preserve"><value>Distance</value></data>
+  <data name="ShotMarker_Face" xml:space="preserve"><value>Target</value></data>
+  <data name="ShotMarker_Shots" xml:space="preserve"><value>Shots</value></data>
+  <data name="ShotMarker_Point" xml:space="preserve"><value>Firing point</value></data>
+  <data name="ShotMarker_ShotsSighters" xml:space="preserve"><value>{0} + {1} sighters</value></data>
+  <data name="ShotMarker_PointR" xml:space="preserve"><value>Right</value></data>
+  <data name="ShotMarker_PointM" xml:space="preserve"><value>Middle</value></data>
+  <data name="ShotMarker_PointL" xml:space="preserve"><value>Left</value></data>
+  <data name="ShotMarker_PointA" xml:space="preserve"><value>One</value></data>
+  <data name="ShotMarker_PointB" xml:space="preserve"><value>Two</value></data>
+  <data name="ShotMarker_PointC" xml:space="preserve"><value>Three</value></data>
+  <data name="ShotMarker_PointD" xml:space="preserve"><value>Four</value></data>
+  <data name="ShotMarker_NothingToAdd" xml:space="preserve"><value>{0}: no shot with a position or a velocity, nothing added</value></data>
+  <data name="ShotMarker_NoStrings" xml:space="preserve"><value>No ShotMarker strings found in {0}</value></data>
 </root>

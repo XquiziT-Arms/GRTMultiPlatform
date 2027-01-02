@@ -49,8 +49,15 @@ public sealed class Dialogs : IDialogs
         new(Strings.Get("FileType_Trace")) { Patterns = ["*.ptc", "*.PTC", "*.grtrace", "*.GRTRACE"] },
         new(Strings.Get("FileType_All")) { Patterns = ["*"] },
     ];
+    /// <summary>ShotMarker's exports: the shots log (.csv) and the backup archive (.tar).</summary>
+    static readonly IReadOnlyList<FilePickerFileType> ShotMarkerImportFilter =
+    [
+        new(Strings.Get("FileType_ShotMarker")) { Patterns = ["*.csv", "*.CSV", "*.tar", "*.TAR"] },
+        new(Strings.Get("FileType_All")) { Patterns = ["*"] },
+    ];
     internal static IReadOnlyList<FilePickerFileType> ImportFilters(ImportFileKind kind) => kind switch
     {
+        ImportFileKind.ShotMarker => ShotMarkerImportFilter,
         ImportFileKind.Excel => XlsxImportFilter,
         ImportFileKind.PressureTrace => PtcImportFilter,
         ImportFileKind.GRTrace => GrtraceImportFilter,
@@ -507,6 +514,9 @@ public sealed class Dialogs : IDialogs
 
     public Task<bool> ShowImportBulletListAsync(ImportBulletListViewModel vm) =>
         new ImportBulletListWindow { DataContext = vm }.ShowDialog<bool>(Top());
+
+    public Task<bool> ShowShotMarkerImportAsync(ShotMarkerImportViewModel vm) =>
+        new ShotMarkerImportWindow { DataContext = vm }.ShowDialog<bool>(Top());
 
     UnitConverterWindow? _unitConverter;
 

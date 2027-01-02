@@ -1085,6 +1085,7 @@
  <constant name="GMP_FileType.kQuickLoadLoad" value="QuickLOAD töltet" edited="false" />
  <constant name="GMP_FileType.kSearchConfig" value="Lőpor-keresés konfigurációja" edited="false" />
  <constant name="GMP_FileType.kShotGroup" value="GRTMultiPlatform lövéscsoport-fájl" edited="false" />
+ <constant name="GMP_FileType.kShotMarker" value="ShotMarker exportfájl" edited="false" />
  <constant name="GMP_FileType.kText" value="Egyszerű szöveg" edited="false" />
  <constant name="GMP_FileType.kTrace" value="GRTrace/PressureTrace II-fájl" edited="false" />
  <constant name="GMP_FileType.kUserDb" value="Gordon's Reloading Tool felhasználói adatbázis" edited="false" />
@@ -1204,6 +1205,7 @@
  <constant name="GMP_Import.kNothingFound" value="Nem található mérés itt: {0}" edited="false" />
  <constant name="GMP_Import.kPressureTrace" value="PressureTrace II mérések importálása" edited="false" />
  <constant name="GMP_Import.kProChrono" value="ProChrono mérések importálása…" edited="false" />
+ <constant name="GMP_Import.kShotMarker" value="ShotMarker sorozatok hozzáadása (*.csv, *.tar)…" edited="false" />
  <constant name="GMP_Import.kUnitsQuestion" value="Mely mértékegységeket használják az adatok?" edited="false" />
  <constant name="GMP_Import.kUnitsTitle" value="Mely mértékegységek?" edited="false" />
  <constant name="GMP_Import.kUnknownUnit" value="{0}: a(z) &quot;{1}&quot; sebesség-mértékegység nem olvasható; csak az FPS, MPS és M/S olvasható" edited="false" />
@@ -1849,6 +1851,26 @@
  <constant name="GMP_SgTab.kSavePicture" value="Csoportkép mentése másként…" edited="false" />
  <constant name="GMP_SgTab.kSaveView" value="aktuális nézet &amp; nagyítás (kivágva) ({0} × {1} px)" edited="false" />
  <constant name="GMP_SgTab.kSaveZoom" value="aktuális nagyítás ({0}%25)" edited="false" />
+ <constant name="GMP_ShotMarker.kDate" value="Dátum" edited="false" />
+ <constant name="GMP_ShotMarker.kDescr" value="Minden bejelölt sorozatból egy Mérés lap lesz a sebességekkel, és egy Lövéscsoport lap a céltáblával, a találatokkal, azok pontszámaival és a ShotMarker statisztikáival. A próbalövések kimaradnak; a ShotMarker által kizárt lövések kilógó lövések lesznek." edited="false" />
+ <constant name="GMP_ShotMarker.kDistance" value="Távolság" edited="false" />
+ <constant name="GMP_ShotMarker.kFace" value="Céltábla" edited="false" />
+ <constant name="GMP_ShotMarker.kFiringPoint" value="Innen lőttem:" edited="false" />
+ <constant name="GMP_ShotMarker.kFiringPointDescr" value="Több lövő osztozott ezen a céltáblakereten. A kiválasztott lőállás sorozatai lesznek bejelölve." edited="false" />
+ <constant name="GMP_ShotMarker.kNoStrings" value="Nem található ShotMarker sorozat itt: {0}" edited="false" />
+ <constant name="GMP_ShotMarker.kNothingToAdd" value="{0}: nincs pozícióval vagy sebességgel rendelkező lövés, semmi sem lett hozzáadva" edited="false" />
+ <constant name="GMP_ShotMarker.kPoint" value="Lőállás" edited="false" />
+ <constant name="GMP_ShotMarker.kPointA" value="Egy" edited="false" />
+ <constant name="GMP_ShotMarker.kPointB" value="Kettő" edited="false" />
+ <constant name="GMP_ShotMarker.kPointC" value="Három" edited="false" />
+ <constant name="GMP_ShotMarker.kPointD" value="Négy" edited="false" />
+ <constant name="GMP_ShotMarker.kPointL" value="Bal" edited="false" />
+ <constant name="GMP_ShotMarker.kPointM" value="Közép" edited="false" />
+ <constant name="GMP_ShotMarker.kPointR" value="Jobb" edited="false" />
+ <constant name="GMP_ShotMarker.kShots" value="Lövések" edited="false" />
+ <constant name="GMP_ShotMarker.kShotsSighters" value="{0} + {1} próbalövés" edited="false" />
+ <constant name="GMP_ShotMarker.kString" value="Sorozat" edited="false" />
+ <constant name="GMP_ShotMarker.kTitle" value="ShotMarker importálás" edited="false" />
  <constant name="GMP_Synth.kAdd" value="Hozzáadás a lövésfejlesztéshez" edited="false" />
  <constant name="GMP_Synth.kBlt" value="Lövedék-vezetési idő (BLT)" edited="false" />
  <constant name="GMP_Synth.kBltInvalid" value="A BLT érvénytelen: a kezdeti nyomás 10%25 Pmax fölött van" edited="false" />

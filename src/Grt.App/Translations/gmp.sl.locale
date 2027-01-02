@@ -1085,6 +1085,7 @@
  <constant name="GMP_FileType.kQuickLoadLoad" value="Polnitev QuickLOAD" edited="false" />
  <constant name="GMP_FileType.kSearchConfig" value="Konfiguracija iskanja smodnika" edited="false" />
  <constant name="GMP_FileType.kShotGroup" value="Datoteka skupine zadetkov GRTMultiPlatform" edited="false" />
+ <constant name="GMP_FileType.kShotMarker" value="Izvoz ShotMarker" edited="false" />
  <constant name="GMP_FileType.kText" value="Navadno besedilo" edited="false" />
  <constant name="GMP_FileType.kTrace" value="Datoteka GRTrace/PressureTrace II" edited="false" />
  <constant name="GMP_FileType.kUserDb" value="Uporabnikova zbirka podatkov Gordon's Reloading Tool" edited="false" />
@@ -1204,6 +1205,7 @@
  <constant name="GMP_Import.kNothingFound" value="V {0} ni najdenih meritev" edited="false" />
  <constant name="GMP_Import.kPressureTrace" value="Uvozi meritve PressureTrace II" edited="false" />
  <constant name="GMP_Import.kProChrono" value="Uvozi odčitke ProChrono…" edited="false" />
+ <constant name="GMP_Import.kShotMarker" value="Dodaj serije ShotMarker (*.csv, *.tar)…" edited="false" />
  <constant name="GMP_Import.kUnitsQuestion" value="Katere enote uporabljajo podatki?" edited="false" />
  <constant name="GMP_Import.kUnitsTitle" value="Katere enote?" edited="false" />
  <constant name="GMP_Import.kUnknownUnit" value="{0}: enote hitrosti &quot;{1}&quot; ni mogoče prebrati; mogoče so le FPS, MPS in M/S" edited="false" />
@@ -1849,6 +1851,26 @@
  <constant name="GMP_SgTab.kSavePicture" value="Shrani sliko skupine kot…" edited="false" />
  <constant name="GMP_SgTab.kSaveView" value="trenutni pogled &amp; povečava (obrezano) ({0} × {1} px)" edited="false" />
  <constant name="GMP_SgTab.kSaveZoom" value="trenutna povečava ({0}%25)" edited="false" />
+ <constant name="GMP_ShotMarker.kDate" value="Datum" edited="false" />
+ <constant name="GMP_ShotMarker.kDescr" value="Vsaka označena serija postane zavihek Meritev s hitrostmi in zavihek Skupina zadetkov s tarčo, zadetki, njihovimi točkami in statistiko ShotMarker. Poskusni streli so izpuščeni; streli, ki jih je izločil ShotMarker, postanejo odstopajoči." edited="false" />
+ <constant name="GMP_ShotMarker.kDistance" value="Razdalja" edited="false" />
+ <constant name="GMP_ShotMarker.kFace" value="Tarča" edited="false" />
+ <constant name="GMP_ShotMarker.kFiringPoint" value="Streljal sem z:" edited="false" />
+ <constant name="GMP_ShotMarker.kFiringPointDescr" value="Ta okvir tarče si je delilo več strelcev. Označijo se serije z izbranega strelskega mesta." edited="false" />
+ <constant name="GMP_ShotMarker.kNoStrings" value="V {0} ni najdenih serij ShotMarker" edited="false" />
+ <constant name="GMP_ShotMarker.kNothingToAdd" value="{0}: noben strel nima položaja ali hitrosti, nič ni dodano" edited="false" />
+ <constant name="GMP_ShotMarker.kPoint" value="Strelsko mesto" edited="false" />
+ <constant name="GMP_ShotMarker.kPointA" value="Ena" edited="false" />
+ <constant name="GMP_ShotMarker.kPointB" value="Dve" edited="false" />
+ <constant name="GMP_ShotMarker.kPointC" value="Tri" edited="false" />
+ <constant name="GMP_ShotMarker.kPointD" value="Štiri" edited="false" />
+ <constant name="GMP_ShotMarker.kPointL" value="Levo" edited="false" />
+ <constant name="GMP_ShotMarker.kPointM" value="Sredina" edited="false" />
+ <constant name="GMP_ShotMarker.kPointR" value="Desno" edited="false" />
+ <constant name="GMP_ShotMarker.kShots" value="Streli" edited="false" />
+ <constant name="GMP_ShotMarker.kShotsSighters" value="{0} + {1} poskusnih" edited="false" />
+ <constant name="GMP_ShotMarker.kString" value="Serija" edited="false" />
+ <constant name="GMP_ShotMarker.kTitle" value="Uvoz ShotMarker" edited="false" />
  <constant name="GMP_Synth.kAdd" value="Dodaj v razvoj strelov" edited="false" />
  <constant name="GMP_Synth.kBlt" value="Čas vodenja izstrelka (BLT)" edited="false" />
  <constant name="GMP_Synth.kBltInvalid" value="BLT ni veljaven: začetni tlak je nad 10 %25 Pmax" edited="false" />

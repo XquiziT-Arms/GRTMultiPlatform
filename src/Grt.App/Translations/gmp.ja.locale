@@ -1085,6 +1085,7 @@
  <constant name="GMP_FileType.kQuickLoadLoad" value="QuickLOAD のロード" edited="false" />
  <constant name="GMP_FileType.kSearchConfig" value="火薬検索の設定" edited="false" />
  <constant name="GMP_FileType.kShotGroup" value="GRTMultiPlatform 着弾群ファイル" edited="false" />
+ <constant name="GMP_FileType.kShotMarker" value="ShotMarker エクスポート" edited="false" />
  <constant name="GMP_FileType.kText" value="テキスト" edited="false" />
  <constant name="GMP_FileType.kTrace" value="GRTrace/PressureTrace II ファイル" edited="false" />
  <constant name="GMP_FileType.kUserDb" value="Gordon's Reloading Tool ユーザーデータベース" edited="false" />
@@ -1204,6 +1205,7 @@
  <constant name="GMP_Import.kNothingFound" value="{0} に測定値が見つかりません" edited="false" />
  <constant name="GMP_Import.kPressureTrace" value="PressureTrace II の測定値をインポート" edited="false" />
  <constant name="GMP_Import.kProChrono" value="ProChrono の測定値をインポート…" edited="false" />
+ <constant name="GMP_Import.kShotMarker" value="ShotMarker の射撃列を追加 (*.csv, *.tar)…" edited="false" />
  <constant name="GMP_Import.kUnitsQuestion" value="データはどの単位系を使用していますか?" edited="false" />
  <constant name="GMP_Import.kUnitsTitle" value="どの単位ですか?" edited="false" />
  <constant name="GMP_Import.kUnknownUnit" value="{0}: 速度の単位「{1}」を読み取れません; 読み取れるのは FPS、MPS、M/S のみです" edited="false" />
@@ -1849,6 +1851,26 @@
  <constant name="GMP_SgTab.kSavePicture" value="着弾群の画像に名前を付けて保存…" edited="false" />
  <constant name="GMP_SgTab.kSaveView" value="現在の表示 &amp; ズーム (切り抜き) ({0} × {1} px)" edited="false" />
  <constant name="GMP_SgTab.kSaveZoom" value="現在のズーム ({0}%25)" edited="false" />
+ <constant name="GMP_ShotMarker.kDate" value="日付" edited="false" />
+ <constant name="GMP_ShotMarker.kDescr" value="チェックした各射撃列は、速度を含む測定タブと、標的、着弾点、その得点、ShotMarker の統計を含む着弾群タブになります。試射は除かれ; ShotMarker が除外した弾はフライヤーになります。" edited="false" />
+ <constant name="GMP_ShotMarker.kDistance" value="距離" edited="false" />
+ <constant name="GMP_ShotMarker.kFace" value="標的" edited="false" />
+ <constant name="GMP_ShotMarker.kFiringPoint" value="自分の射座:" edited="false" />
+ <constant name="GMP_ShotMarker.kFiringPointDescr" value="この標的フレームは複数の射手が共用しました。選んだ射座の射撃列にチェックが入ります。" edited="false" />
+ <constant name="GMP_ShotMarker.kNoStrings" value="{0} に ShotMarker の射撃列が見つかりません" edited="false" />
+ <constant name="GMP_ShotMarker.kNothingToAdd" value="{0}: 位置または速度のある弾がないため、何も追加されませんでした" edited="false" />
+ <constant name="GMP_ShotMarker.kPoint" value="射座" edited="false" />
+ <constant name="GMP_ShotMarker.kPointA" value="1" edited="false" />
+ <constant name="GMP_ShotMarker.kPointB" value="2" edited="false" />
+ <constant name="GMP_ShotMarker.kPointC" value="3" edited="false" />
+ <constant name="GMP_ShotMarker.kPointD" value="4" edited="false" />
+ <constant name="GMP_ShotMarker.kPointL" value="左" edited="false" />
+ <constant name="GMP_ShotMarker.kPointM" value="中央" edited="false" />
+ <constant name="GMP_ShotMarker.kPointR" value="右" edited="false" />
+ <constant name="GMP_ShotMarker.kShots" value="発射数" edited="false" />
+ <constant name="GMP_ShotMarker.kShotsSighters" value="{0} + 試射 {1}" edited="false" />
+ <constant name="GMP_ShotMarker.kString" value="射撃列" edited="false" />
+ <constant name="GMP_ShotMarker.kTitle" value="ShotMarker インポート" edited="false" />
  <constant name="GMP_Synth.kAdd" value="発射の開発に追加" edited="false" />
  <constant name="GMP_Synth.kBlt" value="弾頭リードタイム (BLT)" edited="false" />
  <constant name="GMP_Synth.kBltInvalid" value="BLT が無効です: 初期圧力が 10%25 Pmax を超えています" edited="false" />

@@ -17,10 +17,23 @@ Click the **+** symbol at the end of the tab row. A menu offers these items:
 | Import MagnetoSpeed readings (*.csv)… | Import from a MagnetoSpeed file. |
 | Add ProChrono measurements | Import from a ProChrono. |
 | Garmin Xero, FX and Athlon imports | Import from those devices. |
+| Add ShotMarker strings (*.csv, *.tar)… | Import strings from a ShotMarker electronic target: each one becomes a measurement tab and a shot group tab. See below. |
 | Add GRTrace measurements | Import a GRTrace pressure measurement. |
 | Import PressureTrace II readings | Import a PressureTrace II measurement. |
 
 You can add the same kind of tab more than once. If a load is locked, the menu entries are disabled.
+
+===== ShotMarker strings =====
+
+**Add ShotMarker strings (*.csv, *.tar)…** reads what a ShotMarker electronic target exports: the shots log (''.csv'') or the backup archive (''.tar''). The same item is in a measurement tab's right-click menu under **Import**, and a ShotMarker file kept in a Pictures/Files tab can be picked from **Open a file from the gallery**.
+
+A window lists the strings in the file with their date, distance, target and number of shots. Tick the ones you want. When several shooters shared one target frame, pick the firing point you shot from under **I shot from**; its strings are ticked for you.
+
+Each ticked string adds two tabs:
+  * a **measurement tab** with the string's velocities (the ''.csv'' gives feet per second; they are converted). Each shot's note holds its time and temperature when the file has them. Sighters and shots ShotMarker left out are not included. On a ladder load the charges get the ladder's powder masses, as with the other imports.
+  * a **shot group tab** with the target drawn to scale, the impacts and their scores. Sighters are left out; shots ShotMarker excluded are marked as flyers. The shooting distance and the bullet diameter come from the file, so the group size is in millimetres straight away (see [[en:doku:shotgroup|Shot group analysis]]). A note on the picture lists ShotMarker's own figures: mean radius, group size, CTC and the velocity average, SD and ES.
+
+One **Undo** removes all the tabs of an import.
 
 ===== Working with a tab =====
 

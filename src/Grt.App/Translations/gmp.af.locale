@@ -1085,6 +1085,7 @@
  <constant name="GMP_FileType.kQuickLoadLoad" value="QuickLOAD-lading" edited="false" />
  <constant name="GMP_FileType.kSearchConfig" value="Kruitsoektog-konfigurasie" edited="false" />
  <constant name="GMP_FileType.kShotGroup" value="GRTMultiPlatform Skoot Groeperings Lêer" edited="false" />
+ <constant name="GMP_FileType.kShotMarker" value="ShotMarker-uitvoer" edited="false" />
  <constant name="GMP_FileType.kText" value="Gewone teks" edited="false" />
  <constant name="GMP_FileType.kTrace" value="GRTrace/PressureTrace II Lêer" edited="false" />
  <constant name="GMP_FileType.kUserDb" value="Gordon's Reloading Tool gebruikersdatabasis" edited="false" />
@@ -1204,6 +1205,7 @@
  <constant name="GMP_Import.kNothingFound" value="Geen metings gevind in {0}" edited="false" />
  <constant name="GMP_Import.kPressureTrace" value="Voer PressureTrace II-lesings in" edited="false" />
  <constant name="GMP_Import.kProChrono" value="Voer ProChrono-lesings in…" edited="false" />
+ <constant name="GMP_Import.kShotMarker" value="Voeg ShotMarker-reekse by (*.csv, *.tar)…" edited="false" />
  <constant name="GMP_Import.kUnitsQuestion" value="Watter eenhede gebruik die data?" edited="false" />
  <constant name="GMP_Import.kUnitsTitle" value="Watter eenhede?" edited="false" />
  <constant name="GMP_Import.kUnknownUnit" value="{0}: die snelheidseenheid &quot;{1}&quot; kan nie gelees word nie; slegs FPS, MPS en M/S kan" edited="false" />
@@ -1849,6 +1851,26 @@
  <constant name="GMP_SgTab.kSavePicture" value="Stoor die groepprent as…" edited="false" />
  <constant name="GMP_SgTab.kSaveView" value="huidige aansig &amp; zoem (afgesny) ({0} × {1} px)" edited="false" />
  <constant name="GMP_SgTab.kSaveZoom" value="huidige zoem ({0}%25)" edited="false" />
+ <constant name="GMP_ShotMarker.kDate" value="Datum" edited="false" />
+ <constant name="GMP_ShotMarker.kDescr" value="Elke reeks wat jy merk, word 'n Meting-oortjie met sy snelhede en 'n Skootgroep-oortjie met die teiken, die trefpunte, hul tellings en ShotMarker se statistiek. Proefskote word uitgelaat; skote wat ShotMarker uitgesluit het, word uitskieters." edited="false" />
+ <constant name="GMP_ShotMarker.kDistance" value="Afstand" edited="false" />
+ <constant name="GMP_ShotMarker.kFace" value="Teiken" edited="false" />
+ <constant name="GMP_ShotMarker.kFiringPoint" value="Ek het geskiet vanaf:" edited="false" />
+ <constant name="GMP_ShotMarker.kFiringPointDescr" value="Verskeie skuts het hierdie teikenraam gedeel. Die reekse van die vuurpunt wat jy kies, word gemerk." edited="false" />
+ <constant name="GMP_ShotMarker.kNoStrings" value="Geen ShotMarker-reekse in {0} gevind nie" edited="false" />
+ <constant name="GMP_ShotMarker.kNothingToAdd" value="{0}: geen skoot met 'n posisie of 'n snelheid nie, niks bygevoeg nie" edited="false" />
+ <constant name="GMP_ShotMarker.kPoint" value="Vuurpunt" edited="false" />
+ <constant name="GMP_ShotMarker.kPointA" value="Een" edited="false" />
+ <constant name="GMP_ShotMarker.kPointB" value="Twee" edited="false" />
+ <constant name="GMP_ShotMarker.kPointC" value="Drie" edited="false" />
+ <constant name="GMP_ShotMarker.kPointD" value="Vier" edited="false" />
+ <constant name="GMP_ShotMarker.kPointL" value="Links" edited="false" />
+ <constant name="GMP_ShotMarker.kPointM" value="Middel" edited="false" />
+ <constant name="GMP_ShotMarker.kPointR" value="Regs" edited="false" />
+ <constant name="GMP_ShotMarker.kShots" value="Skote" edited="false" />
+ <constant name="GMP_ShotMarker.kShotsSighters" value="{0} + {1} proefskote" edited="false" />
+ <constant name="GMP_ShotMarker.kString" value="Reeks" edited="false" />
+ <constant name="GMP_ShotMarker.kTitle" value="ShotMarker-invoer" edited="false" />
  <constant name="GMP_Synth.kAdd" value="Voeg by skootontwikkeling" edited="false" />
  <constant name="GMP_Synth.kBlt" value="Projektiel voorloop tyd (BLT)" edited="false" />
  <constant name="GMP_Synth.kBltInvalid" value="BLT is ongeldig: die aanvanklike druk is hoër as 10%25 Pmax" edited="false" />

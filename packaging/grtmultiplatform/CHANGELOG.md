@@ -2,6 +2,11 @@
 
 Newest first.
 
+## 1.1.87 (2027-01-02)
+
+- Added: Import ShotMarker .csv and .tar exports directly (Measurements ▸ import, or Add tab): each string you tick becomes a Measurements tab and a shot group tab with the target, impacts, scores and ShotMarker's statistics (requested by beaware3136).
+- Changed: the ShotMarker import plugin is no longer bundled; its import is built in.
+
 ## 1.1.86 (2027-01-02)
 
 - Added: the Barrel round count and Tuner setting fields can be renamed (right-click the name), and each can show a result in the Results text computed from another Cartridge length, e.g. a touch CBTO minus CBTO (Charlie's design, requested by beaware3136).

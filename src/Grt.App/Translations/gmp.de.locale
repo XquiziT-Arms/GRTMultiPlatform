@@ -1085,6 +1085,7 @@
  <constant name="GMP_FileType.kQuickLoadLoad" value="QuickLOAD-Ladung" edited="false" />
  <constant name="GMP_FileType.kSearchConfig" value="Pulversuche-Konfiguration" edited="false" />
  <constant name="GMP_FileType.kShotGroup" value="GRTMultiPlatform Schussgruppen-Datei" edited="false" />
+ <constant name="GMP_FileType.kShotMarker" value="ShotMarker-Export" edited="false" />
  <constant name="GMP_FileType.kText" value="Nur Text" edited="false" />
  <constant name="GMP_FileType.kTrace" value="GRTrace/PressureTrace II-Datei" edited="false" />
  <constant name="GMP_FileType.kUserDb" value="Gordon's Reloading Tool Benutzer-Datenbank" edited="false" />
@@ -1204,6 +1205,7 @@
  <constant name="GMP_Import.kNothingFound" value="Keine Messungen gefunden in {0}" edited="false" />
  <constant name="GMP_Import.kPressureTrace" value="PressureTrace-II-Messwerte importieren" edited="false" />
  <constant name="GMP_Import.kProChrono" value="ProChrono-Messwerte importieren…" edited="false" />
+ <constant name="GMP_Import.kShotMarker" value="ShotMarker-Serien hinzufügen (*.csv, *.tar)…" edited="false" />
  <constant name="GMP_Import.kUnitsQuestion" value="Welche Einheiten verwenden die Daten?" edited="false" />
  <constant name="GMP_Import.kUnitsTitle" value="Welche Einheiten?" edited="false" />
  <constant name="GMP_Import.kUnknownUnit" value="{0}: Die Geschwindigkeitseinheit &quot;{1}&quot; kann nicht gelesen werden; nur FPS, MPS und M/S werden erkannt" edited="false" />
@@ -1849,6 +1851,26 @@
  <constant name="GMP_SgTab.kSavePicture" value="Gruppenbild speichern als…" edited="false" />
  <constant name="GMP_SgTab.kSaveView" value="aktuelle Ansicht &amp; Vergrößerung (beschnitten) ({0} × {1} px)" edited="false" />
  <constant name="GMP_SgTab.kSaveZoom" value="aktuelle Vergrößerung ({0}%25)" edited="false" />
+ <constant name="GMP_ShotMarker.kDate" value="Datum" edited="false" />
+ <constant name="GMP_ShotMarker.kDescr" value="Jede angehakte Serie wird zu einem Messung-Tab mit ihren Geschwindigkeiten und einem Schussgruppe-Tab mit der Scheibe, den Treffern, ihren Wertungen und der Statistik von ShotMarker. Probeschüsse werden weggelassen; von ShotMarker ausgeschlossene Schüsse werden zu Flyern." edited="false" />
+ <constant name="GMP_ShotMarker.kDistance" value="Entfernung" edited="false" />
+ <constant name="GMP_ShotMarker.kFace" value="Scheibe" edited="false" />
+ <constant name="GMP_ShotMarker.kFiringPoint" value="Ich schoss von:" edited="false" />
+ <constant name="GMP_ShotMarker.kFiringPointDescr" value="Mehrere Schützen haben sich diesen Scheibenrahmen geteilt. Die Serien des gewählten Schützenstands werden angehakt." edited="false" />
+ <constant name="GMP_ShotMarker.kNoStrings" value="Keine ShotMarker-Serien in {0} gefunden" edited="false" />
+ <constant name="GMP_ShotMarker.kNothingToAdd" value="{0}: kein Schuss mit Position oder Geschwindigkeit, nichts hinzugefügt" edited="false" />
+ <constant name="GMP_ShotMarker.kPoint" value="Schützenstand" edited="false" />
+ <constant name="GMP_ShotMarker.kPointA" value="Eins" edited="false" />
+ <constant name="GMP_ShotMarker.kPointB" value="Zwei" edited="false" />
+ <constant name="GMP_ShotMarker.kPointC" value="Drei" edited="false" />
+ <constant name="GMP_ShotMarker.kPointD" value="Vier" edited="false" />
+ <constant name="GMP_ShotMarker.kPointL" value="Links" edited="false" />
+ <constant name="GMP_ShotMarker.kPointM" value="Mitte" edited="false" />
+ <constant name="GMP_ShotMarker.kPointR" value="Rechts" edited="false" />
+ <constant name="GMP_ShotMarker.kShots" value="Schüsse" edited="false" />
+ <constant name="GMP_ShotMarker.kShotsSighters" value="{0} + {1} Probeschüsse" edited="false" />
+ <constant name="GMP_ShotMarker.kString" value="Serie" edited="false" />
+ <constant name="GMP_ShotMarker.kTitle" value="ShotMarker-Import" edited="false" />
  <constant name="GMP_Synth.kAdd" value="Zur Schussentwicklung hinzufügen" edited="false" />
  <constant name="GMP_Synth.kBlt" value="Geschosslaufzeit (BLT)" edited="false" />
  <constant name="GMP_Synth.kBltInvalid" value="BLT ist ungültig: Der Anfangsdruck liegt über 10%25 Pmax" edited="false" />

@@ -5,11 +5,9 @@ The plugins
 -----------
   Miller Stability       MIT, Copyright (c) 2026 XquiziT Arms
                          https://github.com/XquiziT-Arms/GRT-Miller-Stability
-  ShotMarker Import      MIT, Copyright (c) 2026 XquiziT Arms
-                         https://github.com/XquiziT-Arms/GRT-Shotmarker-Importer
 
-The MIT licence text of both (each repository has its own copy, with
-the copyright line above):
+Its MIT licence text (the repository has its own copy, with the
+copyright line above):
 
     Permission is hereby granted, free of charge, to any person obtaining a copy
     of this software and associated documentation files (the "Software"), to deal
@@ -46,19 +44,7 @@ libraries it uses:
     libX11, libXau, libXdmcp, libXext, libXft, libXrender, libXss, fontconfig,
     FreeType, libpng, Brotli, libbsd, libmd, libuuid, libgcc_s, libstdc++.
 
-ShotMarker Import is a .NET 10 program. Its folder carries the same kind of
-components as GRTMultiPlatform itself (see NOTICE.txt next to the app):
-  .NET runtime (macOS and Linux) - MIT, .NET Foundation and Contributors
-  Avalonia 11.2.1 (+ Controls.DataGrid, Desktop, Themes.Fluent, Fonts.Inter)
-    - MIT, The AvaloniaUI Project; Inter typeface - SIL OFL 1.1
-  SkiaSharp 2.88.8, HarfBuzzSharp 7.3.0 (+ native assets) - MIT, Microsoft
-  Microsoft.Data.Sqlite 8.0.10 - MIT, Microsoft
-  SQLitePCLRaw (Windows) - Apache-2.0, SourceGear, LLC; SQLite is public domain
-  MicroCom.Runtime - MIT, Nikita Tsukanov; Tmds.DBus.Protocol - MIT, Tom Deseyn
-  System.IO.Pipelines - MIT, Microsoft
-  QRCoder 1.6.0 (Windows) - MIT, Raffael Herrmann (text below)
-
-The Apache License 2.0 (OpenSSL 3, HACL*, SQLitePCLRaw) is the same text as
+The Apache License 2.0 (OpenSSL 3, HACL*) is the same text as
 LICENSE.txt next to the app. SQLite is in the public domain.
 
 The full licence texts follow, in the order above.
@@ -4400,33 +4386,6 @@ Microsoft Visual C++ runtime (Windows)
 VCRUNTIME140.dll is part of the Microsoft Visual C++ Redistributable, which
 Microsoft lets developers ship with their programs under the "Distributable
 Code" terms of the Visual Studio licence. It stays Microsoft's property.
-
-
-==============================================================================
-QRCoder (ShotMarker Import, Windows)
-==============================================================================
-
-The MIT License (MIT)
-
-Copyright (c) 2013-2025 Raffael Herrmann
-Copyright (c) 2024-2025 Shane Krueger
-
-Permission is hereby granted, free of charge, to any person obtaining a copy of
-this software and associated documentation files (the "Software"), to deal in
-the Software without restriction, including without limitation the rights to
-use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of
-the Software, and to permit persons to whom the Software is furnished to do so,
-subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
-FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
-COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
-IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
-CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 
 ==============================================================================

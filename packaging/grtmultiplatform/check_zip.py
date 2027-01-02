@@ -26,21 +26,22 @@ APP = {
 APP['osx-x64'] = tuple(list(x) for x in APP['osx-arm64'])  # own lists, extended below
 # Plugins with their own macOS (arm64, x64) and Linux builds (bundled-plugins/<rid>, fetch-local-plugins.sh).
 # Every plugin's program is checked from its manifest (see plugin_errors).
-_NATIVE = ['MillerStabilityPy', 'ShotMarker']
+_NATIVE = ['MillerStabilityPy']
 NATIVE_PLUGINS = {'osx-arm64': _NATIVE, 'osx-x64': _NATIVE, 'linux-x64': _NATIVE}
 for _rid, _names in NATIVE_PLUGINS.items():
     APP[_rid][0].extend('plugins/%s/com.grt.plugin.xml' % n for n in _names)
-# Plugins the Windows zip ships (bundled-plugins/win-x64: from the Windows PC, fetch-plugins.sh; ShotMarker from fetch-local-plugins.sh)
-WIN_PLUGINS = ['MillerStabilityPy', 'ShotMarker']
+# Plugins the Windows zip ships (bundled-plugins/win-x64: from the Windows PC, fetch-plugins.sh)
+WIN_PLUGINS = ['MillerStabilityPy']
 APP['win-x64'][0].extend('plugins/%s/com.grt.plugin.xml' % n for n in WIN_PLUGINS)
 # Plugins no zip may carry any more (a stale bundled-plugins folder would bring them back).
 # SeatingDepth: GMP sets seating depth from CBTO + BBTO itself.
 # GRTChronoImporter: GMP has the chronograph imports and Chrono vs Sim itself.
 # ReloadingToolkit (FREESHOTER): held out from 1.0.0 until its open bugs are fixed (user).
+# ShotMarker: GMP imports ShotMarker .csv/.tar exports itself since 1.1.87.
 # The shipped first translations of our texts (locales/gmp.<code>.locale, from src/Grt.App/Translations)
 LANGUAGES = ['af', 'cs', 'da', 'de', 'el', 'es', 'es-419', 'fi', 'fr', 'hr', 'hu', 'it', 'ja', 'ko', 'nb', 'nl',
              'pl', 'pt', 'pt-br', 'ro', 'ru', 'sk', 'sl', 'sv', 'uk', 'zh']
-RETIRED_PLUGINS = ['SeatingDepth', 'GRTChronoImporter', 'ReloadingToolkit']
+RETIRED_PLUGINS = ['SeatingDepth', 'GRTChronoImporter', 'ReloadingToolkit', 'ShotMarker']
 # The database that ships with GMP (a tester's): plain files in Database/ beside the program
 # (bundled-database/, fetch-database.sh); the app opens it when the user has none of their own (AppArgs.DatabasePath)
 DATABASE = ['caliber.xml', 'projectile.xml', 'propellant.xml', 'image.xml']

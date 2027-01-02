@@ -1085,6 +1085,7 @@
  <constant name="GMP_FileType.kQuickLoadLoad" value="Náplň QuickLOAD" edited="false" />
  <constant name="GMP_FileType.kSearchConfig" value="Konfigurace hledání prachu" edited="false" />
  <constant name="GMP_FileType.kShotGroup" value="Soubor skupiny ran GRTMultiPlatform" edited="false" />
+ <constant name="GMP_FileType.kShotMarker" value="Export ShotMarker" edited="false" />
  <constant name="GMP_FileType.kText" value="Prostý text" edited="false" />
  <constant name="GMP_FileType.kTrace" value="Soubor GRTrace/PressureTrace II" edited="false" />
  <constant name="GMP_FileType.kUserDb" value="Uživatelská databáze Gordon's Reloading Tool" edited="false" />
@@ -1204,6 +1205,7 @@
  <constant name="GMP_Import.kNothingFound" value="V {0} nebyla nalezena žádná měření" edited="false" />
  <constant name="GMP_Import.kPressureTrace" value="Importovat měření PressureTrace II" edited="false" />
  <constant name="GMP_Import.kProChrono" value="Importovat naměřené hodnoty ProChrono…" edited="false" />
+ <constant name="GMP_Import.kShotMarker" value="Přidat série ShotMarker (*.csv, *.tar)…" edited="false" />
  <constant name="GMP_Import.kUnitsQuestion" value="Které jednotky data používají?" edited="false" />
  <constant name="GMP_Import.kUnitsTitle" value="Které jednotky?" edited="false" />
  <constant name="GMP_Import.kUnknownUnit" value="{0}: jednotku rychlosti &quot;{1}&quot; nelze přečíst; lze pouze FPS, MPS a M/S" edited="false" />
@@ -1849,6 +1851,26 @@
  <constant name="GMP_SgTab.kSavePicture" value="Uložit obrázek skupiny jako…" edited="false" />
  <constant name="GMP_SgTab.kSaveView" value="aktuální pohled &amp; zoom (ořezaný) ({0} × {1} px)" edited="false" />
  <constant name="GMP_SgTab.kSaveZoom" value="aktuální zoom ({0}%25)" edited="false" />
+ <constant name="GMP_ShotMarker.kDate" value="Datum" edited="false" />
+ <constant name="GMP_ShotMarker.kDescr" value="Z každé zaškrtnuté série vznikne karta Měření s rychlostmi a karta Skupina ran s terčem, zásahy, jejich body a statistikou ShotMarker. Nástřelné rány se vynechávají; rány vyřazené v ShotMarker se stanou flyery." edited="false" />
+ <constant name="GMP_ShotMarker.kDistance" value="Vzdálenost" edited="false" />
+ <constant name="GMP_ShotMarker.kFace" value="Terč" edited="false" />
+ <constant name="GMP_ShotMarker.kFiringPoint" value="Střílel jsem z:" edited="false" />
+ <constant name="GMP_ShotMarker.kFiringPointDescr" value="Tento terčový rám sdílelo více střelců. Zaškrtnou se série z palebného stanoviště, které vyberete." edited="false" />
+ <constant name="GMP_ShotMarker.kNoStrings" value="V {0} nebyly nalezeny žádné série ShotMarker" edited="false" />
+ <constant name="GMP_ShotMarker.kNothingToAdd" value="{0}: žádná rána s polohou ani rychlostí, nic nebylo přidáno" edited="false" />
+ <constant name="GMP_ShotMarker.kPoint" value="Palebné stanoviště" edited="false" />
+ <constant name="GMP_ShotMarker.kPointA" value="Jedna" edited="false" />
+ <constant name="GMP_ShotMarker.kPointB" value="Dvě" edited="false" />
+ <constant name="GMP_ShotMarker.kPointC" value="Tři" edited="false" />
+ <constant name="GMP_ShotMarker.kPointD" value="Čtyři" edited="false" />
+ <constant name="GMP_ShotMarker.kPointL" value="Vlevo" edited="false" />
+ <constant name="GMP_ShotMarker.kPointM" value="Uprostřed" edited="false" />
+ <constant name="GMP_ShotMarker.kPointR" value="Vpravo" edited="false" />
+ <constant name="GMP_ShotMarker.kShots" value="Rány" edited="false" />
+ <constant name="GMP_ShotMarker.kShotsSighters" value="{0} + {1} nástřelných" edited="false" />
+ <constant name="GMP_ShotMarker.kString" value="Série" edited="false" />
+ <constant name="GMP_ShotMarker.kTitle" value="Import ShotMarker" edited="false" />
  <constant name="GMP_Synth.kAdd" value="Přidat do vývoje střelby" edited="false" />
  <constant name="GMP_Synth.kBlt" value="Čas vedení střely (BLT)" edited="false" />
  <constant name="GMP_Synth.kBltInvalid" value="BLT není platný: počáteční tlak je vyšší než 10%25 Pmax" edited="false" />

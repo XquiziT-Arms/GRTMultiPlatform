@@ -1085,6 +1085,7 @@
  <constant name="GMP_FileType.kQuickLoadLoad" value="QuickLOAD 로드" edited="false" />
  <constant name="GMP_FileType.kSearchConfig" value="화약 검색 설정" edited="false" />
  <constant name="GMP_FileType.kShotGroup" value="GRTMultiPlatform 탄착군 파일" edited="false" />
+ <constant name="GMP_FileType.kShotMarker" value="ShotMarker 내보내기 파일" edited="false" />
  <constant name="GMP_FileType.kText" value="일반 텍스트" edited="false" />
  <constant name="GMP_FileType.kTrace" value="GRTrace/PressureTrace II 파일" edited="false" />
  <constant name="GMP_FileType.kUserDb" value="Gordon's Reloading Tool 사용자 데이터베이스" edited="false" />
@@ -1204,6 +1205,7 @@
  <constant name="GMP_Import.kNothingFound" value="{0}에서 측정값을 찾을 수 없습니다" edited="false" />
  <constant name="GMP_Import.kPressureTrace" value="PressureTrace II 측정값 가져오기" edited="false" />
  <constant name="GMP_Import.kProChrono" value="ProChrono 측정값 가져오기…" edited="false" />
+ <constant name="GMP_Import.kShotMarker" value="ShotMarker 사격 시리즈 추가(*.csv, *.tar)…" edited="false" />
  <constant name="GMP_Import.kUnitsQuestion" value="데이터는 어떤 단위를 사용합니까?" edited="false" />
  <constant name="GMP_Import.kUnitsTitle" value="어떤 단위입니까?" edited="false" />
  <constant name="GMP_Import.kUnknownUnit" value="{0}: 속도 단위 &quot;{1}&quot;을(를) 읽을 수 없습니다; FPS, MPS, M/S만 읽을 수 있습니다" edited="false" />
@@ -1849,6 +1851,26 @@
  <constant name="GMP_SgTab.kSavePicture" value="탄착군 이미지를 다른 이름으로 저장…" edited="false" />
  <constant name="GMP_SgTab.kSaveView" value="현재 보기 &amp; 확대/축소(잘라냄) ({0} × {1} px)" edited="false" />
  <constant name="GMP_SgTab.kSaveZoom" value="현재 확대/축소 ({0}%25)" edited="false" />
+ <constant name="GMP_ShotMarker.kDate" value="날짜" edited="false" />
+ <constant name="GMP_ShotMarker.kDescr" value="선택한 시리즈마다 속도가 담긴 측정 탭과 표적, 탄착점, 점수, ShotMarker 통계가 담긴 탄착군 탭이 만들어집니다. 시험 사격은 제외되며; ShotMarker에서 제외한 탄은 플라이어가 됩니다." edited="false" />
+ <constant name="GMP_ShotMarker.kDistance" value="거리" edited="false" />
+ <constant name="GMP_ShotMarker.kFace" value="표적" edited="false" />
+ <constant name="GMP_ShotMarker.kFiringPoint" value="내 사격 위치:" edited="false" />
+ <constant name="GMP_ShotMarker.kFiringPointDescr" value="여러 사수가 이 표적 프레임을 함께 사용했습니다. 선택한 사선의 시리즈가 선택됩니다." edited="false" />
+ <constant name="GMP_ShotMarker.kNoStrings" value="{0}에서 ShotMarker 시리즈를 찾을 수 없습니다" edited="false" />
+ <constant name="GMP_ShotMarker.kNothingToAdd" value="{0}: 위치나 속도가 있는 탄이 없어 아무것도 추가되지 않았습니다" edited="false" />
+ <constant name="GMP_ShotMarker.kPoint" value="사선" edited="false" />
+ <constant name="GMP_ShotMarker.kPointA" value="1번" edited="false" />
+ <constant name="GMP_ShotMarker.kPointB" value="2번" edited="false" />
+ <constant name="GMP_ShotMarker.kPointC" value="3번" edited="false" />
+ <constant name="GMP_ShotMarker.kPointD" value="4번" edited="false" />
+ <constant name="GMP_ShotMarker.kPointL" value="왼쪽" edited="false" />
+ <constant name="GMP_ShotMarker.kPointM" value="가운데" edited="false" />
+ <constant name="GMP_ShotMarker.kPointR" value="오른쪽" edited="false" />
+ <constant name="GMP_ShotMarker.kShots" value="발사" edited="false" />
+ <constant name="GMP_ShotMarker.kShotsSighters" value="{0} + 시험 사격 {1}" edited="false" />
+ <constant name="GMP_ShotMarker.kString" value="시리즈" edited="false" />
+ <constant name="GMP_ShotMarker.kTitle" value="ShotMarker 가져오기" edited="false" />
  <constant name="GMP_Synth.kAdd" value="발사 개발에 추가" edited="false" />
  <constant name="GMP_Synth.kBlt" value="탄두 선도 시간 (BLT)" edited="false" />
  <constant name="GMP_Synth.kBltInvalid" value="BLT가 유효하지 않습니다: 초기 압력이 10%25 Pmax를 넘습니다" edited="false" />

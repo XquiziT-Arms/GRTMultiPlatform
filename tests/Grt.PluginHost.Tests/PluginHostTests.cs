@@ -606,7 +606,8 @@ public class PluginHostTests
         // 1.0.0 unzipped over an October folder still listed Reloading Toolkit.
         using var r = new Rig();
         r.Add("ReloadingToolkit", "com.t.kit", "launch-type=\"ondemand\"", """<menu><menuitem id="go" label="Kit"/></menu>""");
-        r.Add("ShotMarker", "com.t.sm", "launch-type=\"ondemand\"", """<menu><menuitem id="go" label="Go"/></menu>""");
+        r.Add("ShotMarker", "com.t.sm", "launch-type=\"ondemand\"", """<menu><menuitem id="go" label="Marker"/></menu>""");
+        r.Add("MillerStabilityPy", "com.t.miller", "launch-type=\"ondemand\"", """<menu><menuitem id="go" label="Go"/></menu>""");
         r.Start();
         var p = Assert.Single(r.Host.Plugins);
         Assert.Equal("Go", p.MenuItems[0].Label);

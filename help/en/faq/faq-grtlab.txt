@@ -9,7 +9,7 @@ GMP runs plugins that were written for Gordon's Reloading Tool. A plugin is a se
   * To add a plugin, copy its folder into ''plugins'' and restart GMP.
   * Windows plugins run on Windows only.
 
-Every zip comes with two plugins: Miller Stability and ShotMarker Import. The license of each plugin and where it comes from is listed in the file ''LICENSES.txt'' in the ''plugins'' folder.
+Every zip comes with one plugin: Miller Stability. Its license and where it comes from are listed in the file ''LICENSES.txt'' in the ''plugins'' folder. ShotMarker exports are imported directly (**+** tab ▸ **Add ShotMarker strings (*.csv, *.tar)…**).
 
 ==== Sharing measurements ====
 

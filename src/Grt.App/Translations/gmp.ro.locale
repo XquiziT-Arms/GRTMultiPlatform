@@ -1085,6 +1085,7 @@
  <constant name="GMP_FileType.kQuickLoadLoad" value="Încărcătură QuickLOAD" edited="false" />
  <constant name="GMP_FileType.kSearchConfig" value="Configurație de căutare a pulberii" edited="false" />
  <constant name="GMP_FileType.kShotGroup" value="Fișier de grupaj GRTMultiPlatform" edited="false" />
+ <constant name="GMP_FileType.kShotMarker" value="Export ShotMarker" edited="false" />
  <constant name="GMP_FileType.kText" value="Text simplu" edited="false" />
  <constant name="GMP_FileType.kTrace" value="Fișier GRTrace/PressureTrace II" edited="false" />
  <constant name="GMP_FileType.kUserDb" value="Baza de date a utilizatorului Gordon's Reloading Tool" edited="false" />
@@ -1204,6 +1205,7 @@
  <constant name="GMP_Import.kNothingFound" value="Nu s-au găsit măsurători în {0}" edited="false" />
  <constant name="GMP_Import.kPressureTrace" value="Import măsurători PressureTrace II" edited="false" />
  <constant name="GMP_Import.kProChrono" value="Import măsurători ProChrono…" edited="false" />
+ <constant name="GMP_Import.kShotMarker" value="Adăugare serii ShotMarker (*.csv, *.tar)…" edited="false" />
  <constant name="GMP_Import.kUnitsQuestion" value="Ce unități folosesc datele?" edited="false" />
  <constant name="GMP_Import.kUnitsTitle" value="Ce unități?" edited="false" />
  <constant name="GMP_Import.kUnknownUnit" value="{0}: unitatea de viteză „{1}” nu poate fi citită; doar FPS, MPS și M/S pot fi citite" edited="false" />
@@ -1849,6 +1851,26 @@
  <constant name="GMP_SgTab.kSavePicture" value="Salvare imagine grupaj ca…" edited="false" />
  <constant name="GMP_SgTab.kSaveView" value="vizualizarea curentă &amp; mărirea (decupată) ({0} × {1} px)" edited="false" />
  <constant name="GMP_SgTab.kSaveZoom" value="mărirea curentă ({0}%25)" edited="false" />
+ <constant name="GMP_ShotMarker.kDate" value="Dată" edited="false" />
+ <constant name="GMP_ShotMarker.kDescr" value="Fiecare serie bifată devine o filă Măsurare cu vitezele ei și o filă Grupaj cu ținta, impacturile, punctajele lor și statisticile ShotMarker. Focurile de probă sunt omise; focurile excluse de ShotMarker devin flyere." edited="false" />
+ <constant name="GMP_ShotMarker.kDistance" value="Distanță" edited="false" />
+ <constant name="GMP_ShotMarker.kFace" value="Țintă" edited="false" />
+ <constant name="GMP_ShotMarker.kFiringPoint" value="Am tras de la:" edited="false" />
+ <constant name="GMP_ShotMarker.kFiringPointDescr" value="Mai mulți trăgători au folosit același cadru de țintă. Se bifează seriile postului de tragere ales." edited="false" />
+ <constant name="GMP_ShotMarker.kNoStrings" value="Nu s-au găsit serii ShotMarker în {0}" edited="false" />
+ <constant name="GMP_ShotMarker.kNothingToAdd" value="{0}: niciun foc cu poziție sau viteză, nu s-a adăugat nimic" edited="false" />
+ <constant name="GMP_ShotMarker.kPoint" value="Post de tragere" edited="false" />
+ <constant name="GMP_ShotMarker.kPointA" value="Unu" edited="false" />
+ <constant name="GMP_ShotMarker.kPointB" value="Doi" edited="false" />
+ <constant name="GMP_ShotMarker.kPointC" value="Trei" edited="false" />
+ <constant name="GMP_ShotMarker.kPointD" value="Patru" edited="false" />
+ <constant name="GMP_ShotMarker.kPointL" value="Stânga" edited="false" />
+ <constant name="GMP_ShotMarker.kPointM" value="Mijloc" edited="false" />
+ <constant name="GMP_ShotMarker.kPointR" value="Dreapta" edited="false" />
+ <constant name="GMP_ShotMarker.kShots" value="Focuri" edited="false" />
+ <constant name="GMP_ShotMarker.kShotsSighters" value="{0} + {1} de probă" edited="false" />
+ <constant name="GMP_ShotMarker.kString" value="Serie" edited="false" />
+ <constant name="GMP_ShotMarker.kTitle" value="Import ShotMarker" edited="false" />
  <constant name="GMP_Synth.kAdd" value="Adăugare la dezvoltarea focurilor" edited="false" />
  <constant name="GMP_Synth.kBlt" value="Timp de ghidare a proiectilului (BLT)" edited="false" />
  <constant name="GMP_Synth.kBltInvalid" value="BLT nu este valid: presiunea inițială este peste 10%25 Pmax" edited="false" />

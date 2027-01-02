@@ -1085,6 +1085,7 @@
  <constant name="GMP_FileType.kQuickLoadLoad" value="Charge QuickLOAD" edited="false" />
  <constant name="GMP_FileType.kSearchConfig" value="Configuration de recherche de poudre" edited="false" />
  <constant name="GMP_FileType.kShotGroup" value="Fichier de groupement de tir GRTMultiPlatform" edited="false" />
+ <constant name="GMP_FileType.kShotMarker" value="Export ShotMarker" edited="false" />
  <constant name="GMP_FileType.kText" value="Texte brut" edited="false" />
  <constant name="GMP_FileType.kTrace" value="Fichier GRTrace/PressureTrace II" edited="false" />
  <constant name="GMP_FileType.kUserDb" value="Base de données utilisateur Gordon's Reloading Tool" edited="false" />
@@ -1204,6 +1205,7 @@
  <constant name="GMP_Import.kNothingFound" value="Aucune mesure trouvée dans {0}" edited="false" />
  <constant name="GMP_Import.kPressureTrace" value="Importer des mesures PressureTrace II" edited="false" />
  <constant name="GMP_Import.kProChrono" value="Importer des relevés ProChrono…" edited="false" />
+ <constant name="GMP_Import.kShotMarker" value="Ajouter des séries ShotMarker (*.csv, *.tar)…" edited="false" />
  <constant name="GMP_Import.kUnitsQuestion" value="Quelles unités les données utilisent-elles ?" edited="false" />
  <constant name="GMP_Import.kUnitsTitle" value="Quelles unités ?" edited="false" />
  <constant name="GMP_Import.kUnknownUnit" value="{0} : l'unité de vitesse « {1} » est illisible ; seules FPS, MPS et M/S le sont" edited="false" />
@@ -1849,6 +1851,26 @@
  <constant name="GMP_SgTab.kSavePicture" value="Enregistrer l'image du groupement sous…" edited="false" />
  <constant name="GMP_SgTab.kSaveView" value="vue actuelle &amp; zoom (recadré) ({0} × {1} px)" edited="false" />
  <constant name="GMP_SgTab.kSaveZoom" value="zoom actuel ({0} %25)" edited="false" />
+ <constant name="GMP_ShotMarker.kDate" value="Date" edited="false" />
+ <constant name="GMP_ShotMarker.kDescr" value="Chaque série cochée devient un onglet Mesure avec ses vitesses et un onglet Groupement de tir avec la cible, les impacts, leurs scores et les statistiques de ShotMarker. Les tirs d'essai sont écartés ; les tirs exclus par ShotMarker deviennent des flyers." edited="false" />
+ <constant name="GMP_ShotMarker.kDistance" value="Distance" edited="false" />
+ <constant name="GMP_ShotMarker.kFace" value="Cible" edited="false" />
+ <constant name="GMP_ShotMarker.kFiringPoint" value="J'ai tiré depuis :" edited="false" />
+ <constant name="GMP_ShotMarker.kFiringPointDescr" value="Plusieurs tireurs ont partagé ce cadre de cible. Les séries du poste de tir choisi sont cochées." edited="false" />
+ <constant name="GMP_ShotMarker.kNoStrings" value="Aucune série ShotMarker trouvée dans {0}" edited="false" />
+ <constant name="GMP_ShotMarker.kNothingToAdd" value="{0} : aucun tir avec une position ou une vitesse, rien n'a été ajouté" edited="false" />
+ <constant name="GMP_ShotMarker.kPoint" value="Poste de tir" edited="false" />
+ <constant name="GMP_ShotMarker.kPointA" value="Un" edited="false" />
+ <constant name="GMP_ShotMarker.kPointB" value="Deux" edited="false" />
+ <constant name="GMP_ShotMarker.kPointC" value="Trois" edited="false" />
+ <constant name="GMP_ShotMarker.kPointD" value="Quatre" edited="false" />
+ <constant name="GMP_ShotMarker.kPointL" value="Gauche" edited="false" />
+ <constant name="GMP_ShotMarker.kPointM" value="Milieu" edited="false" />
+ <constant name="GMP_ShotMarker.kPointR" value="Droite" edited="false" />
+ <constant name="GMP_ShotMarker.kShots" value="Tirs" edited="false" />
+ <constant name="GMP_ShotMarker.kShotsSighters" value="{0} + {1} tirs d'essai" edited="false" />
+ <constant name="GMP_ShotMarker.kString" value="Série" edited="false" />
+ <constant name="GMP_ShotMarker.kTitle" value="Importation ShotMarker" edited="false" />
  <constant name="GMP_Synth.kAdd" value="Ajouter au développement du tir" edited="false" />
  <constant name="GMP_Synth.kBlt" value="Délai d'exécution de la balle (BLT)" edited="false" />
  <constant name="GMP_Synth.kBltInvalid" value="BLT non valide : la pression initiale dépasse 10%25 Pmax" edited="false" />

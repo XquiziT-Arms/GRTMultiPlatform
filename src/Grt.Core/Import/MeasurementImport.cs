@@ -6,8 +6,9 @@ namespace Grt.Core.Import;
 
 /// <summary>The Import ▸ items. LabradarFile and LabradarFolder read the same report files; the folder item finds them
 /// with <see cref="LabradarImport.FindReports"/>. PressureTrace and GRTrace are GRT's PressureTrace II .ptc and GRTrace .grtrace imports. GarminXero, FxConnect and Athlon are ours (GRT reads none
-/// of them), last in the menu.</summary>
-public enum ImportDevice { Caldwell, LabradarFile, LabradarFolder, MagnetoSpeed, ProChrono, PressureTrace, GRTrace, GarminXero, FxConnect, Athlon }
+/// of them), last in the menu. ShotMarker is ours too: its strings become Measurement and Shot group tabs (see
+/// <see cref="ShotMarker.ShotMarkerImport"/>); read here, an export gives its strings' velocities.</summary>
+public enum ImportDevice { Caldwell, LabradarFile, LabradarFolder, MagnetoSpeed, ProChrono, PressureTrace, GRTrace, GarminXero, FxConnect, Athlon, ShotMarker }
 
 public static class MeasurementImport
 {
@@ -19,6 +20,7 @@ public static class MeasurementImport
     public static ImportResult ReadFile(ImportDevice device, string path, bool proChronoMetric = false, bool garminSpeedsInMs = false)
     {
         var name = Path.GetFileName(path);
+        if (device == ImportDevice.ShotMarker) return ShotMarkerCharges(ShotMarker.ShotMarkerImport.Read(path, []));
         if (IsWorkbook(device, name))
         {
             using var stream = File.OpenRead(path);
@@ -34,6 +36,7 @@ public static class MeasurementImport
     /// beside it). Throws InvalidDataException for a damaged .xls or .xlsx.</summary>
     public static ImportResult ReadData(ImportDevice device, string name, byte[] data, bool proChronoMetric = false, bool garminSpeedsInMs = false)
     {
+        if (device == ImportDevice.ShotMarker) return ShotMarkerCharges(ShotMarker.ShotMarkerImport.Read(name, data, []));
         if (IsWorkbook(device, name))
         {
             using var stream = new MemoryStream(data, writable: false);
@@ -41,6 +44,9 @@ public static class MeasurementImport
         }
         return ReadText(device, Decode(data), name, proChronoMetric, garminSpeedsInMs, () => []);
     }
+
+    static ImportResult ShotMarkerCharges(IReadOnlyList<ShotMarker.SmString> strings) =>
+        new([.. strings.Select(ShotMarker.ShotMarkerImport.Charge).OfType<System.Xml.Linq.XElement>()]);
 
     static bool IsWorkbook(ImportDevice device, string name)
     {
