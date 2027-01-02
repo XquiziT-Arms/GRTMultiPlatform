@@ -124,7 +124,7 @@ public class LoadAppendixTests
         Assert.Equal(1, m.Position);
         Assert.Equal(0, tabs[1].Position);
         Assert.Equal([false, false, true], m.Charges[0].Shots.Select(s => s.Excluded));
-        Assert.Equal([true, false, true], m.Charges.Select(c => c.ShowStats));   // missing expandedstats = true
+        Assert.Equal([true, false, true], m.Charges.Select(c => c.ShowStats));   // sourceoptions ShowSummary; missing = true
     }
 
     /// <summary>GRT's charge showinreport and shot showtrackdiagraminreport: missing or empty = true; otherwise

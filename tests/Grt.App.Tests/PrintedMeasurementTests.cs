@@ -17,9 +17,9 @@ public sealed class PrintedMeasurementTests
           <Note index="1" title="n" />
           <Measurement index="2" title="Imported Measurement" showinreport="true">
             <charge name="Both" value="0" expanded="true" expandedstats="true"><shot name="b1" velocity="801" /><shot name="b2" velocity="803" /></charge>
-            <charge name="ShotsOnly" value="0" expanded="true" expandedstats="false"><shot name="s1" velocity="811" /><shot name="s2" velocity="813" /></charge>
+            <charge name="ShotsOnly" value="0" expanded="true" sourceoptions="%7B%22ShowSummary%22%3Afalse%7D"><shot name="s1" velocity="811" /><shot name="s2" velocity="813" /></charge>
             <charge name="SummaryOnly" value="0" expanded="false" expandedstats="true"><shot name="u1" velocity="821" /><shot name="u2" velocity="823" /></charge>
-            <charge name="Neither" value="0" expanded="false" expandedstats="false" note="kept"><shot name="n1" velocity="831" /><shot name="n2" velocity="833" /></charge>
+            <charge name="Neither" value="0" expanded="false" sourceoptions="%7B%22ShowSummary%22%3Afalse%7D" note="kept"><shot name="n1" velocity="831" /><shot name="n2" velocity="833" /></charge>
           </Measurement>
         </appendix>
         """;

@@ -47,17 +47,27 @@ public class MeasurementEditTests
     public void SetShowStats_WritesShowSummary()
     {
         var e = MeasurementEdit.SetShowStats(Tab, 0, false);
-        Assert.Equal("false", A(C(e, 0), "expandedstats"));
+        Assert.Equal("true", A(C(e, 0), "expandedstats"));   // GRT's own attribute stays as stored
         Assert.False(((MeasurementTab)LoadAppendix.Parse(e)).Charges[0].ShowStats);
-        OnlyChanged(e, t => C(t, 0), "expandedstats");
+        OnlyChanged(e, t => C(t, 0), "sourceoptions");
     }
 
     [Fact]
     public void SetShowStats_AddsTheMissingAttribute()
     {
         var e = MeasurementEdit.SetShowStats(Tab, 2, false);
-        Assert.Equal("false", A(C(e, 2), "expandedstats"));
+        Assert.Equal("{\"ShowSummary\":false}", Uri.UnescapeDataString(A(C(e, 2), "sourceoptions")!));
         Assert.False(((MeasurementTab)LoadAppendix.Parse(e)).Charges[2].ShowStats);
+        Assert.True(((MeasurementTab)LoadAppendix.Parse(MeasurementEdit.SetShowStats(e, 2, true))).Charges[2].ShowStats);
+    }
+
+    /// <summary>Old GRT files often have expandedstats="false", which GRT does not read as Show Summary off: GRT keeps
+    /// Show Summary in sourceoptions, so such a charge shows its summary.</summary>
+    [Fact]
+    public void ExpandedStatsFalse_WithoutShowSummary_ShowsTheSummary()
+    {
+        var tab = XElement.Parse("""<Measurement index="1" title="M"><charge name="C" expanded="true" expandedstats="false" value="0" sourceoptions="%7B%7D"><shot name="1" velocity="900" /></charge></Measurement>""");
+        Assert.True(((MeasurementTab)LoadAppendix.Parse(tab)).Charges[0].ShowStats);
     }
 
     [Fact]

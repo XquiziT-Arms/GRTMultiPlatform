@@ -25,7 +25,8 @@ public sealed record NoteTab(int Index, string Title, bool HasFocus, bool ShowIn
 public sealed record MeasurementTab(int Index, string Title, bool HasFocus, bool ShowInReport, IReadOnlyList<Charge> Charges)
     : AppendixTab(Index, Title, HasFocus, ShowInReport);
 
-/// <summary>A measured charge: mass in kg, shots in m/s and bar. ShowStats is GRT's expandedstats (missing = true).
+/// <summary>A measured charge: mass in kg, shots in m/s and bar. ShowStats is the "ShowSummary" key of GRT's sourceoptions
+/// JSON (missing or unreadable = true), GRT's own Show Summary; GRT's expandedstats attribute is not it and is not read.
 /// A LabRadar series has a Menu of velocity columns (V0, V20, …), MenuValue, the one in use, and MenuUnit, the distance
 /// unit its tracks were measured in ("yard" or "meter"); others have none. ShowTrackingDiagram is the
 /// "ShowTrackingDiagram" key of GRT's sourceoptions JSON (missing or unreadable = true). ShowInReport is GRT's
@@ -237,20 +238,23 @@ public static class LoadAppendix
         var menu = (Attr(c, "valuemenu") is { Length: > 0 } legacy ? legacy : Attr(c, "menu"))
             .Split(';', StringSplitOptions.RemoveEmptyEntries).Select(Column).Where(IsColumn).ToList();
         var value = Column(Attr(c, "menuvalue"));
+        var options = SourceOptions(Attr(c, "sourceoptions"));
         return new(Attr(c, "name"), Num(c, "value"), Attr(c, "note"), Bool(c, "expanded"), Children(c, "shot").Select(ShotOf).ToList(),
-            !Attr(c, "expandedstats").Equals("false", StringComparison.OrdinalIgnoreCase))
+            Option(options, "ShowSummary"))
         {
             Menu = menu,
             MenuValue = menu.Count == 0 ? "" : value.Length == 0 ? menu[0] : value,
             MenuUnit = Attr(c, "menuunit"),
             ShowInReport = Flag(c, "showinreport"),
             Folded = Attr(c, "folded").Equals("true", StringComparison.OrdinalIgnoreCase),
-            ShowTrackingDiagram = SourceOptions(Attr(c, "sourceoptions"))?["ShowTrackingDiagram"] is not JsonValue v
-                || !v.TryGetValue<bool>(out var shown) || shown,
+            ShowTrackingDiagram = Option(options, "ShowTrackingDiagram"),
         };
     }
 
     /// <summary>A charge's sourceoptions (already unescaped) as a JSON object; null when empty or not an object.</summary>
+    // One true/false key of a charge's sourceoptions: GRT's Lookup(key, true), so missing or unreadable is true.
+    static bool Option(JsonObject? options, string key) => options?[key] is not JsonValue v || !v.TryGetValue<bool>(out var on) || on;
+
     internal static JsonObject? SourceOptions(string json)
     {
         try

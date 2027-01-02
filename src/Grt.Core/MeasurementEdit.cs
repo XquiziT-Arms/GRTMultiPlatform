@@ -30,9 +30,10 @@ public static class MeasurementEdit
 
     /// <summary>One key of a charge's sourceoptions JSON (GRT's "Show Tracking Diagram"); other keys stay as stored.
     /// Empty or unreadable options start a new object.</summary>
-    /// <summary>GRT's "Show Shots" (expanded) and "Show Summary" (expandedstats), kept in the load file.</summary>
+    /// <summary>"Show Shots" (expanded) and "Show Summary", kept in the load file. Show Summary is the "ShowSummary"
+    /// key of GRT's sourceoptions, where GRT keeps it; expandedstats stays as stored.</summary>
     public static XElement SetExpanded(XElement tab, int c, bool show) => Edit(tab, t => ChargeAt(t, c).SetAttributeValue("expanded", Flag(show)));
-    public static XElement SetShowStats(XElement tab, int c, bool show) => Edit(tab, t => ChargeAt(t, c).SetAttributeValue("expandedstats", Flag(show)));
+    public static XElement SetShowStats(XElement tab, int c, bool show) => SetSourceOption(tab, c, "ShowSummary", show);
 
     /// <summary>The charge's fold arrow: true writes folded="true"; false removes the attribute.</summary>
     public static XElement SetFolded(XElement tab, int c, bool folded) =>
@@ -45,6 +46,13 @@ public static class MeasurementEdit
         options[key] = value;
         charge.SetAttributeValue("sourceoptions", Text(options.ToJsonString()));
     });
+
+    /// <summary>Takes one key out of a detached charge element's sourceoptions (a pasted charge shows its summary again).</summary>
+    public static void RemoveSourceOption(XElement charge, string key)
+    {
+        var options = LoadAppendix.SourceOptions(Uri.UnescapeDataString((string?)charge.Attribute("sourceoptions") ?? ""));
+        if (options?.Remove(key) == true) charge.SetAttributeValue("sourceoptions", Text(options.ToJsonString()));
+    }
 
     /// <summary>A shot's value in a LabRadar velocity column, in m/s, under the attribute's stored spelling (V20 or v20).
     /// V0 is the shot's velocity, so it sets velocity too.</summary>

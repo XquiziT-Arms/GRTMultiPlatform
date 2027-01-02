@@ -203,7 +203,7 @@ public sealed partial class ReportValues
     /// note, one row per shot, excluded or not (pressure blank when not measured), each followed by the shot's tracking
     /// diagram when it is to be shown in the report, then AVG/SD/ES/Minimum/Maximum (the pressure row only when
     /// measured). GMP: the shot rows print only while the charge's Show Shots is on (expanded) and
-    /// the stats only while its Show Summary is on (expandedstats), as the tab shows them; GRT printed both always.
+    /// the stats only while its Show Summary is on (sourceoptions ShowSummary), as the tab shows them; GRT printed both always.
     /// The list's Show Tracking Diagram does not apply.</summary>
     string Tabs() => string.Join("\n", LoadAppendix.Read(_doc).Where(t => t.ShowInReport).Select(t => t switch
     {

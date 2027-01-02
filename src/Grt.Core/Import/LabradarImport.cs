@@ -125,10 +125,15 @@ public static class LabradarImport
     /// <summary>The LX shot table's header: "Shot Number" or "Shot ID" first, or <see cref="IsLxTable"/>.</summary>
     static bool IsLxHeader(List<string> f) => ImportText.Is(f[0], "Shot Number") || ImportText.Is(f[0], "Shot ID") || IsLxTable(f);
 
-    /// <summary>A header in any language: a label, then a V-column named by distance and unit (V0.00m).</summary>
+    /// <summary>A header in any language: a label, then a V-column named by distance and unit (V0.00m), or by a distance
+    /// with decimals and no unit (V10.00, a newer LX firmware; the report's are whole: V10).</summary>
     static bool IsLxTable(List<string> f) => f.Count > 2 && !ImportText.TryNumber(f[0], ',', out _) && f.Skip(1).Any(IsLxVColumn);
 
-    static bool IsLxVColumn(string cell) => LxColumn.Match(cell) is { Success: true } m && m.Groups[2].Success;
+    static bool IsLxVColumn(string cell) => LxColumn.Match(cell) is { Success: true } m
+        && (m.Groups[2].Success || m.Groups[1].Value.IndexOfAny(['.', ',']) >= 0);
+
+    static bool IsVelocityUnit(string unit) =>
+        ImportText.Is(unit, "m/s") || ImportText.Is(unit, "fps") || ImportText.Is(unit, "ft/s") || ImportText.Is(unit, "ft/sec");
 
     static readonly Regex DateValue = new(@"^(\d{4}-\d{1,2}-\d{1,2}|\d{1,2}[./]\d{1,2}[./]\d{2,4})$", RegexOptions.CultureInvariant);
     static readonly Regex TimeValue = new(@"^\d{1,2}:\d{2}(:\d{2}([.,]\d+)?)?$", RegexOptions.CultureInvariant);
@@ -147,6 +152,9 @@ public static class LabradarImport
         var seriesCol = -1;
         List<(int Index, string Name)> vcols = [];
         string distanceUnit = "", velocityUnit = "";
+        // a file without a units row under its header (newer LX firmware) gives the unit on its lines above the
+        // table instead: "Stats - Average;960.05;m/s;"
+        var unitAbove = "";
         var unitsRowNext = false;
         XElement? series = null;
         var charges = new List<XElement>();
@@ -164,6 +172,8 @@ public static class LabradarImport
                 }
             }
             if (SepLine(line) is not null) continue;
+            if (cols == null && unitAbove.Length == 0 && f.Count >= 3 && ImportText.TryNumber(f[1], sep, out _) && IsVelocityUnit(f[2]))
+                unitAbove = f[2];
             if (ImportText.Is(f[0], "Series Number") || ImportText.Is(f[0], "Series No")) number = f.Count > 1 && ImportText.TryInt(f[1], out var n) ? n : 0;
             else if (IsLxHeader(f))
             {
@@ -173,9 +183,10 @@ public static class LabradarImport
                 velocityUnit = "";
                 unitsRowNext = true;
             }
-            else if (cols != null && vcols.Count > 0 && velocityUnit.Length > 0 && f.Count >= cols.Count && ImportText.TryInt(f[0], out var shotNo)
-                     && ImportText.TryNumber(f[vcols[0].Index], sep, out var v))
+            else if (cols != null && vcols.Count > 0 && (velocityUnit.Length > 0 || unitAbove.Length > 0) && f.Count >= cols.Count
+                     && ImportText.TryInt(f[0], out var shotNo) && ImportText.TryNumber(f[vcols[0].Index], sep, out var v))
             {
+                if (velocityUnit.Length == 0) velocityUnit = unitAbove;
                 if (seriesCol > 0 && ImportText.TryInt(f[seriesCol], out var rowSeries)) number = rowSeries;
                 if (series == null)
                 {

@@ -24,7 +24,7 @@ public static class MeasurementFixture
               <shot name="" velocity="900" pressure="0" note="flyer" excludefromsummary="true" />
             </charge>
             <madeup kind="child" />
-            <charge name="39.5%20gr" showinreport="true" expanded="false" expandedstats="false" note="" value="0.002559556945">
+            <charge name="39.5%20gr" showinreport="true" expanded="false" expandedstats="false" note="" value="0.002559556945" sourceoptions="%7B%22ShowSummary%22%3Afalse%7D">
               <shot name="" velocity="790" pressure="3500" note="" />
               <shot name="" velocity="794" pressure="3600" note="" />
             </charge>

@@ -118,7 +118,7 @@ public enum ChargeContent { Both, ShotsOnly, SummaryOnly, Neither }
 
 /// <summary>GRT's Measurement tab: charges, their shots and stats in the document's units. The tab is re-read from the
 /// document on every change. Shots shown, summary shown and folded are view state per charge, kept in the file's expanded /
-/// expandedstats / folded.</summary>
+/// sourceoptions ShowSummary / folded.</summary>
 public sealed partial class MeasurementTabViewModel : AppendixTabViewModel
 {
     static readonly CultureInfo Inv = CultureInfo.InvariantCulture;
@@ -797,8 +797,8 @@ public sealed partial class MeasurementTabViewModel : AppendixTabViewModel
     {
         var copy = new XElement(charge);
         copy.SetAttributeValue("expanded", "true");
-        copy.SetAttributeValue("expandedstats", "true");
         copy.SetAttributeValue("folded", null);
+        MeasurementEdit.RemoveSourceOption(copy, "ShowSummary");
         return copy;
     }
 

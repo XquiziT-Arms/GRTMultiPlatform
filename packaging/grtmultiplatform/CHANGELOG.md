@@ -2,6 +2,11 @@
 
 Newest first.
 
+## 1.1.84 (2027-01-02)
+
+- Fixed: **Measurements**: a load saved by Gordon's Reloading Tool now shows each charge's summary (avg, SD, ES, min, max, delta) the way Gordon's did. GMP took an attribute Gordon's does not use for this as "summary off", so many older files opened with the summary hidden. Show Summary is now read from and saved where Gordon's keeps it. A charge you set to "shots only" in an earlier GMP may show its summary again; one click on its button hides it (#62, reported by beaware3136).
+- Fixed: **Import a LabRadar file** reads the series files of newer LabRadar LX firmware (';'-separated, "Shot ID", columns V0 and V10.00 with no unit row). Before, nothing was imported (#63, reported by beaware3136).
+
 ## 1.1.83 (2027-01-02)
 
 - Changed: **Help ▸ Internal ballistics models**: the check against 556 published loads now gives the numbers for loads that fill the case and burn all the powder separately from the rest. On those, Kolbe's model comes closer than Gordon's. The old wording, "about 13% too low with Kolbe's model", was an average that hid this. Wording agreed with Geoffrey Kolbe.

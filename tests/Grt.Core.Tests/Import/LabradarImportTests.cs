@@ -176,6 +176,35 @@ public sealed class LabradarImportTests : IDisposable
         Assert.Equal("2026-11-18 10:01:25", Attr(Shots(charge)[0], "note"));
     }
 
+    // a newer LX firmware's series file: ';', "Shot ID", V-columns with decimals and no unit, spare columns holding -1.00,
+    // no units row: the velocity unit is on the Stats lines above the table
+    const string LxNoUnitsRow = """
+        sep=;
+        Device ID;LX;;
+
+        Series No;003;;
+        Total number of shots;0002;;
+
+        Stats - Average;959.01;m/s;
+        Stats - Max;960.20;m/s;
+
+        Shot ID;V0;V10.00;V-1.00;V-1.00;Ke0;Ke10.00;Ke-1.00;Ke-1.00;PF10.00;Proj. Weight;Date;Time
+        0001;960.20;949.03;-1.00;-1.00;1642.94;1604.96;0.00;0.00;171.25;55.00;2026-12-27;10:44;
+        0002;957.82;945.65;-1.00;-1.00;1634.83;1593.54;0.00;0.00;170.64;55.00;2026-12-27;10:45;
+        """;
+
+    [Fact]
+    public void Lx_WithoutUnitsRow_TakesTheUnitFromTheStats()
+    {
+        var charge = Assert.Single(LabradarImport.Read(LxNoUnitsRow, "series3.csv", []).Charges);
+        Assert.Equal("Series 3", Attr(charge, "name"));
+        Assert.Equal(("V0;V10", "V0", "m"), (Attr(charge, "menu"), Attr(charge, "menuvalue"), Attr(charge, "menuunit")));
+        Assert.Equal(["Shot1", "Shot2"], Shots(charge).Select(s => Attr(s, "name")));
+        Near([960.20, 957.82], Velocities(charge));
+        Near([949.03], [Num(Shots(charge)[0], "V10")]);
+        Assert.Equal("2026-12-27 10:44", Attr(Shots(charge)[0], "note"));
+    }
+
     // the downrange column has to survive being read back as a tab, not only be written
     [Fact]
     public void Lx_ReadBackAsATab_KeepsTheDownrangeColumn()
