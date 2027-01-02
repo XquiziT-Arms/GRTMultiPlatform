@@ -171,6 +171,11 @@
               <Button x:Name="ItemDownButton" Content="{l:Str Rd_Down}" IsEnabled="{Binding HasItem}" Command="{Binding ItemDownCommand}" />
               <Button x:Name="RemoveItemButton" Content="{l:Str Rd_Remove}" IsEnabled="{Binding HasItem}" Command="{Binding RemoveItemCommand}" />
             </WrapPanel>
+            <!-- Each marked tab on its own printed page; docked first, so it sits under the item's own tick -->
+            <CheckBox x:Name="EachTabNewPageBox" DockPanel.Dock="Bottom" Content="{l:Str Rd_EachTabNewPage}"
+                      IsVisible="{Binding SelectedItem.IsMarkedTabs, FallbackValue=False}"
+                      AutomationProperties.Name="{l:Str Rd_EachTabNewPage}" ToolTip.Tip="{l:Str Rd_EachTabNewPageTip}"
+                      IsChecked="{Binding SelectedItem.EachTabNewPage, FallbackValue=False}" />
             <!-- A new printed page starts at this item -->
             <CheckBox x:Name="ItemNewPageBox" DockPanel.Dock="Bottom" Margin="0,6,0,0" Content="{l:Str Rd_NewPage}" IsVisible="{Binding HasItem}"
                       AutomationProperties.Name="{l:Str Rd_NewPage}" ToolTip.Tip="{l:Str Rd_ItemNewPageTip}"

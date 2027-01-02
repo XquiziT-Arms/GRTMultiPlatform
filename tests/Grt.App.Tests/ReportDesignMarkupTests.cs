@@ -89,6 +89,22 @@ public class ReportDesignMarkupTests
         Assert.DoesNotContain("PrinterPageBreak", ReportDesignMarkup.Build(Design(1, I("result:MaxPressure"), unknown), Catalog));
     }
 
+    /// <summary>The marked tabs' "Start each tab on a new page" goes to gmp.tabs as its argument; off, and on any other
+    /// item, the markup is as before.</summary>
+    [Fact]
+    public void EachTabNewPage_GoesToGmpTabs()
+    {
+        var tabs = I("tabs:marked");
+        Assert.Contains("\n~~gmp.tabs~~\n\n", ReportDesignMarkup.Build(Design(1, tabs), Catalog));
+        tabs.EachTabNewPage = true;
+        var text = ReportDesignMarkup.Build(Design(1, tabs), Catalog);
+        Assert.Contains("\n~~gmp.tabs(\"newpage\")~~\n\n", text);
+        Assert.DoesNotContain("PrinterPageBreak", text);   // the breaks go between the tabs, filled in with them
+        var pictures = I("pictures:marked");
+        pictures.EachTabNewPage = true;
+        Assert.Contains("\n~~gmp.pictures~~\n\n", ReportDesignMarkup.Build(Design(1, pictures), Catalog));
+    }
+
     [Fact]
     public void LabelAndDecimals_Override()
     {
@@ -122,12 +138,13 @@ public class ReportDesignMarkupTests
         Assert.Contains("| ~~work.Vb(\"0.000\")~~  |", text);
     }
 
-    /// <summary>The Show in report box alone picks the pictures; one item serves every load, and the
-    /// picker lists no pictures by name (designs that have them still print them).</summary>
+    /// <summary>The marked tabs print the marked pictures already, so the picker offers neither "pictures
+    /// marked" nor pictures by name; designs that have them still print them.</summary>
     [Fact]
-    public void Catalog_OffersPicturesMarked_AndNoPictureNames()
+    public void Catalog_OffersNoPictureItems_ButEarlierDesignsStillPrintThem()
     {
-        var def = Catalog.Find("pictures:marked")!;
+        Assert.DoesNotContain(Catalog.Items, i => i.Key.Equals("pictures:marked", StringComparison.OrdinalIgnoreCase));
+        var def = Catalog.Find("Pictures:Marked")!;
         Assert.Equal("Pictures", def.Group);
         Assert.Equal("Pictures marked Show in report", def.Label);
         Assert.Equal(ReportItemKind.Tabs, def.Kind);
@@ -228,7 +245,7 @@ public class ReportDesignMarkupTests
     public void Catalog_HasEveryGroup()
     {
         var groups = Catalog.Items.Select(i => i.Group).Distinct().ToList();
-        Assert.Equal(new[] { "Caliber", "Gun", "Projectile", "Propellant", "Results", "File", "Tabs", "Images", "Pictures", "Text" }, groups);
+        Assert.Equal(new[] { "Caliber", "Gun", "Projectile", "Propellant", "Results", "File", "Tabs", "Images", "Text" }, groups);
         Assert.Equal(ReportItemKind.Tabs, Catalog.Find("tabs:marked")!.Kind);
         Assert.All(Catalog.Items, i => Assert.False(string.IsNullOrWhiteSpace(i.Label)));
         Assert.Equal(Catalog.Items.Count, Catalog.Items.Select(i => i.Key).Distinct().Count());

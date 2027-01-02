@@ -1352,6 +1352,8 @@
  "GMP_Rd.kNewName": "New report",
  "GMP_Rd.kNewPage": "Start on a new page",
  "GMP_Rd.kItemNewPageTip": "When printed or saved as a PDF, a new page starts at this item. The report on screen does not change.",
+ "GMP_Rd.kEachTabNewPage": "Start each tab on a new page",
+ "GMP_Rd.kEachTabNewPageTip": "When printed or saved as a PDF, each marked tab after the first starts on a new page. The report on screen does not change.",
  "GMP_Rd.kNewPageTip": "When printed or saved as a PDF, this section starts on a new page. The report on screen does not change.",
  "GMP_Rd.kNewSection": "New section",
  "GMP_Rd.kNoLoad": "Open a load to show the report.",

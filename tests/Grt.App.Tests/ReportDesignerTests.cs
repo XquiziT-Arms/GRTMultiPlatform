@@ -137,6 +137,50 @@ public sealed class ReportDesignerTests : IDisposable
         Assert.True(Designer(vm.Current).Sections[at].Items[1].NewPage);
     }
 
+    /// <summary>The marked tabs' "Start each tab on a new page" tick is a change, shows in the list, is saved and opens
+    /// again ticked; only that item has it.</summary>
+    [Fact]
+    public async Task EachTabNewPage_IsSaved()
+    {
+        var vm = Designer();
+        await vm.DuplicateCommand.ExecuteAsync(null);
+        var sec = vm.Sections.First(s => s.Items.Any(i => i.IsMarkedTabs));
+        vm.SelectedSection = sec;
+        var item = sec.Items.Single(i => i.IsMarkedTabs);
+        Assert.DoesNotContain(vm.Sections.SelectMany(s => s.Items), i => i != item && i.IsMarkedTabs);
+        Assert.True(await vm.SaveAsync());
+        Assert.False(vm.IsDirty);
+        Assert.DoesNotContain(Strings.Get("Rd_EachTabNewPage"), item.Shown);
+        item.EachTabNewPage = true;
+        Assert.True(vm.IsDirty);
+        Assert.EndsWith("· " + Strings.Get("Rd_EachTabNewPage"), item.Shown);
+        Assert.True(await vm.SaveAsync());
+        var at = vm.Sections.IndexOf(sec);
+        Assert.True(_store.Load(vm.Current)!.Sections[at].Items[0].EachTabNewPage);
+        Assert.True(Designer(vm.Current).Sections[at].Items[0].EachTabNewPage);
+    }
+
+    /// <summary>A design made when "pictures marked" was offered still lists it by name, and it can be removed; the
+    /// values to add no longer include it.</summary>
+    [Fact]
+    public void PicturesMarked_IsNotOffered_ButAnEarlierDesignShowsIt()
+    {
+        _store.Save(new ReportDesign
+        {
+            Name = "Old",
+            Sections = [new ReportSection { Heading = "P", Items = [new ReportItem { Key = "pictures:marked" }] }],
+        });
+        var vm = Designer("Old");
+        Assert.DoesNotContain(vm.Picker, r => r.Def?.Key == "pictures:marked");
+        var item = Assert.Single(vm.SelectedSection!.Items);
+        Assert.True(item.IsKnown);
+        Assert.False(item.IsMarkedTabs);
+        Assert.Equal("Pictures marked Show in report  (Pictures)", item.Shown);
+        vm.SelectedItem = item;
+        vm.RemoveItemCommand.Execute(null);
+        Assert.Empty(vm.SelectedSection.Items);
+    }
+
     [Fact]
     public async Task Duplicate_MakesAnEditableCopy()
     {

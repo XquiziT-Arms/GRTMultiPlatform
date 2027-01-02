@@ -17,10 +17,14 @@ public sealed record ReportItemDef(string Key, string Group, string Label, Repor
 }
 
 /// <summary>Every value a report design can show, by picker group: the four input groups' inputs, the Results panel's
-/// values, the file, the load's names and ladder, the tabs marked Show in report, the drawing and charts, the Picture tabs marked Show in report, and a line of fixed text.</summary>
+/// values, the file, the load's names and ladder, the tabs marked Show in report, the drawing and charts, and a line of fixed text.</summary>
 public sealed class ReportItemCatalog
 {
     const string PicturePrefix = "picture:";
+    public const string MarkedTabsKey = "tabs:marked";
+    const string MarkedPicturesKey = "pictures:marked";
+    /// <summary>The argument of <c>gmp.tabs</c> that starts each tab on a new printed page.</summary>
+    public const string NewPageArgument = "newpage";
 
     readonly Dictionary<string, ReportItemDef> _byKey;
 
@@ -62,15 +66,12 @@ public sealed class ReportItemCatalog
         // Only what the user ticked Show in report; GRT's own ~~result.notes~~ prints every note
         var tabs = Strings.Get("Rd_GroupTabs");
         items.Add(new("notes", tabs, Strings.Get("Rd_Notes"), ReportItemKind.Notes, false, _ => "~~gmp.notes~~"));
-        items.Add(new("tabs:marked", tabs, Strings.Get("Rd_MarkedTabs"), ReportItemKind.Tabs, false, _ => "~~gmp.tabs~~"));
+        items.Add(new(MarkedTabsKey, tabs, Strings.Get("Rd_MarkedTabs"), ReportItemKind.Tabs, false, _ => "~~gmp.tabs~~"));
         var images = Strings.Get("Rd_GroupImages");
         items.Add(new("image:drawing", images, Strings.Get("Rd_Drawing"), ReportItemKind.Image, false, _ => "{{caliber.drawing.png?400x400}}"));
         items.Add(new("image:chart", images, Strings.Get("Rd_Chart"), ReportItemKind.Image, false, _ => "{{result.diagramcurves.png?100%}}"));
         items.Add(new("image:propellantchart", images, Strings.Get("Rd_PropellantChart"), ReportItemKind.Image, false,
             _ => "{{result.diagrampropellant.png?400x400}}"));
-        // The Show in report box alone picks the pictures, for any load; pictures by name are no longer offered
-        items.Add(new("pictures:marked", Strings.Get("Rd_GroupPictures"), Strings.Get("Rd_MarkedPictures"), ReportItemKind.Tabs, false,
-            _ => "~~gmp.pictures~~"));
         // a line of your own text (the CIP legends are made of them): the label left, the text right
         items.Add(new(ReportItem.TextKey, Strings.Get("Rd_GroupText"), Strings.Get("Rd_TextLine"), ReportItemKind.Text, false, _ => ""));
         Items = items;
@@ -79,13 +80,19 @@ public sealed class ReportItemCatalog
 
     public IReadOnlyList<ReportItemDef> Items { get; }
 
-    /// <summary>The item a key names; a picture by name (earlier designs) is still found and prints when the load has it.
-    /// Null for a key this version doesn't know.</summary>
+    /// <summary>The item a key names. Two kinds from earlier designs are no longer offered (not in <see cref="Items"/>)
+    /// but still found and printed: the marked pictures (the marked tabs have them already) and a picture by
+    /// name. Null for a key this version doesn't know.</summary>
     public ReportItemDef? Find(string? key) =>
         key == null ? null
         : _byKey.TryGetValue(key, out var def) ? def
+        : key.Equals(MarkedPicturesKey, StringComparison.OrdinalIgnoreCase) ? MarkedPictures()
         : key.StartsWith(PicturePrefix, StringComparison.OrdinalIgnoreCase) && key[PicturePrefix.Length..] is { Length: > 0 } n && Printable(n)
             ? Picture(n) : null;
+
+    static ReportItemDef MarkedPictures() =>
+        new(MarkedPicturesKey, Strings.Get("Rd_GroupPictures"), Strings.Get("Rd_MarkedPictures"), ReportItemKind.Tabs, false,
+            _ => "~~gmp.pictures~~");
 
     static ReportItemDef Picture(string name) =>
         new(PicturePrefix + name, Strings.Get("Rd_GroupPictures"), name, ReportItemKind.Image, false, _ => "{{result.picture." + name + "}}");

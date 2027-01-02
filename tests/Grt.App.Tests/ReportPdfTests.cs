@@ -15,6 +15,7 @@ using Grt.App.Views;
 using Grt.Core;
 using Grt.Core.Report;
 using Grt.Engine;
+using TestSupport;
 using Xunit;
 
 namespace Grt.App.Tests;
@@ -94,6 +95,22 @@ public sealed class ReportPdfTests : IDisposable
         };
         var markup = Grt.App.Reports.ReportDesignMarkup.Build(design, new Grt.App.Reports.ReportItemCatalog());
         Assert.Equal(pages, PageCount(await Pdf(DokuParser.Parse(markup))));
+    }
+
+    /// <summary>gmp.tabs("newpage") prints each marked tab on its own PDF page, with no blank page before the first.</summary>
+    [SampleAvaloniaFact]
+    public async Task MarkedTabs_EachOnANewPage()
+    {
+        var doc = AppendixFixture.Doc(Samples.First, """
+            <appendix>
+              <note index="1" hasfocus="true" showinreport="true" title="One" text="a" />
+              <note index="2" hasfocus="false" showinreport="true" title="Two" text="b" />
+              <note index="3" hasfocus="false" showinreport="true" title="Three" text="c" />
+            </appendix>
+            """);
+        var v = new ReportValues(doc, null, UnitSet.Metric);
+        Assert.Equal(1, PageCount(await Pdf(DokuParser.Parse(v.Get("gmp", "tabs", null)!))));
+        Assert.Equal(3, PageCount(await Pdf(DokuParser.Parse(v.Get("gmp", "tabs", "newpage")!))));
     }
 
     [AvaloniaFact]

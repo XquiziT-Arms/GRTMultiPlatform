@@ -58,6 +58,10 @@ public sealed class ReportItem
     /// when off, so a design without item page breaks is written as before.</summary>
     [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingDefault)]
     public bool NewPage { get; set; }
+    /// <summary>A <c>tabs:marked</c> item: every printed tab after the first starts a new printed (PDF) page; nothing
+    /// changes on screen. Left out of the file when off.</summary>
+    [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingDefault)]
+    public bool EachTabNewPage { get; set; }
 
-    public ReportItem Clone() => new() { Key = Key, Label = Label, Decimals = Decimals, Text = Text, NewPage = NewPage };
+    public ReportItem Clone() => new() { Key = Key, Label = Label, Decimals = Decimals, Text = Text, NewPage = NewPage, EachTabNewPage = EachTabNewPage };
 }

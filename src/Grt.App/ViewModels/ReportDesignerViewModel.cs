@@ -440,6 +440,8 @@ public sealed partial class ReportItemViewModel : ObservableObject
     [ObservableProperty, NotifyPropertyChangedFor(nameof(Shown))] string _text;
     /// <summary>Start on a new page: a new printed (PDF) page starts at this item.</summary>
     [ObservableProperty, NotifyPropertyChangedFor(nameof(Shown))] bool _newPage;
+    /// <summary>Start each tab on a new page (<see cref="IsMarkedTabs"/>).</summary>
+    [ObservableProperty, NotifyPropertyChangedFor(nameof(Shown))] bool _eachTabNewPage;
 
     public ReportItemViewModel(ReportItem item, ReportItemCatalog catalog, Action touched)
     {
@@ -450,6 +452,7 @@ public sealed partial class ReportItemViewModel : ObservableObject
         _decimals = item.Decimals?.ToString(CultureInfo.InvariantCulture) ?? "";
         _text = item.Text ?? "";
         _newPage = item.NewPage;
+        _eachTabNewPage = item.EachTabNewPage;
     }
 
     public ReportItemDef? Def { get; }
@@ -458,18 +461,22 @@ public sealed partial class ReportItemViewModel : ObservableObject
     public bool HasDecimals => Def?.HasDecimals == true;
     /// <summary>A line of fixed text: the label and the text are what it prints.</summary>
     public bool IsText => Def?.Kind == ReportItemKind.Text;
+    /// <summary>The marked tabs: they can each start a new printed page.</summary>
+    public bool IsMarkedTabs => Def?.Key == ReportItemCatalog.MarkedTabsKey;
     /// <summary>The value's own name (the label the report uses when the design has none).</summary>
     public string Name => Def?.Label ?? Strings.Format("Rd_Unknown", Key);
     public string Group => Def?.Group ?? "";
     public string Shown => (IsText
         ? (Label.Trim() + "  " + Text.Replace("**//", "").Replace("//**", "")).Trim() is { Length: > 0 } t ? t : Name
         : (Label.Trim().Length > 0 ? Label.Trim() : Name) + (Group.Length > 0 ? "  (" + Group + ")" : ""))
-        + (NewPage ? "  · " + Strings.Get("Rd_NewPage") : "");   // The break shows in the list
+        + (NewPage ? "  · " + Strings.Get("Rd_NewPage") : "")   // The break shows in the list
+        + (IsMarkedTabs && EachTabNewPage ? "  · " + Strings.Get("Rd_EachTabNewPage") : "");
 
     partial void OnLabelChanged(string value) => _touched();
     partial void OnTextChanged(string value) => _touched();
     partial void OnDecimalsChanged(string value) => _touched();
     partial void OnNewPageChanged(bool value) => _touched();
+    partial void OnEachTabNewPageChanged(bool value) => _touched();
 
     /// <summary>The decimals box holds text that is not a digit 0-9 (shown red; the item keeps its old value).</summary>
     public bool DecimalsInvalid => HasDecimals && Decimals.Trim().Length > 0 && ParsedDecimals == null;
@@ -484,5 +491,6 @@ public sealed partial class ReportItemViewModel : ObservableObject
         Decimals = HasDecimals && ParsedDecimals is { } d ? d : Def == null ? _item.Decimals : null,
         Text = IsText ? Text : Def == null ? _item.Text : null,
         NewPage = NewPage,
+        EachTabNewPage = IsMarkedTabs ? EachTabNewPage : Def == null && _item.EachTabNewPage,
     };
 }

@@ -49,7 +49,8 @@ public static class ReportDesignMarkup
                         break;
                     case ReportItemKind.Tabs:   // brings its own headings
                         Table(sb, row, section);
-                        sb.Append(def.Markup(null)).Append("\n\n");
+                        sb.Append(item.EachTabNewPage && def.Key == ReportItemCatalog.MarkedTabsKey
+                            ? "~~gmp.tabs(\"" + ReportItemCatalog.NewPageArgument + "\")~~" : def.Markup(null)).Append("\n\n");
                         break;
                 }
             }

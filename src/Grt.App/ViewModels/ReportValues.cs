@@ -15,7 +15,7 @@ namespace Grt.App.ViewModels;
 /// or not computed yet → "". GMP's designed reports use <c>caliber.*</c>, <c>gun.*</c>, <c>projectile.*</c>,
 /// <c>propellant.*</c> (an input) and <c>results.*</c> (a Results panel value), shown as the panels show them; their
 /// argument is a number of decimals. <c>gmp.tabs</c> and <c>gmp.notes</c> print the tabs (notes) ticked Show in
-/// report.</summary>
+/// report; <c>gmp.tabs("newpage")</c> starts each tab after the first on a new printed page.</summary>
 public sealed partial class ReportValues
 {
     static readonly CultureInfo Inv = CultureInfo.InvariantCulture;
@@ -53,7 +53,7 @@ public sealed partial class ReportValues
             "work" => Work(property, fmt, unit),
             "caliber" or "gun" or "projectile" or "propellant" => Field(source.ToLowerInvariant(), property, Decimals(argument)),
             "results" => Selected is { } r ? ResultView.Value(property, r, _units, Decimals(argument)) : "",
-            "gmp" => property.ToLowerInvariant() switch { "tabs" => MarkedTabs(), "notes" => MarkedNotes(argument), "pictures" => MarkedPictures(), _ => "" },
+            "gmp" => property.ToLowerInvariant() switch { "tabs" => MarkedTabs(argument), "notes" => MarkedNotes(argument), "pictures" => MarkedPictures(), _ => "" },
             _ => "",
         };
     }
@@ -215,15 +215,19 @@ public sealed partial class ReportValues
 
     /// <summary>GMP's gmp.tabs: every tab ticked Show in report, in tab order, under its title: a note's text, a
     /// measurement's tables as <see cref="Tabs"/>, a picture tab's pictures (by tab and place; other files skipped), a
-    /// shot group tab's picture with its groups drawn on it (a tab without a picture prints nothing).</summary>
-    string MarkedTabs() => string.Join("\n\n", LoadAppendix.Read(_doc).Where(t => t.ShowInReport).Select(t => t switch
+    /// shot group tab's picture with its groups drawn on it (a picture or shot group tab without a picture prints
+    /// nothing). With the argument <c>newpage</c> a page break goes between the tabs that print, none before the first.</summary>
+    string MarkedTabs(string? argument) => string.Join(
+        string.Equals(argument?.Trim(), Grt.App.Reports.ReportItemCatalog.NewPageArgument, StringComparison.OrdinalIgnoreCase)
+            ? "\n\n~~PrinterPageBreak~~\n\n" : "\n\n",
+        LoadAppendix.Read(_doc).Where(t => t.ShowInReport).Select(t => t switch
     {
         NoteTab n => Heading(n) + DokuParser.KeepLineBreaks(n.Text),
         MeasurementTab m => Heading(m) + string.Concat(m.Charges.Select((c, i) => c.ShowInReport ? ChargeTable(m.Id, i, c) : "")),
         GalleryTab g => Pictures(g),
         ShotGroupTab s => ShotGroupPicture(s),
         _ => null,
-    }).OfType<string>().Select(s => s.TrimEnd('\n')));
+    }).OfType<string>().Select(s => s.TrimEnd('\n')).Where(s => s.Length > 0));
 
     /// <summary>GMP's gmp.pictures: the Picture tabs ticked Show in report, as <see cref="MarkedTabs"/> prints
     /// them, and the Shot group tabs ticked: a shot group is a picture too.</summary>
@@ -243,11 +247,16 @@ public sealed partial class ReportValues
     /// <summary>GMP's report image of a Shot group tab: the picture with the groups drawn on it, as the tab shows it.</summary>
     public const string ShotGroupImage = "appendix.ShotGroup.png";
 
-    /// <summary>A picture tab under its title: its pictures by tab and place (other files skipped).</summary>
-    static string Pictures(GalleryTab g) => Heading(g) + string.Concat(g.Items.Select((p, i) => p.IsPicture
-        ? "{{result.picture." + (Grt.App.Reports.ReportItemCatalog.Printable(p.Name) ? p.Name : "picture")
-          + "?appendixID=" + g.Id.ToString(Inv) + "&group=" + i.ToString(Inv) + "}}\n\n"
-        : ""));
+    /// <summary>A picture tab under its title: its pictures by tab and place (other files skipped). Null without a
+    /// picture, so no title stands alone.</summary>
+    static string? Pictures(GalleryTab g)
+    {
+        var pictures = string.Concat(g.Items.Select((p, i) => p.IsPicture
+            ? "{{result.picture." + (Grt.App.Reports.ReportItemCatalog.Printable(p.Name) ? p.Name : "picture")
+              + "?appendixID=" + g.Id.ToString(Inv) + "&group=" + i.ToString(Inv) + "}}\n\n"
+            : ""));
+        return pictures.Length > 0 ? Heading(g) + pictures : null;
+    }
 
     static string Heading(AppendixTab t) => t.Title.Trim().Length == 0 ? "" : "====" + Raw(t.Title) + "====\n";
 

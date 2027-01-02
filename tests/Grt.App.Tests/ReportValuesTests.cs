@@ -628,6 +628,55 @@ public class ReportValuesTests
         Assert.DoesNotContain("ShotGroup", pics);
     }
 
+    /// <summary>gmp.tabs("newpage"): a page break between the tabs that print, none before the first or after the
+    /// last, and none for a tab that prints nothing. Without the argument the tabs are as before.</summary>
+    [SampleFact]
+    public void GmpTabs_NewPage_BreaksBetweenTheTabs()
+    {
+        var doc = AppendixFixture.Doc(Samples.First, """
+            <appendix>
+              <shotgroup index="1" hasfocus="true" showinreport="true" title="Empty" />
+              <note index="2" hasfocus="false" showinreport="true" title="One" text="a" />
+              <gallery index="3" hasfocus="false" showinreport="true" title="Files">
+                <picture name="sheet.csv" type="csv" width="0" height="0" data="YQ%3D%3D" />
+              </gallery>
+              <note index="4" hasfocus="false" showinreport="false" title="Hidden" text="secret" />
+              <note index="5" hasfocus="false" showinreport="true" title="Two" text="b" />
+              <note index="6" hasfocus="false" showinreport="true" title="Three" text="c" />
+            </appendix>
+            """);
+        var v = new ReportValues(doc, null, U);
+        var plain = v.Get("gmp", "tabs", null)!;
+        Assert.Equal("====%%One%%====\na\n\n====%%Two%%====\nb\n\n====%%Three%%====\nc", plain);
+        var broken = v.Get("gmp", "tabs", "newpage")!;
+        Assert.Equal(plain.Replace("\n\n", "\n\n~~PrinterPageBreak~~\n\n"), broken);
+        Assert.Equal(broken, v.Expand("~~gmp.tabs(\"newpage\")~~"));   // the breaks stay for the parser
+        var blocks = DokuParser.Parse(broken);
+        Assert.Equal(2, blocks.Count(b => b is DokuPageBreak));
+        Assert.IsType<DokuHeading>(blocks[0]);
+        Assert.All(blocks.Select((b, i) => (b, i)).Where(x => x.b is DokuPageBreak), x => Assert.IsType<DokuHeading>(blocks[x.i + 1]));
+    }
+
+    /// <summary>A Picture tab holding no picture (only other files) prints nothing, not even its title, in
+    /// gmp.tabs and gmp.pictures.</summary>
+    [SampleFact]
+    public void GmpTabs_GalleryWithoutPictures_PrintsNothing()
+    {
+        var doc = AppendixFixture.Doc(Samples.First, """
+            <appendix>
+              <gallery index="1" hasfocus="true" showinreport="true" title="Files">
+                <picture name="sheet.csv" type="csv" width="0" height="0" data="YQ%3D%3D" />
+              </gallery>
+              <gallery index="2" hasfocus="false" showinreport="true" title="Nothing" />
+            </appendix>
+            """);
+        Assert.Equal(2, LoadAppendix.Read(doc).OfType<GalleryTab>().Count());
+        var v = new ReportValues(doc, null, U);
+        Assert.Equal("", v.Get("gmp", "tabs", null));
+        Assert.Equal("", v.Get("gmp", "tabs", "newpage"));
+        Assert.Equal("", v.Get("gmp", "pictures", null));
+    }
+
     /// <summary>Gmp.notes prints only the notes ticked Show in report, each with its line breaks; result.notes
     /// still prints them all.</summary>
     [SampleFact]

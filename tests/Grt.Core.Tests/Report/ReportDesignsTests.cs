@@ -133,6 +133,32 @@ public sealed class ReportDesignsTests : IDisposable
         Assert.True(d.Clone().Sections[0].Items[1].NewPage);
     }
 
+    /// <summary>The marked tabs' "Start each tab on a new page" is saved and read back; off, it is left out of the
+    /// file, so an earlier design reads and is written back unchanged.</summary>
+    [Fact]
+    public void EachTabNewPage_RoundTrips_AndAnEarlierDesignIsUnchanged()
+    {
+        var s = Store();
+        var d = Sample("TabBreaks");
+        d.Sections[0].Items[1] = new ReportItem { Key = "tabs:marked" };
+        s.Save(d);
+        var file = Path.Combine(_folder, "TabBreaks.gmpreport");
+        var before = File.ReadAllText(file);
+        Assert.DoesNotContain("EachTabNewPage", before);
+        var old = s.Load("TabBreaks")!;
+        Assert.False(old.Sections[0].Items[1].EachTabNewPage);
+        s.Save(old);
+        Assert.Equal(before, File.ReadAllText(file));
+        d.Sections[0].Items[1].EachTabNewPage = true;
+        s.Save(d);
+        Assert.Contains("\"EachTabNewPage\": true", File.ReadAllText(file));
+        var back = s.Load("TabBreaks")!.Sections[0].Items;
+        Assert.False(back[0].EachTabNewPage);
+        Assert.True(back[1].EachTabNewPage);
+        Assert.False(back[1].NewPage);
+        Assert.True(d.Clone().Sections[0].Items[1].EachTabNewPage);
+    }
+
     [Fact]
     public void Save_LeavesNoTempFiles()
     {
